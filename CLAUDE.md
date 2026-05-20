@@ -22,6 +22,18 @@ Do not build outside the agreed MVP without explicit instruction.
 
 The target is a stable Steam Next Fest demo, not a complete ARPG.
 
+## Class Scope Control
+
+AshenVeil has a long-term five-class roadmap (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`).
+
+Do not implement new playable classes beyond the approved demo scope without explicit user approval.
+
+Approved demo class scope:
+
+- Demo target (2 classes): Ashbound Berserker, Ember Arcanist
+- Stretch goal (only if time allows): Veil Huntress
+- Early Access roadmap (not demo content): Dawnwarden, Thornbinder
+
 ## Working Area
 
 Prefer working inside:

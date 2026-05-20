@@ -50,6 +50,12 @@ Once the localization foundation exists, treat visible UI text, gameplay message
 
 See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the localization key convention.
 
+## Class Scope Review Rules
+
+Flag any implementation that adds playable classes beyond the approved demo scope without explicit approval.
+
+Approved demo scope is 2 playable classes (Ashbound Berserker, Ember Arcanist), with Veil Huntress as a stretch goal only. Dawnwarden and Thornbinder are Early Access roadmap classes and must not be implemented for the Next Fest demo without explicit user approval. See `Docs/02_GAME_CONCEPT_AND_SCOPE.md`.
+
 ## Do Not
 
 - Do not suggest large rewrites unless required.

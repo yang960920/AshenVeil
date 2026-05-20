@@ -164,3 +164,28 @@ Every new MonoBehaviour must include:
 - What can be left empty
 - What default values to use
 - What scene dependencies exist
+
+## Player Class Architecture
+
+Player classes must be **data-driven**. The five-class roadmap (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`) is too large to support one hand-written controller per class.
+
+Recommended future structure:
+
+- `PlayerClassData` (ScriptableObject) — per-class identity, base stats, starting loadout, and localization key references.
+- `SkillData` (ScriptableObject) — per-skill data: cost, cooldown, damage, VFX/prefab references, and localization keys.
+- `SkillLoadout` — the set of `SkillData` assigned to a class or to the runtime player.
+- `ClassSelectManager` — handles class selection and applies the chosen `PlayerClassData` to the player.
+
+A single shared player controller should read `PlayerClassData` and `SkillLoadout` at runtime instead of branching on class type.
+
+Avoid creating separate per-class controller scripts such as:
+
+- `BerserkerController`
+- `ArcanistController`
+- `HuntressController`
+- `DawnwardenController`
+- `ThornbinderController`
+
+Per-class controllers duplicate logic, fragment combat behavior, and make balancing and localization harder.
+
+`ClassSelectManager` is a planned future manager and is not yet in the Allowed Managers list above. Add it to that list with written justification when class selection is actually implemented.

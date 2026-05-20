@@ -69,6 +69,25 @@ boss.veilwarden.name
 demo.end.wishlist
 ```
 
+## Class Name Localization
+
+Class names are player-facing and follow these localization rules:
+
+- **All class names must use localization keys.** Do not hardcode class names in UI, menus, character select, or store copy.
+- **English class names are the source names:** Ashbound Berserker, Dawnwarden, Veil Huntress, Ember Arcanist, Thornbinder.
+- Korean, Japanese, Simplified Chinese, and Traditional Chinese versions must **preserve the intended meaning and mood** rather than being literal word-for-word translations. A natural, evocative name in each language is preferred over a mechanical translation.
+- The internal design-inspiration words (Barbarian, Paladin, Amazon, Sorceress, Druid) must never appear in any localized class name or other player-facing text.
+
+Example class name keys:
+
+```text
+class.ashbound_berserker.name
+class.dawnwarden.name
+class.veil_huntress.name
+class.ember_arcanist.name
+class.thornbinder.name
+```
+
 ## Steam Page Positioning
 
 Short description draft:

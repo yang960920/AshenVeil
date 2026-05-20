@@ -40,6 +40,9 @@ sysinfo.txt
 .idea/
 *.DotSettings.user
 
+# Claude Code local config and memory (keep local, do not commit)
+.claude/
+
 # OS files
 .DS_Store
 .DS_Store?

@@ -18,3 +18,4 @@ Test:
 - Project planning documents initialized.
 - AshenVeil title confirmed.
 - Unity + VSCode + Claude Code + Codex + GPT workflow established.
+- Documentation: added the long-term five-class roadmap (Ashbound Berserker, Dawnwarden, Veil Huntress, Ember Arcanist, Thornbinder) and the controlled Steam Next Fest demo class scope (2 demo classes, 1 stretch goal, 2 Early Access). Updated Docs/02, Docs/03, Docs/08, Docs/10, CLAUDE.md, and AGENTS.md. Committed as "docs: add class roadmap and demo scope".

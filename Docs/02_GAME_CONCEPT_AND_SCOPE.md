@@ -66,8 +66,8 @@ The demo should reach its strongest moment within 15–25 minutes.
 
 | Category | Scope |
 |---|---|
-| Player characters | 1 |
-| Active skills | 4 |
+| Playable classes | 2 demo target, +1 stretch goal (see Class Roadmap) |
+| Active skills | 4 per playable class |
 | Maps | 2 combat maps + 1 small hub or intro space |
 | Normal enemies | 6 |
 | Elite enemies | 2 |
@@ -75,6 +75,35 @@ The demo should reach its strongest moment within 15–25 minutes.
 | Item rarities | Common, Magic, Rare, Relic |
 | Equipment slots | Weapon, Armor, Gloves, Boots, Amulet, Ring |
 | Demo duration | 15–25 minutes |
+
+## Class Roadmap
+
+AshenVeil is planned around five long-term playable class archetypes. The Steam Next Fest demo intentionally ships only a subset of them; the full roster is Early Access roadmap content. Store copy, trailers, and marketing must not promise all five classes for the demo.
+
+### Long-Term Class Archetypes
+
+| # | Class | Korean Meaning | Role | Design Inspiration (internal only) |
+|---|---|---|---|---|
+| 1 | Ashbound Berserker | 잿빛에 묶인 광전사 | Melee bruiser; beginner-friendly; hit-feel showcase | barbarian-style melee warrior |
+| 2 | Dawnwarden | 새벽의 수호기사 | Holy knight; defense, aura, shield, support-like melee | paladin-style guardian |
+| 3 | Veil Huntress | 장막의 여사냥꾼 | Ranged physical attacker; traps; mobility | amazon-style ranged hunter |
+| 4 | Ember Arcanist | 잿불의 비전술사 | Ranged magic; AoE; trailer-friendly visual skills | sorceress-style caster |
+| 5 | Thornbinder | 가시와 자연을 묶는 자 | Nature magic; poison; thorns; later summon/transformation | druid-style nature caster |
+
+The "Design Inspiration" column is internal direction only. The words **Barbarian, Paladin, Amazon, Sorceress, and Druid must never appear in player-facing text**, UI, store copy, or marketing. See the Forbidden section of `CLAUDE.md`.
+
+### Steam Next Fest Demo Class Scope
+
+- **Demo playable target (2 classes):** Ashbound Berserker, Ember Arcanist
+- **Stretch goal (1 class, only if time allows):** Veil Huntress
+- **Early Access roadmap (post-demo):** Dawnwarden, Thornbinder
+
+Scope control:
+
+- The Next Fest demo target is **2 playable classes**.
+- The 3rd class, Veil Huntress, is a **stretch goal only** and must not be presented as guaranteed demo content.
+- Dawnwarden and Thornbinder are **Early Access roadmap content**, not demo content.
+- Do not overpromise all 5 classes for the demo in any store page, trailer, or marketing copy.
 
 ## Avoid
 
