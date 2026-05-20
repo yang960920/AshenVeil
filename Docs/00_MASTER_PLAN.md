@@ -21,9 +21,11 @@ Create a stable Steam demo that proves the main loop:
 
 The demo should contain:
 
-- One playable character
-- One complete combat style
-- Four active skills
+- 2 playable classes for the Next Fest demo target (Ashbound Berserker, Ember Arcanist)
+- 1 additional stretch class, only if the schedule allows (Veil Huntress)
+- 5 total classes are long-term roadmap content, not a demo promise (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`)
+- One complete combat style per playable class
+- Four active skills per playable class
 - One tutorial/combat field
 - One dungeon map
 - One boss encounter
@@ -37,7 +39,8 @@ The demo should contain:
 
 - Multiplayer
 - Online accounts
-- Multiple playable classes
+- All 5 playable classes in the Next Fest demo (demo target is 2 classes, with 1 stretch class)
+- Expansion beyond the approved demo class scope without explicit user approval
 - Complex crafting
 - Full story campaign
 - Runtime generative AI

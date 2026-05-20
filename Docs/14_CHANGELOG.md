@@ -19,3 +19,4 @@ Test:
 - AshenVeil title confirmed.
 - Unity + VSCode + Claude Code + Codex + GPT workflow established.
 - Documentation: added the long-term five-class roadmap (Ashbound Berserker, Dawnwarden, Veil Huntress, Ember Arcanist, Thornbinder) and the controlled Steam Next Fest demo class scope (2 demo classes, 1 stretch goal, 2 Early Access). Updated Docs/02, Docs/03, Docs/08, Docs/10, CLAUDE.md, and AGENTS.md. Committed as "docs: add class roadmap and demo scope".
+- Documentation: reconciled Docs/00_MASTER_PLAN.md with the approved class roadmap. MVP Demo Scope now states 2 demo classes plus 1 stretch class (5 total are long-term roadmap, not a demo promise), and "Do Not Include in Demo" no longer contradicts the approved 2-class demo target. Committed as "docs: reconcile master plan class scope".
