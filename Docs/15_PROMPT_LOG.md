@@ -36,3 +36,14 @@ Prompt summary: Update MVP Demo Scope to state 2 demo classes plus 1 stretch cla
 Result: Docs/00 reconciled; changelog and prompt log updated; committed as "docs: reconcile master plan class scope".
 Follow-up needed: None for class scope. Master plan is now consistent with Docs/02, Docs/03, and Docs/08.
 ```
+
+### 2026-05-21 — Localization foundation
+
+```text
+Date: 2026-05-21
+Tool: Claude Code Opus 4.7
+Purpose: Define the localization foundation before gameplay implementation
+Prompt summary: Document the AshenVeil localization policy (English source; Korean, Japanese, Simplified Chinese, Traditional Chinese as priority verified demo languages; broad language support as a long-term scalable goal, not a demo promise), a localization key naming convention, the 5-class localization key plan, an implementation plan, and future Unity Localization package setup notes. Strengthen the localization rules in CLAUDE.md and AGENTS.md. No packages installed and no Unity Localization tables created.
+Result: Docs/10 expanded; CLAUDE.md and AGENTS.md localization rules strengthened; changelog and prompt log updated; committed as "docs: define localization foundation".
+Follow-up needed: Installing the Unity Localization package and creating locales/string tables requires explicit user approval in a later task.
+```

@@ -73,11 +73,11 @@ Do not modify external packages unless explicitly requested.
 
 ## Localization Rule
 
-All player-facing text must eventually use localization keys. Do not hardcode visible UI/gameplay text once localization foundation is added.
+After the localization foundation is implemented, all player-facing text must use localization keys. Do not hardcode visible UI, gameplay, item, skill, class, tutorial, boss, or demo-ending text.
 
 Until the localization foundation exists, keep player-facing strings isolated and easy to extract (for example, grouped in one place per screen) so they can be moved to localization keys later without a large refactor.
 
-See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the source language, key naming convention, and demo language priority.
+English is the source language. See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the localization policy, key naming convention, class key plan, and the Unity Localization setup plan.
 
 ## Before Coding
 

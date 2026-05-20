@@ -21,6 +21,42 @@ Good localization traits:
 - Easy to pronounce
 - Visually strong in capsule art
 
+## Localization Policy
+
+This is the authoritative localization policy for AshenVeil.
+
+### Source Language
+
+- **English is the source language.** All original strings and localization keys are authored in English first. English is the canonical reference whenever translations disagree.
+
+### Priority Verified Demo Languages
+
+The Steam Next Fest demo targets five priority languages, in this order:
+
+1. English (source)
+2. Korean
+3. Japanese
+4. Simplified Chinese
+5. Traditional Chinese
+
+These are the only languages that should be listed as officially supported for the demo.
+
+### Long-Term Scalability
+
+- The localization structure should be built so it can scale to many more languages later (a long-term goal sometimes described informally as "95-language ready").
+- Broad multi-language support is a **long-term scalable structure goal, not a Next Fest demo promise.** Do not advertise dozens of languages for the demo.
+
+### Steam Official Language Support
+
+- The Steam store page must list **only verified languages** under officially supported languages.
+- For the demo, verified languages are: English, Korean, Japanese, Simplified Chinese, Traditional Chinese.
+
+### AI-Assisted Translation
+
+- AI-assisted translation may be used to draft or expand languages.
+- Important languages must be **reviewed manually or cross-checked** before release.
+- AI-assisted languages that have not been reviewed must **not** be advertised as officially supported until they are reviewed.
+
 ## Initial Languages
 
 For demo, prioritize:
@@ -53,20 +89,59 @@ Localize only essential text:
 - Demo ending CTA
 - Steam store short description
 
-## String Key Rule
+## Localization Key Naming Convention
 
-Use localization keys from the start.
+Use localization keys from the start. Keys are lowercase, dot-separated, and grouped by category.
 
-Example:
+### Key Categories
+
+| Category | Used for |
+|---|---|
+| `ui.*` | General UI labels and buttons |
+| `menu.*` | Main menu and navigation |
+| `options.*` | Options / settings screen |
+| `tutorial.*` | Tutorial and control hints |
+| `class.*` | Playable class names and descriptions |
+| `skill.*` | Skill names and descriptions |
+| `item.*` | Item names, descriptions, rarity labels |
+| `stat.*` | Stat labels |
+| `enemy.*` | Enemy names |
+| `boss.*` | Boss names and intro text |
+| `demo.*` | Demo intro and demo-ending text |
+| `steam.*` | Steam store copy surfaced in-game |
+
+### Key Format Rules
+
+- Lowercase only; words separated by underscores; segments separated by dots.
+- Name/description pairs use `.name` and `.desc` suffixes.
+- Keep keys stable: rename the string value, not the key, once translation work begins.
+
+### Example Keys
 
 ```text
-ui.start_demo
+ui.start_game
 ui.options
-skill.ash_slash.name
-skill.ash_slash.desc
-item.stat.attack_power
+ui.quit
+ui.language
+menu.continue
+options.audio
+tutorial.move
+tutorial.attack
+class.ashbound_berserker.name
+class.ashbound_berserker.desc
+skill.ash_cleave.name
+skill.ash_cleave.desc
+item.rarity.common
+item.rarity.magic
+item.rarity.rare
+item.rarity.relic
+stat.attack_power
+stat.defense
+enemy.hollow_thrall.name
 boss.veilwarden.name
+demo.end.title
 demo.end.wishlist
+steam.short_description
 ```
 
 ## Class Name Localization
@@ -87,6 +162,57 @@ class.veil_huntress.name
 class.ember_arcanist.name
 class.thornbinder.name
 ```
+
+## Class Localization Key Plan
+
+Initial localization keys for the five long-term classes. Each class uses a `.name` key and a `.desc` key. English is the source name; the Korean column records the intended meaning and tone, not a literal word-for-word translation.
+
+| Class | `.name` key | `.desc` key | English source name | Korean meaning |
+|---|---|---|---|---|
+| Ashbound Berserker | `class.ashbound_berserker.name` | `class.ashbound_berserker.desc` | Ashbound Berserker | 잿빛에 묶인 광전사 |
+| Ember Arcanist | `class.ember_arcanist.name` | `class.ember_arcanist.desc` | Ember Arcanist | 잿불의 비전술사 |
+| Veil Huntress | `class.veil_huntress.name` | `class.veil_huntress.desc` | Veil Huntress | 장막의 여사냥꾼 |
+| Dawnwarden | `class.dawnwarden.name` | `class.dawnwarden.desc` | Dawnwarden | 새벽의 수호기사 |
+| Thornbinder | `class.thornbinder.name` | `class.thornbinder.desc` | Thornbinder | 가시와 자연을 묶는 자 |
+
+**Translation rule:** Korean, Japanese, Simplified Chinese, and Traditional Chinese class names must preserve the intended meaning and fantasy tone. Do not translate word-for-word; choose a natural, evocative name in each language.
+
+Demo scope reminder: only Ashbound Berserker and Ember Arcanist are demo classes, with Veil Huntress as a stretch goal. Dawnwarden and Thornbinder keys are reserved for Early Access. See `Docs/02_GAME_CONCEPT_AND_SCOPE.md`.
+
+## Localization Implementation Plan
+
+- Use the **Unity Localization package** for runtime localization (installed later, not now).
+- After the localization foundation is implemented, **do not hardcode player-facing text.** Use localization keys.
+- Localization keys must be used for UI, tutorial, class names, skill names, item names, stat labels, boss names, and demo-ending text.
+- Use **English as the source string table.**
+- Add **Korean, Japanese, Simplified Chinese, and Traditional Chinese** tables first.
+- Expand to additional languages only after the demo text is stable.
+
+## Unity Localization Setup (Future)
+
+Reference only — **do not perform these steps or install anything yet.** This is the planned future setup.
+
+1. Open the Unity Package Manager.
+2. Install the **Unity Localization** package.
+3. Create locales:
+   - English
+   - Korean
+   - Japanese
+   - Simplified Chinese
+   - Traditional Chinese
+4. Create String Table Collections:
+   - `UI_Text`
+   - `Tutorial_Text`
+   - `Class_Text`
+   - `Skill_Text`
+   - `Item_Text`
+   - `Stat_Text`
+   - `Enemy_Text`
+   - `Boss_Text`
+   - `Demo_Text`
+5. Connect UI text through localization keys instead of hardcoded strings.
+
+Installing the package and creating tables requires explicit user approval in a later task.
 
 ## Steam Page Positioning
 

@@ -44,11 +44,11 @@ Also flag vague commits or massive unrelated changes.
 
 ## Localization Review Rules
 
-Flag hardcoded player-facing strings after localization foundation is added.
+Flag hardcoded player-facing strings after the localization foundation is implemented, especially in UI, tutorial, class, skill, item, stat, enemy, boss, and demo-ending systems.
 
-Once the localization foundation exists, treat visible UI text, gameplay messages, skill/item names and descriptions, tutorial text, and boss names as requiring localization keys. Before the foundation exists, this is not a release blocker — note it as a future task instead of a Critical issue.
+Once the localization foundation exists, treat visible text in those systems as requiring localization keys. Before the foundation exists, this is not a release blocker — note it as a future task instead of a Critical issue.
 
-See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the localization key convention.
+See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the localization policy and key naming convention.
 
 ## Class Scope Review Rules
 
