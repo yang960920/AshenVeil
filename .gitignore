@@ -1,0 +1,77 @@
+# =========================================================
+# AshenVeil Unity .gitignore
+# =========================================================
+
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Unity generated files
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+sysinfo.txt
+
+# Unity crash reports
+/[Cc]rash[Rr]eports/
+
+# Unity memory captures
+/[Mm]emoryCaptures/
+
+# Unity Asset Store Tools
+/[Aa]ssets/AssetStoreTools*
+
+# Visual Studio / VSCode / Rider local files
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Build outputs
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.exe
+
+# Logs
+*.log
+
+# Secrets / local credentials
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+secrets.json
+steam_credentials.json
+openai_api_key.txt
+anthropic_api_key.txt
+
+# Optional: large local exports
+ExportedBuilds/
+LocalBuilds/

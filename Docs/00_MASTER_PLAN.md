@@ -1,0 +1,64 @@
+# AshenVeil Master Plan
+
+## Project Identity
+
+- Title: **AshenVeil**
+- Genre: 2D Dark Fantasy Hack-and-Slash ARPG
+- Engine: Unity
+- IDE: VSCode
+- Main implementation: Claude Code Opus 4.7
+- Debugging / review / optimization: Codex + GPT
+- Target platform: Steam
+- Target event: Steam Next Fest October 2026
+
+## Core Goal
+
+Create a stable Steam demo that proves the main loop:
+
+> Move → Fight → Kill → Loot → Equip → Grow → Fight Stronger Enemies → Defeat Boss → Wishlist
+
+## MVP Demo Scope
+
+The demo should contain:
+
+- One playable character
+- One complete combat style
+- Four active skills
+- One tutorial/combat field
+- One dungeon map
+- One boss encounter
+- Randomized loot
+- Inventory and equipment
+- Basic stat growth
+- Demo-ending Wishlist CTA
+- Steam-ready demo build
+
+## Do Not Include in Demo
+
+- Multiplayer
+- Online accounts
+- Multiple playable classes
+- Complex crafting
+- Full story campaign
+- Runtime generative AI
+- Large procedural world generation
+- Overly complex localization
+
+## Development Philosophy
+
+1. Use Unity editor workflow.
+2. Keep prefab, scene, inspector, animator, and ScriptableObject workflows.
+3. Make Claude Code produce both code and Unity Editor setup checklists.
+4. Use Codex after each meaningful feature to catch bugs and architectural issues.
+5. Use GPT to keep scope, prompts, balance, timeline, and Steam release material aligned.
+6. Freeze features early enough to polish the demo.
+
+## Success Standard
+
+The project succeeds if the Steam Next Fest demo is:
+
+- Stable
+- Easy to understand in the first 5 minutes
+- Visually coherent
+- Fun enough to earn wishlists
+- Honest about its scope
