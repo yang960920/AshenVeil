@@ -69,3 +69,18 @@ Prompt summary: Build a data-driven combat prototype for the Ashbound Berserker 
 Result: Combat core, player, and chaser enemy implemented and verified in Play Mode. Enemy contact damage was fixed to use Collision2D detection. Committed across 8 commits (2cce91c..969a7c4).
 Follow-up needed: Codex review of the combat scripts; add SkillLoadout and ClassSelectManager when a second class is introduced.
 ```
+
+### 2026-05-21 — Combat prototype Codex review and bug fixes
+
+```text
+Date: 2026-05-21
+Tool: Claude Code Opus 4.7 (fixes) + Codex (review)
+Purpose: Address Codex review feedback and combat prototype bugs
+Prompt summary: Codex reviewed the seven combat scripts. Claude fixed enemy contact damage, Health runtime serialization, and dead-player push, plus Codex's minimal patches (duplicate-hit prevention, on-death velocity stop, missing-Health error logging, OnValidate clamps). Bugs recorded in Docs/13_BUG_LOG.md as BUG-001..BUG-003.
+Result: All fixes verified in Play Mode and committed (2956d23, 7908d5e, 472e5d9, 8bd43db). The combat prototype and the first Codex review cycle are complete.
+Follow-up needed (open items for the next task):
+  1. Enemy_HollowThrall.prefab still carries dead serialized fields stopDistance/attackRange - harmless; optional cleanup by re-saving the prefab in Unity.
+  2. EnemyController finds the player once in Start - revisit when a dynamic enemy spawn system is added.
+  3. PlayerAttack uses Physics2D.OverlapCircleAll - switch to a non-allocating query when enemy waves are added.
+  4. Add SkillLoadout and ClassSelectManager when the second demo class (Ember Arcanist) is introduced.
+```
