@@ -49,5 +49,13 @@ namespace AshenVeil.Player
 
         /// <summary>Primary skill for this class.</summary>
         public SkillData PrimarySkill => primarySkill;
+
+        // Clamps inspector input so invalid values never reach Play mode.
+        private void OnValidate()
+        {
+            maxHealth = Mathf.Max(1f, maxHealth);
+            moveSpeed = Mathf.Max(0f, moveSpeed);
+            attackPower = Mathf.Max(0f, attackPower);
+        }
     }
 }

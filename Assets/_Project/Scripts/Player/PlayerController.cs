@@ -5,7 +5,7 @@ namespace AshenVeil.Player
 {
     /// <summary>
     /// Applies PlayerClassData to the player's components and coordinates player state.
-    /// Attach to: Player.prefab (expects Health, PlayerMovement, and PlayerAttack on the same GameObject).
+    /// Attach to: Player.prefab (expects Health, PlayerMovement, PlayerAttack, and Rigidbody2D on the same GameObject).
     /// </summary>
     public class PlayerController : MonoBehaviour
     {
@@ -15,12 +15,14 @@ namespace AshenVeil.Player
         private Health health;
         private PlayerMovement movement;
         private PlayerAttack attack;
+        private Rigidbody2D body;
 
         private void Awake()
         {
             health = GetComponent<Health>();
             movement = GetComponent<PlayerMovement>();
             attack = GetComponent<PlayerAttack>();
+            body = GetComponent<Rigidbody2D>();
         }
 
         private void OnEnable()
@@ -81,6 +83,11 @@ namespace AshenVeil.Player
             if (attack != null)
             {
                 attack.enabled = false;
+            }
+
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
             }
         }
     }

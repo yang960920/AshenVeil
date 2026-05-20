@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
@@ -23,6 +24,9 @@ namespace AshenVeil.Player
 
         private Health ownHealth;
         private float cooldownTimer;
+
+        // Reused each attack so a single target is damaged only once, even if it has several colliders.
+        private readonly HashSet<Health> hitTargets = new HashSet<Health>();
 
         private void Awake()
         {
@@ -62,11 +66,12 @@ namespace AshenVeil.Player
             Vector2 center = (Vector2)transform.position + attackOffset;
             float totalDamage = skill.Damage + attackPower;
 
+            hitTargets.Clear();
             Collider2D[] hits = Physics2D.OverlapCircleAll(center, skill.Range);
             foreach (Collider2D hit in hits)
             {
                 Health target = hit.GetComponentInParent<Health>();
-                if (target != null && target != ownHealth)
+                if (target != null && target != ownHealth && hitTargets.Add(target))
                 {
                     target.TakeDamage(totalDamage);
                 }

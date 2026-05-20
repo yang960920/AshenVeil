@@ -37,12 +37,18 @@ namespace AshenVeil.Enemy
 
         private void OnEnable()
         {
-            ownHealth.OnDied += HandleDeath;
+            if (ownHealth != null)
+            {
+                ownHealth.OnDied += HandleDeath;
+            }
         }
 
         private void OnDisable()
         {
-            ownHealth.OnDied -= HandleDeath;
+            if (ownHealth != null)
+            {
+                ownHealth.OnDied -= HandleDeath;
+            }
         }
 
         private void Start()
@@ -52,6 +58,10 @@ namespace AshenVeil.Enemy
             {
                 target = playerObject.transform;
                 targetHealth = playerObject.GetComponent<Health>();
+                if (targetHealth == null)
+                {
+                    Debug.LogError("EnemyController found the player but it has no Health component; contact damage is disabled.", this);
+                }
             }
             else
             {

@@ -41,5 +41,13 @@ namespace AshenVeil.Skills
 
         /// <summary>Melee reach radius in world units.</summary>
         public float Range => range;
+
+        // Clamps inspector input so invalid (negative) values never reach Play mode.
+        private void OnValidate()
+        {
+            damage = Mathf.Max(0f, damage);
+            cooldown = Mathf.Max(0f, cooldown);
+            range = Mathf.Max(0f, range);
+        }
     }
 }
