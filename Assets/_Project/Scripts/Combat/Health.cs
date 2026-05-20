@@ -12,12 +12,10 @@ namespace AshenVeil.Combat
         [Tooltip("Maximum health. For the player this value is overwritten at runtime by PlayerClassData via PlayerController.")]
         [SerializeField] private float maxHealth = 100f;
 
-        [Header("Runtime State (read-only - shown for debugging)")]
-        [Tooltip("Current remaining health. Updates while the game is playing; do not edit by hand.")]
-        [SerializeField] private float currentHealth;
-
-        [Tooltip("True once health has reached zero. Updates while the game is playing.")]
-        [SerializeField] private bool isDead;
+        // Runtime state - intentionally NOT serialized, so it is never written into scene or prefab files.
+        // To watch these values live, switch the Inspector to Debug mode during Play mode.
+        private float currentHealth;
+        private bool isDead;
 
         /// <summary>Maximum health after any runtime configuration.</summary>
         public float MaxHealth => maxHealth;
