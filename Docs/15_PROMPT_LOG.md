@@ -47,3 +47,14 @@ Prompt summary: Document the AshenVeil localization policy (English source; Kore
 Result: Docs/10 expanded; CLAUDE.md and AGENTS.md localization rules strengthened; changelog and prompt log updated; committed as "docs: define localization foundation".
 Follow-up needed: Installing the Unity Localization package and creating locales/string tables requires explicit user approval in a later task.
 ```
+
+### 2026-05-21 — Korean reporting rule
+
+```text
+Date: 2026-05-21
+Tool: Claude Code Opus 4.7
+Purpose: Enforce Korean-language AI reporting before gameplay implementation
+Prompt summary: Add a Korean reporting policy so Claude Code and Codex deliver all user-facing reports in Korean while keeping code, file paths, commands, terminal output, error logs, and commit messages in English. Updated CLAUDE.md, AGENTS.md, Docs/04, and Docs/05.
+Result: Korean reporting rules added; changelog and prompt log updated; committed as "docs: require Korean AI reports".
+Follow-up needed: From this task onward, all final reports are written in Korean.
+```

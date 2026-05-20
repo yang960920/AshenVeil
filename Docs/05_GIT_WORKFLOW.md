@@ -102,6 +102,14 @@ art: add placeholder enemy sprites
 balance: tune basic attack damage
 ```
 
+## Rule 7 — Korean Safety Explanations
+
+Before staging, committing, or pushing, explain in Korean what the Git operation will do and why.
+
+- State in Korean which files will be staged and which must never be committed.
+- Keep the actual Git commands, file paths, branch names, and commit messages in English.
+- After the operation, report the result in Korean (see the Korean Reporting Rule in `CLAUDE.md`).
+
 ## Emergency Rule
 
 Do not use these commands casually:

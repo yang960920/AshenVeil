@@ -76,3 +76,14 @@ Every review should include:
 - Minimal patch suggestions
 - Play Mode test checklist
 - Release risk rating: Low / Medium / High
+
+## Korean Review Reporting Rule
+
+The project owner is a Korean speaker. All user-facing review reports from Codex (and any AI reviewer) must be written in Korean.
+
+- Review summaries, critical issues, risk notes, checklists, and recommendations must be written in Korean.
+- Keep code, file paths, class names, method names, Unity component names, Git commands, commit messages, terminal output, and error logs in their original English.
+- For important technical English terms, write a Korean explanation followed by the English term in parentheses. Examples: 널 참조 오류(NullReferenceException), 강체 물리 컴포넌트(Rigidbody2D).
+- Quote English terminal or error output only when necessary, and explain its meaning in Korean.
+- In review tables, table headers must be written in Korean.
+- Report the release risk rating in Korean as 낮음 / 보통 / 높음 (Low / Medium / High).

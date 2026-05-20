@@ -10,6 +10,17 @@
 | Unity Editor | Scene, prefab, inspector, animator, tilemap setup |
 | GitHub | Version control and review history |
 
+## Reporting Language
+
+Claude Code and Codex must deliver their user-facing reports in Korean, because the project owner is a Korean speaker.
+
+- User-facing explanations, summaries, risk notes, checklists, and final reports are written in Korean.
+- Code, file paths, class names, method names, Unity component names, Git commands, commit messages, terminal output, and error logs stay in their original English.
+- Important technical English terms are written as a Korean explanation followed by the English term in parentheses, for example 충돌 판정(Collider2D).
+- GPT planning material may be produced in whatever language a planning task requests, but anything delivered to the owner as a report follows the Korean reporting rule.
+
+See the Korean Reporting Rule in `CLAUDE.md` and the Korean Review Reporting Rule in `AGENTS.md`.
+
 ## Core Loop
 
 For every feature:

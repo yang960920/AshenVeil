@@ -79,6 +79,29 @@ Until the localization foundation exists, keep player-facing strings isolated an
 
 English is the source language. See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the localization policy, key naming convention, class key plan, and the Unity Localization setup plan.
 
+## Korean Reporting Rule
+
+The project owner is a Korean speaker. All user-facing reports from Claude Code must be written in Korean.
+
+1. All user-facing explanations, summaries, risk notes, checklists, final reports, and recommendations must be written in Korean.
+2. Keep code, file paths, class names, method names, Unity component names, Git commands, commit messages, terminal output, and error logs in their original English.
+3. When an important technical English term appears, write a Korean explanation followed by the English term in parentheses. Examples: 강체 물리 컴포넌트(Rigidbody2D), 충돌 판정(Collider2D), 널 참조 오류(NullReferenceException).
+4. Before running Git commands, explain in Korean what will be done and why.
+5. Every after-task final report must use this Korean section structure:
+   - `## 작업 결과 요약`
+   - `## 변경된 파일`
+   - `## 실행한 명령어`
+   - `## 커밋 정보`
+   - `## 커밋하면 안 되는 파일 확인`
+   - `## Unity 생성 폴더 제외 확인`
+   - `## 위험 요소 또는 사용자 확인 필요 사항`
+   - `## 다음 단계 제안`
+6. If terminal output is in English, quote it only when necessary and explain its meaning in Korean.
+7. In report tables, table headers must be written in Korean.
+8. When a task affects Unity Editor setup, the Inspector / Prefab / Scene / Play Mode checklists must be written in Korean.
+
+This rule applies to Claude Code from this point onward.
+
 ## Before Coding
 
 Always output:
