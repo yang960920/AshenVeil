@@ -43,6 +43,10 @@ sysinfo.txt
 # Claude Code local config and memory (keep local, do not commit)
 .claude/
 
+# Local-only reference material (AI-generated concept art, sourcing notes) - kept out of the repo
+/Character Reference/
+/AshenVeil_Asset_Sourcing_Guide.md
+
 # OS files
 .DS_Store
 .DS_Store?
