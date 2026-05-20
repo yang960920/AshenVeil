@@ -79,7 +79,8 @@ namespace AshenVeil.Enemy
 
         private void FixedUpdate()
         {
-            if (target == null || ownHealth.IsDead)
+            // Stop moving once this enemy is dead or the player is gone / dead.
+            if (target == null || ownHealth.IsDead || (targetHealth != null && targetHealth.IsDead))
             {
                 body.linearVelocity = Vector2.zero;
                 return;

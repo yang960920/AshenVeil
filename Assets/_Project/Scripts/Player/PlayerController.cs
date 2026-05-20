@@ -85,9 +85,11 @@ namespace AshenVeil.Player
                 attack.enabled = false;
             }
 
+            // Switch to Kinematic so enemy collisions cannot keep shoving the dead player around.
             if (body != null)
             {
                 body.linearVelocity = Vector2.zero;
+                body.bodyType = RigidbodyType2D.Kinematic;
             }
         }
     }
