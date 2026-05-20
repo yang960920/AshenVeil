@@ -58,3 +58,14 @@ Prompt summary: Add a Korean reporting policy so Claude Code and Codex deliver a
 Result: Korean reporting rules added; changelog and prompt log updated; committed as "docs: require Korean AI reports".
 Follow-up needed: From this task onward, all final reports are written in Korean.
 ```
+
+### 2026-05-21 — First combat prototype
+
+```text
+Date: 2026-05-21
+Tool: Claude Code Opus 4.7
+Purpose: Implement the first combat prototype (Move -> Fight -> Kill)
+Prompt summary: Build a data-driven combat prototype for the Ashbound Berserker - top-down movement, melee attack, and one chaser enemy with health, damage, and death. Claude authored the C# scripts; the user built the data assets, prefabs, and the 04_Test_Combat scene in the Unity editor following Korean checklists. Implemented in three stages.
+Result: Combat core, player, and chaser enemy implemented and verified in Play Mode. Enemy contact damage was fixed to use Collision2D detection. Committed across 8 commits (2cce91c..969a7c4).
+Follow-up needed: Codex review of the combat scripts; add SkillLoadout and ClassSelectManager when a second class is introduced.
+```
