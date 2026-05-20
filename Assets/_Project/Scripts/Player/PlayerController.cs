@@ -1,0 +1,87 @@
+using UnityEngine;
+using AshenVeil.Combat;
+
+namespace AshenVeil.Player
+{
+    /// <summary>
+    /// Applies PlayerClassData to the player's components and coordinates player state.
+    /// Attach to: Player.prefab (expects Health, PlayerMovement, and PlayerAttack on the same GameObject).
+    /// </summary>
+    public class PlayerController : MonoBehaviour
+    {
+        [Tooltip("Class data that defines this player's stats and primary skill. Assign Class_AshboundBerserker.")]
+        [SerializeField] private PlayerClassData classData;
+
+        private Health health;
+        private PlayerMovement movement;
+        private PlayerAttack attack;
+
+        private void Awake()
+        {
+            health = GetComponent<Health>();
+            movement = GetComponent<PlayerMovement>();
+            attack = GetComponent<PlayerAttack>();
+        }
+
+        private void OnEnable()
+        {
+            if (health != null)
+            {
+                health.OnDied += HandleDeath;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (health != null)
+            {
+                health.OnDied -= HandleDeath;
+            }
+        }
+
+        private void Start()
+        {
+            ApplyClassData();
+        }
+
+        /// <summary>Pushes PlayerClassData values into the health, movement, and attack components.</summary>
+        private void ApplyClassData()
+        {
+            if (classData == null)
+            {
+                Debug.LogError("PlayerController has no PlayerClassData assigned.", this);
+                return;
+            }
+
+            if (health != null)
+            {
+                health.Configure(classData.MaxHealth);
+            }
+
+            if (movement != null)
+            {
+                movement.Configure(classData.MoveSpeed);
+            }
+
+            if (attack != null)
+            {
+                attack.Configure(classData.PrimarySkill, classData.AttackPower);
+            }
+        }
+
+        private void HandleDeath()
+        {
+            Debug.Log("Player died.", this);
+
+            if (movement != null)
+            {
+                movement.enabled = false;
+            }
+
+            if (attack != null)
+            {
+                attack.enabled = false;
+            }
+        }
+    }
+}
