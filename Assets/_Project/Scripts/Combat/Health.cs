@@ -12,14 +12,21 @@ namespace AshenVeil.Combat
         [Tooltip("Maximum health. For the player this value is overwritten at runtime by PlayerClassData via PlayerController.")]
         [SerializeField] private float maxHealth = 100f;
 
+        [Header("Runtime State (read-only - shown for debugging)")]
+        [Tooltip("Current remaining health. Updates while the game is playing; do not edit by hand.")]
+        [SerializeField] private float currentHealth;
+
+        [Tooltip("True once health has reached zero. Updates while the game is playing.")]
+        [SerializeField] private bool isDead;
+
         /// <summary>Maximum health after any runtime configuration.</summary>
         public float MaxHealth => maxHealth;
 
         /// <summary>Current remaining health.</summary>
-        public float CurrentHealth { get; private set; }
+        public float CurrentHealth => currentHealth;
 
         /// <summary>True once health has reached zero.</summary>
-        public bool IsDead { get; private set; }
+        public bool IsDead => isDead;
 
         /// <summary>Raised after damage is applied. The argument is the remaining health.</summary>
         public event Action<float> OnDamaged;
@@ -29,7 +36,7 @@ namespace AshenVeil.Combat
 
         private void Awake()
         {
-            CurrentHealth = maxHealth;
+            currentHealth = maxHealth;
         }
 
         /// <summary>
@@ -39,24 +46,24 @@ namespace AshenVeil.Combat
         public void Configure(float newMaxHealth)
         {
             maxHealth = Mathf.Max(1f, newMaxHealth);
-            CurrentHealth = maxHealth;
-            IsDead = false;
+            currentHealth = maxHealth;
+            isDead = false;
         }
 
         /// <summary>Applies damage. Ignored when already dead or when amount is not positive.</summary>
         public void TakeDamage(float amount)
         {
-            if (IsDead || amount <= 0f)
+            if (isDead || amount <= 0f)
             {
                 return;
             }
 
-            CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
-            OnDamaged?.Invoke(CurrentHealth);
+            currentHealth = Mathf.Max(0f, currentHealth - amount);
+            OnDamaged?.Invoke(currentHealth);
 
-            if (CurrentHealth <= 0f)
+            if (currentHealth <= 0f)
             {
-                IsDead = true;
+                isDead = true;
                 OnDied?.Invoke();
             }
         }

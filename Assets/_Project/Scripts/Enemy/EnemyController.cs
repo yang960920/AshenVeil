@@ -4,8 +4,9 @@ using AshenVeil.Combat;
 namespace AshenVeil.Enemy
 {
     /// <summary>
-    /// Simple chaser enemy: moves toward the player and deals contact damage on a cooldown.
+    /// Simple chaser enemy: moves toward the player and deals contact damage while touching it.
     /// Attach to: Enemy_HollowThrall.prefab (requires Rigidbody2D and Health on the same GameObject).
+    /// Contact damage relies on non-trigger Collider2D components on both the enemy and the player.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Health))]
@@ -15,17 +16,11 @@ namespace AshenVeil.Enemy
         [Tooltip("Chase speed in world units per second.")]
         [SerializeField] private float moveSpeed = 2.5f;
 
-        [Tooltip("Enemy stops moving when closer than this distance to the player.")]
-        [SerializeField] private float stopDistance = 0.8f;
-
         [Header("Contact Attack")]
         [Tooltip("Damage dealt to the player per contact hit.")]
         [SerializeField] private float contactDamage = 8f;
 
-        [Tooltip("Maximum distance to the player at which a contact hit can land.")]
-        [SerializeField] private float attackRange = 1f;
-
-        [Tooltip("Seconds between contact hits.")]
+        [Tooltip("Seconds between contact hits while touching the player.")]
         [SerializeField] private float attackCooldown = 1f;
 
         private Rigidbody2D body;
@@ -70,18 +65,6 @@ namespace AshenVeil.Enemy
             {
                 attackTimer -= Time.deltaTime;
             }
-
-            if (target == null || ownHealth.IsDead || targetHealth == null || targetHealth.IsDead)
-            {
-                return;
-            }
-
-            float distance = Vector2.Distance(transform.position, target.position);
-            if (distance <= attackRange && attackTimer <= 0f)
-            {
-                targetHealth.TakeDamage(contactDamage);
-                attackTimer = attackCooldown;
-            }
         }
 
         private void FixedUpdate()
@@ -92,27 +75,40 @@ namespace AshenVeil.Enemy
                 return;
             }
 
-            float distance = Vector2.Distance(transform.position, target.position);
-            if (distance > stopDistance)
+            // Move toward the player. The colliders themselves stop the enemy on contact.
+            Vector2 direction = ((Vector2)target.position - (Vector2)transform.position).normalized;
+            body.linearVelocity = direction * moveSpeed;
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            TryContactDamage(collision.collider);
+        }
+
+        private void OnCollisionStay2D(Collision2D collision)
+        {
+            TryContactDamage(collision.collider);
+        }
+
+        /// <summary>Damages the player, on a cooldown, while the enemy collider is touching the player.</summary>
+        private void TryContactDamage(Collider2D other)
+        {
+            if (ownHealth.IsDead || targetHealth == null || targetHealth.IsDead || attackTimer > 0f)
             {
-                Vector2 direction = ((Vector2)target.position - (Vector2)transform.position).normalized;
-                body.linearVelocity = direction * moveSpeed;
+                return;
             }
-            else
+
+            Health hitHealth = other.GetComponentInParent<Health>();
+            if (hitHealth == targetHealth)
             {
-                body.linearVelocity = Vector2.zero;
+                targetHealth.TakeDamage(contactDamage);
+                attackTimer = attackCooldown;
             }
         }
 
         private void HandleDeath()
         {
             Destroy(gameObject);
-        }
-
-        private void OnDrawGizmosSelected()
-        {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, attackRange);
         }
     }
 }
