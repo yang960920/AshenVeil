@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 293619109816236481}
   - component: {fileID: 4807190331137923660}
   - component: {fileID: 7641811122658202827}
+  - component: {fileID: 1234567890123456789}
   - component: {fileID: 2952807464433417367}
   - component: {fileID: 321811806391291883}
   m_Layer: 0
@@ -196,6 +197,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerMovement
   moveSpeed: 5
+--- !u!114 &1234567890123456789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce57d1b2c52543d4c9d2dd11db464888, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerAim
 --- !u!114 &2952807464433417367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,7 +223,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerAttack
   skill: {fileID: 0}
   attackPower: 0
-  attackOffset: {x: 0, y: 0}
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &321811806391291883
 MonoBehaviour:
   m_ObjectHideFlags: 0

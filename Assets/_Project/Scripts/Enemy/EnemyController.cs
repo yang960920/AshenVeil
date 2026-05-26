@@ -53,6 +53,13 @@ namespace AshenVeil.Enemy
 
         private void Start()
         {
+            // Fallback: when no target has been injected by a spawner, search by the Player tag.
+            // Future spawners should prefer SetTarget(...) instead of relying on this lookup.
+            if (target != null)
+            {
+                return;
+            }
+
             GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
             if (playerObject != null)
             {
@@ -66,6 +73,20 @@ namespace AshenVeil.Enemy
             else
             {
                 Debug.LogWarning("EnemyController could not find a GameObject tagged 'Player'.", this);
+            }
+        }
+
+        /// <summary>
+        /// Injects the chase target from an external spawner. Call before or after Start();
+        /// the Start() tag lookup is skipped when target is already assigned.
+        /// </summary>
+        public void SetTarget(Transform newTarget, Health newTargetHealth)
+        {
+            target = newTarget;
+            targetHealth = newTargetHealth;
+            if (newTarget != null && newTargetHealth == null)
+            {
+                Debug.LogError("EnemyController.SetTarget received a target with no Health; contact damage is disabled.", this);
             }
         }
 

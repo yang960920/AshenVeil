@@ -55,6 +55,11 @@ namespace AshenVeil.Player
                 return;
             }
 
+            if (classData.PrimarySkill == null)
+            {
+                Debug.LogError($"PlayerClassData '{classData.name}' has no PrimarySkill assigned; PlayerAttack will not be able to attack.", this);
+            }
+
             if (health != null)
             {
                 health.Configure(classData.MaxHealth);

@@ -7,23 +7,30 @@ using AshenVeil.Skills;
 namespace AshenVeil.Player
 {
     /// <summary>
-    /// Melee attack for the player. On input it damages every other Health within range,
-    /// using the values from the assigned SkillData.
-    /// Attach to: Player.prefab (expects a Health component on the same GameObject).
+    /// Melee attack for the player. On input it sweeps a directional box aligned with PlayerAim
+    /// and damages every other Health inside it, using the values from the assigned SkillData.
+    /// Attach to: Player.prefab (expects Health and PlayerAim on the same GameObject).
     /// </summary>
     public class PlayerAttack : MonoBehaviour
     {
+        // Reusable overlap buffer so attacks do not allocate every swing (Codex performance note).
+        private const int OverlapBufferSize = 16;
+
         [Tooltip("Skill used for the basic attack. Overwritten at runtime by PlayerController from PlayerClassData.")]
         [SerializeField] private SkillData skill;
 
         [Tooltip("Bonus damage added on top of the skill base damage. Set at runtime by PlayerController from PlayerClassData.")]
         [SerializeField] private float attackPower;
 
-        [Tooltip("Origin offset of the attack overlap circle, relative to the player position.")]
-        [SerializeField] private Vector2 attackOffset = Vector2.zero;
+        [Tooltip("Layers considered as valid attack targets. Must include the Enemy layer or attacks will hit nothing.")]
+        [SerializeField] private LayerMask enemyLayers;
 
         private Health ownHealth;
+        private PlayerAim aim;
         private float cooldownTimer;
+
+        // Preallocated overlap buffer.
+        private readonly Collider2D[] overlapBuffer = new Collider2D[OverlapBufferSize];
 
         // Reused each attack so a single target is damaged only once, even if it has several colliders.
         private readonly HashSet<Health> hitTargets = new HashSet<Health>();
@@ -31,6 +38,11 @@ namespace AshenVeil.Player
         private void Awake()
         {
             ownHealth = GetComponent<Health>();
+            aim = GetComponent<PlayerAim>();
+            if (aim == null)
+            {
+                Debug.LogError("PlayerAttack requires a PlayerAim component on the same GameObject; attacks will use the +X direction fallback.", this);
+            }
         }
 
         /// <summary>Applies class data: the primary skill and the bonus attack power.</summary>
@@ -63,13 +75,32 @@ namespace AshenVeil.Player
 
         private void PerformAttack()
         {
-            Vector2 center = (Vector2)transform.position + attackOffset;
+            Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
+            float length = skill.Range;
+            float width = skill.AttackWidth;
+
+            // Place the box so its near edge sits on the player and it extends "length" units toward the cursor.
+            Vector2 center = (Vector2)transform.position + direction * (length * 0.5f);
+            Vector2 size = new Vector2(length, width);
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             float totalDamage = skill.Damage + attackPower;
 
+            // Unity 6 deprecated OverlapBoxNonAlloc; the replacement is OverlapBox with a ContactFilter2D.
+            // SetLayerMask also flips useLayerMask on, so enemyLayers filtering still works the same way.
+            ContactFilter2D filter = new ContactFilter2D();
+            filter.SetLayerMask(enemyLayers);
+            filter.useTriggers = true;
+
             hitTargets.Clear();
-            Collider2D[] hits = Physics2D.OverlapCircleAll(center, skill.Range);
-            foreach (Collider2D hit in hits)
+            int count = Physics2D.OverlapBox(center, size, angle, filter, overlapBuffer);
+            for (int i = 0; i < count; i++)
             {
+                Collider2D hit = overlapBuffer[i];
+                if (hit == null)
+                {
+                    continue;
+                }
+
                 Health target = hit.GetComponentInParent<Health>();
                 if (target != null && target != ownHealth && hitTargets.Add(target))
                 {
@@ -80,10 +111,17 @@ namespace AshenVeil.Player
 
         private void OnDrawGizmosSelected()
         {
+            Vector2 direction = Application.isPlaying && aim != null ? aim.AimDirection : Vector2.right;
+            float length = skill != null ? skill.Range : 1.5f;
+            float width = skill != null ? skill.AttackWidth : 1f;
+            Vector2 center = (Vector2)transform.position + direction * (length * 0.5f);
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
             Gizmos.color = Color.red;
-            Vector2 center = (Vector2)transform.position + attackOffset;
-            float radius = skill != null ? skill.Range : 1.5f;
-            Gizmos.DrawWireSphere(center, radius);
+            Matrix4x4 previous = Gizmos.matrix;
+            Gizmos.matrix = Matrix4x4.TRS(center, Quaternion.Euler(0f, 0f, angle), Vector3.one);
+            Gizmos.DrawWireCube(Vector3.zero, new Vector3(length, width, 0f));
+            Gizmos.matrix = previous;
         }
     }
 }
