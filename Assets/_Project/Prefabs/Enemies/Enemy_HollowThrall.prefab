@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1284505215872280764}
   - component: {fileID: 7233054890001808235}
   - component: {fileID: 1583389994248695556}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Enemy_HollowThrall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -194,7 +194,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Enemy.EnemyController
   moveSpeed: 2.5
-  stopDistance: 0.8
   contactDamage: 8
-  attackRange: 1
   attackCooldown: 1
