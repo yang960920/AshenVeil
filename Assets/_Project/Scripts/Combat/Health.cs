@@ -26,8 +26,8 @@ namespace AshenVeil.Combat
         /// <summary>True once health has reached zero.</summary>
         public bool IsDead => isDead;
 
-        /// <summary>Raised after damage is applied. The argument is the remaining health.</summary>
-        public event Action<float> OnDamaged;
+        /// <summary>Raised after damage is applied. Arguments are (damage that was actually applied, remaining health).</summary>
+        public event Action<float, float> OnDamaged;
 
         /// <summary>Raised once when health reaches zero.</summary>
         public event Action OnDied;
@@ -56,8 +56,10 @@ namespace AshenVeil.Combat
                 return;
             }
 
+            float previousHealth = currentHealth;
             currentHealth = Mathf.Max(0f, currentHealth - amount);
-            OnDamaged?.Invoke(currentHealth);
+            float appliedDamage = previousHealth - currentHealth;
+            OnDamaged?.Invoke(appliedDamage, currentHealth);
 
             if (currentHealth <= 0f)
             {

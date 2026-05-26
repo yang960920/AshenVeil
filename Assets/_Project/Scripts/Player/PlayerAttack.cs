@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
 using AshenVeil.Skills;
+using AshenVeil.UI;
 
 namespace AshenVeil.Player
 {
@@ -105,6 +106,7 @@ namespace AshenVeil.Player
                 if (target != null && target != ownHealth && hitTargets.Add(target))
                 {
                     target.TakeDamage(totalDamage);
+                    DamageTextPool.Spawn(target.transform.position, totalDamage);
                 }
             }
         }
