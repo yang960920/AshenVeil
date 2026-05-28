@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1284505215872280764}
   - component: {fileID: 7233054890001808235}
   - component: {fileID: 1583389994248695556}
+  - component: {fileID: 704218246137374670}
   m_Layer: 8
   m_Name: Enemy_HollowThrall
   m_TagString: Untagged
@@ -196,3 +197,17 @@ MonoBehaviour:
   moveSpeed: 2.5
   contactDamage: 8
   attackCooldown: 1
+--- !u!114 &704218246137374670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2431419239180641441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63fe0b76efd27ec4190587e28f0719de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Loot.LootDropper
+  lootTable: {fileID: 11400000, guid: 3c26bab9451dbb0419b2c6fe0beaf661, type: 2}
+  dropPrefab: {fileID: 3017169781720975417, guid: f6033008c107a174e85df91f2eeb7a16, type: 3}

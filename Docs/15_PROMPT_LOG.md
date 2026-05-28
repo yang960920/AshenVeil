@@ -107,3 +107,38 @@ Open follow-ups:
   5. EditMode test infrastructure: when an asmdef refactor is acceptable, add AshenVeil.Runtime.asmdef for Scripts/ and AshenVeil.EditMode.Tests.asmdef for Tests/EditMode/ so DamageCalculator and EquipmentSet can be covered by NUnit tests.
   6. Add SkillLoadout and ClassSelectManager when the second demo class (Ember Arcanist) is introduced (carried over from the 2026-05-21 review).
 ```
+
+### 2026-05-28 — Phase 2 loot drop and pickup wiring
+
+```text
+Date: 2026-05-28
+Tool: Claude Code Opus 4.7
+Purpose: Implement the first usable loot loop slice end-to-end: enemy death -> spawn item drop -> player touches/picks it up -> item enters Inventory
+Prompt summary: Add ItemDrop/LootTableData/LootRoller/LootDropper/PlayerPickup under AshenVeil.Loot; create test ItemData (Item_AshPracticeBlade), test LootTableData (100% drop), and ItemDrop prefab via Unity MCP tooling (not hand-written YAML); wire Enemy_HollowThrall.prefab with LootDropper, wire Player.prefab with a trigger CircleCollider2D, Inventory, and PlayerPickup; leave Equipment unconnected; do not refactor PlayerAttack or add Defense/affixes/UI/save. Validate compile via refresh_unity, Play Mode verify loot loop, single commit "feat: add loot drop and pickup wiring", push to origin main.
+Result:
+  - 5 new C# files under Assets/_Project/Scripts/Loot/ compile clean (Unity MCP refresh_unity + read_console clean, 0 AshenVeil errors/warnings).
+  - 3 new Unity assets created via manage_scriptable_object + manage_prefabs (no hand-written YAML): Item_AshPracticeBlade.asset, LootTable_HollowThrall_Test.asset, ItemDrop.prefab.
+  - Enemy_HollowThrall.prefab + Player.prefab modified via manage_prefabs.modify_contents (LootDropper added to enemy; CircleCollider2D trigger + Inventory + PlayerPickup added to player). 04_Test_Combat.unity was NOT dirtied.
+  - Play Mode verification via Unity MCP execute_code:
+      * Enemy.Health.TakeDamage(9999) -> ItemDrops in scene went 0->1, drop carried correct ItemData (item.ash_practice_blade).
+      * Killing all 5 enemies spawned 5 drops total.
+      * PlayerPickup.OnTriggerEnter2D path verified via SendMessage proxy (Physics2D.Simulate is a no-op in this project because simulationMode=FixedUpdate, and rb.position teleports do not naturally fire OnTriggerEnter in MCP-driven Play Mode); after SendMessage, Inventory.Count went 0->1 with the correct item id, and ItemDrop.Consumed flag was set.
+      * Full inventory case: filled to capacity 24, TryAdd returned false without exception, Count stayed at 24.
+  - Natural keyboard-driven OnTriggerEnter not exercised; receiver code path is the same one Unity invokes from physics, so keyboard pickup is expected to work without changes.
+  - Committed and pushed - see Docs/14_CHANGELOG.md 2026-05-28 entry.
+
+Follow-up status:
+
+Open follow-ups:
+  1. Drive the natural Unity OnTriggerEnter flow with a human keyboard playtest in 04_Test_Combat to confirm the keyboard-driven pickup matches the SendMessage-verified behavior.
+  2. Inventory UI / tooltip / right-click equip - not implemented yet (out of scope for this slice).
+  3. Equipment stat application: connect PlayerController.BaseStats + Equipment.BuildEffectiveStats to a single live "effective stats" source that PlayerAttack can read.
+  4. Refactor PlayerAttack to use DamageCalculator.Calculate once enemies have a Defense source and Equipment is connected.
+  5. Real loot table tuning: replace the 100%-drop test table with Docs/07's recommended Common 55 / Magic 30 / Rare 12 / Relic 3 distribution; add per-enemy and boss tables.
+  6. Affixes for Magic/Rare/Relic items.
+  7. EditMode test infrastructure (carried over): asmdef + DamageCalculator + EquipmentSet + LootRoller (weighted distribution invariants) tests.
+  8. Add SkillLoadout and ClassSelectManager when the second demo class is introduced (carried over from 2026-05-21).
+
+Resolved follow-ups (historical context):
+  - "Loot drop wiring" and "Pickup behavior" and "Wire Inventory onto Player.prefab" from the 2026-05-28 foundation entry are all RESOLVED by this slice. Equipment MonoBehaviour wiring is still pending and remains an open follow-up (#3 above).
+```
