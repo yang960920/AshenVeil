@@ -88,3 +88,22 @@ Open follow-ups:
 Resolved follow-ups (historical context):
   - PlayerAttack uses Physics2D.OverlapCircleAll - RESOLVED 2026-05-26: PlayerAttack now uses Physics2D.OverlapBox with a ContactFilter2D, a reusable 16-slot Collider2D buffer, and a HashSet<Health> dedupe, so attacks no longer allocate per swing and a single target is damaged only once per hit. See Docs/14_CHANGELOG.md (2026-05-26) and Assets/_Project/Scripts/Player/PlayerAttack.cs.
 ```
+
+### 2026-05-28 — Phase 2 foundation: item and equipment stat foundation
+
+```text
+Date: 2026-05-28
+Tool: Claude Code Opus 4.7
+Purpose: Implement the compile-safe C# foundation for the Phase 2 loot/equipment loop without wiring scenes or prefabs
+Prompt summary: Add StatType/StatModifier/CombatStats/DamageCalculator under AshenVeil.Combat; ItemRarity/EquipmentSlot/ItemData under AshenVeil.Items; InventoryModel/Inventory/EquipmentSet/Equipment under AshenVeil.Inventory. Wire PlayerController to expose a base CombatStats via PlayerController.BaseStats built from PlayerClassData. Do not touch PlayerAttack damage path. Do not add Unity packages, scenes, prefabs, loot drops, or pickup behavior. Do not implement new playable classes. Skip EditMode test asset because no asmdef exists yet and creating one would refactor Assembly-CSharp; provide manual verification notes instead.
+Result: 11 new C# files added across Combat/Items/Inventory; PlayerController.ApplyClassData builds base CombatStats. Assembly-CSharp compiles clean (Unity MCP refresh_unity + read_console - 0 errors, 0 warnings outside MCP's own client-handler messages). DamageCalculator and EquipmentSet were not exercised by automated tests because no test asmdef exists; manual verification notes provided in the final report. Docs/14_CHANGELOG.md and Docs/15_PROMPT_LOG.md updated. Intended commit: "feat: add item and equipment stat foundation".
+Follow-up status:
+
+Open follow-ups:
+  1. Loot drop wiring: spawn an ItemDrop prefab on enemy death (EnemyController.HandleDeath currently calls Destroy(gameObject) directly).
+  2. Pickup behavior: a PlayerPickup component or trigger-based collector to move ItemData from the world into Inventory.
+  3. Wire Inventory and Equipment MonoBehaviours onto Player.prefab once a UI is ready.
+  4. Refactor PlayerAttack to use DamageCalculator.Calculate once Defense has a real source on enemies and Equipment is wired.
+  5. EditMode test infrastructure: when an asmdef refactor is acceptable, add AshenVeil.Runtime.asmdef for Scripts/ and AshenVeil.EditMode.Tests.asmdef for Tests/EditMode/ so DamageCalculator and EquipmentSet can be covered by NUnit tests.
+  6. Add SkillLoadout and ClassSelectManager when the second demo class (Ember Arcanist) is introduced (carried over from the 2026-05-21 review).
+```

@@ -17,6 +17,14 @@ namespace AshenVeil.Player
         private PlayerAttack attack;
         private Rigidbody2D body;
 
+        // Base CombatStats derived from PlayerClassData at runtime. Equipment will later layer
+        // its item modifiers on top of this via Equipment.BuildEffectiveStats(BaseStats).
+        // Exposed but NOT yet consumed by PlayerAttack so the working damage path stays untouched.
+        private CombatStats baseStats;
+
+        /// <summary>Base combat stats derived from the assigned PlayerClassData. Null until ApplyClassData has run.</summary>
+        public CombatStats BaseStats => baseStats;
+
         private void Awake()
         {
             health = GetComponent<Health>();
@@ -74,6 +82,10 @@ namespace AshenVeil.Player
             {
                 attack.Configure(classData.PrimarySkill, classData.AttackPower);
             }
+
+            // Build the base CombatStats container last so it reflects the class values that were just applied.
+            // Future Equipment integration will read BaseStats and layer item modifiers on top of a clone.
+            baseStats = CombatStats.FromBase(classData.MaxHealth, classData.MoveSpeed, classData.AttackPower);
         }
 
         private void HandleDeath()
