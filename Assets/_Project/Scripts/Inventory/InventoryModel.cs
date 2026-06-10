@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using AshenVeil.Items;
 
@@ -29,6 +30,9 @@ namespace AshenVeil.Inventory
         public bool IsFull => items.Count >= capacity;
         public IReadOnlyList<ItemData> Items => items;
 
+        /// <summary>Raised after the item list actually changes (successful TryAdd, Remove, or non-empty Clear).</summary>
+        public event Action OnChanged;
+
         /// <summary>Adds the item if there is room. Returns false on null input or when full.</summary>
         public bool TryAdd(ItemData item)
         {
@@ -38,6 +42,7 @@ namespace AshenVeil.Inventory
             }
 
             items.Add(item);
+            OnChanged?.Invoke();
             return true;
         }
 
@@ -49,7 +54,12 @@ namespace AshenVeil.Inventory
                 return false;
             }
 
-            return items.Remove(item);
+            bool removed = items.Remove(item);
+            if (removed)
+            {
+                OnChanged?.Invoke();
+            }
+            return removed;
         }
 
         public bool Contains(ItemData item)
@@ -59,7 +69,13 @@ namespace AshenVeil.Inventory
 
         public void Clear()
         {
+            if (items.Count == 0)
+            {
+                return;
+            }
+
             items.Clear();
+            OnChanged?.Invoke();
         }
     }
 }

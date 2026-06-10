@@ -15,6 +15,9 @@ namespace AshenVeil.Loot
         [Tooltip("Item this drop represents. Usually assigned at runtime by LootDropper, but can be pre-assigned for scene-placed drops used in tests.")]
         [SerializeField] private ItemData item;
 
+        [Tooltip("Sprite tinted with the item's rarity color so drops read from a distance (Docs/07). Falls back to GetComponent when empty; optional.")]
+        [SerializeField] private SpriteRenderer spriteRenderer;
+
         // Runtime-only consumption flag. Intentionally NOT serialized so the value never survives
         // domain reload, scene reload, or prefab editing - matches the approach used in Health.
         private bool consumed;
@@ -30,6 +33,7 @@ namespace AshenVeil.Loot
         {
             item = newItem;
             consumed = false;
+            ApplyRarityTint();
         }
 
         /// <summary>Marks the drop as consumed and destroys the GameObject. Safe to call more than once.</summary>
@@ -49,6 +53,21 @@ namespace AshenVeil.Loot
             if (col != null && !col.isTrigger)
             {
                 Debug.LogError("ItemDrop requires a trigger Collider2D; current collider has isTrigger = false. Pickup will not trigger.", this);
+            }
+
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+            // Covers scene-placed drops with a pre-assigned item; LootDropper drops are tinted again in Initialize.
+            ApplyRarityTint();
+        }
+
+        private void ApplyRarityTint()
+        {
+            if (spriteRenderer != null && item != null)
+            {
+                spriteRenderer.color = RarityColors.Get(item.Rarity);
             }
         }
     }

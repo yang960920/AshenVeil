@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 2855190131652218767}
   - component: {fileID: 3141592653589793238}
   - component: {fileID: 2718281828459045235}
+  - component: {fileID: 1414213562373095048}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -187,7 +188,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3f1a9c4b2d6e8f0a1c3d5e7f9b0d2a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Combat.Health
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.Health
   maxHealth: 100
 --- !u!114 &7641811122658202827
 MonoBehaviour:
@@ -200,7 +201,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2c4d6e8a0f1c3d5e7b9a1c3d5e7f9b1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerMovement
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerMovement
   moveSpeed: 5
 --- !u!114 &1234567890123456789
 MonoBehaviour:
@@ -213,7 +214,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ce57d1b2c52543d4c9d2dd11db464888, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerAim
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerAim
 --- !u!114 &2952807464433417367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,7 +226,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3d5e7f9b1a3c5d7e9f1b3d5a7c9e1f3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerAttack
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerAttack
   skill: {fileID: 0}
   attackPower: 0
   enemyLayers:
@@ -242,7 +243,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e6f8a0c2b4d6e8f0a2c4e6b8d0f2a4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerController
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerController
   classData: {fileID: 11400000, guid: b9d5c391b1edf60469d94ccf11392d69, type: 2}
 --- !u!58 &4921053092720836656
 CircleCollider2D:
@@ -291,7 +292,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03cfd0757cfd0844bb24e4954aa8eaee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Inventory.Inventory
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Inventory.Inventory
   capacity: 24
 --- !u!114 &2855190131652218767
 MonoBehaviour:
@@ -304,7 +305,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159ea186f7fd15747853464f9c515377, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Loot.PlayerPickup
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.PlayerPickup
 --- !u!114 &3141592653589793238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,7 +317,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 469f37963c9af514096bd233812daa91, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Inventory.Equipment
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Inventory.Equipment
 --- !u!114 &2718281828459045235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -328,4 +329,16 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 30073ac6193440ae8748635100be6f87, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Player.PlayerStats
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerStats
+--- !u!114 &1414213562373095048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f485733551499e9132794a51100b70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Inventory.EquipmentService

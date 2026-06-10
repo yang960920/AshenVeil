@@ -1,0 +1,144 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using TMPro;
+using AshenVeil.Items;
+
+namespace AshenVeil.UI
+{
+    /// <summary>
+    /// Bag grid: builds one ItemSlotUI per inventory capacity slot, refreshes on inventory changes,
+    /// and toggles the character window with the I key. Right-click equips via EquipmentService.
+    /// Attach to: the CharacterPanel object under the HUD canvas (created by AshenVeil > Setup > Build Gameplay HUD).
+    /// This component's GameObject stays active so the toggle key keeps working; only panelRoot is hidden.
+    /// </summary>
+    public class InventoryPanelUI : MonoBehaviour
+    {
+        [Tooltip("Player's Inventory. Drag the Player scene instance here.")]
+        [SerializeField] private Inventory.Inventory inventory;
+
+        [Tooltip("Player's Equipment, used for the tooltip's equipped-item comparison. Drag the Player scene instance here.")]
+        [SerializeField] private Inventory.Equipment equipment;
+
+        [Tooltip("Player's EquipmentService, executes the right-click equip. Drag the Player scene instance here.")]
+        [SerializeField] private Inventory.EquipmentService equipmentService;
+
+        [Tooltip("Slot widget prefab instantiated once per bag slot. Assign ItemSlot.prefab.")]
+        [SerializeField] private ItemSlotUI slotPrefab;
+
+        [Tooltip("Parent with the GridLayoutGroup that arranges the bag slots.")]
+        [SerializeField] private Transform gridParent;
+
+        [Tooltip("Window root shown/hidden by the toggle key. Contains both the bag grid and the equipment panel.")]
+        [SerializeField] private GameObject panelRoot;
+
+        [Tooltip("Panel title. Filled from UiTextSource at Start so the string stays extractable for localization.")]
+        [SerializeField] private TMP_Text titleText;
+
+        private readonly List<ItemSlotUI> slots = new List<ItemSlotUI>();
+
+        private void Start()
+        {
+            if (titleText != null)
+            {
+                titleText.text = UiTextSource.Get("ui.inventory.title");
+            }
+
+            BuildSlots();
+
+            if (inventory != null)
+            {
+                inventory.OnChanged += Refresh;
+            }
+            Refresh();
+
+            // The window starts closed; the I key opens it.
+            if (panelRoot != null)
+            {
+                panelRoot.SetActive(false);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (inventory != null)
+            {
+                inventory.OnChanged -= Refresh;
+            }
+        }
+
+        private void Update()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.iKey.wasPressedThisFrame && panelRoot != null)
+            {
+                bool show = !panelRoot.activeSelf;
+                panelRoot.SetActive(show);
+                if (!show)
+                {
+                    ItemTooltipUI.Hide();
+                }
+            }
+        }
+
+        private void BuildSlots()
+        {
+            if (slotPrefab == null || gridParent == null || inventory == null)
+            {
+                Debug.LogError("InventoryPanelUI is missing slotPrefab/gridParent/inventory; the bag grid cannot be built.", this);
+                return;
+            }
+
+            for (int i = 0; i < inventory.Capacity; i++)
+            {
+                ItemSlotUI slot = Instantiate(slotPrefab, gridParent);
+                slot.Bind(HandleRightClick, HandleHoverEnter, HandleHoverExit);
+                slots.Add(slot);
+            }
+        }
+
+        private void Refresh()
+        {
+            if (inventory == null)
+            {
+                return;
+            }
+
+            IReadOnlyList<ItemData> items = inventory.Items;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                slots[i].SetItem(i < items.Count ? items[i] : null);
+            }
+        }
+
+        private void HandleRightClick(ItemSlotUI slot)
+        {
+            if (slot.Item == null || equipmentService == null)
+            {
+                return;
+            }
+
+            if (equipmentService.EquipFromInventory(slot.Item))
+            {
+                // Bag contents shifted, so the hovered slot now shows a different (or no) item.
+                ItemTooltipUI.Hide();
+            }
+        }
+
+        private void HandleHoverEnter(ItemSlotUI slot)
+        {
+            if (slot.Item == null)
+            {
+                return;
+            }
+
+            ItemData equipped = equipment != null ? equipment.Get(slot.Item.EquipmentSlot) : null;
+            ItemTooltipUI.Show(slot.Item, equipped);
+        }
+
+        private void HandleHoverExit(ItemSlotUI slot)
+        {
+            ItemTooltipUI.Hide();
+        }
+    }
+}

@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using AshenVeil.Items;
 
@@ -32,6 +34,14 @@ namespace AshenVeil.Inventory
         public int Capacity => Model.Capacity;
         public int Count => Model.Count;
         public bool IsFull => Model.IsFull;
+        public IReadOnlyList<ItemData> Items => Model.Items;
+
+        /// <summary>Raised after the bag contents change. Forwarded to the lazily-created model.</summary>
+        public event Action OnChanged
+        {
+            add { Model.OnChanged += value; }
+            remove { Model.OnChanged -= value; }
+        }
 
         public bool TryAdd(ItemData item) => Model.TryAdd(item);
         public bool Remove(ItemData item) => Model.Remove(item);

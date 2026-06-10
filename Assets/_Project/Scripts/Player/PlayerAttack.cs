@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
 using AshenVeil.Skills;
@@ -67,6 +68,13 @@ namespace AshenVeil.Player
 
             Mouse mouse = Mouse.current;
             bool attackPressed = mouse != null && mouse.leftButton.wasPressedThisFrame;
+
+            // Clicks on UI (inventory window, tooltip) must not swing the weapon.
+            if (attackPressed && EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                attackPressed = false;
+            }
+
             if (attackPressed && cooldownTimer <= 0f)
             {
                 PerformAttack();
