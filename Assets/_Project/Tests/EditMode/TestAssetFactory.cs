@@ -5,6 +5,7 @@ using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Items;
 using AshenVeil.Loot;
+using AshenVeil.Skills;
 
 namespace AshenVeil.Tests.EditMode
 {
@@ -30,6 +31,46 @@ namespace AshenVeil.Tests.EditMode
             SetPrivateField(table, "entries", new List<LootTableData.Entry>(entries));
             created.Add(table);
             return table;
+        }
+
+        public static SkillData CreateSkillData(List<UnityEngine.Object> created, float damage = 10f, float cooldown = 4f)
+        {
+            var skill = ScriptableObject.CreateInstance<SkillData>();
+            SetPrivateField(skill, "damage", damage);
+            SetPrivateField(skill, "cooldown", cooldown);
+            created.Add(skill);
+            return skill;
+        }
+
+        public static SkillTreeData.Enhancement CreateEnhancement(string nodeId, SkillEnhancementEffect effect, float percentValue, int cost = 1)
+        {
+            var enhancement = new SkillTreeData.Enhancement();
+            SetPrivateField(enhancement, "nodeId", nodeId);
+            SetPrivateField(enhancement, "nameKey", nodeId);
+            SetPrivateField(enhancement, "effect", effect);
+            SetPrivateField(enhancement, "percentValue", percentValue);
+            SetPrivateField(enhancement, "cost", cost);
+            return enhancement;
+        }
+
+        public static SkillTreeData.SkillNode CreateSkillNode(string nodeId, SkillData skill, int unlockCost,
+            bool unlockedByDefault, params SkillTreeData.Enhancement[] enhancements)
+        {
+            var node = new SkillTreeData.SkillNode();
+            SetPrivateField(node, "nodeId", nodeId);
+            SetPrivateField(node, "skill", skill);
+            SetPrivateField(node, "unlockCost", unlockCost);
+            SetPrivateField(node, "unlockedByDefault", unlockedByDefault);
+            SetPrivateField(node, "enhancements", new List<SkillTreeData.Enhancement>(enhancements));
+            return node;
+        }
+
+        public static SkillTreeData CreateSkillTree(List<UnityEngine.Object> created, params SkillTreeData.SkillNode[] nodes)
+        {
+            var tree = ScriptableObject.CreateInstance<SkillTreeData>();
+            SetPrivateField(tree, "nodes", new List<SkillTreeData.SkillNode>(nodes));
+            created.Add(tree);
+            return tree;
         }
 
         public static void DestroyAll(List<UnityEngine.Object> created)
