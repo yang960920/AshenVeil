@@ -29,6 +29,7 @@ namespace AshenVeil.Player
 
         private Health ownHealth;
         private PlayerAim aim;
+        private PlayerSkillTree skillTree;
         private float cooldownTimer;
 
         // Preallocated overlap buffer.
@@ -41,6 +42,8 @@ namespace AshenVeil.Player
         {
             ownHealth = GetComponent<Health>();
             aim = GetComponent<PlayerAim>();
+            // Optional: resolves enhancement nodes for the basic attack. Raw values are used when absent.
+            skillTree = GetComponent<PlayerSkillTree>();
             if (aim == null)
             {
                 Debug.LogError("PlayerAttack requires a PlayerAim component on the same GameObject; attacks will use the +X direction fallback.", this);
@@ -77,25 +80,25 @@ namespace AshenVeil.Player
 
             if (attackPressed && cooldownTimer <= 0f)
             {
-                PerformAttack();
-                cooldownTimer = skill.Cooldown;
+                ResolvedSkill resolved = skillTree != null ? skillTree.Resolve(skill) : ResolvedSkill.From(skill);
+                PerformAttack(resolved);
+                cooldownTimer = resolved.Cooldown;
             }
         }
 
-        private void PerformAttack()
+        private void PerformAttack(ResolvedSkill resolved)
         {
             Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
-            float length = skill.Range;
-            float width = skill.AttackWidth;
+            float length = resolved.Range;
+            float width = resolved.Width;
 
             // Place the box so its near edge sits on the player and it extends "length" units toward the cursor.
             Vector2 center = (Vector2)transform.position + direction * (length * 0.5f);
             Vector2 size = new Vector2(length, width);
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-            // Attack value = flat skill damage + effective attack power. The skill multiplier stays 1
-            // until the four-skill loadout introduces per-skill multipliers (Docs/06 formula).
-            float attackValue = skill.Damage + attackPower;
+            // Attack value = flat skill damage (with tree enhancements) + effective attack power.
+            float attackValue = resolved.Damage + attackPower;
 
             // Unity 6 deprecated OverlapBoxNonAlloc; the replacement is OverlapBox with a ContactFilter2D.
             // SetLayerMask also flips useLayerMask on, so enemyLayers filtering still works the same way.
@@ -118,7 +121,7 @@ namespace AshenVeil.Player
                 {
                     // Defense is read per target. The floating text shows the post-defense outgoing
                     // damage; it is still NOT clamped against the target's remaining HP (C-1 decision).
-                    float finalDamage = DamageCalculator.Calculate(attackValue, 1f, target.Defense);
+                    float finalDamage = DamageCalculator.Calculate(attackValue, resolved.DamageMultiplier, target.Defense);
                     target.TakeDamage(finalDamage);
                     DamageTextPool.Spawn(target.transform.position, finalDamage);
                 }

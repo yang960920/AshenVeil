@@ -1,5 +1,6 @@
 using UnityEngine;
 using AshenVeil.Combat;
+using AshenVeil.Progression;
 
 namespace AshenVeil.Player
 {
@@ -17,6 +18,9 @@ namespace AshenVeil.Player
         private PlayerAttack attack;
         private Rigidbody2D body;
         private PlayerStats stats;
+        private PlayerProgression progression;
+        private PlayerSkillTree skillTree;
+        private SkillCaster caster;
 
         // Base CombatStats derived from PlayerClassData at runtime. PlayerStats layers the equipped
         // item modifiers on top of this and pushes the result back through HandleStatsChanged
@@ -33,6 +37,9 @@ namespace AshenVeil.Player
             attack = GetComponent<PlayerAttack>();
             body = GetComponent<Rigidbody2D>();
             stats = GetComponent<PlayerStats>();
+            progression = GetComponent<PlayerProgression>();
+            skillTree = GetComponent<PlayerSkillTree>();
+            caster = GetComponent<SkillCaster>();
         }
 
         private void OnEnable()
@@ -46,6 +53,11 @@ namespace AshenVeil.Player
             {
                 stats.OnStatsChanged += HandleStatsChanged;
             }
+
+            if (progression != null)
+            {
+                progression.OnLevelUp += HandleLevelUp;
+            }
         }
 
         private void OnDisable()
@@ -58,6 +70,11 @@ namespace AshenVeil.Player
             if (stats != null)
             {
                 stats.OnStatsChanged -= HandleStatsChanged;
+            }
+
+            if (progression != null)
+            {
+                progression.OnLevelUp -= HandleLevelUp;
             }
         }
 
@@ -95,8 +112,33 @@ namespace AshenVeil.Player
                 attack.Configure(classData.PrimarySkill, classData.AttackPower);
             }
 
-            // Build the base CombatStats container last so it reflects the class values that were just applied.
+            // Inject the class skill tree before the first stat build so resolved skills are available.
+            if (skillTree != null)
+            {
+                skillTree.Initialize(classData.SkillTree, progression);
+            }
+
+            RebuildBaseStats();
+        }
+
+        /// <summary>
+        /// Builds base stats from class values plus level-up growth, then pushes them through
+        /// PlayerStats (which layers equipment and buffs on top via HandleStatsChanged).
+        /// </summary>
+        private void RebuildBaseStats()
+        {
+            if (classData == null)
+            {
+                return;
+            }
+
             baseStats = CombatStats.FromBase(classData.MaxHealth, classData.MoveSpeed, classData.AttackPower);
+
+            if (progression != null)
+            {
+                baseStats.Add(StatType.AttackPower, progression.AttackPowerBonus);
+                baseStats.Add(StatType.MaxHP, progression.MaxHealthBonus);
+            }
 
             if (stats != null)
             {
@@ -106,6 +148,17 @@ namespace AshenVeil.Player
             else
             {
                 Debug.LogWarning("PlayerController found no PlayerStats component; equipment stat modifiers will not be applied.", this);
+            }
+        }
+
+        private void HandleLevelUp(int newLevel)
+        {
+            RebuildBaseStats();
+
+            // Classic ARPG level-up reward: refill health after the new MaxHP is applied.
+            if (health != null)
+            {
+                health.HealFull();
             }
         }
 
@@ -135,6 +188,11 @@ namespace AshenVeil.Player
             if (attack != null && classData != null)
             {
                 attack.Configure(classData.PrimarySkill, effective.Get(StatType.AttackPower));
+            }
+
+            if (caster != null)
+            {
+                caster.Configure(effective.Get(StatType.AttackPower));
             }
         }
 

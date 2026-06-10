@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d1a642986304d7886e8f45eca9a10ee, type: 3}
+  m_Name: SkillTree_AshboundBerserker
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Skills.SkillTreeData
+  nodes:
+  - nodeId: berserker.ash_cleave
+    skill: {fileID: 11400000, guid: 504b2f81963c9d54c95fab6b96c5ac86, type: 2}
+    unlockCost: 0
+    unlockedByDefault: 1
+    enhancements:
+    - nodeId: berserker.ash_cleave.damage
+      nameKey: skilltree.ash_cleave.damage
+      effect: 0
+      percentValue: 25
+      cost: 1
+    - nodeId: berserker.ash_cleave.width
+      nameKey: skilltree.ash_cleave.width
+      effect: 3
+      percentValue: 30
+      cost: 1
+  - nodeId: berserker.ruin_leap
+    skill: {fileID: 11400000, guid: 22b96d997cf8475e8c589705d434eccf, type: 2}
+    unlockCost: 1
+    unlockedByDefault: 0
+    enhancements:
+    - nodeId: berserker.ruin_leap.distance
+      nameKey: skilltree.ruin_leap.distance
+      effect: 5
+      percentValue: 30
+      cost: 1
+    - nodeId: berserker.ruin_leap.cooldown
+      nameKey: skilltree.ruin_leap.cooldown
+      effect: 1
+      percentValue: 25
+      cost: 1
+  - nodeId: berserker.blood_roar
+    skill: {fileID: 11400000, guid: 97d5c563e10c46958e9e0559fa8a712e, type: 2}
+    unlockCost: 1
+    unlockedByDefault: 0
+    enhancements:
+    - nodeId: berserker.blood_roar.power
+      nameKey: skilltree.blood_roar.power
+      effect: 6
+      percentValue: 50
+      cost: 1
+    - nodeId: berserker.blood_roar.duration
+      nameKey: skilltree.blood_roar.duration
+      effect: 7
+      percentValue: 50
+      cost: 1
+  - nodeId: berserker.execution_spin
+    skill: {fileID: 11400000, guid: b429e326ceb647ada66bd6c314a8cd86, type: 2}
+    unlockCost: 1
+    unlockedByDefault: 0
+    enhancements:
+    - nodeId: berserker.execution_spin.damage
+      nameKey: skilltree.execution_spin.damage
+      effect: 0
+      percentValue: 25
+      cost: 1
+    - nodeId: berserker.execution_spin.radius
+      nameKey: skilltree.execution_spin.radius
+      effect: 4
+      percentValue: 30
+      cost: 1

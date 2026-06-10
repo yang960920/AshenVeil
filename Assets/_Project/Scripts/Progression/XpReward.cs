@@ -1,0 +1,75 @@
+using UnityEngine;
+using AshenVeil.Combat;
+
+namespace AshenVeil.Progression
+{
+    /// <summary>
+    /// Grants XP to the player when this enemy dies. Mirrors the LootDropper pattern:
+    /// subscribes to the local Health.OnDied and resolves the receiver once in Start
+    /// (Player tag fallback; spawners should prefer SetTarget).
+    /// Attach to: enemy prefabs (Enemy_HollowThrall.prefab).
+    /// </summary>
+    [RequireComponent(typeof(Health))]
+    public class XpReward : MonoBehaviour
+    {
+        [Tooltip("XP granted to the player when this enemy dies.")]
+        [SerializeField] private int xpAmount = 10;
+
+        private Health health;
+        private PlayerProgression target;
+
+        private void Awake()
+        {
+            health = GetComponent<Health>();
+        }
+
+        private void OnEnable()
+        {
+            health.OnDied += HandleDeath;
+        }
+
+        private void OnDisable()
+        {
+            health.OnDied -= HandleDeath;
+        }
+
+        private void Start()
+        {
+            // Fallback: when no target has been injected by a spawner, search by the Player tag.
+            if (target != null)
+            {
+                return;
+            }
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null)
+            {
+                target = player.GetComponent<PlayerProgression>();
+            }
+
+            if (target == null)
+            {
+                Debug.LogWarning("XpReward could not find a PlayerProgression on the Player; no XP will be granted.", this);
+            }
+        }
+
+        /// <summary>Injects the XP receiver from an external spawner. Call before or after Start().</summary>
+        public void SetTarget(PlayerProgression newTarget)
+        {
+            target = newTarget;
+        }
+
+        private void HandleDeath()
+        {
+            if (target != null)
+            {
+                target.AddXp(xpAmount);
+            }
+        }
+
+        private void OnValidate()
+        {
+            if (xpAmount < 0) xpAmount = 0;
+        }
+    }
+}

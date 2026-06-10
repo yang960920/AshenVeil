@@ -18,10 +18,37 @@ namespace AshenVeil.UI
             { "item.ash_practice_blade.name", "Ash Practice Blade" },
             { "item.ash_practice_blade.desc", "A worn training blade dusted with ash." },
 
+            // Skills
+            { "skill.ash_cleave.name", "Ash Cleave" },
+            { "skill.ash_cleave.desc", "A heavy cleave through the ash in front of you." },
+            { "skill.ruin_leap.name", "Ruin Leap" },
+            { "skill.ruin_leap.desc", "Leap toward the cursor and smash the landing ground." },
+            { "skill.blood_roar.name", "Blood Roar" },
+            { "skill.blood_roar.desc", "A furious roar that sharpens your attacks for a short time." },
+            { "skill.execution_spin.name", "Execution Spin" },
+            { "skill.execution_spin.desc", "Spin with full force, cutting everything around you." },
+
+            // Skill tree nodes
+            { "skilltree.ash_cleave.damage", "Sharpened Edge (+25% damage)" },
+            { "skilltree.ash_cleave.width", "Wide Arc (+30% width)" },
+            { "skilltree.ruin_leap.distance", "Far Ruin (+30% leap distance)" },
+            { "skilltree.ruin_leap.cooldown", "Restless Legs (-25% cooldown)" },
+            { "skilltree.blood_roar.power", "Deeper Fury (+50% buff power)" },
+            { "skilltree.blood_roar.duration", "Lasting Rage (+50% duration)" },
+            { "skilltree.execution_spin.damage", "Executioner (+25% damage)" },
+            { "skilltree.execution_spin.radius", "Reaping Circle (+30% radius)" },
+
             // Inventory / equipment screens
             { "ui.inventory.title", "Inventory" },
             { "ui.equipment.title", "Equipment" },
             { "ui.tooltip.equipped_heading", "Currently equipped:" },
+
+            // Skill tree screen / HUD
+            { "ui.skilltree.title", "Skill Tree" },
+            { "ui.skilltree.points_prefix", "Skill Points: " },
+            { "ui.skilltree.unlock", "Unlock" },
+            { "ui.skilltree.owned", "Owned" },
+            { "ui.hud.level_prefix", "Lv. " },
 
             // Equipment slot names
             { "ui.slot.weapon", "Weapon" },

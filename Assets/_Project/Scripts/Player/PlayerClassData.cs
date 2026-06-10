@@ -32,6 +32,9 @@ namespace AshenVeil.Player
         [Tooltip("Primary (basic attack) skill for this class.")]
         [SerializeField] private SkillData primarySkill;
 
+        [Tooltip("Skill tree for this class (unlocks + enhancement nodes). Assign SkillTree_AshboundBerserker.")]
+        [SerializeField] private SkillTreeData skillTree;
+
         /// <summary>Localization key for the class name.</summary>
         public string ClassNameKey => classNameKey;
 
@@ -49,6 +52,9 @@ namespace AshenVeil.Player
 
         /// <summary>Primary skill for this class.</summary>
         public SkillData PrimarySkill => primarySkill;
+
+        /// <summary>Skill tree for this class. May be null while a class has no tree yet.</summary>
+        public SkillTreeData SkillTree => skillTree;
 
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()

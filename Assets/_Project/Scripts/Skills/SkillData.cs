@@ -30,6 +30,25 @@ namespace AshenVeil.Skills
         [Tooltip("Lateral width of the directional attack box, perpendicular to the aim direction.")]
         [SerializeField] private float attackWidth = 1f;
 
+        [Header("Behavior")]
+        [Tooltip("How SkillCaster executes this skill. MeleeBox is the basic-attack shape.")]
+        [SerializeField] private SkillKind skillKind = SkillKind.MeleeBox;
+
+        [Tooltip("Docs/06 damage formula multiplier: FinalDamage = Max(1, attackValue * multiplier - defense).")]
+        [SerializeField] private float damageMultiplier = 1f;
+
+        [Tooltip("Circle radius for AoeCircle skills and the Dash landing hit.")]
+        [SerializeField] private float radius = 2f;
+
+        [Tooltip("Travel distance in world units (Dash kind only).")]
+        [SerializeField] private float dashDistance = 4f;
+
+        [Tooltip("Flat AttackPower added while the buff is active (SelfBuff kind only).")]
+        [SerializeField] private float buffAttackPower = 0f;
+
+        [Tooltip("Buff duration in seconds (SelfBuff kind only).")]
+        [SerializeField] private float buffDuration = 0f;
+
         /// <summary>Localization key for the skill name.</summary>
         public string SkillNameKey => skillNameKey;
 
@@ -51,6 +70,24 @@ namespace AshenVeil.Skills
         /// </summary>
         public float AttackWidth => attackWidth > 0f ? attackWidth : 1f;
 
+        /// <summary>Execution behavior of this skill.</summary>
+        public SkillKind Kind => skillKind;
+
+        /// <summary>Damage formula multiplier, with a fallback to 1 for assets serialized before the field existed.</summary>
+        public float DamageMultiplier => damageMultiplier > 0f ? damageMultiplier : 1f;
+
+        /// <summary>AoE radius, with a fallback for assets serialized before the field existed.</summary>
+        public float Radius => radius > 0f ? radius : 2f;
+
+        /// <summary>Dash travel distance (Dash kind only).</summary>
+        public float DashDistance => dashDistance;
+
+        /// <summary>Flat AttackPower granted while the buff is active (SelfBuff kind only).</summary>
+        public float BuffAttackPower => buffAttackPower;
+
+        /// <summary>Buff duration in seconds (SelfBuff kind only).</summary>
+        public float BuffDuration => buffDuration;
+
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()
         {
@@ -58,6 +95,11 @@ namespace AshenVeil.Skills
             cooldown = Mathf.Max(0f, cooldown);
             range = Mathf.Max(0.1f, range);
             attackWidth = Mathf.Max(0.1f, attackWidth);
+            damageMultiplier = Mathf.Max(0.1f, damageMultiplier);
+            radius = Mathf.Max(0.1f, radius);
+            dashDistance = Mathf.Max(0f, dashDistance);
+            buffAttackPower = Mathf.Max(0f, buffAttackPower);
+            buffDuration = Mathf.Max(0f, buffDuration);
         }
     }
 }

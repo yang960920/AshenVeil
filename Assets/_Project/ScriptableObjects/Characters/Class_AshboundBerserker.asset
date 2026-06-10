@@ -18,3 +18,4 @@ MonoBehaviour:
   moveSpeed: 5
   attackPower: 12
   primarySkill: {fileID: 11400000, guid: 504b2f81963c9d54c95fab6b96c5ac86, type: 2}
+  skillTree: {fileID: 11400000, guid: 2935187858e7469db234b3354e6c2dd9, type: 2}

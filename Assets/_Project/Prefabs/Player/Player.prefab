@@ -23,6 +23,9 @@ GameObject:
   - component: {fileID: 3141592653589793238}
   - component: {fileID: 2718281828459045235}
   - component: {fileID: 1414213562373095048}
+  - component: {fileID: 1717171717171717171}
+  - component: {fileID: 1818181818181818181}
+  - component: {fileID: 1919191919191919191}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -342,3 +345,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01f485733551499e9132794a51100b70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Inventory.EquipmentService
+--- !u!114 &1717171717171717171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a4ab46cea3541f1b096be87f95bd682, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Progression.PlayerProgression
+  progressionData: {fileID: 11400000, guid: 5e71ea3a7d9a44c7b2ef0b3636d54939, type: 2}
+--- !u!114 &1818181818181818181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd6081aecd7e42dd83f2f36f465c5e24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerSkillTree
+--- !u!114 &1919191919191919191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5929cafd448f4222aa16067f0acb4cdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.SkillCaster
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  attackPower: 0

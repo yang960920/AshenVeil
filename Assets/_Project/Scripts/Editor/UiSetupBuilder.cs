@@ -7,6 +7,8 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using AshenVeil.Combat;
+using AshenVeil.Player;
+using AshenVeil.Progression;
 using AshenVeil.UI;
 
 namespace AshenVeil.EditorTools
@@ -23,6 +25,7 @@ namespace AshenVeil.EditorTools
     {
         private const string CanvasName = "HUD_Canvas";
         private const string SlotPrefabPath = "Assets/_Project/Prefabs/UI/ItemSlot.prefab";
+        private const string NodeButtonPrefabPath = "Assets/_Project/Prefabs/UI/SkillNodeButton.prefab";
 
         [MenuItem("AshenVeil/Setup/Build Gameplay HUD")]
         public static void BuildGameplayHud()
@@ -61,6 +64,255 @@ namespace AshenVeil.EditorTools
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log("AshenVeil gameplay HUD built and wired. Save the scene (Ctrl+S) to keep it.");
+        }
+
+        /// <summary>
+        /// Adds the progression UI (XP bar, Q/E/R skill bar, K-key skill tree window) to an
+        /// existing HUD_Canvas. Run AFTER Build Gameplay HUD. Aborts when SkillTreePanel exists.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Build Progression UI")]
+        public static void BuildProgressionUi()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Progression UI must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            GameObject canvasGo = GameObject.Find(CanvasName);
+            if (canvasGo == null)
+            {
+                Debug.LogError($"'{CanvasName}' not found. Run AshenVeil > Setup > Build Gameplay HUD first.");
+                return;
+            }
+
+            if (GameObject.Find("SkillTreePanel") != null)
+            {
+                Debug.LogError("'SkillTreePanel' already exists in the scene. Delete it (and XpBar/SkillBar) first to rebuild.");
+                return;
+            }
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null)
+            {
+                Debug.LogError("No GameObject tagged 'Player' in the open scene.");
+                return;
+            }
+
+            GameObject nodeButtonPrefab = LoadOrCreateNodeButtonPrefab();
+            if (nodeButtonPrefab == null)
+            {
+                Debug.LogError($"Could not load or create {NodeButtonPrefabPath}; aborting.");
+                return;
+            }
+
+            Transform canvas = canvasGo.transform;
+            CreateXpBar(canvas, player);
+            CreateSkillBar(canvas, player);
+            CreateSkillTreeWindow(canvas, player, nodeButtonPrefab);
+
+            // Keep the tooltip rendering above every window.
+            Transform tooltip = canvas.Find("ItemTooltip");
+            if (tooltip != null)
+            {
+                tooltip.SetAsLastSibling();
+            }
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log("AshenVeil progression UI built and wired. Save the scene (Ctrl+S) to keep it.");
+        }
+
+        private static void CreateXpBar(Transform canvas, GameObject player)
+        {
+            GameObject sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
+            sliderGo.name = "XpBar";
+            sliderGo.transform.SetParent(canvas, false);
+
+            var rt = (RectTransform)sliderGo.transform;
+            rt.anchorMin = new Vector2(0f, 1f);
+            rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(24f, -56f);
+            rt.sizeDelta = new Vector2(320f, 14f);
+
+            var slider = sliderGo.GetComponent<Slider>();
+            slider.interactable = false;
+            slider.transition = Selectable.Transition.None;
+            slider.navigation = new Navigation { mode = Navigation.Mode.None };
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 0f;
+
+            slider.handleRect = null;
+            slider.targetGraphic = null;
+            Transform handleArea = sliderGo.transform.Find("Handle Slide Area");
+            if (handleArea != null)
+            {
+                Object.DestroyImmediate(handleArea.gameObject);
+            }
+
+            Transform background = sliderGo.transform.Find("Background");
+            if (background != null)
+            {
+                background.GetComponent<Image>().color = new Color(0.1f, 0.1f, 0.12f, 0.9f);
+            }
+
+            var fillArea = (RectTransform)sliderGo.transform.Find("Fill Area");
+            if (fillArea != null)
+            {
+                fillArea.anchorMin = Vector2.zero;
+                fillArea.anchorMax = Vector2.one;
+                fillArea.offsetMin = Vector2.zero;
+                fillArea.offsetMax = Vector2.zero;
+
+                var fill = (RectTransform)fillArea.Find("Fill");
+                if (fill != null)
+                {
+                    fill.sizeDelta = Vector2.zero;
+                    fill.GetComponent<Image>().color = new Color(0.85f, 0.7f, 0.25f, 1f);
+                }
+            }
+
+            TextMeshProUGUI levelText = CreateText(sliderGo.transform, "LevelText", 12f, TextAlignmentOptions.MidlineLeft);
+            var levelRt = (RectTransform)levelText.transform;
+            levelRt.anchorMin = new Vector2(0f, 0f);
+            levelRt.anchorMax = new Vector2(0f, 1f);
+            levelRt.pivot = new Vector2(0f, 0.5f);
+            levelRt.anchoredPosition = new Vector2(6f, 0f);
+            levelRt.sizeDelta = new Vector2(80f, 0f);
+
+            TextMeshProUGUI pointsText = CreateText(canvas, "SkillPointsText", 14f, TextAlignmentOptions.TopLeft);
+            pointsText.color = new Color(1f, 0.85f, 0.4f, 1f);
+            PlaceTopLeft((RectTransform)pointsText.transform, 24f, -76f, 320f, 22f);
+
+            var ui = sliderGo.AddComponent<LevelXpUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "progression", player.GetComponent<PlayerProgression>());
+            SetReference(so, "slider", slider);
+            SetReference(so, "levelText", levelText);
+            SetReference(so, "pointsText", pointsText);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void CreateSkillBar(Transform canvas, GameObject player)
+        {
+            var barGo = new GameObject("SkillBar", typeof(RectTransform));
+            barGo.transform.SetParent(canvas, false);
+            var rt = (RectTransform)barGo.transform;
+            rt.anchorMin = new Vector2(0.5f, 0f);
+            rt.anchorMax = new Vector2(0.5f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(0f, 20f);
+            rt.sizeDelta = new Vector2(660f, 28f);
+
+            var texts = new TextMeshProUGUI[3];
+            for (int i = 0; i < 3; i++)
+            {
+                texts[i] = CreateText(barGo.transform, "Slot" + i, 16f, TextAlignmentOptions.Midline);
+                var slotRt = (RectTransform)texts[i].transform;
+                slotRt.anchorMin = new Vector2(0f, 0f);
+                slotRt.anchorMax = new Vector2(0f, 1f);
+                slotRt.pivot = new Vector2(0f, 0.5f);
+                slotRt.anchoredPosition = new Vector2(i * 220f, 0f);
+                slotRt.sizeDelta = new Vector2(210f, 0f);
+            }
+
+            var ui = barGo.AddComponent<SkillBarUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "caster", player.GetComponent<SkillCaster>());
+            SetReference(so, "skillTree", player.GetComponent<PlayerSkillTree>());
+            SerializedProperty array = so.FindProperty("slotTexts");
+            if (array != null)
+            {
+                array.arraySize = 3;
+                for (int i = 0; i < 3; i++)
+                {
+                    array.GetArrayElementAtIndex(i).objectReferenceValue = texts[i];
+                }
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void CreateSkillTreeWindow(Transform canvas, GameObject player, GameObject nodeButtonPrefab)
+        {
+            var panelGo = new GameObject("SkillTreePanel", typeof(RectTransform));
+            panelGo.transform.SetParent(canvas, false);
+            StretchFull((RectTransform)panelGo.transform);
+
+            var window = new GameObject("TreeWindow", typeof(RectTransform), typeof(Image));
+            window.transform.SetParent(panelGo.transform, false);
+            var wrt = (RectTransform)window.transform;
+            wrt.anchorMin = new Vector2(0.5f, 0.5f);
+            wrt.anchorMax = new Vector2(0.5f, 0.5f);
+            wrt.pivot = new Vector2(0.5f, 0.5f);
+            wrt.anchoredPosition = Vector2.zero;
+            wrt.sizeDelta = new Vector2(620f, 420f);
+            window.GetComponent<Image>().color = new Color(0.06f, 0.06f, 0.09f, 0.94f);
+
+            TextMeshProUGUI title = CreateText(window.transform, "Title", 20f, TextAlignmentOptions.TopLeft);
+            PlaceTopLeft((RectTransform)title.transform, 16f, -12f, 300f, 28f);
+
+            TextMeshProUGUI points = CreateText(window.transform, "PointsText", 16f, TextAlignmentOptions.TopRight);
+            points.color = new Color(1f, 0.85f, 0.4f, 1f);
+            var pointsRt = (RectTransform)points.transform;
+            pointsRt.anchorMin = new Vector2(1f, 1f);
+            pointsRt.anchorMax = new Vector2(1f, 1f);
+            pointsRt.pivot = new Vector2(1f, 1f);
+            pointsRt.anchoredPosition = new Vector2(-16f, -12f);
+            pointsRt.sizeDelta = new Vector2(220f, 28f);
+
+            var rows = new GameObject("Rows", typeof(RectTransform), typeof(VerticalLayoutGroup));
+            rows.transform.SetParent(window.transform, false);
+            PlaceTopLeft((RectTransform)rows.transform, 16f, -48f, 588f, 356f);
+            var layout = rows.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.UpperLeft;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
+
+            var ui = panelGo.AddComponent<SkillTreeUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "playerSkillTree", player.GetComponent<PlayerSkillTree>());
+            SetReference(so, "progression", player.GetComponent<PlayerProgression>());
+            SetReference(so, "windowRoot", window);
+            SetReference(so, "rowsParent", rows.transform);
+            SetReference(so, "nodeButtonPrefab", nodeButtonPrefab);
+            SetReference(so, "titleText", title);
+            SetReference(so, "pointsText", points);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static GameObject LoadOrCreateNodeButtonPrefab()
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(NodeButtonPrefabPath);
+            if (existing != null)
+            {
+                return existing;
+            }
+
+            var root = new GameObject("SkillNodeButton", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            ((RectTransform)root.transform).sizeDelta = new Vector2(130f, 40f);
+            var image = root.GetComponent<Image>();
+            image.color = new Color(0.2f, 0.22f, 0.28f, 1f);
+            var layoutElement = root.GetComponent<LayoutElement>();
+            layoutElement.preferredWidth = 130f;
+            layoutElement.preferredHeight = 40f;
+
+            var button = root.GetComponent<Button>();
+            button.targetGraphic = image;
+
+            TextMeshProUGUI label = CreateText(root.transform, "Label", 11f, TextAlignmentOptions.Midline);
+            var labelRt = (RectTransform)label.transform;
+            labelRt.anchorMin = Vector2.zero;
+            labelRt.anchorMax = Vector2.one;
+            labelRt.offsetMin = new Vector2(4f, 2f);
+            labelRt.offsetMax = new Vector2(-4f, -2f);
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, NodeButtonPrefabPath);
+            Object.DestroyImmediate(root);
+            return prefab;
         }
 
         private static Canvas CreateCanvas()

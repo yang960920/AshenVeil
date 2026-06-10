@@ -18,3 +18,9 @@ MonoBehaviour:
   cooldown: 0.5
   range: 1.8
   attackWidth: 1.2
+  skillKind: 0
+  damageMultiplier: 1
+  radius: 2
+  dashDistance: 0
+  buffAttackPower: 0
+  buffDuration: 0

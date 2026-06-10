@@ -71,6 +71,15 @@ namespace AshenVeil.Combat
             defense = Mathf.Max(0f, newDefense);
         }
 
+        /// <summary>Restores current health to maximum (level-up reward). Ignored when dead - never resurrects.</summary>
+        public void HealFull()
+        {
+            if (!isDead)
+            {
+                currentHealth = maxHealth;
+            }
+        }
+
         /// <summary>Applies damage. Ignored when already dead or when amount is not positive.</summary>
         public void TakeDamage(float amount)
         {
