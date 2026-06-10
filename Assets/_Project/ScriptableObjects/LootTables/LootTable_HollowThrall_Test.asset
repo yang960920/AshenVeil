@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5bc7bb83e3005f84da5b52bb74ca5907, type: 3}
   m_Name: LootTable_HollowThrall_Test
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Loot.LootTableData
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.LootTableData
   entries:
   - item: {fileID: 11400000, guid: 550f4038c295b774c897f768f7c36806, type: 2}
     weight: 1

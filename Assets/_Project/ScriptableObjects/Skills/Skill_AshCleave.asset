@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c8d2e6f1a4b9c0d5e8f2a7b4c1d6e9f, type: 3}
   m_Name: Skill_AshCleave
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Skills.SkillData
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Skills.SkillData
   skillNameKey: skill.ash_cleave.name
   skillDescKey: skill.ash_cleave.desc
   damage: 15

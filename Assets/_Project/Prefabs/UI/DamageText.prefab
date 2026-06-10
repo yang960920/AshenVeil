@@ -193,6 +193,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91d73d3a5ea485548ab83b73f795a1fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.UI.DamageText
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.UI.DamageText
   lifetime: 0.7
   riseDistance: 1

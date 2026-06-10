@@ -171,3 +171,32 @@ Open follow-ups:
 Resolved follow-ups (historical context):
   - "Equipment stat application" (#3) and "Refactor PlayerAttack to use DamageCalculator" (#4) from the 2026-05-28 loot slice entry are RESOLVED by this slice: Equipment is wired on Player.prefab and consumed through PlayerStats, and both player swings and enemy contact damage run through DamageCalculator with a real Defense source.
 ```
+
+### 2026-06-10 — Phase 2 slice 4: HUD + inventory UI, asmdef split, first EditMode tests
+
+```text
+Date: 2026-06-10
+Tool: Claude Code (Fable 5)
+Purpose: Deliver the Docs/07 inventory MVP UI (grid, tooltip, right-click equip, compare equipped, rarity colors) plus a HUD HP bar, and stand up the asmdef + EditMode test infrastructure
+Prompt summary: User verified the equipment-stats slice in Play Mode (25 -> 30 numbers confirmed), asked to commit it (bd5ba78), proceed with the HUD/inventory-UI slice, and also take over the asmdef split + test work.
+Result:
+  - New UI scripts (AshenVeil.UI): PlayerHealthBarUI, ItemSlotUI, ItemTooltipUI, InventoryPanelUI (I-key window toggle, right-click equip), EquipmentPanelUI (right-click unequip), UiTextSource (TEMP localization-key -> English source table; the single place to extract when Docs/10 localization lands).
+  - RarityColors (AshenVeil.Items) shared by slots, tooltip, and ItemDrop world tint. EquipmentService (on Player.prefab via YAML edit, GUID 01f485733551499e9132794a51100b70) owns bag<->equipment swap rules. InventoryModel/Inventory gained OnChanged + Items. PlayerPickup TEMP auto-equip removed. PlayerAttack ignores clicks over UI.
+  - Editor tool: AshenVeil > Setup > Build Gameplay HUD (UiSetupBuilder) creates and wires the whole HUD (canvas, EventSystem with InputSystemUIInputModule, health bar from DefaultControls.CreateSlider, character window with 6 equipment slots + 6x4 bag grid, tooltip) and ItemSlot.prefab. Aborts when HUD_Canvas exists.
+  - asmdef split: AshenVeil.Runtime (Scripts/), AshenVeil.Editor (Scripts/Editor/), AshenVeil.EditMode.Tests (Tests/EditMode/). All hand-authored YAML m_EditorClassIdentifier strings updated Assembly-CSharp:: -> AshenVeil.Runtime::.
+  - Tests (31 cases: 5+7+7+6+6): DamageCalculator, CombatStats, EquipmentSet, InventoryModel (OnChanged contract), LootRoller (seeded weighted-roll invariants) + TestAssetFactory (reflection-based private-field setup, DestroyImmediate teardown). The task report initially miscounted these as 33; 31 is correct.
+  - Verified by the user in the editor on 2026-06-10: compile clean, Test Runner 31/31 green, HUD builder succeeded, full Play Mode regression passed (HP bar, pickup-to-bag, tooltip, equip 25 -> 30, unequip, UI click guard).
+
+Follow-up status:
+
+Open follow-ups:
+  1. Real loot table tuning + per-slot test items + affixes (carried over).
+  2. Per-skill damage multiplier on SkillData when the four-skill loadout lands (carried over).
+  3. SkillLoadout and ClassSelectManager when the second demo class is introduced (carried over).
+  4. PlayMode test assembly for Tests/PlayMode/ when scene-dependent tests become worth it.
+
+Resolved follow-ups (historical context):
+  - "Human Play Mode regression" and "keyboard pickup playtest" from the slice-3 entry: RESOLVED by the user's 2026-06-10 playtest.
+  - "Inventory UI / tooltip / right-click equip" (open since 2026-05-28) and "EditMode test infrastructure" (open since 2026-05-28): RESOLVED by this slice, pending editor verification.
+  - The TEMP auto-equip in PlayerPickup was removed together with the UI work, as planned.
+```

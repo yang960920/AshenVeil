@@ -43,6 +43,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 90e5a5cde6194f04eb562cdb172bc86a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.UI.DamageTextPool
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.UI.DamageTextPool
   damageTextPrefab: {fileID: 4029530491882426382, guid: e14cb5e129a2b1c44ba3182b743c09b5, type: 3}
   prewarmCount: 8
