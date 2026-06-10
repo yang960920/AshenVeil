@@ -1,11 +1,15 @@
 using UnityEngine;
 using AshenVeil.Inventory;
+using AshenVeil.Items;
 
 namespace AshenVeil.Loot
 {
     /// <summary>
-    /// Walks the player into an <see cref="ItemDrop"/> trigger and adds the carried ItemData to the
-    /// player's <see cref="Inventory"/>. When TryAdd succeeds, the drop is consumed (destroyed).
+    /// Walks the player into an <see cref="ItemDrop"/> trigger and collects the carried ItemData.
+    /// TEMP behavior until the inventory UI exists (right-click equip per Docs/07): when an
+    /// Equipment component is present and the item's slot is EMPTY, the pickup is auto-equipped
+    /// directly (bypassing the bag) so equipment stats are reachable in Play Mode. Otherwise the
+    /// item goes into <see cref="Inventory"/> via TryAdd as before.
     /// Attach to: Player.prefab. The Player must also have a trigger Collider2D so the physics
     /// engine fires OnTriggerEnter2D/OnTriggerStay2D against the ItemDrop's trigger collider.
     ///
@@ -19,9 +23,13 @@ namespace AshenVeil.Loot
         // Cached so each trigger event avoids a GetComponent.
         private Inventory.Inventory inventory;
 
+        // Optional: only used by the TEMP auto-equip path. Null when the prefab has no Equipment.
+        private Equipment equipment;
+
         private void Awake()
         {
             inventory = GetComponent<Inventory.Inventory>();
+            equipment = GetComponent<Equipment>();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -50,7 +58,18 @@ namespace AshenVeil.Loot
                 return;
             }
 
-            if (inventory.TryAdd(drop.Item))
+            ItemData item = drop.Item;
+
+            // TEMP until the inventory UI lands: auto-equip into an empty matching slot so the
+            // Equip -> stat change -> stronger combat loop is testable. Remove together with the UI.
+            if (equipment != null && equipment.Get(item.EquipmentSlot) == null)
+            {
+                equipment.Equip(item);
+                drop.Consume();
+                return;
+            }
+
+            if (inventory.TryAdd(item))
             {
                 drop.Consume();
             }

@@ -12,6 +12,9 @@ namespace AshenVeil.Combat
         [Tooltip("Maximum health. For the player this value is overwritten at runtime by PlayerClassData via PlayerController.")]
         [SerializeField] private float maxHealth = 100f;
 
+        [Tooltip("Flat damage reduction read by attackers via DamageCalculator (FinalDamage = Max(1, attack - defense)). For the player this value is overwritten at runtime from effective equipment stats.")]
+        [SerializeField] private float defense = 0f;
+
         // Runtime state - intentionally NOT serialized, so it is never written into scene or prefab files.
         // To watch these values live, switch the Inspector to Debug mode during Play mode.
         private float currentHealth;
@@ -19,6 +22,9 @@ namespace AshenVeil.Combat
 
         /// <summary>Maximum health after any runtime configuration.</summary>
         public float MaxHealth => maxHealth;
+
+        /// <summary>Flat damage reduction. Applied on the ATTACKER's side via DamageCalculator, never inside TakeDamage.</summary>
+        public float Defense => defense;
 
         /// <summary>Current remaining health.</summary>
         public float CurrentHealth => currentHealth;
@@ -48,6 +54,23 @@ namespace AshenVeil.Combat
             isDead = false;
         }
 
+        /// <summary>
+        /// Overrides maximum health while PRESERVING current health (clamped to the new maximum).
+        /// Called when effective stats change at runtime (e.g. equipping items); never refills or resurrects,
+        /// so equipping a +MaxHP item is not a free heal. The initial full heal stays in Configure.
+        /// </summary>
+        public void SetMaxHealth(float newMaxHealth)
+        {
+            maxHealth = Mathf.Max(1f, newMaxHealth);
+            currentHealth = Mathf.Min(currentHealth, maxHealth);
+        }
+
+        /// <summary>Overrides defense. Called when effective stats change at runtime.</summary>
+        public void SetDefense(float newDefense)
+        {
+            defense = Mathf.Max(0f, newDefense);
+        }
+
         /// <summary>Applies damage. Ignored when already dead or when amount is not positive.</summary>
         public void TakeDamage(float amount)
         {
@@ -66,6 +89,13 @@ namespace AshenVeil.Combat
                 isDead = true;
                 OnDied?.Invoke();
             }
+        }
+
+        // Clamps inspector input so invalid values never reach Play mode.
+        private void OnValidate()
+        {
+            maxHealth = Mathf.Max(1f, maxHealth);
+            defense = Mathf.Max(0f, defense);
         }
     }
 }

@@ -20,7 +20,7 @@ namespace AshenVeil.Player
         [Tooltip("Skill used for the basic attack. Overwritten at runtime by PlayerController from PlayerClassData.")]
         [SerializeField] private SkillData skill;
 
-        [Tooltip("Bonus damage added on top of the skill base damage. Set at runtime by PlayerController from PlayerClassData.")]
+        [Tooltip("Bonus damage added on top of the skill base damage. Set at runtime by PlayerController from the player's effective stats (class base + equipment).")]
         [SerializeField] private float attackPower;
 
         [Tooltip("Layers considered as valid attack targets. Must include the Enemy layer or attacks will hit nothing.")]
@@ -84,7 +84,10 @@ namespace AshenVeil.Player
             Vector2 center = (Vector2)transform.position + direction * (length * 0.5f);
             Vector2 size = new Vector2(length, width);
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            float totalDamage = skill.Damage + attackPower;
+
+            // Attack value = flat skill damage + effective attack power. The skill multiplier stays 1
+            // until the four-skill loadout introduces per-skill multipliers (Docs/06 formula).
+            float attackValue = skill.Damage + attackPower;
 
             // Unity 6 deprecated OverlapBoxNonAlloc; the replacement is OverlapBox with a ContactFilter2D.
             // SetLayerMask also flips useLayerMask on, so enemyLayers filtering still works the same way.
@@ -105,8 +108,11 @@ namespace AshenVeil.Player
                 Health target = hit.GetComponentInParent<Health>();
                 if (target != null && target != ownHealth && hitTargets.Add(target))
                 {
-                    target.TakeDamage(totalDamage);
-                    DamageTextPool.Spawn(target.transform.position, totalDamage);
+                    // Defense is read per target. The floating text shows the post-defense outgoing
+                    // damage; it is still NOT clamped against the target's remaining HP (C-1 decision).
+                    float finalDamage = DamageCalculator.Calculate(attackValue, 1f, target.Defense);
+                    target.TakeDamage(finalDamage);
+                    DamageTextPool.Spawn(target.transform.position, finalDamage);
                 }
             }
         }

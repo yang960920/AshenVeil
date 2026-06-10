@@ -20,4 +20,6 @@ MonoBehaviour:
   equipmentSlot: 0
   requiredLevel: 1
   sellValue: 1
-  statModifiers: []
+  statModifiers:
+  - statType: 0
+    value: 5

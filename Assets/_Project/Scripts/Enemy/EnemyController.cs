@@ -133,7 +133,9 @@ namespace AshenVeil.Enemy
             Health hitHealth = other.GetComponentInParent<Health>();
             if (hitHealth == targetHealth)
             {
-                targetHealth.TakeDamage(contactDamage);
+                // Route through the shared damage formula so player Defense (from equipment) mitigates contact hits.
+                float finalDamage = DamageCalculator.Calculate(contactDamage, 1f, targetHealth.Defense);
+                targetHealth.TakeDamage(finalDamage);
                 attackTimer = attackCooldown;
             }
         }

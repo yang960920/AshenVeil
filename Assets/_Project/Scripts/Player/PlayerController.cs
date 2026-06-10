@@ -16,10 +16,11 @@ namespace AshenVeil.Player
         private PlayerMovement movement;
         private PlayerAttack attack;
         private Rigidbody2D body;
+        private PlayerStats stats;
 
-        // Base CombatStats derived from PlayerClassData at runtime. Equipment will later layer
-        // its item modifiers on top of this via Equipment.BuildEffectiveStats(BaseStats).
-        // Exposed but NOT yet consumed by PlayerAttack so the working damage path stays untouched.
+        // Base CombatStats derived from PlayerClassData at runtime. PlayerStats layers the equipped
+        // item modifiers on top of this and pushes the result back through HandleStatsChanged
+        // whenever the Equipment component changes.
         private CombatStats baseStats;
 
         /// <summary>Base combat stats derived from the assigned PlayerClassData. Null until ApplyClassData has run.</summary>
@@ -31,6 +32,7 @@ namespace AshenVeil.Player
             movement = GetComponent<PlayerMovement>();
             attack = GetComponent<PlayerAttack>();
             body = GetComponent<Rigidbody2D>();
+            stats = GetComponent<PlayerStats>();
         }
 
         private void OnEnable()
@@ -39,6 +41,11 @@ namespace AshenVeil.Player
             {
                 health.OnDied += HandleDeath;
             }
+
+            if (stats != null)
+            {
+                stats.OnStatsChanged += HandleStatsChanged;
+            }
         }
 
         private void OnDisable()
@@ -46,6 +53,11 @@ namespace AshenVeil.Player
             if (health != null)
             {
                 health.OnDied -= HandleDeath;
+            }
+
+            if (stats != null)
+            {
+                stats.OnStatsChanged -= HandleStatsChanged;
             }
         }
 
@@ -84,8 +96,46 @@ namespace AshenVeil.Player
             }
 
             // Build the base CombatStats container last so it reflects the class values that were just applied.
-            // Future Equipment integration will read BaseStats and layer item modifiers on top of a clone.
             baseStats = CombatStats.FromBase(classData.MaxHealth, classData.MoveSpeed, classData.AttackPower);
+
+            if (stats != null)
+            {
+                // Triggers HandleStatsChanged (via OnStatsChanged) with base + already-equipped items.
+                stats.Initialize(baseStats);
+            }
+            else
+            {
+                Debug.LogWarning("PlayerController found no PlayerStats component; equipment stat modifiers will not be applied.", this);
+            }
+        }
+
+        /// <summary>
+        /// Pushes the effective stats (base + equipment) into the consuming components.
+        /// MaxHP changes preserve current health (no free heal on equip); the initial full heal
+        /// happens once in ApplyClassData via Health.Configure.
+        /// </summary>
+        private void HandleStatsChanged(CombatStats effective)
+        {
+            if (effective == null)
+            {
+                return;
+            }
+
+            if (health != null)
+            {
+                health.SetMaxHealth(effective.Get(StatType.MaxHP));
+                health.SetDefense(effective.Get(StatType.Defense));
+            }
+
+            if (movement != null)
+            {
+                movement.Configure(effective.Get(StatType.MoveSpeed));
+            }
+
+            if (attack != null && classData != null)
+            {
+                attack.Configure(classData.PrimarySkill, effective.Get(StatType.AttackPower));
+            }
         }
 
         private void HandleDeath()

@@ -142,3 +142,32 @@ Open follow-ups:
 Resolved follow-ups (historical context):
   - "Loot drop wiring" and "Pickup behavior" and "Wire Inventory onto Player.prefab" from the 2026-05-28 foundation entry are all RESOLVED by this slice. Equipment MonoBehaviour wiring is still pending and remains an open follow-up (#3 above).
 ```
+
+### 2026-06-10 — Phase 2 slice 3: equipment stats affect live combat
+
+```text
+Date: 2026-06-10
+Tool: Claude Code (Fable 5)
+Purpose: Close the Equip -> stat change -> stronger combat gap (Phase 2 exit criteria "Player can equip item" / "Stats visibly change")
+Prompt summary: Review Docs/ against the implemented code, propose next implementation steps, then execute the approved top-priority slice: wire Equipment onto the player, build a single live effective-stats source, route damage through DamageCalculator, give Defense a real source, and add a TEMP auto-equip path until the inventory UI exists.
+Result:
+  - New: PlayerStats.cs (effective stats = base + equipment, OnStatsChanged event; hand-authored meta GUID 30073ac6193440ae8748635100be6f87).
+  - Modified: Equipment.cs (OnChanged event on successful Equip/Unequip), Health.cs (defense field + Defense property, SetMaxHealth preserving current HP, SetDefense, OnValidate clamps), PlayerController.cs (PlayerStats.Initialize in ApplyClassData + HandleStatsChanged pushing effective values into Health/PlayerMovement/PlayerAttack), PlayerAttack.cs (DamageCalculator.Calculate(skill.Damage + attackPower, 1, target.Defense); damage text shows post-defense outgoing value, still not HP-clamped per C-1), EnemyController.cs (contact damage through DamageCalculator vs player Defense), PlayerPickup.cs (TEMP auto-equip into an empty matching slot, otherwise Inventory.TryAdd as before).
+  - Assets via direct YAML edit (no Unity MCP connection this session): Item_AshPracticeBlade +5 AttackPower (statType 0); Enemy_HollowThrall Health defense 2; Player.prefab wired with Equipment + PlayerStats components.
+  - Expected numbers: swing 25 pre-pickup (15 + 12 - 2), 30 post-pickup (+5 AttackPower); Hollow Thrall (40 HP) dies in two swings either way; contact damage on player stays 8 (player defense 0).
+  - NOT compiled or Play Mode verified this session; pending in the Unity editor.
+
+Follow-up status:
+
+Open follow-ups:
+  1. Human Play Mode regression in 04_Test_Combat: confirm compile is clean, swing reads 25 -> kill -> drop -> walk over it (auto-equip) -> swing reads 30; player HP loss per contact hit stays 8.
+  2. Keyboard-driven natural OnTriggerEnter pickup playtest (carried over from 2026-05-28; the #1 playtest covers it).
+  3. Inventory UI / tooltip / right-click equip per Docs/07 - replaces the TEMP auto-equip in PlayerPickup (remove the TEMP block together with the UI work).
+  4. Real loot table tuning: Common 55 / Magic 30 / Rare 12 / Relic 3 distribution, per-slot test items, affixes for Magic+ rarities (carried over).
+  5. Add a per-skill damage multiplier to SkillData when the four-skill loadout lands, replacing the fixed SkillMultiplier=1 in PlayerAttack.
+  6. EditMode test infrastructure (carried over): asmdef + NUnit coverage for DamageCalculator, EquipmentSet, CombatStats, LootRoller.
+  7. Add SkillLoadout and ClassSelectManager when the second demo class is introduced (carried over from 2026-05-21).
+
+Resolved follow-ups (historical context):
+  - "Equipment stat application" (#3) and "Refactor PlayerAttack to use DamageCalculator" (#4) from the 2026-05-28 loot slice entry are RESOLVED by this slice: Equipment is wired on Player.prefab and consumed through PlayerStats, and both player swings and enemy contact damage run through DamageCalculator with a real Defense source.
+```

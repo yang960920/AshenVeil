@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AshenVeil.Combat.Health
   maxHealth: 40
+  defense: 2
 --- !u!114 &1583389994248695556
 MonoBehaviour:
   m_ObjectHideFlags: 0

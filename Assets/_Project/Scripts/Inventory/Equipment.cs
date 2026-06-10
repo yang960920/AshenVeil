@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Items;
@@ -27,8 +28,33 @@ namespace AshenVeil.Inventory
             }
         }
 
-        public ItemData Equip(ItemData item) => Set.Equip(item);
-        public ItemData Unequip(EquipmentSlot slot) => Set.Unequip(slot);
+        /// <summary>Raised after the equipped set actually changes (successful equip or unequip).</summary>
+        public event Action OnChanged;
+
+        /// <summary>Equips the item into its declared slot and raises OnChanged. Returns the replaced item (or null).</summary>
+        public ItemData Equip(ItemData item)
+        {
+            if (item == null)
+            {
+                return null;
+            }
+
+            ItemData previous = Set.Equip(item);
+            OnChanged?.Invoke();
+            return previous;
+        }
+
+        /// <summary>Unequips the slot. Raises OnChanged only when the slot was occupied. Returns the removed item (or null).</summary>
+        public ItemData Unequip(EquipmentSlot slot)
+        {
+            ItemData removed = Set.Unequip(slot);
+            if (removed != null)
+            {
+                OnChanged?.Invoke();
+            }
+            return removed;
+        }
+
         public ItemData Get(EquipmentSlot slot) => Set.Get(slot);
 
         /// <summary>Returns effective stats: a clone of <paramref name="baseStats"/> with every equipped item's modifiers applied.</summary>
