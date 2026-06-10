@@ -70,10 +70,12 @@ Assets/_Project/
     Items/
     Loot/
     Inventory/
+    Progression/
     UI/
     Save/
     Steam/
     Utilities/
+    Editor/
   ScriptableObjects/
     Characters/
     Enemies/

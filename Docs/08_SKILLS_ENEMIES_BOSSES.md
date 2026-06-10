@@ -52,6 +52,35 @@ Early Access roadmap class. Skill direction is not yet defined. Do not implement
 
 Early Access roadmap class. Skill direction is not yet defined. Do not implement for the Next Fest demo.
 
+## Demo Progression and Skill Tree
+
+Decided 2026-06-10 (see `Docs/12_DECISION_LOG.md`). Implemented by the Progression system
+(ProgressionData/PlayerProgression) and the per-class SkillTreeData assets.
+
+### Level-Up System
+
+- XP source: enemy kills (XpReward component; Hollow Thrall grants 10 XP).
+- Curve: XP to next level = 20 + 10 x (level - 1). Demo level cap: 8.
+- Per level-up: +1 skill point, +1 AttackPower, +8 MaxHP, full heal.
+
+### Skill Tree (per class)
+
+- One unlock node per active skill (cost 1; the class basic attack is unlocked by default).
+- Two enhancement nodes per skill (cost 1 each): percentage boosts such as +damage, +radius,
+  -cooldown. One layer only - no branching tiers in the demo (skill principle: no complex
+  build guide). Deeper trees are Early Access roadmap content.
+- Obtainable points (7 at cap) are fewer than the total node cost (11), so players choose.
+- UI: K opens the skill tree window; Q/E/R cast the three unlockable skills.
+
+### Ashbound Berserker tree (initial numbers)
+
+| Skill | Unlock | Enhancement 1 | Enhancement 2 |
+|---|---|---|---|
+| Ash Cleave (LMB) | default | +25% damage | +30% width |
+| Ruin Leap (Q) | 1 pt | +30% leap distance | -25% cooldown |
+| Blood Roar (E) | 1 pt | +50% buff power | +50% buff duration |
+| Execution Spin (R) | 1 pt | +25% damage | +30% radius |
+
 ## Enemy Roster
 
 ### Normal Enemies

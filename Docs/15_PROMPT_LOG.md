@@ -197,6 +197,36 @@ Open follow-ups:
 
 Resolved follow-ups (historical context):
   - "Human Play Mode regression" and "keyboard pickup playtest" from the slice-3 entry: RESOLVED by the user's 2026-06-10 playtest.
-  - "Inventory UI / tooltip / right-click equip" (open since 2026-05-28) and "EditMode test infrastructure" (open since 2026-05-28): RESOLVED by this slice, pending editor verification.
+  - "Inventory UI / tooltip / right-click equip" (open since 2026-05-28) and "EditMode test infrastructure" (open since 2026-05-28): RESOLVED by this slice, verified by the user in the editor.
   - The TEMP auto-equip in PlayerPickup was removed together with the UI work, as planned.
+```
+
+### 2026-06-10 — Demo progression: level-ups, skill points, 12-node mini skill tree
+
+```text
+Date: 2026-06-10
+Tool: Claude Code (Fable 5)
+Purpose: Add the level-up system the owner requested (level-up goals = learning skills) ahead of the loot tuning slice
+Prompt summary: Owner asked whether a level-up system with a somewhat granular skill tree fits the docs. Findings: no such system documented, but Docs/00 "Basic stat growth", Docs/02 demo structure step 6 "Skill unlock", and ItemData.requiredLevel all point toward one; Docs/08 "no complex build guide" caps the depth. Owner chose the "skill points + enhancement nodes" option (4 skill unlocks + 2 enhancement nodes each = 12 nodes) over linear unlocks and hybrid. Decision recorded in Docs/12; spec added to Docs/08.
+Result:
+  - AshenVeil.Progression: ProgressionModel (plain C#), ProgressionData SO + Progression_Default.asset (cap 8, 20+10x curve, 1 point + 1 AP + 8 MaxHP per level, full heal on level-up), PlayerProgression (Player.prefab), XpReward (Enemy_HollowThrall.prefab, 10 XP).
+  - AshenVeil.Skills: SkillKind, SkillTreeData SO + SkillTree_AshboundBerserker.asset (11 purchasable points vs 7 obtainable - forced choices), SkillTreeModel (plain C# rules + Resolve), ResolvedSkill; SkillData behavior fields with backward-compatible fallbacks; new assets Skill_RuinLeap / Skill_BloodRoar / Skill_ExecutionSpin; Skill_AshCleave + Class_AshboundBerserker updated in YAML.
+  - Player: PlayerSkillTree, SkillCaster (Q/E/R; dash = instant reposition v1), PlayerStats timed modifiers (buffs), PlayerController level-growth base stats + level-up heal + caster configuration, PlayerAttack resolves through the tree.
+  - UI: LevelXpUI, SkillBarUI, SkillTreeUI (K window) + AshenVeil > Setup > Build Progression UI (extends existing HUD_Canvas; creates SkillNodeButton.prefab).
+  - Tests: ProgressionModelTests (8) + SkillTreeModelTests (8); Test Runner total 47.
+  - Skill keys are Q/E/R (W belongs to WASD movement; the Q/W/E conflict was caught and fixed during implementation).
+  - Verified by the user in the editor on 2026-06-10: compile clean, Test Runner 47/47, Build Progression UI succeeded, full Play Mode regression passed (XP/level-up/full heal, K-window purchases, Q dash, locked states, equip flow).
+
+Follow-up status:
+
+Open follow-ups:
+  1. Loot tuning slice (carried over): Common 55 / Magic 30 / Rare 12 / Relic 3, per-slot items, affixes.
+  2. Dash collision sweep when real level geometry arrives (v1 teleports).
+  3. Skill bar icon art + cooldown radial in the art pass (v1 is text).
+  4. Balance pass on the XP curve and skill numbers (first-draft values) during Phase 3.
+  5. ClassSelectManager when the second demo class is introduced (carried over; SkillCaster + SkillTreeData fill the planned "SkillLoadout" role).
+  6. PlayMode test assembly (carried over).
+
+Resolved follow-ups (historical context):
+  - "Per-skill damage multiplier on SkillData" (carried since the equipment slice): RESOLVED - damageMultiplier now exists and PlayerAttack/SkillCaster pass it to DamageCalculator.
 ```
