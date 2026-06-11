@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Progression;
@@ -14,9 +16,26 @@ namespace AshenVeil.Enemy
     /// </summary>
     public class EnemySpawner : MonoBehaviour
     {
+        /// <summary>One weighted roster row: which EnemyData variant to apply and how often.</summary>
+        [Serializable]
+        public struct RosterEntry
+        {
+            [Tooltip("Variant applied to the spawned instance via EnemyController.ApplyDefinition.")]
+            [SerializeField] private EnemyData data;
+
+            [Tooltip("Relative weight. Larger weight = more frequent. Negative values are clamped to 0.")]
+            [SerializeField] private int weight;
+
+            public EnemyData Data => data;
+            public int Weight => weight;
+        }
+
         [Header("What to Spawn")]
-        [Tooltip("Enemy prefab instantiated by this spawner. Assign Enemy_HollowThrall.prefab.")]
+        [Tooltip("Enemy prefab instantiated by this spawner. Assign Enemy_Base.prefab (roster variants) or Enemy_HollowThrall.prefab (legacy).")]
         [SerializeField] private EnemyController enemyPrefab;
+
+        [Tooltip("Weighted enemy variants. Each spawn picks one and applies it to the instance. Empty list = spawn the prefab unchanged.")]
+        [SerializeField] private List<RosterEntry> roster = new List<RosterEntry>();
 
         [Header("Target")]
         [Tooltip("Player transform injected into spawned enemies. When null, the Player tag is searched once in Start.")]
@@ -109,10 +128,51 @@ namespace AshenVeil.Enemy
             playerProgression = player.GetComponent<PlayerProgression>();
         }
 
+        /// <summary>Weighted roster pick, mirroring LootRoller's null/zero-weight-safe semantics.</summary>
+        private EnemyData PickDefinition()
+        {
+            int totalWeight = 0;
+            for (int i = 0; i < roster.Count; i++)
+            {
+                if (roster[i].Data != null && roster[i].Weight > 0)
+                {
+                    totalWeight += roster[i].Weight;
+                }
+            }
+
+            if (totalWeight <= 0)
+            {
+                return null;
+            }
+
+            int pick = UnityEngine.Random.Range(0, totalWeight);
+            int running = 0;
+            for (int i = 0; i < roster.Count; i++)
+            {
+                if (roster[i].Data == null || roster[i].Weight <= 0)
+                {
+                    continue;
+                }
+                running += roster[i].Weight;
+                if (pick < running)
+                {
+                    return roster[i].Data;
+                }
+            }
+
+            return null;
+        }
+
         private void Spawn()
         {
             EnemyController enemy = Instantiate(enemyPrefab, PickSpawnPosition(), Quaternion.identity);
             aliveCount++;
+
+            EnemyData picked = PickDefinition();
+            if (picked != null)
+            {
+                enemy.ApplyDefinition(picked);
+            }
 
             if (player != null)
             {
@@ -149,13 +209,13 @@ namespace AshenVeil.Enemy
             Vector3 candidate = transform.position;
             for (int i = 0; i < PlacementAttempts; i++)
             {
-                Vector2 direction = Random.insideUnitCircle.normalized;
+                Vector2 direction = UnityEngine.Random.insideUnitCircle.normalized;
                 if (direction == Vector2.zero)
                 {
                     direction = Vector2.right;
                 }
 
-                float distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
+                float distance = UnityEngine.Random.Range(spawnRadiusMin, spawnRadiusMax);
                 candidate = transform.position + (Vector3)(direction * distance);
 
                 if (player == null || Vector3.Distance(candidate, player.position) >= minDistanceFromPlayer)
@@ -170,6 +230,7 @@ namespace AshenVeil.Enemy
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()
         {
+            if (roster == null) roster = new List<RosterEntry>();
             if (spawnInterval < 0.1f) spawnInterval = 0.1f;
             if (maxAlive < 0) maxAlive = 0;
             if (initialCount < 0) initialCount = 0;

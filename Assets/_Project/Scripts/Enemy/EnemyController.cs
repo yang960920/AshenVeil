@@ -12,15 +12,19 @@ namespace AshenVeil.Enemy
     [RequireComponent(typeof(Health))]
     public class EnemyController : MonoBehaviour
     {
+        [Header("Definition")]
+        [Tooltip("Optional roster data applied in Start (or by the spawner via ApplyDefinition). When null, the serialized values below are used as-is.")]
+        [SerializeField] private EnemyData definition;
+
         [Header("Movement")]
-        [Tooltip("Chase speed in world units per second.")]
+        [Tooltip("Chase speed in world units per second. Overwritten by the definition when one is applied.")]
         [SerializeField] private float moveSpeed = 2.5f;
 
         [Header("Contact Attack")]
-        [Tooltip("Damage dealt to the player per contact hit.")]
+        [Tooltip("Damage dealt to the player per contact hit. Overwritten by the definition when one is applied.")]
         [SerializeField] private float contactDamage = 8f;
 
-        [Tooltip("Seconds between contact hits while touching the player.")]
+        [Tooltip("Seconds between contact hits while touching the player. Overwritten by the definition when one is applied.")]
         [SerializeField] private float attackCooldown = 1f;
 
         private Rigidbody2D body;
@@ -28,6 +32,16 @@ namespace AshenVeil.Enemy
         private Transform target;
         private Health targetHealth;
         private float attackTimer;
+        private float keepDistance;
+        private float speedBoostUntil;
+        private float speedBoostMultiplier = 1f;
+        private bool definitionApplied;
+
+        /// <summary>Current chase target (the player), or null before resolution.</summary>
+        public Transform Target => target;
+
+        /// <summary>The chase target's Health, used by the behavior components on this prefab.</summary>
+        public Health TargetHealth => targetHealth;
 
         private void Awake()
         {
@@ -53,6 +67,13 @@ namespace AshenVeil.Enemy
 
         private void Start()
         {
+            // Scene-placed variants: apply the inspector-assigned definition once.
+            // Spawner-spawned instances already received ApplyDefinition right after Instantiate.
+            if (definition != null && !definitionApplied)
+            {
+                ApplyDefinition(definition);
+            }
+
             // Fallback: when no target has been injected by a spawner, search by the Player tag.
             // Future spawners should prefer SetTarget(...) instead of relying on this lookup.
             if (target != null)
@@ -74,6 +95,79 @@ namespace AshenVeil.Enemy
             {
                 Debug.LogWarning("EnemyController could not find a GameObject tagged 'Player'.", this);
             }
+        }
+
+        /// <summary>
+        /// Specializes this instance from roster data: stats into Health and this controller,
+        /// XP into XpReward, tint/scale into the visuals, and behavior parameters into the
+        /// dormant behavior components (ranged attack, death explosion, aura, pulse).
+        /// Called by EnemySpawner right after Instantiate, or from Start for scene-placed enemies.
+        /// </summary>
+        public void ApplyDefinition(EnemyData data)
+        {
+            if (data == null)
+            {
+                return;
+            }
+
+            definition = data;
+            definitionApplied = true;
+
+            moveSpeed = data.MoveSpeed;
+            contactDamage = data.ContactDamage;
+            attackCooldown = data.AttackCooldown;
+            keepDistance = data.KeepDistance;
+
+            if (ownHealth == null)
+            {
+                ownHealth = GetComponent<Health>();
+            }
+            ownHealth.Configure(data.MaxHealth);
+            ownHealth.SetDefense(data.Defense);
+
+            XpReward xpReward = GetComponent<XpReward>();
+            if (xpReward != null)
+            {
+                xpReward.Configure(data.XpReward);
+            }
+
+            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = data.Tint;
+            }
+            transform.localScale = new Vector3(data.Scale, data.Scale, 1f);
+
+            EnemyRangedAttack ranged = GetComponent<EnemyRangedAttack>();
+            if (ranged != null)
+            {
+                ranged.Configure(data);
+            }
+
+            EnemyDeathExplosion explosion = GetComponent<EnemyDeathExplosion>();
+            if (explosion != null)
+            {
+                explosion.Configure(data);
+            }
+
+            EnemyAura aura = GetComponent<EnemyAura>();
+            if (aura != null)
+            {
+                aura.Configure(data);
+            }
+
+            EnemyPulse pulse = GetComponent<EnemyPulse>();
+            if (pulse != null)
+            {
+                pulse.Configure(data);
+            }
+        }
+
+        /// <summary>Temporarily multiplies move speed (Cursed Captain aura). Refreshed by repeated calls.</summary>
+        public void ApplySpeedBoost(float multiplier, float duration)
+        {
+            speedBoostMultiplier = Mathf.Max(1f, multiplier);
+            speedBoostUntil = Time.time + Mathf.Max(0f, duration);
         }
 
         /// <summary>
@@ -107,9 +201,19 @@ namespace AshenVeil.Enemy
                 return;
             }
 
+            Vector2 toTarget = (Vector2)target.position - (Vector2)transform.position;
+
+            // Ranged variants hold position once inside their preferred distance.
+            if (keepDistance > 0f && toTarget.magnitude <= keepDistance)
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            float effectiveSpeed = Time.time < speedBoostUntil ? moveSpeed * speedBoostMultiplier : moveSpeed;
+
             // Move toward the player. The colliders themselves stop the enemy on contact.
-            Vector2 direction = ((Vector2)target.position - (Vector2)transform.position).normalized;
-            body.linearVelocity = direction * moveSpeed;
+            body.linearVelocity = toTarget.normalized * effectiveSpeed;
         }
 
         private void OnCollisionEnter2D(Collision2D collision)

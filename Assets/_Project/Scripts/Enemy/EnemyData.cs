@@ -1,0 +1,137 @@
+using UnityEngine;
+
+namespace AshenVeil.Enemy
+{
+    /// <summary>
+    /// Data definition for one enemy variant (Docs/08 roster). One generic Enemy_Base.prefab is
+    /// specialized at spawn time by EnemyController.ApplyDefinition(data): stats, tint, scale,
+    /// and which behavior components activate (ranged attack, death explosion, speed aura,
+    /// damage pulse - each stays dormant while its values are zero).
+    /// Create instances via Create > AshenVeil > Enemy Data and save them under
+    /// Assets/_Project/ScriptableObjects/Enemies/.
+    /// </summary>
+    [CreateAssetMenu(fileName = "EnemyData_", menuName = "AshenVeil/Enemy Data", order = 5)]
+    public class EnemyData : ScriptableObject
+    {
+        [Header("Identity")]
+        [Tooltip("Localization key for the enemy display name, e.g. enemy.hollow_thrall.name. Store a key, never visible text.")]
+        [SerializeField] private string displayNameKey;
+
+        [Header("Core Stats")]
+        [Tooltip("Maximum health.")]
+        [SerializeField] private float maxHealth = 40f;
+
+        [Tooltip("Flat damage reduction applied via DamageCalculator on the attacker's side.")]
+        [SerializeField] private float defense = 0f;
+
+        [Tooltip("Chase speed in world units per second.")]
+        [SerializeField] private float moveSpeed = 2.5f;
+
+        [Tooltip("Contact damage per hit. 0 disables contact damage (e.g. the exploder).")]
+        [SerializeField] private float contactDamage = 8f;
+
+        [Tooltip("Seconds between contact hits.")]
+        [SerializeField] private float attackCooldown = 1f;
+
+        [Tooltip("XP granted to the player on death.")]
+        [SerializeField] private int xpReward = 10;
+
+        [Header("Presentation")]
+        [Tooltip("Sprite tint for this variant (placeholder art reads by color).")]
+        [SerializeField] private Color tint = Color.red;
+
+        [Tooltip("Uniform transform scale for this variant.")]
+        [SerializeField] private float scale = 1f;
+
+        [Header("Ranged (0 damage = melee only)")]
+        [Tooltip("Preferred distance: the enemy stops approaching once within this range. 0 = melee chaser.")]
+        [SerializeField] private float keepDistance = 0f;
+
+        [Tooltip("Max distance at which projectiles are fired.")]
+        [SerializeField] private float fireRange = 0f;
+
+        [Tooltip("Projectile base damage. 0 disables the ranged attack entirely.")]
+        [SerializeField] private float projectileDamage = 0f;
+
+        [Tooltip("Projectile travel speed.")]
+        [SerializeField] private float projectileSpeed = 8f;
+
+        [Tooltip("Seconds between shots.")]
+        [SerializeField] private float projectileCooldown = 2.5f;
+
+        [Header("Death Explosion (0 damage = off)")]
+        [Tooltip("Damage dealt to the player when this enemy dies in range. Also detonates on player contact.")]
+        [SerializeField] private float explosionDamage = 0f;
+
+        [Tooltip("Explosion radius in world units.")]
+        [SerializeField] private float explosionRadius = 0f;
+
+        [Header("Ally Speed Aura (0 radius = off)")]
+        [Tooltip("Radius of the elite speed aura that hastes nearby enemies.")]
+        [SerializeField] private float auraRadius = 0f;
+
+        [Tooltip("Move speed multiplier granted by the aura, e.g. 1.35.")]
+        [SerializeField] private float auraSpeedMultiplier = 1f;
+
+        [Header("Damage Pulse (0 damage = off)")]
+        [Tooltip("Damage of the periodic AoE pulse around this enemy (Burning Warden).")]
+        [SerializeField] private float pulseDamage = 0f;
+
+        [Tooltip("Pulse radius in world units.")]
+        [SerializeField] private float pulseRadius = 0f;
+
+        [Tooltip("Seconds between pulses.")]
+        [SerializeField] private float pulseInterval = 4f;
+
+        [Header("Classification")]
+        [Tooltip("Elite flag (display/balance bookkeeping; no rule reads it yet).")]
+        [SerializeField] private bool isElite = false;
+
+        public string DisplayNameKey => displayNameKey;
+        public float MaxHealth => maxHealth;
+        public float Defense => defense;
+        public float MoveSpeed => moveSpeed;
+        public float ContactDamage => contactDamage;
+        public float AttackCooldown => attackCooldown;
+        public int XpReward => xpReward;
+        public Color Tint => tint;
+        public float Scale => scale;
+        public float KeepDistance => keepDistance;
+        public float FireRange => fireRange;
+        public float ProjectileDamage => projectileDamage;
+        public float ProjectileSpeed => projectileSpeed;
+        public float ProjectileCooldown => projectileCooldown;
+        public float ExplosionDamage => explosionDamage;
+        public float ExplosionRadius => explosionRadius;
+        public float AuraRadius => auraRadius;
+        public float AuraSpeedMultiplier => auraSpeedMultiplier;
+        public float PulseDamage => pulseDamage;
+        public float PulseRadius => pulseRadius;
+        public float PulseInterval => pulseInterval;
+        public bool IsElite => isElite;
+
+        // Clamps inspector input so invalid values never reach Play mode.
+        private void OnValidate()
+        {
+            maxHealth = Mathf.Max(1f, maxHealth);
+            defense = Mathf.Max(0f, defense);
+            moveSpeed = Mathf.Max(0f, moveSpeed);
+            contactDamage = Mathf.Max(0f, contactDamage);
+            attackCooldown = Mathf.Max(0.1f, attackCooldown);
+            xpReward = Mathf.Max(0, xpReward);
+            scale = Mathf.Max(0.1f, scale);
+            keepDistance = Mathf.Max(0f, keepDistance);
+            fireRange = Mathf.Max(0f, fireRange);
+            projectileDamage = Mathf.Max(0f, projectileDamage);
+            projectileSpeed = Mathf.Max(0.1f, projectileSpeed);
+            projectileCooldown = Mathf.Max(0.2f, projectileCooldown);
+            explosionDamage = Mathf.Max(0f, explosionDamage);
+            explosionRadius = Mathf.Max(0f, explosionRadius);
+            auraRadius = Mathf.Max(0f, auraRadius);
+            auraSpeedMultiplier = Mathf.Max(1f, auraSpeedMultiplier);
+            pulseDamage = Mathf.Max(0f, pulseDamage);
+            pulseRadius = Mathf.Max(0f, pulseRadius);
+            pulseInterval = Mathf.Max(0.5f, pulseInterval);
+        }
+    }
+}

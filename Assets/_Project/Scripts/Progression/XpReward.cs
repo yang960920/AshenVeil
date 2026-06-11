@@ -59,6 +59,12 @@ namespace AshenVeil.Progression
             target = newTarget;
         }
 
+        /// <summary>Overrides the XP amount. Called by EnemyController.ApplyDefinition for roster variants.</summary>
+        public void Configure(int newAmount)
+        {
+            xpAmount = Mathf.Max(0, newAmount);
+        }
+
         private void HandleDeath()
         {
             if (target != null)
