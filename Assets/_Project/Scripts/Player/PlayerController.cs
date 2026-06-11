@@ -1,5 +1,7 @@
 using UnityEngine;
+using AshenVeil.Cameras;
 using AshenVeil.Combat;
+using AshenVeil.Core;
 using AshenVeil.Progression;
 
 namespace AshenVeil.Player
@@ -47,6 +49,7 @@ namespace AshenVeil.Player
             if (health != null)
             {
                 health.OnDied += HandleDeath;
+                health.OnDamaged += HandleDamaged;
             }
 
             if (stats != null)
@@ -65,6 +68,7 @@ namespace AshenVeil.Player
             if (health != null)
             {
                 health.OnDied -= HandleDeath;
+                health.OnDamaged -= HandleDamaged;
             }
 
             if (stats != null)
@@ -160,6 +164,14 @@ namespace AshenVeil.Player
             {
                 health.HealFull();
             }
+
+            AudioManager.Play(AudioCue.LevelUp);
+        }
+
+        // Combat feel: a short camera shake every time the player takes a hit.
+        private void HandleDamaged(float damage, float remaining)
+        {
+            CameraShake.Shake(0.12f, 0.25f);
         }
 
         /// <summary>
@@ -199,6 +211,7 @@ namespace AshenVeil.Player
         private void HandleDeath()
         {
             Debug.Log("Player died.", this);
+            AudioManager.Play(AudioCue.PlayerDeath);
 
             if (movement != null)
             {

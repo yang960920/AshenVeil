@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4000000000000000007}
   - component: {fileID: 4000000000000000008}
   - component: {fileID: 4000000000000000009}
+  - component: {fileID: 4000000000000000010}
   m_Layer: 8
   m_Name: Boss_Veilwarden
   m_TagString: Untagged
@@ -244,3 +245,18 @@ MonoBehaviour:
   lootTable: {fileID: 11400000, guid: 8d99c7f70ba345739e234d7c5b570a0c, type: 2}
   dropPrefab: {fileID: 3017169781720975417, guid: f6033008c107a174e85df91f2eeb7a16, type: 3}
   dropChance: 1
+--- !u!114 &4000000000000000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e97c012fbae642859b163d5917dd89fd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.HitFlash
+  spriteRenderer: {fileID: 4000000000000000003}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.08

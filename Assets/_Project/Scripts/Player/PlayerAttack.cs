@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
+using AshenVeil.Core;
 using AshenVeil.Skills;
 using AshenVeil.UI;
 
@@ -81,6 +82,7 @@ namespace AshenVeil.Player
 
             if (attackPressed && cooldownTimer <= 0f)
             {
+                AudioManager.Play(AudioCue.PlayerAttack);
                 ResolvedSkill resolved = skillTree != null ? skillTree.Resolve(skill) : ResolvedSkill.From(skill);
                 if (resolved.Kind == SkillKind.Projectile)
                 {

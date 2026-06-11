@@ -17,6 +17,7 @@ namespace AshenVeil.Cameras
         [SerializeField] private float smoothTime = 0.15f;
 
         private Vector3 velocity;
+        private Vector3 lastShakeOffset;
 
         private void Start()
         {
@@ -42,10 +43,15 @@ namespace AshenVeil.Cameras
                 return;
             }
 
-            Vector3 desired = new Vector3(target.position.x, target.position.y, transform.position.z);
-            transform.position = smoothTime > 0f
-                ? Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime)
+            // Remove last frame's shake before smoothing so the shake never feeds back into the follow.
+            Vector3 current = transform.position - lastShakeOffset;
+            Vector3 desired = new Vector3(target.position.x, target.position.y, current.z);
+            Vector3 smoothed = smoothTime > 0f
+                ? Vector3.SmoothDamp(current, desired, ref velocity, smoothTime)
                 : desired;
+
+            lastShakeOffset = (Vector3)CameraShake.Offset;
+            transform.position = smoothed + lastShakeOffset;
         }
 
         // Clamps inspector input so invalid values never reach Play mode.

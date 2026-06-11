@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
+using AshenVeil.Core;
 using AshenVeil.Skills;
 using AshenVeil.UI;
 
@@ -112,6 +113,7 @@ namespace AshenVeil.Player
                 return;
             }
 
+            AudioManager.Play(AudioCue.SkillCast);
             ResolvedSkill resolved = skillTree.Resolve(skill);
             Execute(resolved);
             cooldownUntil[skill] = Time.time + resolved.Cooldown;

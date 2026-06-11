@@ -1,4 +1,5 @@
 using UnityEngine;
+using AshenVeil.Core;
 using AshenVeil.Inventory;
 
 namespace AshenVeil.Loot
@@ -54,6 +55,7 @@ namespace AshenVeil.Loot
             if (inventory.TryAdd(drop.Item))
             {
                 drop.Consume();
+                AudioManager.Play(AudioCue.ItemPickup);
             }
             // If TryAdd fails (e.g. full inventory) the drop stays in the world and a later
             // trigger event will retry. No exception is thrown - matches the spec.

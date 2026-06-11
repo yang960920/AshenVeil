@@ -1,5 +1,6 @@
 using UnityEngine;
 using AshenVeil.Combat;
+using AshenVeil.Core;
 
 namespace AshenVeil.Enemy
 {
@@ -246,6 +247,7 @@ namespace AshenVeil.Enemy
 
         private void HandleDeath()
         {
+            AudioManager.Play(AudioCue.EnemyDeath);
             Destroy(gameObject);
         }
     }
