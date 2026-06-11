@@ -386,6 +386,9 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 256
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 512
   attackPower: 0
 --- !u!114 &2020202020202020202
 MonoBehaviour:

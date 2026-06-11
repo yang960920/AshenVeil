@@ -15,6 +15,9 @@ namespace AshenVeil.Combat
     [RequireComponent(typeof(Collider2D))]
     public class Projectile : MonoBehaviour
     {
+        [Tooltip("Layers that stop the projectile without taking damage (walls, pillars). Should include the Obstacle layer.")]
+        [SerializeField] private LayerMask blockerLayers;
+
         private Rigidbody2D body;
         private ProjectilePool owner;
         private Vector2 direction;
@@ -71,6 +74,13 @@ namespace AshenVeil.Combat
         {
             if (!live)
             {
+                return;
+            }
+
+            // Level geometry stops the shot with no damage dealt.
+            if ((blockerLayers.value & (1 << other.gameObject.layer)) != 0)
+            {
+                Despawn();
                 return;
             }
 

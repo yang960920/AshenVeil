@@ -18,8 +18,14 @@ namespace AshenVeil.Player
     {
         private const int OverlapBufferSize = 16;
 
+        // Dash stops this far short of the wall it hit, so the body never ends up overlapping it.
+        private const float DashSkin = 0.05f;
+
         [Tooltip("Layers considered as valid skill targets. Must include the Enemy layer.")]
         [SerializeField] private LayerMask enemyLayers;
+
+        [Tooltip("Layers that block the dash (walls, pillars). Must include the Obstacle layer. When empty, dashes travel the full distance (pre-geometry behavior).")]
+        [SerializeField] private LayerMask obstacleLayers;
 
         [Tooltip("Bonus damage added to skill base damage. Set at runtime by PlayerController from the player's effective stats.")]
         [SerializeField] private float attackPower;
@@ -29,8 +35,10 @@ namespace AshenVeil.Player
         private PlayerStats stats;
         private PlayerSkillTree skillTree;
         private Rigidbody2D body;
+        private Collider2D bodyCollider;
 
         private readonly Collider2D[] overlapBuffer = new Collider2D[OverlapBufferSize];
+        private readonly RaycastHit2D[] castBuffer = new RaycastHit2D[8];
         private readonly HashSet<Health> hitTargets = new HashSet<Health>();
 
         // Cooldown end time (Time.time based) per skill asset.
@@ -43,6 +51,17 @@ namespace AshenVeil.Player
             stats = GetComponent<PlayerStats>();
             skillTree = GetComponent<PlayerSkillTree>();
             body = GetComponent<Rigidbody2D>();
+
+            // The dash sweeps only the physics (non-trigger) collider; the pickup trigger is
+            // larger than the body and would otherwise stop dashes a full radius early.
+            foreach (Collider2D candidate in GetComponents<Collider2D>())
+            {
+                if (!candidate.isTrigger)
+                {
+                    bodyCollider = candidate;
+                    break;
+                }
+            }
         }
 
         /// <summary>Applies the effective attack power. Called by PlayerController on stat changes.</summary>
@@ -149,10 +168,24 @@ namespace AshenVeil.Player
         private void ExecuteDash(ResolvedSkill resolved)
         {
             Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
-            Vector2 destination = (Vector2)transform.position + direction * resolved.DashDistance;
+            float distance = resolved.DashDistance;
 
-            // v1 is an instant reposition (the test scene has no walls). Replace with a swept
-            // motion + collision check when real level geometry arrives.
+            // Sweep the body collider along the dash so the player stops at the first wall
+            // instead of teleporting through it. With no obstacle mask (older scenes without
+            // level geometry) the dash keeps its full distance.
+            if (bodyCollider != null && obstacleLayers.value != 0)
+            {
+                ContactFilter2D filter = new ContactFilter2D();
+                filter.SetLayerMask(obstacleLayers);
+                filter.useTriggers = false;
+                int hitCount = bodyCollider.Cast(direction, filter, castBuffer, distance);
+                for (int i = 0; i < hitCount; i++)
+                {
+                    distance = Mathf.Min(distance, Mathf.Max(0f, castBuffer[i].distance - DashSkin));
+                }
+            }
+
+            Vector2 destination = (Vector2)transform.position + direction * distance;
             if (body != null)
             {
                 body.position = destination;

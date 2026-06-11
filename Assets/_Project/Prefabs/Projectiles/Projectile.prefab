@@ -168,3 +168,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ace874fe58a84d8c858fc03777740966, type: 3}
   m_Name:
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.Projectile
+  blockerLayers:
+    serializedVersion: 2
+    m_Bits: 512
