@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
 using AshenVeil.Items;
@@ -28,16 +29,22 @@ namespace AshenVeil.UI
 
         private ItemData item;
         private Action<ItemSlotUI> onRightClick;
+        private Action<ItemSlotUI> onShiftRightClick;
         private Action<ItemSlotUI> onHoverEnter;
         private Action<ItemSlotUI> onHoverExit;
 
         /// <summary>Item currently shown, or null for an empty slot.</summary>
         public ItemData Item => item;
 
-        /// <summary>Wires the owning panel's callbacks. Call once right after Instantiate.</summary>
-        public void Bind(Action<ItemSlotUI> rightClick, Action<ItemSlotUI> hoverEnter, Action<ItemSlotUI> hoverExit)
+        /// <summary>
+        /// Wires the owning panel's callbacks. Call once right after Instantiate.
+        /// When shiftRightClick is null (equipment panel), Shift+Right-click falls back to rightClick.
+        /// </summary>
+        public void Bind(Action<ItemSlotUI> rightClick, Action<ItemSlotUI> hoverEnter, Action<ItemSlotUI> hoverExit,
+            Action<ItemSlotUI> shiftRightClick = null)
         {
             onRightClick = rightClick;
+            onShiftRightClick = shiftRightClick;
             onHoverEnter = hoverEnter;
             onHoverExit = hoverExit;
         }
@@ -80,7 +87,18 @@ namespace AshenVeil.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button == PointerEventData.InputButton.Right)
+            if (eventData.button != PointerEventData.InputButton.Right)
+            {
+                return;
+            }
+
+            Keyboard keyboard = Keyboard.current;
+            bool shiftHeld = keyboard != null && keyboard.shiftKey.isPressed;
+            if (shiftHeld && onShiftRightClick != null)
+            {
+                onShiftRightClick.Invoke(this);
+            }
+            else
             {
                 onRightClick?.Invoke(this);
             }

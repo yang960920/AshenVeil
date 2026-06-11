@@ -8,7 +8,9 @@ namespace AshenVeil.UI
 {
     /// <summary>
     /// Bag grid: builds one ItemSlotUI per inventory capacity slot, refreshes on inventory changes,
-    /// and toggles the character window with the I key. Right-click equips via EquipmentService.
+    /// and toggles the character window with the I key. Right-click equips via EquipmentService;
+    /// Shift+Right-click drops the item back to the ground via the Player's PlayerItemDropper
+    /// (resolved from the Inventory's GameObject at Start, so no extra scene wiring is needed).
     /// Attach to: the CharacterPanel object under the HUD canvas (created by AshenVeil > Setup > Build Gameplay HUD).
     /// This component's GameObject stays active so the toggle key keeps working; only panelRoot is hidden.
     /// </summary>
@@ -36,12 +38,19 @@ namespace AshenVeil.UI
         [SerializeField] private TMP_Text titleText;
 
         private readonly List<ItemSlotUI> slots = new List<ItemSlotUI>();
+        private Loot.PlayerItemDropper itemDropper;
 
         private void Start()
         {
             if (titleText != null)
             {
                 titleText.text = UiTextSource.Get("ui.inventory.title");
+            }
+
+            // Lives on the same GameObject as the Inventory (Player), so no inspector field is needed.
+            if (inventory != null)
+            {
+                itemDropper = inventory.GetComponent<Loot.PlayerItemDropper>();
             }
 
             BuildSlots();
@@ -92,7 +101,7 @@ namespace AshenVeil.UI
             for (int i = 0; i < inventory.Capacity; i++)
             {
                 ItemSlotUI slot = Instantiate(slotPrefab, gridParent);
-                slot.Bind(HandleRightClick, HandleHoverEnter, HandleHoverExit);
+                slot.Bind(HandleRightClick, HandleHoverEnter, HandleHoverExit, HandleShiftRightClick);
                 slots.Add(slot);
             }
         }
@@ -119,6 +128,20 @@ namespace AshenVeil.UI
             }
 
             if (equipmentService.EquipFromInventory(slot.Item))
+            {
+                // Bag contents shifted, so the hovered slot now shows a different (or no) item.
+                ItemTooltipUI.Hide();
+            }
+        }
+
+        private void HandleShiftRightClick(ItemSlotUI slot)
+        {
+            if (slot.Item == null || itemDropper == null)
+            {
+                return;
+            }
+
+            if (itemDropper.DropFromBag(slot.Item))
             {
                 // Bag contents shifted, so the hovered slot now shows a different (or no) item.
                 ItemTooltipUI.Hide();
