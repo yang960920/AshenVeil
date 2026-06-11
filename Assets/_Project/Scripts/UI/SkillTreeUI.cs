@@ -50,7 +50,10 @@ namespace AshenVeil.UI
         }
 
         private readonly List<NodeButton> nodeButtons = new List<NodeButton>();
-        private bool rowsBuilt;
+
+        // The tree the current rows were built from. Rows rebuild whenever the model's tree
+        // differs (runtime class selection swaps the whole tree).
+        private SkillTreeData builtTree;
 
         private void Start()
         {
@@ -106,10 +109,18 @@ namespace AshenVeil.UI
             Refresh();
         }
 
-        /// <summary>Builds the rows once, as soon as the tree model exists (PlayerController initializes it in Start).</summary>
+        /// <summary>
+        /// Builds the rows for the current tree, rebuilding from scratch when the tree changed
+        /// (the class select screen can swap the class - and therefore the tree - at runtime).
+        /// </summary>
         private void TryBuildRows()
         {
-            if (rowsBuilt || playerSkillTree == null || playerSkillTree.Model == null || playerSkillTree.Model.Tree == null)
+            if (playerSkillTree == null || playerSkillTree.Model == null || playerSkillTree.Model.Tree == null)
+            {
+                return;
+            }
+
+            if (playerSkillTree.Model.Tree == builtTree)
             {
                 return;
             }
@@ -120,11 +131,27 @@ namespace AshenVeil.UI
                 return;
             }
 
+            ClearRows();
             foreach (SkillTreeData.SkillNode node in playerSkillTree.Model.Tree.Nodes)
             {
                 BuildRow(node);
             }
-            rowsBuilt = true;
+            builtTree = playerSkillTree.Model.Tree;
+        }
+
+        /// <summary>Destroys every built row and forgets its buttons, ahead of a rebuild.</summary>
+        private void ClearRows()
+        {
+            nodeButtons.Clear();
+            if (rowsParent == null)
+            {
+                return;
+            }
+
+            for (int i = rowsParent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(rowsParent.GetChild(i).gameObject);
+            }
         }
 
         private void BuildRow(SkillTreeData.SkillNode node)

@@ -22,9 +22,18 @@ namespace AshenVeil.Player
         /// <summary>Underlying model. Null until Initialize has run (or when the class has no tree).</summary>
         public SkillTreeModel Model => model;
 
-        /// <summary>Injects the class tree and the point source. Called by PlayerController.ApplyClassData.</summary>
+        /// <summary>
+        /// Injects the class tree and the point source. Called by PlayerController.ApplyClassData,
+        /// including again on a runtime class switch - the previous model is unsubscribed and
+        /// discarded (purchases reset, which is correct at game start).
+        /// </summary>
         public void Initialize(SkillTreeData tree, PlayerProgression pointSource)
         {
+            if (model != null)
+            {
+                model.OnChanged -= HandleModelChanged;
+            }
+
             progression = pointSource;
             model = tree != null ? new SkillTreeModel(tree) : null;
             if (model != null)
