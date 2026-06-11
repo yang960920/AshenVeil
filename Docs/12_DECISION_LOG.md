@@ -46,3 +46,15 @@ Alternatives considered: (1) item destruction with a confirmation popup - more U
 Impact: New UiWindowDrag and PlayerItemDropper components, Shift+Right-click support on ItemSlotUI, and a Player.prefab wiring change. Every item already stores sellValue, so an Early Access vendor can attach without data migration. Phase 3 (Content Alpha) planning starts now; the second demo class (Ember Arcanist, projectile combat) is the first Phase 3 work item as the largest remaining technical risk.
 
 Owner: Project owner (decision), implemented by Claude Code.
+
+### 2026-06-11 — Phase 3 (Content Alpha) officially closed, one month ahead of schedule
+
+Decision: Phase 3 is officially closed on 2026-06-11, ahead of the July 13 - August 9 schedule. Delivered and human-verified in Play Mode: the full Docs/08 enemy roster (6 normal + 2 elite variants on a data-driven Enemy_Base prefab), the Veilwarden boss (3 telegraphed patterns, phase 2 at 50%, boss bar, guaranteed Rare+ drop, demo-ending trigger), the combat feel pass (hit flash, camera shake, audio hook manager), the demo intro (class select for both approved demo classes + controls reference) and demo ending (wishlist CTA + keep playing), the tutorial field tilemap arena with wall-aware dash and projectile blocking, and camera follow. Two bugs found in verification were fixed the same day: a missing using directive (25be6e1) and skill tree rows not rebuilding on the new runtime class switch (8a2f866).
+
+Carve-outs (explicitly deferred, not forgotten): (1) the second combat map (dungeon) - the Build Tutorial Field pipeline makes this a layout-constants variation; (2) actual audio files - all six AudioManager clip slots stay intentionally empty until licensed audio is sourced and recorded in Docs/16. Both move to the Phase 4 window alongside store-page work.
+
+Reason: All other Phase 3 exit criteria are met (start-to-boss completable, no blocker bugs); the owner chose to close the phase and bank the month of schedule margin.
+
+Impact: Phase 4 (Vertical Slice / Store Page Prep) can start early. The localization foundation (UiTextSource -> Unity Localization export) and the mini save scope discussion are the first Phase 4 technical items, next to the dungeon map and audio sourcing.
+
+Owner: Project owner (decision), implemented by Claude Code.
