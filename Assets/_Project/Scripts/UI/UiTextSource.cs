@@ -88,6 +88,9 @@ namespace AshenVeil.UI
             { "ui.skilltree.owned", "Owned" },
             { "ui.hud.level_prefix", "Lv. " },
 
+            // Boss
+            { "boss.veilwarden.name", "The Veilwarden" },
+
             // Death / respawn overlay
             { "ui.death.title", "You Died" },
             { "ui.death.respawn_prefix", "Rising from the ash in " },

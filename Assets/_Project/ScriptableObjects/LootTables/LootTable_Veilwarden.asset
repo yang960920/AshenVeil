@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bc7bb83e3005f84da5b52bb74ca5907, type: 3}
+  m_Name: LootTable_Veilwarden
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.LootTableData
+  entries:
+  - item: {fileID: 11400000, guid: b1f0007cff3b4b36b22d32156de858d8, type: 2}
+    weight: 28
+  - item: {fileID: 11400000, guid: 7066c920b6014150b7f92c823e93ef41, type: 2}
+    weight: 28
+  - item: {fileID: 11400000, guid: 06c00704153d4a6dad233571747b66bf, type: 2}
+    weight: 29
+  - item: {fileID: 11400000, guid: b30f26e2ab734078a58e4971a36738b2, type: 2}
+    weight: 8
+  - item: {fileID: 11400000, guid: d755ed45dc294f4f80924ba9fe0b5d76, type: 2}
+    weight: 7

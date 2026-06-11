@@ -170,6 +170,108 @@ namespace AshenVeil.EditorTools
             Debug.Log("AshenVeil death UI built and wired. Save the scene (Ctrl+S) to keep it.");
         }
 
+        /// <summary>
+        /// Adds the screen-top boss health bar to an existing HUD_Canvas. Run AFTER Build
+        /// Gameplay HUD. The bar stays hidden until a BossController calls BossHealthBarUI.Show.
+        /// Aborts when BossBar already exists.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Build Boss UI")]
+        public static void BuildBossUi()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Boss UI must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            GameObject canvasGo = GameObject.Find(CanvasName);
+            if (canvasGo == null)
+            {
+                Debug.LogError($"'{CanvasName}' not found. Run AshenVeil > Setup > Build Gameplay HUD first.");
+                return;
+            }
+
+            if (GameObject.Find("BossBar") != null)
+            {
+                Debug.LogError("'BossBar' already exists in the scene. Delete it first to rebuild.");
+                return;
+            }
+
+            var root = new GameObject("BossBar", typeof(RectTransform));
+            root.transform.SetParent(canvasGo.transform, false);
+            var rootRt = (RectTransform)root.transform;
+            rootRt.anchorMin = new Vector2(0.5f, 1f);
+            rootRt.anchorMax = new Vector2(0.5f, 1f);
+            rootRt.pivot = new Vector2(0.5f, 1f);
+            rootRt.anchoredPosition = new Vector2(0f, -16f);
+            rootRt.sizeDelta = new Vector2(620f, 48f);
+
+            GameObject sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
+            sliderGo.name = "Bar";
+            sliderGo.transform.SetParent(root.transform, false);
+            var sliderRt = (RectTransform)sliderGo.transform;
+            sliderRt.anchorMin = new Vector2(0f, 1f);
+            sliderRt.anchorMax = new Vector2(1f, 1f);
+            sliderRt.pivot = new Vector2(0.5f, 1f);
+            sliderRt.anchoredPosition = new Vector2(0f, -20f);
+            sliderRt.sizeDelta = new Vector2(0f, 22f);
+
+            var slider = sliderGo.GetComponent<Slider>();
+            slider.interactable = false;
+            slider.transition = Selectable.Transition.None;
+            slider.navigation = new Navigation { mode = Navigation.Mode.None };
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 1f;
+            slider.handleRect = null;
+            slider.targetGraphic = null;
+            Transform handleArea = sliderGo.transform.Find("Handle Slide Area");
+            if (handleArea != null)
+            {
+                Object.DestroyImmediate(handleArea.gameObject);
+            }
+            Transform background = sliderGo.transform.Find("Background");
+            if (background != null)
+            {
+                background.GetComponent<Image>().color = new Color(0.1f, 0.1f, 0.12f, 0.9f);
+            }
+            var fillArea = (RectTransform)sliderGo.transform.Find("Fill Area");
+            if (fillArea != null)
+            {
+                fillArea.anchorMin = Vector2.zero;
+                fillArea.anchorMax = Vector2.one;
+                fillArea.offsetMin = Vector2.zero;
+                fillArea.offsetMax = Vector2.zero;
+                var fill = (RectTransform)fillArea.Find("Fill");
+                if (fill != null)
+                {
+                    fill.sizeDelta = Vector2.zero;
+                    fill.GetComponent<Image>().color = new Color(0.6f, 0.2f, 0.7f, 1f);
+                }
+            }
+
+            TextMeshProUGUI nameText = CreateText(sliderGo.transform, "NameText", 18f, TextAlignmentOptions.Center);
+            nameText.fontStyle = FontStyles.Bold;
+            var nameRt = (RectTransform)nameText.transform;
+            nameRt.anchorMin = new Vector2(0f, 1f);
+            nameRt.anchorMax = new Vector2(1f, 1f);
+            nameRt.pivot = new Vector2(0.5f, 0f);
+            nameRt.anchoredPosition = new Vector2(0f, 2f);
+            nameRt.sizeDelta = new Vector2(0f, 24f);
+
+            var ui = root.AddComponent<BossHealthBarUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "barRoot", sliderGo);
+            SetReference(so, "slider", slider);
+            SetReference(so, "nameText", nameText);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            sliderGo.SetActive(false);
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log("AshenVeil boss UI built and wired. Save the scene (Ctrl+S) to keep it.");
+        }
+
         private static DeathOverlayUI CreateDeathOverlay(Transform canvas)
         {
             // Root stays active so PlayerRespawner can always call into the component;
