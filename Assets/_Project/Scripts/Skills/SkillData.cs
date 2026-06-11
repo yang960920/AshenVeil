@@ -24,7 +24,7 @@ namespace AshenVeil.Skills
         [Tooltip("Seconds before the skill can be used again.")]
         [SerializeField] private float cooldown = 0.5f;
 
-        [Tooltip("Forward reach in world units. Used as the LENGTH of the directional attack box (along the aim direction).")]
+        [Tooltip("Forward reach in world units. LENGTH of the attack box (MeleeBox), max travel distance (Projectile), or max cast distance from the player (AoeAtCursor).")]
         [SerializeField] private float range = 1.5f;
 
         [Tooltip("Lateral width of the directional attack box, perpendicular to the aim direction.")]
@@ -48,6 +48,15 @@ namespace AshenVeil.Skills
 
         [Tooltip("Buff duration in seconds (SelfBuff kind only).")]
         [SerializeField] private float buffDuration = 0f;
+
+        [Tooltip("Projectile travel speed in world units per second (Projectile kind only).")]
+        [SerializeField] private float projectileSpeed = 10f;
+
+        [Tooltip("Projectiles fired per cast (Projectile kind only). 1 = single straight shot.")]
+        [SerializeField] private int projectileCount = 1;
+
+        [Tooltip("Total fan spread in degrees across all projectiles (Projectile kind, count > 1).")]
+        [SerializeField] private float projectileSpread = 0f;
 
         /// <summary>Localization key for the skill name.</summary>
         public string SkillNameKey => skillNameKey;
@@ -88,6 +97,15 @@ namespace AshenVeil.Skills
         /// <summary>Buff duration in seconds (SelfBuff kind only).</summary>
         public float BuffDuration => buffDuration;
 
+        /// <summary>Projectile travel speed, with a fallback for assets serialized before the field existed.</summary>
+        public float ProjectileSpeed => projectileSpeed > 0f ? projectileSpeed : 10f;
+
+        /// <summary>Projectiles per cast, with a fallback for assets serialized before the field existed.</summary>
+        public int ProjectileCount => projectileCount > 0 ? projectileCount : 1;
+
+        /// <summary>Total fan spread in degrees (Projectile kind, count > 1).</summary>
+        public float ProjectileSpread => projectileSpread > 0f ? projectileSpread : 0f;
+
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()
         {
@@ -100,6 +118,9 @@ namespace AshenVeil.Skills
             dashDistance = Mathf.Max(0f, dashDistance);
             buffAttackPower = Mathf.Max(0f, buffAttackPower);
             buffDuration = Mathf.Max(0f, buffDuration);
+            projectileSpeed = Mathf.Max(0.1f, projectileSpeed);
+            projectileCount = Mathf.Max(1, projectileCount);
+            projectileSpread = Mathf.Max(0f, projectileSpread);
         }
     }
 }

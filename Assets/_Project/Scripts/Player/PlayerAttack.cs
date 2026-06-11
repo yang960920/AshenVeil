@@ -9,8 +9,9 @@ using AshenVeil.UI;
 namespace AshenVeil.Player
 {
     /// <summary>
-    /// Melee attack for the player. On input it sweeps a directional box aligned with PlayerAim
-    /// and damages every other Health inside it, using the values from the assigned SkillData.
+    /// Basic attack for the player, driven by the class primary skill's kind: MeleeBox sweeps a
+    /// directional box aligned with PlayerAim (Ashbound Berserker), Projectile fires through the
+    /// ProjectilePool (Ember Arcanist). Other kinds fall back to the melee box.
     /// Attach to: Player.prefab (expects Health and PlayerAim on the same GameObject).
     /// </summary>
     public class PlayerAttack : MonoBehaviour
@@ -81,9 +82,24 @@ namespace AshenVeil.Player
             if (attackPressed && cooldownTimer <= 0f)
             {
                 ResolvedSkill resolved = skillTree != null ? skillTree.Resolve(skill) : ResolvedSkill.From(skill);
-                PerformAttack(resolved);
+                if (resolved.Kind == SkillKind.Projectile)
+                {
+                    FireProjectile(resolved);
+                }
+                else
+                {
+                    PerformAttack(resolved);
+                }
                 cooldownTimer = resolved.Cooldown;
             }
+        }
+
+        private void FireProjectile(ResolvedSkill resolved)
+        {
+            Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
+            SkillData source = resolved.Source;
+            ProjectilePool.SpawnSpread(transform.position, direction, source.ProjectileCount, source.ProjectileSpread,
+                resolved.Damage + attackPower, resolved.DamageMultiplier, source.ProjectileSpeed, resolved.Range, enemyLayers);
         }
 
         private void PerformAttack(ResolvedSkill resolved)

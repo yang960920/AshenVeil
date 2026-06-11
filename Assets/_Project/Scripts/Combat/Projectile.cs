@@ -1,0 +1,109 @@
+using UnityEngine;
+using AshenVeil.UI;
+
+namespace AshenVeil.Combat
+{
+    /// <summary>
+    /// A pooled, straight-flying projectile. Launched by <see cref="ProjectilePool"/> with a full
+    /// damage payload; on hitting a Health on the target layers it applies the Docs/06 formula
+    /// (defense read per target), shows a damage number, and returns to the pool. It also returns
+    /// after traveling its maximum distance. Single-target: the first hit consumes it (v1, no pierce).
+    /// Attach to: Projectile.prefab under Assets/_Project/Prefabs/Projectiles/
+    /// (kinematic Rigidbody2D + trigger CircleCollider2D required).
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Collider2D))]
+    public class Projectile : MonoBehaviour
+    {
+        private Rigidbody2D body;
+        private ProjectilePool owner;
+        private Vector2 direction;
+        private float speed;
+        private float maxDistance;
+        private float traveled;
+        private float attackValue;
+        private float damageMultiplier;
+        private LayerMask targetLayers;
+        private bool live;
+
+        private void Awake()
+        {
+            body = GetComponent<Rigidbody2D>();
+        }
+
+        /// <summary>Activates the projectile from the pool with its full flight and damage payload.</summary>
+        public void Launch(Vector2 origin, Vector2 flightDirection, float newAttackValue, float newDamageMultiplier,
+            float newSpeed, float newMaxDistance, LayerMask newTargetLayers, ProjectilePool newOwner)
+        {
+            owner = newOwner;
+            direction = flightDirection.sqrMagnitude > 0.0001f ? flightDirection.normalized : Vector2.right;
+            speed = Mathf.Max(0.1f, newSpeed);
+            maxDistance = Mathf.Max(0.1f, newMaxDistance);
+            traveled = 0f;
+            attackValue = newAttackValue;
+            damageMultiplier = newDamageMultiplier;
+            targetLayers = newTargetLayers;
+            live = true;
+
+            transform.position = origin;
+            body.position = origin;
+            gameObject.SetActive(true);
+        }
+
+        private void FixedUpdate()
+        {
+            if (!live)
+            {
+                return;
+            }
+
+            float step = speed * Time.fixedDeltaTime;
+            body.MovePosition(body.position + direction * step);
+            traveled += step;
+
+            if (traveled >= maxDistance)
+            {
+                Despawn();
+            }
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!live)
+            {
+                return;
+            }
+
+            // Only layers in the target mask can stop the projectile (drops, the player,
+            // and other projectiles pass underneath it).
+            if ((targetLayers.value & (1 << other.gameObject.layer)) == 0)
+            {
+                return;
+            }
+
+            Health target = other.GetComponentInParent<Health>();
+            if (target == null || target.IsDead)
+            {
+                return;
+            }
+
+            float finalDamage = DamageCalculator.Calculate(attackValue, damageMultiplier, target.Defense);
+            target.TakeDamage(finalDamage);
+            DamageTextPool.Spawn(target.transform.position, finalDamage);
+            Despawn();
+        }
+
+        private void Despawn()
+        {
+            live = false;
+            if (owner != null)
+            {
+                owner.Return(this);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+}

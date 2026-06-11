@@ -114,7 +114,36 @@ namespace AshenVeil.Player
                 case SkillKind.SelfBuff:
                     ExecuteBuff(resolved);
                     break;
+                case SkillKind.Projectile:
+                    ExecuteProjectile(resolved);
+                    break;
+                case SkillKind.AoeAtCursor:
+                    ExecuteAoeAtCursor(resolved);
+                    break;
             }
+        }
+
+        private void ExecuteProjectile(ResolvedSkill resolved)
+        {
+            Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
+            SkillData source = resolved.Source;
+            ProjectilePool.SpawnSpread(transform.position, direction, source.ProjectileCount, source.ProjectileSpread,
+                resolved.Damage + attackPower, resolved.DamageMultiplier, source.ProjectileSpeed, resolved.Range, enemyLayers);
+        }
+
+        private void ExecuteAoeAtCursor(ResolvedSkill resolved)
+        {
+            Vector2 origin = transform.position;
+            Vector2 point = aim != null ? aim.AimWorldPoint : origin + Vector2.right;
+
+            // Cast distance is capped at the skill's range; aiming further drops the circle at the cap.
+            Vector2 offset = point - origin;
+            if (offset.magnitude > resolved.Range)
+            {
+                point = origin + offset.normalized * resolved.Range;
+            }
+
+            DamageCircle(point, resolved);
         }
 
         private void ExecuteDash(ResolvedSkill resolved)

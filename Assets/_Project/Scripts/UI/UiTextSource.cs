@@ -49,6 +49,14 @@ namespace AshenVeil.UI
             { "skill.blood_roar.desc", "A furious roar that sharpens your attacks for a short time." },
             { "skill.execution_spin.name", "Execution Spin" },
             { "skill.execution_spin.desc", "Spin with full force, cutting everything around you." },
+            { "skill.ember_bolt.name", "Ember Bolt" },
+            { "skill.ember_bolt.desc", "Hurl a searing bolt of ember toward the cursor." },
+            { "skill.ashfall_circle.name", "Ashfall Circle" },
+            { "skill.ashfall_circle.desc", "Call down a circle of burning ash at the cursor." },
+            { "skill.veil_nova.name", "Veil Nova" },
+            { "skill.veil_nova.desc", "Unleash a nova of veilfire around you." },
+            { "skill.cinder_storm.name", "Cinder Storm" },
+            { "skill.cinder_storm.desc", "Loose a fan of cinders that tear through the horde." },
 
             // Skill tree nodes
             { "skilltree.ash_cleave.damage", "Sharpened Edge (+25% damage)" },
@@ -59,6 +67,14 @@ namespace AshenVeil.UI
             { "skilltree.blood_roar.duration", "Lasting Rage (+50% duration)" },
             { "skilltree.execution_spin.damage", "Executioner (+25% damage)" },
             { "skilltree.execution_spin.radius", "Reaping Circle (+30% radius)" },
+            { "skilltree.ember_bolt.damage", "Searing Bolt (+25% damage)" },
+            { "skilltree.ember_bolt.cooldown", "Quick Casting (-20% cooldown)" },
+            { "skilltree.ashfall_circle.radius", "Widening Ash (+30% radius)" },
+            { "skilltree.ashfall_circle.damage", "Heavy Ashfall (+25% damage)" },
+            { "skilltree.veil_nova.radius", "Expanding Veil (+30% radius)" },
+            { "skilltree.veil_nova.cooldown", "Returning Veil (-25% cooldown)" },
+            { "skilltree.cinder_storm.damage", "Roaring Cinders (+25% damage)" },
+            { "skilltree.cinder_storm.cooldown", "Endless Storm (-25% cooldown)" },
 
             // Inventory / equipment screens
             { "ui.inventory.title", "Inventory" },

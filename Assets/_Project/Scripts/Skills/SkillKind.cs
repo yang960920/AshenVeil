@@ -16,6 +16,12 @@ namespace AshenVeil.Skills
         Dash = 2,
 
         /// <summary>Timed self stat buff (no damage).</summary>
-        SelfBuff = 3
+        SelfBuff = 3,
+
+        /// <summary>Straight-flying projectile(s) toward the aim direction. Range = max travel distance.</summary>
+        Projectile = 4,
+
+        /// <summary>Circle damage at the cursor position, clamped to Range from the player.</summary>
+        AoeAtCursor = 5
     }
 }
