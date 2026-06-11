@@ -1,6 +1,7 @@
 using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Core;
+using AshenVeil.Progression;
 
 namespace AshenVeil.Enemy
 {
