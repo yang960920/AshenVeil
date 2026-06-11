@@ -1474,6 +1474,7 @@ GameObject:
   - component: {fileID: 744938864}
   - component: {fileID: 744938866}
   - component: {fileID: 744938865}
+  - component: {fileID: 744938867}
   m_Layer: 0
   m_Name: Window
   m_TagString: Untagged
@@ -1542,6 +1543,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 744938863}
   m_CullTransparentMesh: 1
+--- !u!114 &744938867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744938863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a4274cd2e1e4dc89fe0a744340df72a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.UI.UiWindowDrag
 --- !u!1001 &754627718
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2006,6 +2019,7 @@ GameObject:
   - component: {fileID: 948865480}
   - component: {fileID: 948865482}
   - component: {fileID: 948865481}
+  - component: {fileID: 948865483}
   m_Layer: 0
   m_Name: TreeWindow
   m_TagString: Untagged
@@ -2073,6 +2087,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 948865479}
   m_CullTransparentMesh: 1
+--- !u!114 &948865483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948865479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a4274cd2e1e4dc89fe0a744340df72a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.UI.UiWindowDrag
 --- !u!1 &952160544
 GameObject:
   m_ObjectHideFlags: 0
