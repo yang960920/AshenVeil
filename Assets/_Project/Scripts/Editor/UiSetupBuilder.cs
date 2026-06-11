@@ -272,6 +272,171 @@ namespace AshenVeil.EditorTools
             Debug.Log("AshenVeil boss UI built and wired. Save the scene (Ctrl+S) to keep it.");
         }
 
+        /// <summary>
+        /// Adds the demo intro (class select + controls) and the demo ending (wishlist CTA)
+        /// panels to an existing HUD_Canvas. Run AFTER Build Gameplay HUD.
+        /// Aborts when ClassSelectPanel or DemoEndPanel already exists.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Build Demo Flow UI")]
+        public static void BuildDemoFlowUi()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Demo Flow UI must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            GameObject canvasGo = GameObject.Find(CanvasName);
+            if (canvasGo == null)
+            {
+                Debug.LogError($"'{CanvasName}' not found. Run AshenVeil > Setup > Build Gameplay HUD first.");
+                return;
+            }
+
+            if (GameObject.Find("ClassSelectPanel") != null || GameObject.Find("DemoEndPanel") != null)
+            {
+                Debug.LogError("'ClassSelectPanel' or 'DemoEndPanel' already exists in the scene. Delete both first to rebuild.");
+                return;
+            }
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null)
+            {
+                Debug.LogError("No GameObject tagged 'Player' in the open scene.");
+                return;
+            }
+
+            var berserker = AssetDatabase.LoadAssetAtPath<PlayerClassData>(
+                "Assets/_Project/ScriptableObjects/Characters/Class_AshboundBerserker.asset");
+            var arcanist = AssetDatabase.LoadAssetAtPath<PlayerClassData>(
+                "Assets/_Project/ScriptableObjects/Characters/Class_EmberArcanist.asset");
+            if (berserker == null || arcanist == null)
+            {
+                Debug.LogError("Could not load the two demo class assets under ScriptableObjects/Characters/; aborting.");
+                return;
+            }
+
+            Transform canvas = canvasGo.transform;
+            CreateClassSelectPanel(canvas, player, berserker, arcanist);
+            CreateDemoEndPanel(canvas);
+
+            // Keep the death overlay above the demo flow panels.
+            Transform deathOverlay = canvas.Find("DeathOverlay");
+            if (deathOverlay != null)
+            {
+                deathOverlay.SetAsLastSibling();
+            }
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log("AshenVeil demo flow UI built and wired. Save the scene (Ctrl+S) to keep it.");
+        }
+
+        private static void CreateClassSelectPanel(Transform canvas, GameObject player,
+            PlayerClassData berserker, PlayerClassData arcanist)
+        {
+            var root = new GameObject("ClassSelectPanel", typeof(RectTransform));
+            root.transform.SetParent(canvas, false);
+            StretchFull((RectTransform)root.transform);
+
+            var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
+            panel.transform.SetParent(root.transform, false);
+            StretchFull((RectTransform)panel.transform);
+            panel.GetComponent<Image>().color = new Color(0.03f, 0.03f, 0.05f, 0.92f);
+
+            TextMeshProUGUI title = CreateText(panel.transform, "TitleText", 44f, TextAlignmentOptions.Center);
+            title.fontStyle = FontStyles.Bold;
+            PlaceCentered((RectTransform)title.transform, new Vector2(0f, 150f), new Vector2(800f, 60f));
+
+            TextMeshProUGUI controls = CreateText(panel.transform, "ControlsText", 17f, TextAlignmentOptions.Center);
+            controls.color = new Color(0.8f, 0.78f, 0.74f, 1f);
+            PlaceCentered((RectTransform)controls.transform, new Vector2(0f, -160f), new Vector2(760f, 100f));
+
+            Button berserkerButton = CreateMenuButton(panel.transform, "BerserkerButton",
+                new Vector2(-150f, -20f), new Vector2(250f, 60f), out TextMeshProUGUI berserkerLabel);
+            Button arcanistButton = CreateMenuButton(panel.transform, "ArcanistButton",
+                new Vector2(150f, -20f), new Vector2(250f, 60f), out TextMeshProUGUI arcanistLabel);
+
+            var ui = root.AddComponent<ClassSelectUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "player", player.GetComponent<PlayerController>());
+            SetReference(so, "berserkerData", berserker);
+            SetReference(so, "arcanistData", arcanist);
+            SetReference(so, "panelRoot", panel);
+            SetReference(so, "titleText", title);
+            SetReference(so, "controlsText", controls);
+            SetReference(so, "berserkerButton", berserkerButton);
+            SetReference(so, "berserkerLabel", berserkerLabel);
+            SetReference(so, "arcanistButton", arcanistButton);
+            SetReference(so, "arcanistLabel", arcanistLabel);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void CreateDemoEndPanel(Transform canvas)
+        {
+            var root = new GameObject("DemoEndPanel", typeof(RectTransform));
+            root.transform.SetParent(canvas, false);
+            StretchFull((RectTransform)root.transform);
+
+            var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
+            panel.transform.SetParent(root.transform, false);
+            StretchFull((RectTransform)panel.transform);
+            panel.GetComponent<Image>().color = new Color(0.03f, 0.03f, 0.05f, 0.92f);
+
+            TextMeshProUGUI title = CreateText(panel.transform, "TitleText", 38f, TextAlignmentOptions.Center);
+            title.fontStyle = FontStyles.Bold;
+            title.color = new Color(0.95f, 0.8f, 0.45f, 1f);
+            PlaceCentered((RectTransform)title.transform, new Vector2(0f, 130f), new Vector2(900f, 56f));
+
+            TextMeshProUGUI body = CreateText(panel.transform, "BodyText", 19f, TextAlignmentOptions.Center);
+            PlaceCentered((RectTransform)body.transform, new Vector2(0f, 10f), new Vector2(760f, 120f));
+
+            Button wishlistButton = CreateMenuButton(panel.transform, "WishlistButton",
+                new Vector2(-140f, -120f), new Vector2(250f, 56f), out TextMeshProUGUI wishlistLabel);
+            wishlistButton.GetComponent<Image>().color = new Color(0.16f, 0.35f, 0.55f, 1f);
+            Button continueButton = CreateMenuButton(panel.transform, "ContinueButton",
+                new Vector2(150f, -120f), new Vector2(220f, 56f), out TextMeshProUGUI continueLabel);
+
+            var ui = root.AddComponent<DemoEndUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "panelRoot", panel);
+            SetReference(so, "titleText", title);
+            SetReference(so, "bodyText", body);
+            SetReference(so, "wishlistButton", wishlistButton);
+            SetReference(so, "wishlistLabel", wishlistLabel);
+            SetReference(so, "continueButton", continueButton);
+            SetReference(so, "continueLabel", continueLabel);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            panel.SetActive(false);
+        }
+
+        private static Button CreateMenuButton(Transform parent, string name, Vector2 anchoredPosition,
+            Vector2 size, out TextMeshProUGUI label)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            PlaceCentered((RectTransform)go.transform, anchoredPosition, size);
+
+            var image = go.GetComponent<Image>();
+            image.color = new Color(0.24f, 0.22f, 0.3f, 1f);
+
+            var button = go.GetComponent<Button>();
+            button.targetGraphic = image;
+
+            label = CreateText(go.transform, "Label", 20f, TextAlignmentOptions.Midline);
+            StretchFull((RectTransform)label.transform);
+            return button;
+        }
+
+        private static void PlaceCentered(RectTransform rt, Vector2 anchoredPosition, Vector2 size)
+        {
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPosition;
+            rt.sizeDelta = size;
+        }
+
         private static DeathOverlayUI CreateDeathOverlay(Transform canvas)
         {
             // Root stays active so PlayerRespawner can always call into the component;

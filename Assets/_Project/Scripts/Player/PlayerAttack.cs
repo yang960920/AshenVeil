@@ -61,6 +61,12 @@ namespace AshenVeil.Player
 
         private void Update()
         {
+            // Paused (class select / demo end screens): ignore attack input entirely.
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (cooldownTimer > 0f)
             {
                 cooldownTimer -= Time.deltaTime;

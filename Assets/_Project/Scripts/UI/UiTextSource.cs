@@ -88,6 +88,22 @@ namespace AshenVeil.UI
             { "ui.skilltree.owned", "Owned" },
             { "ui.hud.level_prefix", "Lv. " },
 
+            // Classes
+            { "class.ashbound_berserker.name", "Ashbound Berserker" },
+            { "class.ashbound_berserker.desc", "A relentless melee warrior fueled by fury." },
+            { "class.ember_arcanist.name", "Ember Arcanist" },
+            { "class.ember_arcanist.desc", "A ranged caster wielding ember and veilfire." },
+
+            // Demo intro (class select)
+            { "ui.intro.title", "Choose Your Path" },
+            { "ui.intro.controls", "Move: WASD   Aim: Mouse   Attack: Left Click\nSkills: Q / E / R   Inventory: I   Skill Tree: K\nDrop item: Shift + Right Click on a bag slot" },
+
+            // Demo ending
+            { "ui.demoend.title", "The Veil Holds... For Now" },
+            { "ui.demoend.body", "Thank you for playing the AshenVeil demo!\nThe Veilwarden has fallen, but the ash still whispers.\nWishlist AshenVeil to follow the journey to launch." },
+            { "ui.demoend.wishlist", "Wishlist on Steam" },
+            { "ui.demoend.continue", "Keep Playing" },
+
             // Boss
             { "boss.veilwarden.name", "The Veilwarden" },
 

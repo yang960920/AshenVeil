@@ -87,6 +87,23 @@ namespace AshenVeil.Player
             ApplyClassData();
         }
 
+        /// <summary>
+        /// Switches the player's class and re-applies all class data (stats, basic attack,
+        /// skill tree). Called by ClassSelectUI at demo start, before any combat. The skill
+        /// tree model is rebuilt, so purchases reset - fine at game start, not meant for
+        /// mid-run swaps.
+        /// </summary>
+        public void SetClass(PlayerClassData newClassData)
+        {
+            if (newClassData == null)
+            {
+                return;
+            }
+
+            classData = newClassData;
+            ApplyClassData();
+        }
+
         /// <summary>Pushes PlayerClassData values into the health, movement, and attack components.</summary>
         private void ApplyClassData()
         {

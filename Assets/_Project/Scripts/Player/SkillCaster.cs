@@ -89,6 +89,12 @@ namespace AshenVeil.Player
 
         private void Update()
         {
+            // Paused (class select / demo end screens): ignore skill input entirely.
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (ownHealth == null || ownHealth.IsDead || skillTree == null)
             {
                 return;
