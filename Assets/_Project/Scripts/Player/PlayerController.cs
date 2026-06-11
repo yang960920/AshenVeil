@@ -217,5 +217,41 @@ namespace AshenVeil.Player
                 body.bodyType = RigidbodyType2D.Kinematic;
             }
         }
+
+        /// <summary>
+        /// Respawns the dead player at the given position: restores the physics body and the
+        /// components HandleDeath disabled, then revives Health at full HP. No-op while alive.
+        /// Called by PlayerRespawner after the respawn countdown.
+        /// </summary>
+        public void Respawn(Vector3 position)
+        {
+            if (health == null || !health.IsDead)
+            {
+                return;
+            }
+
+            if (body != null)
+            {
+                body.bodyType = RigidbodyType2D.Dynamic;
+                body.linearVelocity = Vector2.zero;
+                body.position = position;
+            }
+            else
+            {
+                transform.position = position;
+            }
+
+            if (movement != null)
+            {
+                movement.enabled = true;
+            }
+
+            if (attack != null)
+            {
+                attack.enabled = true;
+            }
+
+            health.Revive();
+        }
     }
 }

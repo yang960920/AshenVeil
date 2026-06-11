@@ -72,6 +72,10 @@ namespace AshenVeil.UI
             { "ui.skilltree.owned", "Owned" },
             { "ui.hud.level_prefix", "Lv. " },
 
+            // Death / respawn overlay
+            { "ui.death.title", "You Died" },
+            { "ui.death.respawn_prefix", "Rising from the ash in " },
+
             // Equipment slot names
             { "ui.slot.weapon", "Weapon" },
             { "ui.slot.armor", "Armor" },

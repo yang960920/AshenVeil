@@ -38,6 +38,9 @@ namespace AshenVeil.Combat
         /// <summary>Raised once when health reaches zero.</summary>
         public event Action OnDied;
 
+        /// <summary>Raised when a dead combatant is brought back to life via Revive.</summary>
+        public event Action OnRevived;
+
         private void Awake()
         {
             currentHealth = maxHealth;
@@ -78,6 +81,22 @@ namespace AshenVeil.Combat
             {
                 currentHealth = maxHealth;
             }
+        }
+
+        /// <summary>
+        /// Brings a dead combatant back to life at full health. Ignored when not dead.
+        /// This is the ONLY path out of the dead state; used by the player respawn flow.
+        /// </summary>
+        public void Revive()
+        {
+            if (!isDead)
+            {
+                return;
+            }
+
+            isDead = false;
+            currentHealth = maxHealth;
+            OnRevived?.Invoke();
         }
 
         /// <summary>Applies damage. Ignored when already dead or when amount is not positive.</summary>

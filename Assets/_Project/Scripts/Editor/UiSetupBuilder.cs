@@ -122,6 +122,100 @@ namespace AshenVeil.EditorTools
             Debug.Log("AshenVeil progression UI built and wired. Save the scene (Ctrl+S) to keep it.");
         }
 
+        /// <summary>
+        /// Adds the death overlay ("You Died" + respawn countdown) to an existing HUD_Canvas and
+        /// creates the RespawnManager that drives it. Run AFTER Build Gameplay HUD.
+        /// Aborts when DeathOverlay or RespawnManager already exists.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Build Death UI")]
+        public static void BuildDeathUi()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Death UI must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            GameObject canvasGo = GameObject.Find(CanvasName);
+            if (canvasGo == null)
+            {
+                Debug.LogError($"'{CanvasName}' not found. Run AshenVeil > Setup > Build Gameplay HUD first.");
+                return;
+            }
+
+            if (GameObject.Find("DeathOverlay") != null || GameObject.Find("RespawnManager") != null)
+            {
+                Debug.LogError("'DeathOverlay' or 'RespawnManager' already exists in the scene. Delete both first to rebuild.");
+                return;
+            }
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null)
+            {
+                Debug.LogError("No GameObject tagged 'Player' in the open scene.");
+                return;
+            }
+
+            DeathOverlayUI overlay = CreateDeathOverlay(canvasGo.transform);
+
+            var managerGo = new GameObject("RespawnManager");
+            var respawner = managerGo.AddComponent<PlayerRespawner>();
+            var so = new SerializedObject(respawner);
+            SetReference(so, "player", player.GetComponent<PlayerController>());
+            SetReference(so, "playerHealth", player.GetComponent<Health>());
+            SetReference(so, "overlay", overlay);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log("AshenVeil death UI built and wired. Save the scene (Ctrl+S) to keep it.");
+        }
+
+        private static DeathOverlayUI CreateDeathOverlay(Transform canvas)
+        {
+            // Root stays active so PlayerRespawner can always call into the component;
+            // only the dim panel child is toggled.
+            var root = new GameObject("DeathOverlay", typeof(RectTransform));
+            root.transform.SetParent(canvas, false);
+            StretchFull((RectTransform)root.transform);
+
+            var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
+            panel.transform.SetParent(root.transform, false);
+            StretchFull((RectTransform)panel.transform);
+            // Raycast target stays on so the dim panel blocks UI clicks while dead.
+            panel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.78f);
+
+            TextMeshProUGUI title = CreateText(panel.transform, "TitleText", 64f, TextAlignmentOptions.Center);
+            title.fontStyle = FontStyles.Bold;
+            title.color = new Color(0.75f, 0.15f, 0.12f, 1f);
+            var titleRt = (RectTransform)title.transform;
+            titleRt.anchorMin = new Vector2(0.5f, 0.5f);
+            titleRt.anchorMax = new Vector2(0.5f, 0.5f);
+            titleRt.pivot = new Vector2(0.5f, 0.5f);
+            titleRt.anchoredPosition = new Vector2(0f, 50f);
+            titleRt.sizeDelta = new Vector2(800f, 90f);
+
+            TextMeshProUGUI countdown = CreateText(panel.transform, "CountdownText", 24f, TextAlignmentOptions.Center);
+            countdown.color = new Color(0.85f, 0.82f, 0.78f, 1f);
+            var countdownRt = (RectTransform)countdown.transform;
+            countdownRt.anchorMin = new Vector2(0.5f, 0.5f);
+            countdownRt.anchorMax = new Vector2(0.5f, 0.5f);
+            countdownRt.pivot = new Vector2(0.5f, 0.5f);
+            countdownRt.anchoredPosition = new Vector2(0f, -30f);
+            countdownRt.sizeDelta = new Vector2(600f, 36f);
+
+            var overlay = root.AddComponent<DeathOverlayUI>();
+            var so = new SerializedObject(overlay);
+            SetReference(so, "panelRoot", panel);
+            SetReference(so, "titleText", title);
+            SetReference(so, "countdownText", countdown);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            panel.SetActive(false);
+            // The death overlay draws above everything, including the tooltip.
+            root.transform.SetAsLastSibling();
+            return overlay;
+        }
+
         private static void CreateXpBar(Transform canvas, GameObject player)
         {
             GameObject sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
