@@ -213,6 +213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.LootDropper
   lootTable: {fileID: 11400000, guid: 3c26bab9451dbb0419b2c6fe0beaf661, type: 2}
   dropPrefab: {fileID: 3017169781720975417, guid: f6033008c107a174e85df91f2eeb7a16, type: 3}
+  dropChance: 0.4
 --- !u!114 &2121212121212121212
 MonoBehaviour:
   m_ObjectHideFlags: 0

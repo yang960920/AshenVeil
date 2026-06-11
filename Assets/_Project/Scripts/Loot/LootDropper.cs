@@ -25,6 +25,10 @@ namespace AshenVeil.Loot
         [Tooltip("Prefab instantiated at the death position when a roll wins. If null, no drop is spawned.")]
         [SerializeField] private ItemDrop dropPrefab;
 
+        [Tooltip("Probability (0..1) that this enemy drops anything at all. 1 = always consult the table. Rarity distribution lives in the table weights; this gate only decides whether a drop happens.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float dropChance = 1f;
+
         private Health health;
 
         private void Awake()
@@ -51,6 +55,11 @@ namespace AshenVeil.Loot
         private void HandleDeath()
         {
             if (dropPrefab == null)
+            {
+                return;
+            }
+
+            if (Random.value > dropChance)
             {
                 return;
             }
