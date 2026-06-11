@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a23460756a4b05a7a56107ddbae108, type: 3}
+  m_Name: EnemyData_AshCaster
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyData
+  displayNameKey: enemy.ash_caster.name
+  maxHealth: 35
+  defense: 1
+  moveSpeed: 1.6
+  contactDamage: 4
+  attackCooldown: 1
+  xpReward: 16
+  tint: {r: 0.6, g: 0.4, b: 0.9, a: 1}
+  scale: 1.05
+  keepDistance: 6
+  fireRange: 8
+  projectileDamage: 16
+  projectileSpeed: 5
+  projectileCooldown: 3.2
+  explosionDamage: 0
+  explosionRadius: 0
+  auraRadius: 0
+  auraSpeedMultiplier: 1
+  pulseDamage: 0
+  pulseRadius: 0
+  pulseInterval: 4
+  isElite: 0

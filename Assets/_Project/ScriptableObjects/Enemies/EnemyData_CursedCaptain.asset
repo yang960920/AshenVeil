@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a23460756a4b05a7a56107ddbae108, type: 3}
+  m_Name: EnemyData_CursedCaptain
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyData
+  displayNameKey: enemy.cursed_captain.name
+  maxHealth: 180
+  defense: 4
+  moveSpeed: 2.6
+  contactDamage: 12
+  attackCooldown: 1
+  xpReward: 40
+  tint: {r: 0.45, g: 0.1, b: 0.55, a: 1}
+  scale: 1.5
+  keepDistance: 0
+  fireRange: 0
+  projectileDamage: 0
+  projectileSpeed: 8
+  projectileCooldown: 2.5
+  explosionDamage: 0
+  explosionRadius: 0
+  auraRadius: 4
+  auraSpeedMultiplier: 1.35
+  pulseDamage: 0
+  pulseRadius: 0
+  pulseInterval: 4
+  isElite: 1
