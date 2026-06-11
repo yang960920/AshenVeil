@@ -34,3 +34,15 @@ Alternatives considered: (1) linear unlock track without points - lowest risk bu
 Impact: New Progression and Skills runtime systems, a K-key skill tree screen, Q/W/E skill slots, and a level/XP HUD. The full branching multi-tier tree remains Early Access roadmap content, not demo scope.
 
 Owner: Project owner (선택), implemented by Claude Code.
+
+### 2026-06-11 — Phase 2 (Core Loop Alpha) officially closed; demo QoL additions approved; vendor selling deferred
+
+Decision: Phase 2 is officially closed, ahead of the June 15 - July 12 schedule. All four exit criteria are met and were verified by a human 10-minute Play Mode pass on 2026-06-11: monsters drop equipment (rarity-weighted table, 40% drop chance), the player can equip items, stats visibly change, and the player can complete a 10-minute loop (enemy spawner keeps the field populated; death/respawn flow keeps the loop running). Two small QoL additions are approved inside demo scope before Phase 3 content work: (1) draggable UI windows (character window, skill tree window) and (2) bag item discard via Shift+Right-click, implemented as a drop back to the ground (recoverable ItemDrop, no confirmation popup needed) rather than destruction. Vendor selling stays OUT of the demo.
+
+Reason: The owner requested inventory mobility and an item disposal path after live verification. Discard is needed before long sessions because the 24-slot bag fills up with a 40% drop rate and previously could not be emptied. Selling is explicitly listed as not required for the demo in Docs/07 ("Vendor economy") and would pull in shop NPC, currency, and shop UI systems.
+
+Alternatives considered: (1) item destruction with a confirmation popup - more UI work and accidental-loss risk; (2) selling from the bag without a shop - violates the Docs/07 demo scope line. Drop-to-ground was chosen as the smallest reversible mechanic.
+
+Impact: New UiWindowDrag and PlayerItemDropper components, Shift+Right-click support on ItemSlotUI, and a Player.prefab wiring change. Every item already stores sellValue, so an Early Access vendor can attach without data migration. Phase 3 (Content Alpha) planning starts now; the second demo class (Ember Arcanist, projectile combat) is the first Phase 3 work item as the largest remaining technical risk.
+
+Owner: Project owner (decision), implemented by Claude Code.
