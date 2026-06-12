@@ -1,0 +1,334 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Localization;
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
+using AshenVeil.UI;
+
+namespace AshenVeil.EditorTools
+{
+    /// <summary>
+    /// One-click Unity Localization foundation per Docs/10.
+    /// Menu: AshenVeil > Setup > Build Localization Tables.
+    /// Creates the LocalizationSettings asset, the five demo locales (en, ko, ja, zh-Hans,
+    /// zh-Hant), the nine Docs/10 string table collections, then exports every UiTextSource
+    /// English entry into the English tables and the Korean draft below into the Korean tables.
+    /// Idempotent and re-runnable: existing locales/collections are reused and entries that
+    /// already hold a non-empty value are never overwritten, so manual translation edits
+    /// in the table editor survive re-runs.
+    /// </summary>
+    public static class LocalizationSetupBuilder
+    {
+        private const string RootFolder = "Assets/_Project/ScriptableObjects/Localization";
+        private const string LocalesFolder = RootFolder + "/Locales";
+        private const string TablesFolder = RootFolder + "/Tables";
+        private const string SettingsAssetPath = RootFolder + "/LocalizationSettings.asset";
+
+        private const string SourceLocaleCode = "en";
+
+        // Demo locales per Docs/10: English source + the four priority verified languages.
+        private static readonly string[] LocaleCodes = { "en", "ko", "ja", "zh-Hans", "zh-Hant" };
+
+        // The nine Docs/10 string table collections. UiTextSource.GetTableName routes keys here.
+        private static readonly string[] CollectionNames =
+        {
+            "UI_Text", "Tutorial_Text", "Class_Text", "Skill_Text", "Item_Text",
+            "Stat_Text", "Enemy_Text", "Boss_Text", "Demo_Text",
+        };
+
+        // AI-drafted Korean translations of the UiTextSource English source (Docs/10: AI-assisted
+        // translation may draft, but must be reviewed by a human before being advertised).
+        // Editor-only: these strings ship via the Korean string tables, never via this assembly.
+        private static readonly Dictionary<string, string> KoreanDraft = new Dictionary<string, string>
+        {
+            // Items
+            { "item.ash_practice_blade.name", "잿빛 수련검" },
+            { "item.ash_practice_blade.desc", "재가 내려앉은 낡은 수련용 검." },
+            { "item.cinderhide_vest.name", "잿불가죽 조끼" },
+            { "item.cinderhide_vest.desc", "잿불 구덩이에서 그을려 단단해진 가죽 조끼." },
+            { "item.wanderers_boots.name", "방랑자의 장화" },
+            { "item.wanderers_boots.desc", "수많은 길을 견뎌 낸 낡은 장화." },
+            { "item.emberforged_blade.name", "잉걸불로 벼린 검" },
+            { "item.emberforged_blade.desc", "살아 있는 잉걸불에 담금질한 검." },
+            { "item.veilstitched_cloak.name", "장막실 망토" },
+            { "item.veilstitched_cloak.desc", "장막에서 풀어낸 올로 기워 낸 망토." },
+            { "item.gravewalker_boots.name", "무덤길 장화" },
+            { "item.gravewalker_boots.desc", "재 위에서도 뼈 위에서도 소리가 나지 않는다." },
+            { "item.ashen_knuckles.name", "잿빛 너클" },
+            { "item.ashen_knuckles.desc", "오랜 전장의 재가 눌어붙은 건틀릿." },
+            { "item.pyrewarden_edge.name", "화장불 파수꾼의 날" },
+            { "item.pyrewarden_edge.desc", "거대한 화장불을 지키는 파수꾼들이 들던 검." },
+            { "item.hollowbone_amulet.name", "공허뼈 부적" },
+            { "item.hollowbone_amulet.desc", "속이 빈 채 속삭이는 뼈를 깎아 만든 부적." },
+            { "item.charred_seal_ring.name", "그을린 인장 반지" },
+            { "item.charred_seal_ring.desc", "인장은 알아볼 수 없을 만큼 타 버렸다." },
+            { "item.heart_of_the_veil.name", "장막의 심장" },
+            { "item.heart_of_the_veil.desc", "장막 그 자체의 파편. 아직도 뛰고 있다." },
+            { "item.kingsbane_ember.name", "왕을 멸한 잉걸불" },
+            { "item.kingsbane_ember.desc", "한 왕을 무너뜨렸다고 전해지는 잉걸불." },
+
+            // Skills
+            { "skill.ash_cleave.name", "잿빛 가르기" },
+            { "skill.ash_cleave.desc", "눈앞의 재를 가르는 묵직한 일격." },
+            { "skill.ruin_leap.name", "파멸 도약" },
+            { "skill.ruin_leap.desc", "커서 방향으로 도약해 착지 지점을 내리친다." },
+            { "skill.blood_roar.name", "피의 포효" },
+            { "skill.blood_roar.desc", "잠시 동안 공격을 날카롭게 벼리는 분노의 포효." },
+            { "skill.execution_spin.name", "처형의 회전" },
+            { "skill.execution_spin.desc", "온 힘을 다해 회전하며 주위의 모든 것을 벤다." },
+            { "skill.ember_bolt.name", "잿불 화살" },
+            { "skill.ember_bolt.desc", "타오르는 잿불 줄기를 커서를 향해 내던진다." },
+            { "skill.ashfall_circle.name", "잿비의 원" },
+            { "skill.ashfall_circle.desc", "커서 위치에 불타는 재의 원을 불러 내린다." },
+            { "skill.veil_nova.name", "장막 노바" },
+            { "skill.veil_nova.desc", "주위로 장막불의 파동을 터뜨린다." },
+            { "skill.cinder_storm.name", "잿불 폭풍" },
+            { "skill.cinder_storm.desc", "무리를 찢어발기는 잿불 부채꼴을 쏟아낸다." },
+
+            // Skill tree nodes
+            { "skilltree.ash_cleave.damage", "벼려진 날 (피해 +25%)" },
+            { "skilltree.ash_cleave.width", "넓은 호 (범위 폭 +30%)" },
+            { "skilltree.ruin_leap.distance", "머나먼 파멸 (도약 거리 +30%)" },
+            { "skilltree.ruin_leap.cooldown", "쉼 없는 다리 (재사용 대기시간 -25%)" },
+            { "skilltree.blood_roar.power", "깊어진 분노 (강화 효과 +50%)" },
+            { "skilltree.blood_roar.duration", "꺼지지 않는 격노 (지속시간 +50%)" },
+            { "skilltree.execution_spin.damage", "처형인 (피해 +25%)" },
+            { "skilltree.execution_spin.radius", "수확의 원 (반경 +30%)" },
+            { "skilltree.ember_bolt.damage", "작열하는 화살 (피해 +25%)" },
+            { "skilltree.ember_bolt.cooldown", "빠른 시전 (재사용 대기시간 -20%)" },
+            { "skilltree.ashfall_circle.radius", "번지는 재 (반경 +30%)" },
+            { "skilltree.ashfall_circle.damage", "무거운 잿비 (피해 +25%)" },
+            { "skilltree.veil_nova.radius", "펼쳐지는 장막 (반경 +30%)" },
+            { "skilltree.veil_nova.cooldown", "되돌아오는 장막 (재사용 대기시간 -25%)" },
+            { "skilltree.cinder_storm.damage", "울부짖는 잿불 (피해 +25%)" },
+            { "skilltree.cinder_storm.cooldown", "끝없는 폭풍 (재사용 대기시간 -25%)" },
+
+            // Inventory / equipment screens
+            { "ui.inventory.title", "인벤토리" },
+            { "ui.equipment.title", "장비" },
+            { "ui.tooltip.equipped_heading", "현재 장착 중:" },
+
+            // Skill tree screen / HUD
+            { "ui.skilltree.title", "스킬 트리" },
+            { "ui.skilltree.points_prefix", "스킬 포인트: " },
+            { "ui.skilltree.unlock", "해금" },
+            { "ui.skilltree.owned", "습득함" },
+            { "ui.hud.level_prefix", "Lv. " },
+
+            // Classes
+            { "class.ashbound_berserker.name", "잿빛에 묶인 광전사" },
+            { "class.ashbound_berserker.desc", "분노를 연료 삼아 몰아치는 근접 전사." },
+            { "class.ember_arcanist.name", "잿불의 비전술사" },
+            { "class.ember_arcanist.desc", "잿불과 장막불을 다루는 원거리 시전자." },
+
+            // Demo intro (class select)
+            { "ui.intro.title", "그대의 길을 선택하라" },
+            { "ui.intro.controls", "이동: WASD   조준: 마우스   공격: 좌클릭\n스킬: Q / E / R   인벤토리: I   스킬 트리: K\n아이템 버리기: 가방 슬롯에서 Shift + 우클릭" },
+
+            // Demo ending
+            { "ui.demoend.title", "장막은 버텼다... 지금은." },
+            { "ui.demoend.body", "AshenVeil 데모를 플레이해 주셔서 감사합니다!\n장막의 파수꾼은 쓰러졌지만, 재는 여전히 속삭입니다.\n출시까지의 여정을 함께하려면 AshenVeil을 찜해 주세요." },
+            { "ui.demoend.wishlist", "Steam 찜 목록에 추가" },
+            { "ui.demoend.continue", "계속 플레이" },
+
+            // Boss
+            { "boss.veilwarden.name", "장막의 파수꾼" },
+
+            // Death / respawn overlay
+            { "ui.death.title", "당신은 죽었습니다" },
+            { "ui.death.respawn_prefix", "재에서 다시 일어나기까지: " },
+
+            // Equipment slot names
+            { "ui.slot.weapon", "무기" },
+            { "ui.slot.armor", "방어구" },
+            { "ui.slot.gloves", "장갑" },
+            { "ui.slot.boots", "장화" },
+            { "ui.slot.amulet", "부적" },
+            { "ui.slot.ring", "반지" },
+
+            // Stat names
+            { "ui.stat.attack_power", "공격력" },
+            { "ui.stat.defense", "방어력" },
+            { "ui.stat.max_hp", "최대 생명력" },
+            { "ui.stat.attack_speed", "공격 속도" },
+            { "ui.stat.move_speed", "이동 속도" },
+            { "ui.stat.critical_chance", "치명타 확률" },
+            { "ui.stat.critical_damage", "치명타 피해" },
+            { "ui.stat.life_steal", "생명력 흡수" },
+            { "ui.stat.skill_cooldown_reduction", "재사용 대기시간 감소" },
+        };
+
+        [MenuItem("AshenVeil/Setup/Build Localization Tables")]
+        public static void BuildLocalizationTables()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Localization Tables must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            EnsureFolders();
+
+            LocalizationSettings settings = EnsureSettingsAsset();
+            if (settings == null)
+            {
+                return;
+            }
+
+            int localesCreated = EnsureLocales();
+            ConfigureStartupSelector(settings);
+
+            int collectionsCreated = EnsureCollections();
+
+            int englishAdded = 0, koreanAdded = 0, skippedExisting = 0;
+            foreach (KeyValuePair<string, string> pair in UiTextSource.SourceEntries)
+            {
+                StringTableCollection collection =
+                    LocalizationEditorSettings.GetStringTableCollection(UiTextSource.GetTableName(pair.Key));
+                if (collection == null)
+                {
+                    Debug.LogError($"Missing table collection for key '{pair.Key}'. Re-run the menu.");
+                    continue;
+                }
+
+                if (AddEntryIfMissing(collection, SourceLocaleCode, pair.Key, pair.Value)) englishAdded++;
+                else skippedExisting++;
+
+                if (KoreanDraft.TryGetValue(pair.Key, out string korean))
+                {
+                    if (AddEntryIfMissing(collection, "ko", pair.Key, korean)) koreanAdded++;
+                    else skippedExisting++;
+                }
+                else
+                {
+                    Debug.LogWarning($"No Korean draft for key '{pair.Key}'; Korean falls back to English.");
+                }
+            }
+
+            foreach (string draftKey in KoreanDraft.Keys.Where(k => !UiTextSource.SourceEntries.ContainsKey(k)))
+            {
+                Debug.LogWarning($"Korean draft key '{draftKey}' has no English source entry; skipped.");
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log(
+                "Build Localization Tables done. " +
+                $"Locales created: {localesCreated}, collections created: {collectionsCreated}, " +
+                $"English entries added: {englishAdded}, Korean entries added: {koreanAdded}, " +
+                $"existing entries preserved: {skippedExisting}.");
+        }
+
+        private static void EnsureFolders()
+        {
+            if (!AssetDatabase.IsValidFolder(RootFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/ScriptableObjects", "Localization");
+            }
+            if (!AssetDatabase.IsValidFolder(LocalesFolder))
+            {
+                AssetDatabase.CreateFolder(RootFolder, "Locales");
+            }
+            if (!AssetDatabase.IsValidFolder(TablesFolder))
+            {
+                AssetDatabase.CreateFolder(RootFolder, "Tables");
+            }
+        }
+
+        private static LocalizationSettings EnsureSettingsAsset()
+        {
+            LocalizationSettings settings = LocalizationEditorSettings.ActiveLocalizationSettings;
+            if (settings != null)
+            {
+                return settings;
+            }
+
+            settings = ScriptableObject.CreateInstance<LocalizationSettings>();
+            settings.name = "LocalizationSettings";
+            AssetDatabase.CreateAsset(settings, SettingsAssetPath);
+            LocalizationEditorSettings.ActiveLocalizationSettings = settings;
+            Debug.Log($"Created and activated {SettingsAssetPath}.");
+            return settings;
+        }
+
+        private static int EnsureLocales()
+        {
+            int created = 0;
+            foreach (string code in LocaleCodes)
+            {
+                if (LocalizationEditorSettings.GetLocales().Any(l => l.Identifier.Code == code))
+                {
+                    continue;
+                }
+                var locale = Locale.CreateLocale(new LocaleIdentifier(code));
+                AssetDatabase.CreateAsset(locale, $"{LocalesFolder}/Locale_{code}.asset");
+                LocalizationEditorSettings.AddLocale(locale);
+                created++;
+            }
+            return created;
+        }
+
+        private static void ConfigureStartupSelector(LocalizationSettings settings)
+        {
+            // English is the source language and the startup fallback (Docs/10). The default
+            // selector chain (command line -> system language -> specific) is kept; only the
+            // specific selector's target is pinned to English.
+            List<IStartupLocaleSelector> selectors = settings.GetStartupLocaleSelectors();
+            SpecificLocaleSelector specific = selectors.OfType<SpecificLocaleSelector>().FirstOrDefault();
+            if (specific == null)
+            {
+                specific = new SpecificLocaleSelector();
+                selectors.Add(specific);
+            }
+            specific.LocaleId = new LocaleIdentifier(SourceLocaleCode);
+            EditorUtility.SetDirty(settings);
+        }
+
+        private static int EnsureCollections()
+        {
+            int created = 0;
+            foreach (string name in CollectionNames)
+            {
+                StringTableCollection collection = LocalizationEditorSettings.GetStringTableCollection(name);
+                if (collection == null)
+                {
+                    LocalizationEditorSettings.CreateStringTableCollection(name, TablesFolder);
+                    created++;
+                }
+            }
+            return created;
+        }
+
+        /// <summary>
+        /// Adds key=value to the collection's table for the locale. Returns true when added.
+        /// Entries that already hold a non-empty value are preserved (manual edits survive).
+        /// </summary>
+        private static bool AddEntryIfMissing(StringTableCollection collection, string localeCode, string key, string value)
+        {
+            var identifier = new LocaleIdentifier(localeCode);
+            var table = collection.GetTable(identifier) as StringTable;
+            if (table == null)
+            {
+                // Collection predates the locale (e.g. partial earlier run): add the missing table.
+                table = collection.AddNewTable(identifier) as StringTable;
+            }
+            if (table == null)
+            {
+                Debug.LogError($"Could not get or create the '{localeCode}' table in '{collection.TableCollectionName}'.");
+                return false;
+            }
+
+            StringTableEntry entry = table.GetEntry(key);
+            if (entry != null && !string.IsNullOrEmpty(entry.Value))
+            {
+                return false;
+            }
+            table.AddEntry(key, value);
+            EditorUtility.SetDirty(table);
+            EditorUtility.SetDirty(table.SharedData);
+            return true;
+        }
+    }
+}

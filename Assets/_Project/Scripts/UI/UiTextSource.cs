@@ -1,13 +1,17 @@
 using System.Collections.Generic;
 using AshenVeil.Combat;
 using AshenVeil.Items;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// TEMPORARY single source of player-facing English strings, keyed by localization key,
-    /// until the Unity Localization foundation from Docs/10 lands. Keeping every UI string here
-    /// (and only here) keeps the future migration a mechanical key-table export, not a refactor.
+    /// Single source of player-facing ENGLISH strings, keyed by localization key (Docs/10).
+    /// Since the Phase 4 localization foundation, Get() first asks the Unity Localization
+    /// string tables (built from this dictionary via AshenVeil > Setup > Build Localization
+    /// Tables) for the selected locale, and falls back to the English text here whenever
+    /// localization is not initialized or the entry is missing/untranslated.
     /// English is the source language per Docs/10. Never hardcode visible text anywhere else.
     /// </summary>
     public static class UiTextSource
@@ -131,9 +135,21 @@ namespace AshenVeil.UI
             { "ui.stat.skill_cooldown_reduction", "Cooldown Reduction" },
         };
 
+        // String tables for the selected locale, cached by table name so Get() does not hit the
+        // string database every call. A missing table is cached as null to avoid re-requesting it.
+        private static readonly Dictionary<string, StringTable> TableCache = new Dictionary<string, StringTable>();
+        private static bool localeChangeHooked;
+
         /// <summary>
-        /// Returns the English source text for the key. Unknown or null keys return the key itself
-        /// as a visible fallback, so missing entries are easy to spot during playtests.
+        /// All English source entries, exposed for the editor exporter
+        /// (AshenVeil > Setup > Build Localization Tables). Runtime code should use Get().
+        /// </summary>
+        public static IReadOnlyDictionary<string, string> SourceEntries => Texts;
+
+        /// <summary>
+        /// Returns the text for the key in the selected locale when the Unity Localization
+        /// tables provide it, otherwise the English source text. Unknown or null keys return
+        /// the key itself as a visible fallback, so missing entries are easy to spot.
         /// </summary>
         public static string Get(string key)
         {
@@ -141,7 +157,78 @@ namespace AshenVeil.UI
             {
                 return string.Empty;
             }
+            if (TryGetLocalized(key, out string localized))
+            {
+                return localized;
+            }
             return Texts.TryGetValue(key, out string text) ? text : key;
+        }
+
+        /// <summary>
+        /// Docs/10 string table collection name for a localization key, by key prefix.
+        /// Shared by the runtime lookup and the editor exporter so both always agree.
+        /// </summary>
+        public static string GetTableName(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return "UI_Text";
+            }
+            if (key.StartsWith("item.", System.StringComparison.Ordinal)) return "Item_Text";
+            if (key.StartsWith("skill.", System.StringComparison.Ordinal)) return "Skill_Text";
+            if (key.StartsWith("skilltree.", System.StringComparison.Ordinal)) return "Skill_Text";
+            if (key.StartsWith("class.", System.StringComparison.Ordinal)) return "Class_Text";
+            if (key.StartsWith("boss.", System.StringComparison.Ordinal)) return "Boss_Text";
+            if (key.StartsWith("enemy.", System.StringComparison.Ordinal)) return "Enemy_Text";
+            if (key.StartsWith("tutorial.", System.StringComparison.Ordinal)) return "Tutorial_Text";
+            if (key.StartsWith("stat.", System.StringComparison.Ordinal)) return "Stat_Text";
+            if (key.StartsWith("demo.", System.StringComparison.Ordinal)) return "Demo_Text";
+            return "UI_Text";
+        }
+
+        private static bool TryGetLocalized(string key, out string value)
+        {
+            value = null;
+            if (!LocalizationSettings.HasSettings)
+            {
+                return false;
+            }
+            // The getter kicks off initialization on first use; fall back to English until done
+            // so Get() never blocks a frame waiting on table loads.
+            if (!LocalizationSettings.InitializationOperation.IsDone)
+            {
+                return false;
+            }
+            if (LocalizationSettings.SelectedLocale == null)
+            {
+                return false;
+            }
+            HookLocaleChange();
+
+            string tableName = GetTableName(key);
+            if (!TableCache.TryGetValue(tableName, out StringTable table))
+            {
+                table = LocalizationSettings.StringDatabase.GetTable(tableName);
+                TableCache[tableName] = table;
+            }
+
+            StringTableEntry entry = table != null ? table.GetEntry(key) : null;
+            if (entry == null || string.IsNullOrEmpty(entry.Value))
+            {
+                return false;
+            }
+            value = entry.Value;
+            return true;
+        }
+
+        private static void HookLocaleChange()
+        {
+            if (localeChangeHooked)
+            {
+                return;
+            }
+            localeChangeHooked = true;
+            LocalizationSettings.SelectedLocaleChanged += _ => TableCache.Clear();
         }
 
         /// <summary>Display name for an equipment slot.</summary>

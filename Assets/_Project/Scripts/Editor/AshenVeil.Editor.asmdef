@@ -4,6 +4,9 @@
     "references": [
         "AshenVeil.Runtime",
         "Unity.InputSystem",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Unity.ResourceManager",
         "Unity.TextMeshPro",
         "UnityEngine.UI"
     ],
