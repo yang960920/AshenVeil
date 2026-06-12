@@ -241,13 +241,39 @@ namespace AshenVeil.UI
             LocalizationSettings.SelectedLocaleChanged += _ =>
             {
                 TableCache.Clear();
-                LocaleTextsChanged?.Invoke();
+                QueueLocaleTextsChanged();
             };
             var initOperation = LocalizationSettings.InitializationOperation;
             if (!initOperation.IsDone)
             {
-                initOperation.Completed += _ => LocaleTextsChanged?.Invoke();
+                initOperation.Completed += _ => QueueLocaleTextsChanged();
             }
+        }
+
+        // Both hooks above can fire from inside the Addressables ResourceManager.Update pump,
+        // where any synchronous table load (WaitForCompletion in TryGetLocalized) throws
+        // "Reentering the Update method is not allowed". Posting to the main-thread
+        // SynchronizationContext runs the subscribers on the next pump, outside that callback.
+        private static bool localeTextsChangedQueued;
+
+        private static void QueueLocaleTextsChanged()
+        {
+            if (localeTextsChangedQueued)
+            {
+                return;
+            }
+            System.Threading.SynchronizationContext context = System.Threading.SynchronizationContext.Current;
+            if (context == null)
+            {
+                LocaleTextsChanged?.Invoke();
+                return;
+            }
+            localeTextsChangedQueued = true;
+            context.Post(_ =>
+            {
+                localeTextsChangedQueued = false;
+                LocaleTextsChanged?.Invoke();
+            }, null);
         }
 
         /// <summary>Display name for an equipment slot.</summary>
