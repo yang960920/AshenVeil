@@ -139,6 +139,10 @@ MonoBehaviour:
     m_Key: ui.stat.skill_cooldown_reduction
     m_Metadata:
       m_Items: []
+  - m_Id: 25202128728064
+    m_Key: ui.intro.continue
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
