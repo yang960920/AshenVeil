@@ -82,3 +82,15 @@ Alternatives considered: (1) separate scene + DontDestroyOnLoad player — adds 
 Impact: the demo flow becomes tutorial field -> corridor -> dungeon (elite-heavy EnemySpawner_Dungeon) -> partitioned boss room (Boss_Veilwarden moved from (14,0) to (60,0)). Death inside the dungeon respawns the player at the tutorial-field start — an acceptable walk-back for a 15–25 minute demo, to be revisited if playtests complain. Straight-line enemy pathing snags more often on corridor walls (existing known limitation; pathfinding stays out of demo scope).
 
 Owner: scope per MVP rules; design defaults chosen by Claude Code under the owner's "proceed with all" instruction (2026-06-12).
+
+### 2026-06-12 — Demo save scope: full progression save, single slot
+
+Decision: the demo gets a progression save, not just settings. Saved data: chosen class, level, XP, unspent skill points, purchased skill tree nodes, bag inventory, and equipped items. Single implicit slot (no slot UI), JSON file in Application.persistentDataPath. The class select screen gains a Continue option when a save exists. On load the player starts at the tutorial-field spawn (no mid-map position restore). Out of scope: multiple slots, cloud save, settings beyond the selected language (language persistence comes free with the same slice via PlayerPrefs or the save file).
+
+Reason: owner decision (2026-06-12) — a 15-25 minute demo still loses meaningful progress on a crash or quit, and Next Fest players frequently play in more than one sitting; losing a Relic drop to a closed window is wishlist-hostile.
+
+Alternatives considered: settings-only save (recommended as the smaller slice) and no save — both rejected by the owner in favor of progress continuity.
+
+Impact: needs stable item identity for serialization (ItemData assets currently have no ID field - serialize by asset name or add an explicit id), save triggers (class select, level up, equip/unequip, pickup/discard, boss kill, quit), versioned JSON for forward compatibility, and a Continue button on the class select screen. Implemented as the next code slice after the dungeon map verification passes; design details go through the standard Before Coding plan.
+
+Owner: Project owner (decision), implementation planned by Claude Code.

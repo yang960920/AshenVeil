@@ -224,6 +224,63 @@ Short description draft:
 
 > Cut through cursed hordes, collect randomized gear, and challenge the guardian beyond the AshenVeil in a fast-paced 2D dark fantasy hack-and-slash ARPG.
 
+### Long Description Draft (English source, 2026-06-12)
+
+> **The Veil that guarded the living world has burned to ash.**
+>
+> From its embers crawl the Hollow — shambling thralls, bone archers, burning
+> wardens — and something far older keeps the gate. Choose your path, carve
+> through the swarm, grow stronger with every kill, and face the Veilwarden.
+>
+> **Two ways to fight**
+> Play the Ashbound Berserker, a relentless melee warrior fueled by fury, or
+> the Ember Arcanist, a ranged caster wielding ember and veilfire. Each class
+> has four active skills and its own skill tree.
+>
+> **Loot that matters**
+> Every enemy can drop randomized gear across four rarities, from Common
+> scraps to Relics with real build-changing power. Equip, compare, and grow.
+>
+> **Fast, readable 2D combat**
+> Telegraphed boss patterns, a wall-aware dash, elites that change how a
+> fight flows — combat is quick to read and hard to put down.
+>
+> **An honest demo**
+> The Next Fest demo is a focused 15–25 minute run: learn the fight, clear
+> the dungeon, defeat the Veilwarden. If you enjoy it, wishlist AshenVeil to
+> follow the road to launch.
+
+### Long Description Draft (Korean, AI draft - review with Docs/18 batch)
+
+> **산 자들의 세계를 지키던 장막이 재가 되어 타버렸다.**
+>
+> 그 잔불 속에서 공허한 것들이 기어 나온다 — 휘청이는 노예들, 뼈 궁수,
+> 불타는 파수병. 그리고 그 문을 지키는, 훨씬 더 오래된 무언가. 그대의 길을
+> 선택하고, 무리를 가르고, 처치할 때마다 강해져 장막의 파수꾼과 맞서라.
+>
+> **두 가지 전투 방식**
+> 분노를 연료 삼는 근접 전사 '잿빛에 묶인 광전사', 또는 잿불과 장막불을
+> 다루는 원거리 시전자 '잿불의 비전술사'. 각 클래스는 4개의 액티브 스킬과
+> 전용 스킬 트리를 가집니다.
+>
+> **의미 있는 전리품**
+> 모든 적이 4단계 희귀도의 무작위 장비를 떨어뜨립니다. 흔한 고철부터
+> 빌드를 바꾸는 유물까지 — 장착하고, 비교하고, 성장하세요.
+>
+> **빠르고 읽기 쉬운 2D 전투**
+> 예고되는 보스 패턴, 벽을 인식하는 대시, 전투의 흐름을 바꾸는 엘리트 —
+> 빠르게 파악하고 쉽게 멈출 수 없는 전투.
+>
+> **정직한 데모**
+> Next Fest 데모는 15–25분의 집중된 한 판입니다: 전투를 익히고, 던전을
+> 돌파하고, 장막의 파수꾼을 쓰러뜨리세요. 재미있었다면 출시까지의 여정을
+> 함께할 수 있도록 AshenVeil을 찜해 주세요.
+
+Store copy rules: the long description must only promise what the demo/EA
+roadmap actually contains (no five-class promise for the demo, no multiplayer,
+no procedural worlds). When store copy is surfaced in-game, it must move to
+`steam.*` localization keys.
+
 ## Steam Tags
 
 Potential tags:
