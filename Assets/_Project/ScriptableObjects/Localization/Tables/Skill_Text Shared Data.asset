@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Skill_Text Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Skill_Text
+  m_TableCollectionNameGuidString: f3031b0e4d10f9a499d319b6bd6404ff
+  m_Entries:
+  - m_Id: 2016292864
+    m_Key: skill.ash_cleave.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652992
+    m_Key: skill.ash_cleave.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652993
+    m_Key: skill.ruin_leap.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652994
+    m_Key: skill.ruin_leap.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652995
+    m_Key: skill.blood_roar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652996
+    m_Key: skill.blood_roar.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652997
+    m_Key: skill.execution_spin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652998
+    m_Key: skill.execution_spin.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652999
+    m_Key: skill.ember_bolt.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653000
+    m_Key: skill.ember_bolt.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653001
+    m_Key: skill.ashfall_circle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653002
+    m_Key: skill.ashfall_circle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653003
+    m_Key: skill.veil_nova.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653004
+    m_Key: skill.veil_nova.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653005
+    m_Key: skill.cinder_storm.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653006
+    m_Key: skill.cinder_storm.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653007
+    m_Key: skilltree.ash_cleave.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653008
+    m_Key: skilltree.ash_cleave.width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653009
+    m_Key: skilltree.ruin_leap.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653010
+    m_Key: skilltree.ruin_leap.cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653011
+    m_Key: skilltree.blood_roar.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653012
+    m_Key: skilltree.blood_roar.duration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653013
+    m_Key: skilltree.execution_spin.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653014
+    m_Key: skilltree.execution_spin.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653015
+    m_Key: skilltree.ember_bolt.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653016
+    m_Key: skilltree.ember_bolt.cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653017
+    m_Key: skilltree.ashfall_circle.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653018
+    m_Key: skilltree.ashfall_circle.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653019
+    m_Key: skilltree.veil_nova.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653020
+    m_Key: skilltree.veil_nova.cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653021
+    m_Key: skilltree.cinder_storm.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653022
+    m_Key: skilltree.cinder_storm.cooldown
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8712185174361636960
+  references:
+    version: 2
+    RefIds:
+    - rid: 8712185174361636960
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781264081783

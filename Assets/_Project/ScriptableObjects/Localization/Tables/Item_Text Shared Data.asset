@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Item_Text Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Item_Text
+  m_TableCollectionNameGuidString: 3fd6c2d3222970449a6ee952b6b2fa21
+  m_Entries:
+  - m_Id: 1655582720
+    m_Key: item.ash_practice_blade.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525760
+    m_Key: item.ash_practice_blade.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525761
+    m_Key: item.cinderhide_vest.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525762
+    m_Key: item.cinderhide_vest.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525763
+    m_Key: item.wanderers_boots.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525764
+    m_Key: item.wanderers_boots.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525765
+    m_Key: item.emberforged_blade.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525766
+    m_Key: item.emberforged_blade.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525767
+    m_Key: item.veilstitched_cloak.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525768
+    m_Key: item.veilstitched_cloak.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525769
+    m_Key: item.gravewalker_boots.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525770
+    m_Key: item.gravewalker_boots.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525771
+    m_Key: item.ashen_knuckles.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525772
+    m_Key: item.ashen_knuckles.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525773
+    m_Key: item.pyrewarden_edge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525774
+    m_Key: item.pyrewarden_edge.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525775
+    m_Key: item.hollowbone_amulet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525776
+    m_Key: item.hollowbone_amulet.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525777
+    m_Key: item.charred_seal_ring.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525778
+    m_Key: item.charred_seal_ring.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525779
+    m_Key: item.heart_of_the_veil.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525780
+    m_Key: item.heart_of_the_veil.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525781
+    m_Key: item.kingsbane_ember.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525782
+    m_Key: item.kingsbane_ember.desc
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8712185174361636961
+  references:
+    version: 2
+    RefIds:
+    - rid: 8712185174361636961
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781264081859

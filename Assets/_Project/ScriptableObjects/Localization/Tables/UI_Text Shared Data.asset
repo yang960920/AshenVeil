@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI_Text Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI_Text
+  m_TableCollectionNameGuidString: 84b1b63bfdde49349910eed177c11221
+  m_Entries:
+  - m_Id: 4113444864
+    m_Key: ui.inventory.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222080
+    m_Key: ui.equipment.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222081
+    m_Key: ui.tooltip.equipped_heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222082
+    m_Key: ui.skilltree.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222083
+    m_Key: ui.skilltree.points_prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222084
+    m_Key: ui.skilltree.unlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222085
+    m_Key: ui.skilltree.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222086
+    m_Key: ui.hud.level_prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193600
+    m_Key: ui.intro.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193601
+    m_Key: ui.intro.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193602
+    m_Key: ui.demoend.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193603
+    m_Key: ui.demoend.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193604
+    m_Key: ui.demoend.wishlist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193605
+    m_Key: ui.demoend.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359424
+    m_Key: ui.death.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359425
+    m_Key: ui.death.respawn_prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359426
+    m_Key: ui.slot.weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359427
+    m_Key: ui.slot.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359428
+    m_Key: ui.slot.gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359429
+    m_Key: ui.slot.boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359430
+    m_Key: ui.slot.amulet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359431
+    m_Key: ui.slot.ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359432
+    m_Key: ui.stat.attack_power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359433
+    m_Key: ui.stat.defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359434
+    m_Key: ui.stat.max_hp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359435
+    m_Key: ui.stat.attack_speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359436
+    m_Key: ui.stat.move_speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359437
+    m_Key: ui.stat.critical_chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359438
+    m_Key: ui.stat.critical_damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359439
+    m_Key: ui.stat.life_steal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359440
+    m_Key: ui.stat.skill_cooldown_reduction
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8712185174361636957
+  references:
+    version: 2
+    RefIds:
+    - rid: 8712185174361636957
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781264081290

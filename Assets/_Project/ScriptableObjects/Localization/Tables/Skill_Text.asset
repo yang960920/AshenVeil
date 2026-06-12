@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Skill_Text
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: f3031b0e4d10f9a499d319b6bd6404ff, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 5e54e4deecdd6e941be9b4018d2876a3, type: 2}
+  - {fileID: 11400000, guid: bc287e6d8d6b0184797959a39ad7f19e, type: 2}
+  - {fileID: 11400000, guid: 439efac5c9aa5c2428fd43dc88e6aa87, type: 2}
+  - {fileID: 11400000, guid: 37c94dfd656275f4ab46ec309776c4ba, type: 2}
+  - {fileID: 11400000, guid: 148befa5b3452124db0a0edff076d311, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

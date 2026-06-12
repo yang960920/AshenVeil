@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Item_Text_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 3fd6c2d3222970449a6ee952b6b2fa21, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1655582720
+    m_Localized: Ash Practice Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525760
+    m_Localized: A worn training blade dusted with ash.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525761
+    m_Localized: Cinderhide Vest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525762
+    m_Localized: A toughened hide vest cured over cinder pits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525763
+    m_Localized: Wanderer's Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525764
+    m_Localized: Worn boots that have outlasted many roads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525765
+    m_Localized: Emberforged Blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525766
+    m_Localized: A blade quenched in living embers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525767
+    m_Localized: Veilstitched Cloak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525768
+    m_Localized: A cloak threaded with strands of the Veil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525769
+    m_Localized: Gravewalker Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525770
+    m_Localized: They make no sound on ash or bone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525771
+    m_Localized: Ashen Knuckles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525772
+    m_Localized: Gauntlets caked in the ash of old battles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525773
+    m_Localized: Pyrewarden Edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525774
+    m_Localized: Carried by the wardens who tend the great pyres.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525775
+    m_Localized: Hollowbone Amulet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525776
+    m_Localized: An amulet carved from a hollowed, whispering bone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525777
+    m_Localized: Charred Seal Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525778
+    m_Localized: Its seal has been burned beyond recognition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525779
+    m_Localized: Heart of the Veil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525780
+    m_Localized: A shard of the Veil itself. It is still beating.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525781
+    m_Localized: Kingsbane Ember
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1697525782
+    m_Localized: An ember said to have unmade a king.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

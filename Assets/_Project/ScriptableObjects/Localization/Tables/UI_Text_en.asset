@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Text_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 84b1b63bfdde49349910eed177c11221, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 4113444864
+    m_Localized: Inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222080
+    m_Localized: Equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222081
+    m_Localized: 'Currently equipped:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222082
+    m_Localized: Skill Tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222083
+    m_Localized: 'Skill Points: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222084
+    m_Localized: Unlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222085
+    m_Localized: Owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4130222086
+    m_Localized: 'Lv. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193600
+    m_Localized: Choose Your Path
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193601
+    m_Localized: 'Move: WASD   Aim: Mouse   Attack: Left Click
+
+      Skills: Q /
+      E / R   Inventory: I   Skill Tree: K
+
+      Drop item: Shift + Right Click
+      on a bag slot'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193602
+    m_Localized: The Veil Holds... For Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193603
+    m_Localized: 'Thank you for playing the AshenVeil demo!
+
+      The Veilwarden
+      has fallen, but the ash still whispers.
+
+      Wishlist AshenVeil to follow
+      the journey to launch.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193604
+    m_Localized: Wishlist on Steam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4151193605
+    m_Localized: Keep Playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359424
+    m_Localized: You Died
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359425
+    m_Localized: 'Rising from the ash in '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359426
+    m_Localized: Weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359427
+    m_Localized: Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359428
+    m_Localized: Gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359429
+    m_Localized: Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359430
+    m_Localized: Amulet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359431
+    m_Localized: Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359432
+    m_Localized: Attack Power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359433
+    m_Localized: Defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359434
+    m_Localized: Max HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359435
+    m_Localized: Attack Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359436
+    m_Localized: Move Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359437
+    m_Localized: Critical Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359438
+    m_Localized: Critical Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359439
+    m_Localized: Life Steal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4176359440
+    m_Localized: Cooldown Reduction
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

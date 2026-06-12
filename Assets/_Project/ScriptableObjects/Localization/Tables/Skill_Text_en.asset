@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Skill_Text_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: f3031b0e4d10f9a499d319b6bd6404ff, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2016292864
+    m_Localized: Ash Cleave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652992
+    m_Localized: A heavy cleave through the ash in front of you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652993
+    m_Localized: Ruin Leap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652994
+    m_Localized: Leap toward the cursor and smash the landing ground.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652995
+    m_Localized: Blood Roar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652996
+    m_Localized: A furious roar that sharpens your attacks for a short time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652997
+    m_Localized: Execution Spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652998
+    m_Localized: Spin with full force, cutting everything around you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045652999
+    m_Localized: Ember Bolt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653000
+    m_Localized: Hurl a searing bolt of ember toward the cursor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653001
+    m_Localized: Ashfall Circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653002
+    m_Localized: Call down a circle of burning ash at the cursor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653003
+    m_Localized: Veil Nova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653004
+    m_Localized: Unleash a nova of veilfire around you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653005
+    m_Localized: Cinder Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653006
+    m_Localized: Loose a fan of cinders that tear through the horde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653007
+    m_Localized: Sharpened Edge (+25% damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653008
+    m_Localized: Wide Arc (+30% width)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653009
+    m_Localized: Far Ruin (+30% leap distance)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653010
+    m_Localized: Restless Legs (-25% cooldown)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653011
+    m_Localized: Deeper Fury (+50% buff power)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653012
+    m_Localized: Lasting Rage (+50% duration)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653013
+    m_Localized: Executioner (+25% damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653014
+    m_Localized: Reaping Circle (+30% radius)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653015
+    m_Localized: Searing Bolt (+25% damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653016
+    m_Localized: Quick Casting (-20% cooldown)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653017
+    m_Localized: Widening Ash (+30% radius)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653018
+    m_Localized: Heavy Ashfall (+25% damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653019
+    m_Localized: Expanding Veil (+30% radius)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653020
+    m_Localized: Returning Veil (-25% cooldown)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653021
+    m_Localized: Roaring Cinders (+25% damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2045653022
+    m_Localized: Endless Storm (-25% cooldown)
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
