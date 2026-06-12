@@ -53,6 +53,20 @@ Notes: Imported via TMP Essential Resources to render the floating damage text.
        License record kept even though attribution is not required.
 ```
 
+### Noto Sans KR
+
+```text
+Asset Name: Noto Sans KR Regular
+Author: Google / Adobe (Noto CJK project)
+Source: https://github.com/notofonts/noto-cjk
+License: SIL Open Font License 1.1
+Attribution Required: No
+Credit Line: Font "Noto Sans KR" licensed under the SIL Open Font License 1.1.
+Used In: Global TMP fallback font for Korean (Hangul) UI text.
+Date Added: 2026-06-12
+Notes: Voluntary credit; OFL 1.1 does not require attribution in the demo.
+```
+
 ## Tool Acknowledgements
 
 Optional, public-facing acknowledgements for tools used in production.

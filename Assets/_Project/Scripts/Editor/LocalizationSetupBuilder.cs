@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
+using UnityEngine.TextCore.LowLevel;
 using AshenVeil.UI;
 
 namespace AshenVeil.EditorTools
@@ -219,6 +221,103 @@ namespace AshenVeil.EditorTools
                 $"Locales created: {localesCreated}, collections created: {collectionsCreated}, " +
                 $"English entries added: {englishAdded}, Korean entries added: {koreanAdded}, " +
                 $"existing entries preserved: {skippedExisting}.");
+        }
+
+        // Hangul glyph support: the project's TMP fonts (LiberationSans) carry no CJK glyphs,
+        // so Korean renders as tofu boxes without a fallback font. Noto Sans KR is OFL 1.1
+        // (license record in Docs/16, credit in Docs/ATTRIBUTION.md).
+        private const string KoreanFontPath = "Assets/_Project/Art/Fonts/NotoSansKR-Regular.otf";
+        private const string KoreanFontAssetPath = "Assets/_Project/Art/Fonts/NotoSansKR-Regular SDF.asset";
+
+        /// <summary>
+        /// Creates a Dynamic TMP font asset from Noto Sans KR and registers it in the
+        /// TMP Settings global fallback list, so every TMP text in the project can render
+        /// Hangul without touching individual prefabs. Idempotent: reuses the existing
+        /// font asset and never adds a duplicate fallback entry.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Build Korean Font Fallback")]
+        public static void BuildKoreanFontFallback()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Korean Font Fallback must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            TMP_FontAsset fontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(KoreanFontAssetPath);
+            bool createdAsset = false;
+            if (fontAsset == null)
+            {
+                Font sourceFont = AssetDatabase.LoadAssetAtPath<Font>(KoreanFontPath);
+                if (sourceFont == null)
+                {
+                    Debug.LogError($"Font file missing at {KoreanFontPath}. Pull the latest repo and retry.");
+                    return;
+                }
+
+                // Dynamic population: Hangul has thousands of syllable glyphs, so glyphs are
+                // added to the atlas on demand instead of pre-baking the full character set.
+                fontAsset = TMP_FontAsset.CreateFontAsset(
+                    sourceFont, 90, 9, GlyphRenderMode.SDFAA, 1024, 1024,
+                    AtlasPopulationMode.Dynamic, enableMultiAtlasSupport: true);
+                if (fontAsset == null)
+                {
+                    Debug.LogError("TMP_FontAsset.CreateFontAsset failed for Noto Sans KR.");
+                    return;
+                }
+
+                fontAsset.name = "NotoSansKR-Regular SDF";
+                AssetDatabase.CreateAsset(fontAsset, KoreanFontAssetPath);
+                // The atlas texture and material exist only in memory until parented to the asset.
+                fontAsset.atlasTextures[0].name = "NotoSansKR-Regular Atlas";
+                AssetDatabase.AddObjectToAsset(fontAsset.atlasTextures[0], fontAsset);
+                fontAsset.material.name = "NotoSansKR-Regular Material";
+                AssetDatabase.AddObjectToAsset(fontAsset.material, fontAsset);
+                EditorUtility.SetDirty(fontAsset);
+                createdAsset = true;
+            }
+
+            TMP_Settings settings = TMP_Settings.instance;
+            if (settings == null)
+            {
+                Debug.LogError("TMP Settings not found. Import TMP Essential Resources first.");
+                return;
+            }
+
+            var serialized = new SerializedObject(settings);
+            SerializedProperty fallbackList = serialized.FindProperty("m_fallbackFontAssets");
+            if (fallbackList == null)
+            {
+                fallbackList = serialized.FindProperty("m_FallbackFontAssets");
+            }
+            if (fallbackList == null)
+            {
+                Debug.LogError("Could not find the fallback font asset list on TMP Settings.");
+                return;
+            }
+
+            bool alreadyRegistered = false;
+            for (int i = 0; i < fallbackList.arraySize; i++)
+            {
+                if (fallbackList.GetArrayElementAtIndex(i).objectReferenceValue == fontAsset)
+                {
+                    alreadyRegistered = true;
+                    break;
+                }
+            }
+            if (!alreadyRegistered)
+            {
+                fallbackList.InsertArrayElementAtIndex(fallbackList.arraySize);
+                fallbackList.GetArrayElementAtIndex(fallbackList.arraySize - 1).objectReferenceValue = fontAsset;
+                serialized.ApplyModifiedProperties();
+                EditorUtility.SetDirty(settings);
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log(
+                "Build Korean Font Fallback done. " +
+                $"Font asset {(createdAsset ? "created" : "reused")} at {KoreanFontAssetPath}; " +
+                $"TMP Settings fallback {(alreadyRegistered ? "already contained it" : "registered it")}.");
         }
 
         private static void EnsureFolders()
