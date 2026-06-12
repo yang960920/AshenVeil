@@ -117,6 +117,7 @@ is the source language and changes there are content changes, not translations.
 | | ui.hud.level_prefix | Lv.  | Lv.  |
 | | ui.intro.title | Choose Your Path | 그대의 길을 선택하라 |
 | | ui.intro.controls | Move: WASD ... (3 lines) | 이동: WASD ... (3줄, 테이블에서 확인) |
+| | ui.intro.continue | Continue | 이어하기 |
 | | ui.demoend.title | The Veil Holds... For Now | 장막은 버텼다... 지금은. |
 | | ui.demoend.body | Thank you for playing ... (3 lines) | AshenVeil 데모를 플레이해 주셔서 ... (3줄, 테이블에서 확인) |
 | | ui.demoend.wishlist | Wishlist on Steam | Steam 찜 목록에 추가 |
