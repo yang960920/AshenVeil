@@ -34,6 +34,11 @@ sysinfo.txt
 # Unity Asset Store Tools
 /[Aa]ssets/AssetStoreTools*
 
+# Unity Addressables build artifacts (settings assets ARE committed; only the
+# per-platform content state binaries are regenerated on every build)
+/[Aa]ssets/AddressableAssetsData/*.bin*
+/[Aa]ssets/AddressableAssetsData/**/*.bin*
+
 # Visual Studio / VSCode / Rider local files
 .vs/
 .vscode/
