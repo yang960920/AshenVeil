@@ -70,3 +70,15 @@ Alternatives considered: (1) a custom lightweight table system without the packa
 Impact: com.unity.localization 1.5.11 and its Addressables dependency enter the manifest (future demo builds must keep "Build Addressables on Player Build" enabled — flagged for the Phase 5 build checklist). UiTextSource.Get consults the string tables first with English fallback, so no UI call sites change. ja/zh-Hans/zh-Hant tables exist but are empty (English fallback) until translation passes. Remaining Phase 4 queue: dungeon map (carve-out), audio sourcing (carve-out), mini save scope discussion, store page draft/capsule/trailer/screenshots.
 
 Owner: Project owner (decision), implemented by Claude Code.
+
+### 2026-06-12 — Dungeon map stays in the same scene, connected by a corridor
+
+Decision: the second combat map (dungeon, the Phase 3 carve-out) is built in the same scene as the tutorial field — east of it, connected by a walled corridor through a gap cut in the tutorial field's east border wall — via the new idempotent menu AshenVeil > Setup > Build Dungeon Map. There is no scene-transition system in the demo.
+
+Reason: a separate dungeon scene would require a player-persistence system (stats, inventory, equipment, skill tree state across scene loads) that nothing else in the demo needs — a new major system outside MVP scope. The corridor approach reuses every shipped system unchanged: camera follow, wall-aware dash, projectile blocking, the spawner, and the boss fight all work without new runtime code.
+
+Alternatives considered: (1) separate scene + DontDestroyOnLoad player — adds the persistence system and scene-flow risk; (2) same-scene teleporter — smaller, but still needs a new gameplay component and breaks spatial continuity; the corridor needs zero runtime code.
+
+Impact: the demo flow becomes tutorial field -> corridor -> dungeon (elite-heavy EnemySpawner_Dungeon) -> partitioned boss room (Boss_Veilwarden moved from (14,0) to (60,0)). Death inside the dungeon respawns the player at the tutorial-field start — an acceptable walk-back for a 15–25 minute demo, to be revisited if playtests complain. Straight-line enemy pathing snags more often on corridor walls (existing known limitation; pathfinding stays out of demo scope).
+
+Owner: scope per MVP rules; design defaults chosen by Claude Code under the owner's "proceed with all" instruction (2026-06-12).
