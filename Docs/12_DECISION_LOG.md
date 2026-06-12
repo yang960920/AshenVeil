@@ -58,3 +58,15 @@ Reason: All other Phase 3 exit criteria are met (start-to-boss completable, no b
 Impact: Phase 4 (Vertical Slice / Store Page Prep) can start early. The localization foundation (UiTextSource -> Unity Localization export) and the mini save scope discussion are the first Phase 4 technical items, next to the dungeon map and audio sourcing.
 
 Owner: Project owner (decision), implemented by Claude Code.
+
+### 2026-06-12 — Phase 4 opened with the localization foundation; Unity Localization package install approved
+
+Decision: Phase 4 (Vertical Slice / Store Page Prep) starts on 2026-06-12, about two months ahead of its August 10 window, with the localization foundation as slice 1 (as planned in the Phase 3 closure decision). The owner explicitly approved (1) installing the Unity Localization package — the "later task requiring explicit user approval" from Docs/10 — pinned to 1.5.11 (includes the Unity 6.3 GetInstanceId fix; current editor is 6000.3.5f2), and (2) including an AI-drafted Korean first pass in the export alongside the English source.
+
+Reason: All player-facing strings were already isolated in UiTextSource under final Docs/10 keys, so the foundation is the planned mechanical key-table export. Drafting Korean now lets the owner — a Korean speaker — verify locale switching end to end in Play Mode instead of validating against empty tables; per the Docs/10 AI-translation rule the draft must be human-reviewed before Korean is advertised as a supported language.
+
+Alternatives considered: (1) a custom lightweight table system without the package — rejected, Docs/10 prescribes the Unity Localization package and the demo needs its proven locale plumbing; (2) English-only export with all translation deferred — rejected by the owner in favor of a verifiable Korean draft.
+
+Impact: com.unity.localization 1.5.11 and its Addressables dependency enter the manifest (future demo builds must keep "Build Addressables on Player Build" enabled — flagged for the Phase 5 build checklist). UiTextSource.Get consults the string tables first with English fallback, so no UI call sites change. ja/zh-Hans/zh-Hant tables exist but are empty (English fallback) until translation passes. Remaining Phase 4 queue: dungeon map (carve-out), audio sourcing (carve-out), mini save scope discussion, store page draft/capsule/trailer/screenshots.
+
+Owner: Project owner (decision), implemented by Claude Code.

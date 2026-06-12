@@ -181,26 +181,29 @@ Demo scope reminder: only Ashbound Berserker and Ember Arcanist are demo classes
 
 ## Localization Implementation Plan
 
-- Use the **Unity Localization package** for runtime localization (installed later, not now).
+- Use the **Unity Localization package** for runtime localization (installed 2026-06-12, version 1.5.11).
 - After the localization foundation is implemented, **do not hardcode player-facing text.** Use localization keys.
 - Localization keys must be used for UI, tutorial, class names, skill names, item names, stat labels, boss names, and demo-ending text.
 - Use **English as the source string table.**
 - Add **Korean, Japanese, Simplified Chinese, and Traditional Chinese** tables first.
 - Expand to additional languages only after the demo text is stable.
 
-## Unity Localization Setup (Future)
+## Unity Localization Setup (Implemented 2026-06-12)
 
-Reference only — **do not perform these steps or install anything yet.** This is the planned future setup.
+Implemented as Phase 4 slice 1 with explicit owner approval (see `Docs/12_DECISION_LOG.md`).
+The setup below is automated by the editor menu **AshenVeil > Setup > Build Localization Tables**
+(`LocalizationSetupBuilder`), which is idempotent and never overwrites manually edited entries:
 
-1. Open the Unity Package Manager.
-2. Install the **Unity Localization** package.
-3. Create locales:
-   - English
-   - Korean
-   - Japanese
-   - Simplified Chinese
-   - Traditional Chinese
-4. Create String Table Collections:
+1. `com.unity.localization` 1.5.11 is in `Packages/manifest.json`.
+2. The builder creates and activates `LocalizationSettings`
+   (`Assets/_Project/ScriptableObjects/Localization/`).
+3. Locales created by the builder:
+   - English (`en`, source + startup fallback)
+   - Korean (`ko`, AI-drafted first pass, requires human review before being advertised)
+   - Japanese (`ja`, empty — falls back to English)
+   - Simplified Chinese (`zh-Hans`, empty — falls back to English)
+   - Traditional Chinese (`zh-Hant`, empty — falls back to English)
+4. String Table Collections created by the builder:
    - `UI_Text`
    - `Tutorial_Text`
    - `Class_Text`
@@ -210,9 +213,10 @@ Reference only — **do not perform these steps or install anything yet.** This 
    - `Enemy_Text`
    - `Boss_Text`
    - `Demo_Text`
-5. Connect UI text through localization keys instead of hardcoded strings.
-
-Installing the package and creating tables requires explicit user approval in a later task.
+5. UI text flows through `UiTextSource.Get(key)`, which reads the selected locale's string
+   table first (key routed to its collection by `UiTextSource.GetTableName`) and falls back
+   to the English source dictionary. English source strings live in `UiTextSource` and are
+   exported into the `en` tables by the builder; do not edit the `en` tables by hand.
 
 ## Steam Page Positioning
 
