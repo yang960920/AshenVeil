@@ -24,10 +24,11 @@ namespace AshenVeil.EditorTools
         private const string WallTilePath = TilesFolder + "/Tile_Wall.asset";
 
         // The plain square sprite already used by enemy/drop placeholders.
-        private const string SquareSpriteGuid = "311925a002f4447b3a28927169b83ea6";
+        internal const string SquareSpriteGuid = "311925a002f4447b3a28927169b83ea6";
 
         // Arena cell bounds (inclusive). 40 x 24 cells centered near the origin.
-        private const int MinX = -20, MaxX = 19, MinY = -12, MaxY = 11;
+        // Internal so DungeonSetupBuilder can cut its corridor through the east wall (MaxX).
+        internal const int MinX = -20, MaxX = 19, MinY = -12, MaxY = 11;
 
         // 2x2 pillar bottom-left corners. All at least 10 units from the EnemySpawner position
         // in 04_Test_Combat (-2.9, -1.8) so spawned enemies cannot appear inside a pillar.
@@ -92,7 +93,7 @@ namespace AshenVeil.EditorTools
             Debug.Log("AshenVeil tutorial field built (ground, walls, camera follow). Save the scene (Ctrl+S) to keep it.");
         }
 
-        private static Tilemap CreateTilemapChild(Transform parent, string name, int sortingOrder, int layer)
+        internal static Tilemap CreateTilemapChild(Transform parent, string name, int sortingOrder, int layer)
         {
             var go = new GameObject(name, typeof(Tilemap), typeof(TilemapRenderer));
             go.transform.SetParent(parent, false);
@@ -158,7 +159,7 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        private static Tile LoadOrCreateTile(string path, string name, Color color)
+        internal static Tile LoadOrCreateTile(string path, string name, Color color)
         {
             var existing = AssetDatabase.LoadAssetAtPath<Tile>(path);
             if (existing != null)
