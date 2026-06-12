@@ -23,12 +23,28 @@ namespace AshenVeil.UI
 
         private void Awake()
         {
+            ApplyTexts();
+            UiTextSource.LocaleTextsChanged += ApplyTexts;
+
+            Hide();
+        }
+
+        private void OnDestroy()
+        {
+            UiTextSource.LocaleTextsChanged -= ApplyTexts;
+        }
+
+        /// <summary>
+        /// (Re)applies the static title. Called at Awake and again whenever localization
+        /// finishes initializing or the selected locale changes. The countdown line is
+        /// rebuilt every tick by SetCountdown, so it needs no re-apply.
+        /// </summary>
+        private void ApplyTexts()
+        {
             if (titleText != null)
             {
                 titleText.text = UiTextSource.Get("ui.death.title");
             }
-
-            Hide();
         }
 
         /// <summary>Shows the overlay. Called by PlayerRespawner when the player dies.</summary>

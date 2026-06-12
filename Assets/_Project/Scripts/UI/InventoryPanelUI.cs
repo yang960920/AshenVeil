@@ -42,10 +42,8 @@ namespace AshenVeil.UI
 
         private void Start()
         {
-            if (titleText != null)
-            {
-                titleText.text = UiTextSource.Get("ui.inventory.title");
-            }
+            ApplyTexts();
+            UiTextSource.LocaleTextsChanged += ApplyTexts;
 
             // Lives on the same GameObject as the Inventory (Player), so no inspector field is needed.
             if (inventory != null)
@@ -70,9 +68,22 @@ namespace AshenVeil.UI
 
         private void OnDestroy()
         {
+            UiTextSource.LocaleTextsChanged -= ApplyTexts;
             if (inventory != null)
             {
                 inventory.OnChanged -= Refresh;
+            }
+        }
+
+        /// <summary>
+        /// (Re)applies the static title. Called at Start and again whenever localization
+        /// finishes initializing or the selected locale changes.
+        /// </summary>
+        private void ApplyTexts()
+        {
+            if (titleText != null)
+            {
+                titleText.text = UiTextSource.Get("ui.inventory.title");
             }
         }
 

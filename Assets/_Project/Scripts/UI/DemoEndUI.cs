@@ -52,6 +52,36 @@ namespace AshenVeil.UI
 
         private void Start()
         {
+            ApplyTexts();
+            UiTextSource.LocaleTextsChanged += ApplyTexts;
+
+            if (wishlistButton != null)
+            {
+                wishlistButton.onClick.AddListener(OpenWishlist);
+                wishlistButton.gameObject.SetActive(!string.IsNullOrEmpty(wishlistUrl));
+            }
+            if (continueButton != null)
+            {
+                continueButton.onClick.AddListener(Continue);
+            }
+
+            if (panelRoot != null)
+            {
+                panelRoot.SetActive(false);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            UiTextSource.LocaleTextsChanged -= ApplyTexts;
+        }
+
+        /// <summary>
+        /// (Re)applies all static labels. Called at Start and again whenever localization
+        /// finishes initializing or the selected locale changes.
+        /// </summary>
+        private void ApplyTexts()
+        {
             if (titleText != null)
             {
                 titleText.text = UiTextSource.Get("ui.demoend.title");
@@ -67,21 +97,6 @@ namespace AshenVeil.UI
             if (continueLabel != null)
             {
                 continueLabel.text = UiTextSource.Get("ui.demoend.continue");
-            }
-
-            if (wishlistButton != null)
-            {
-                wishlistButton.onClick.AddListener(OpenWishlist);
-                wishlistButton.gameObject.SetActive(!string.IsNullOrEmpty(wishlistUrl));
-            }
-            if (continueButton != null)
-            {
-                continueButton.onClick.AddListener(Continue);
-            }
-
-            if (panelRoot != null)
-            {
-                panelRoot.SetActive(false);
             }
         }
 

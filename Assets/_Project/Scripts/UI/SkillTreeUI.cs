@@ -57,18 +57,13 @@ namespace AshenVeil.UI
 
         private void Start()
         {
-            if (titleText != null)
-            {
-                titleText.text = UiTextSource.Get("ui.skilltree.title");
-            }
-
             if (playerSkillTree != null)
             {
                 playerSkillTree.OnChanged += HandleTreeChanged;
             }
 
-            TryBuildRows();
-            Refresh();
+            ApplyTexts();
+            UiTextSource.LocaleTextsChanged += ApplyTexts;
 
             if (windowRoot != null)
             {
@@ -78,10 +73,28 @@ namespace AshenVeil.UI
 
         private void OnDestroy()
         {
+            UiTextSource.LocaleTextsChanged -= ApplyTexts;
             if (playerSkillTree != null)
             {
                 playerSkillTree.OnChanged -= HandleTreeChanged;
             }
+        }
+
+        /// <summary>
+        /// (Re)applies the static title and rebuilds the rows, because every row caches its
+        /// label strings (skill names, Unlock, enhancement names) at build time. Called at
+        /// Start and again whenever localization finishes initializing or the locale changes.
+        /// </summary>
+        private void ApplyTexts()
+        {
+            if (titleText != null)
+            {
+                titleText.text = UiTextSource.Get("ui.skilltree.title");
+            }
+
+            builtTree = null;
+            TryBuildRows();
+            Refresh();
         }
 
         private void Update()

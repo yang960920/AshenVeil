@@ -138,7 +138,15 @@ namespace AshenVeil.UI
         // String tables for the selected locale, cached by table name so Get() does not hit the
         // string database every call. A missing table is cached as null to avoid re-requesting it.
         private static readonly Dictionary<string, StringTable> TableCache = new Dictionary<string, StringTable>();
-        private static bool localeChangeHooked;
+        private static bool hooksInstalled;
+
+        /// <summary>
+        /// Raised when the text returned by Get() may have changed: once when Unity Localization
+        /// finishes its async initialization (Start()-bound labels would otherwise keep the English
+        /// fallback they got on the first frame), and on every selected-locale change. UI screens
+        /// that bind static labels subscribe and re-apply their texts.
+        /// </summary>
+        public static event System.Action LocaleTextsChanged;
 
         /// <summary>
         /// All English source entries, exposed for the editor exporter
@@ -193,6 +201,9 @@ namespace AshenVeil.UI
             {
                 return false;
             }
+            // Installed before the IsDone check so the init-completed callback is registered on
+            // the very first Get() call, even while initialization is still running.
+            EnsureLocalizationHooks();
             // The getter kicks off initialization on first use; fall back to English until done
             // so Get() never blocks a frame waiting on table loads.
             if (!LocalizationSettings.InitializationOperation.IsDone)
@@ -203,7 +214,6 @@ namespace AshenVeil.UI
             {
                 return false;
             }
-            HookLocaleChange();
 
             string tableName = GetTableName(key);
             if (!TableCache.TryGetValue(tableName, out StringTable table))
@@ -221,14 +231,23 @@ namespace AshenVeil.UI
             return true;
         }
 
-        private static void HookLocaleChange()
+        private static void EnsureLocalizationHooks()
         {
-            if (localeChangeHooked)
+            if (hooksInstalled)
             {
                 return;
             }
-            localeChangeHooked = true;
-            LocalizationSettings.SelectedLocaleChanged += _ => TableCache.Clear();
+            hooksInstalled = true;
+            LocalizationSettings.SelectedLocaleChanged += _ =>
+            {
+                TableCache.Clear();
+                LocaleTextsChanged?.Invoke();
+            };
+            var initOperation = LocalizationSettings.InitializationOperation;
+            if (!initOperation.IsDone)
+            {
+                initOperation.Completed += _ => LocaleTextsChanged?.Invoke();
+            }
         }
 
         /// <summary>Display name for an equipment slot.</summary>

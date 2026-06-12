@@ -33,12 +33,9 @@ namespace AshenVeil.UI
 
         private void Start()
         {
-            if (titleText != null)
-            {
-                titleText.text = UiTextSource.Get("ui.equipment.title");
-            }
-
             BuildSlots();
+            ApplyTexts();
+            UiTextSource.LocaleTextsChanged += ApplyTexts;
 
             if (equipment != null)
             {
@@ -49,9 +46,26 @@ namespace AshenVeil.UI
 
         private void OnDestroy()
         {
+            UiTextSource.LocaleTextsChanged -= ApplyTexts;
             if (equipment != null)
             {
                 equipment.OnChanged -= Refresh;
+            }
+        }
+
+        /// <summary>
+        /// (Re)applies the static title and the per-slot labels. Called at Start and again
+        /// whenever localization finishes initializing or the selected locale changes.
+        /// </summary>
+        private void ApplyTexts()
+        {
+            if (titleText != null)
+            {
+                titleText.text = UiTextSource.Get("ui.equipment.title");
+            }
+            foreach (KeyValuePair<EquipmentSlot, ItemSlotUI> pair in slots)
+            {
+                pair.Value.SetLabel(UiTextSource.GetSlotName(pair.Key));
             }
         }
 

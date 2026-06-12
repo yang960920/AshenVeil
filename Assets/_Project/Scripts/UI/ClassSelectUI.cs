@@ -47,22 +47,8 @@ namespace AshenVeil.UI
 
         private void Start()
         {
-            if (titleText != null)
-            {
-                titleText.text = UiTextSource.Get("ui.intro.title");
-            }
-            if (controlsText != null)
-            {
-                controlsText.text = UiTextSource.Get("ui.intro.controls");
-            }
-            if (berserkerLabel != null && berserkerData != null)
-            {
-                berserkerLabel.text = UiTextSource.Get(berserkerData.ClassNameKey);
-            }
-            if (arcanistLabel != null && arcanistData != null)
-            {
-                arcanistLabel.text = UiTextSource.Get(arcanistData.ClassNameKey);
-            }
+            ApplyTexts();
+            UiTextSource.LocaleTextsChanged += ApplyTexts;
 
             if (berserkerButton != null)
             {
@@ -81,6 +67,36 @@ namespace AshenVeil.UI
 
             panelRoot.SetActive(true);
             Time.timeScale = 0f;
+        }
+
+        private void OnDestroy()
+        {
+            UiTextSource.LocaleTextsChanged -= ApplyTexts;
+        }
+
+        /// <summary>
+        /// (Re)applies all static labels. Called at Start and again whenever localization
+        /// finishes initializing or the selected locale changes, so the screen never keeps
+        /// first-frame English fallbacks.
+        /// </summary>
+        private void ApplyTexts()
+        {
+            if (titleText != null)
+            {
+                titleText.text = UiTextSource.Get("ui.intro.title");
+            }
+            if (controlsText != null)
+            {
+                controlsText.text = UiTextSource.Get("ui.intro.controls");
+            }
+            if (berserkerLabel != null && berserkerData != null)
+            {
+                berserkerLabel.text = UiTextSource.Get(berserkerData.ClassNameKey);
+            }
+            if (arcanistLabel != null && arcanistData != null)
+            {
+                arcanistLabel.text = UiTextSource.Get(arcanistData.ClassNameKey);
+            }
         }
 
         private void Select(PlayerClassData classData)
