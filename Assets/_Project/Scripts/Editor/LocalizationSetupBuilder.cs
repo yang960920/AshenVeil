@@ -129,6 +129,7 @@ namespace AshenVeil.EditorTools
             // Demo intro (class select)
             { "ui.intro.title", "그대의 길을 선택하라" },
             { "ui.intro.controls", "이동: WASD   조준: 마우스   공격: 좌클릭\n스킬: Q / E / R   인벤토리: I   스킬 트리: K\n아이템 버리기: 가방 슬롯에서 Shift + 우클릭" },
+            { "ui.intro.continue", "이어하기" },
 
             // Demo ending
             { "ui.demoend.title", "장막은 버텼다... 지금은." },

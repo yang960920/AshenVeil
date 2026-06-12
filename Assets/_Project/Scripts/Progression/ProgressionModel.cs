@@ -73,6 +73,19 @@ namespace AshenVeil.Progression
             OnChanged?.Invoke();
         }
 
+        /// <summary>
+        /// Restores saved state directly, clamping every value into the valid range for this
+        /// curve (level 1..max, XP below the current level's threshold, points >= 0).
+        /// Raises OnChanged but NOT OnLevelUp - restoring is not leveling up.
+        /// </summary>
+        public void LoadState(int level, int xpIntoLevel, int skillPoints)
+        {
+            Level = Math.Min(Math.Max(1, level), maxLevel);
+            XpIntoLevel = IsMaxLevel ? 0 : Math.Max(0, Math.Min(xpIntoLevel, XpToNext(Level) - 1));
+            SkillPoints = Math.Max(0, skillPoints);
+            OnChanged?.Invoke();
+        }
+
         /// <summary>Spends skill points. Returns false (and changes nothing) when not affordable.</summary>
         public bool TrySpendSkillPoints(int cost)
         {

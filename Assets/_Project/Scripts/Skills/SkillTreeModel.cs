@@ -38,9 +38,58 @@ namespace AshenVeil.Skills
             }
         }
 
+        /// <summary>Every purchased node id, including default-unlocked nodes. For save capture.</summary>
+        public IReadOnlyCollection<string> PurchasedNodeIds => purchased;
+
         public bool IsPurchased(string nodeId)
         {
             return !string.IsNullOrEmpty(nodeId) && purchased.Contains(nodeId);
+        }
+
+        /// <summary>
+        /// Restores purchased nodes from save data without spending points. Multi-pass so
+        /// enhancements restore even when they precede their parent unlock in the list;
+        /// ids unknown to this tree are skipped (e.g. a save from another class).
+        /// Raises OnChanged once when anything was added. Returns the number restored.
+        /// </summary>
+        public int LoadPurchased(IEnumerable<string> nodeIds)
+        {
+            if (tree == null || nodeIds == null)
+            {
+                return 0;
+            }
+
+            var pending = new List<string>(nodeIds);
+            int added = 0;
+            bool progressed = true;
+            while (progressed && pending.Count > 0)
+            {
+                progressed = false;
+                for (int i = pending.Count - 1; i >= 0; i--)
+                {
+                    string nodeId = pending[i];
+                    if (IsPurchased(nodeId))
+                    {
+                        pending.RemoveAt(i);
+                        continue;
+                    }
+                    // int.MaxValue skips only the affordability check; existence and
+                    // dependency rules still apply, which is what makes multi-pass work.
+                    if (CanPurchase(nodeId, int.MaxValue))
+                    {
+                        purchased.Add(nodeId);
+                        added++;
+                        progressed = true;
+                        pending.RemoveAt(i);
+                    }
+                }
+            }
+
+            if (added > 0)
+            {
+                OnChanged?.Invoke();
+            }
+            return added;
         }
 
         /// <summary>True when the skill's unlock node has been purchased (or was unlocked by default).</summary>

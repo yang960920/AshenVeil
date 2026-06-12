@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+using UnityEngine;
+using AshenVeil.Items;
+using AshenVeil.Player;
+
+namespace AshenVeil.Save
+{
+    /// <summary>
+    /// Maps the stable string ids stored in save files back to their ScriptableObject assets:
+    /// ItemData by ItemId and PlayerClassData by ClassNameKey. Populated by the editor menu
+    /// AshenVeil > Setup > Build Save System, which scans the project; re-run it whenever
+    /// items or classes are added so old saves keep resolving.
+    /// Asset location: Assets/_Project/ScriptableObjects/SaveRegistry.asset.
+    /// </summary>
+    [CreateAssetMenu(fileName = "SaveRegistry", menuName = "AshenVeil/Save Registry", order = 10)]
+    public class SaveRegistry : ScriptableObject
+    {
+        [Tooltip("Every playable class asset. Filled by Build Save System; do not edit by hand.")]
+        [SerializeField] private List<PlayerClassData> classes = new List<PlayerClassData>();
+
+        [Tooltip("Every item asset that can appear in a save file. Filled by Build Save System; do not edit by hand.")]
+        [SerializeField] private List<ItemData> items = new List<ItemData>();
+
+        /// <summary>Resolves a class by its ClassNameKey. Null when unknown.</summary>
+        public PlayerClassData FindClass(string classNameKey)
+        {
+            if (string.IsNullOrEmpty(classNameKey))
+            {
+                return null;
+            }
+            for (int i = 0; i < classes.Count; i++)
+            {
+                if (classes[i] != null && classes[i].ClassNameKey == classNameKey)
+                {
+                    return classes[i];
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Resolves an item by its ItemId. Null when unknown (e.g. removed item).</summary>
+        public ItemData FindItem(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId))
+            {
+                return null;
+            }
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (items[i] != null && items[i].ItemId == itemId)
+                {
+                    return items[i];
+                }
+            }
+            return null;
+        }
+    }
+}

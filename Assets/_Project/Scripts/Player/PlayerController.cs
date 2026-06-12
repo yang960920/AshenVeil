@@ -32,6 +32,19 @@ namespace AshenVeil.Player
         /// <summary>Base combat stats derived from the assigned PlayerClassData. Null until ApplyClassData has run.</summary>
         public CombatStats BaseStats => baseStats;
 
+        /// <summary>Currently applied class data. Used by save capture and the Continue flow.</summary>
+        public PlayerClassData CurrentClass => classData;
+
+        /// <summary>
+        /// Re-derives base stats (class values + level growth) and pushes them through
+        /// PlayerStats. Called by the save system after restoring progression, because
+        /// LoadState raises no OnLevelUp and the level bonuses would otherwise be stale.
+        /// </summary>
+        public void RefreshBaseStats()
+        {
+            RebuildBaseStats();
+        }
+
         private void Awake()
         {
             health = GetComponent<Health>();

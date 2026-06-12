@@ -101,6 +101,7 @@ namespace AshenVeil.UI
             // Demo intro (class select)
             { "ui.intro.title", "Choose Your Path" },
             { "ui.intro.controls", "Move: WASD   Aim: Mouse   Attack: Left Click\nSkills: Q / E / R   Inventory: I   Skill Tree: K\nDrop item: Shift + Right Click on a bag slot" },
+            { "ui.intro.continue", "Continue" },
 
             // Demo ending
             { "ui.demoend.title", "The Veil Holds... For Now" },

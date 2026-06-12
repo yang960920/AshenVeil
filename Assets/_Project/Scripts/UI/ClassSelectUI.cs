@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using AshenVeil.Player;
+using AshenVeil.Save;
 
 namespace AshenVeil.UI
 {
@@ -45,6 +46,15 @@ namespace AshenVeil.UI
         [Tooltip("Arcanist button label, filled from the class name key.")]
         [SerializeField] private TMP_Text arcanistLabel;
 
+        [Tooltip("Save system for the Continue flow. Wired by Build Save System; optional - without it the Continue button stays hidden.")]
+        [SerializeField] private SaveSystem saveSystem;
+
+        [Tooltip("Continue button, shown only when a save file exists. Wired by Build Save System.")]
+        [SerializeField] private Button continueButton;
+
+        [Tooltip("Continue button label, filled from ui.intro.continue.")]
+        [SerializeField] private TMP_Text continueLabel;
+
         private void Start()
         {
             ApplyTexts();
@@ -57,6 +67,11 @@ namespace AshenVeil.UI
             if (arcanistButton != null)
             {
                 arcanistButton.onClick.AddListener(() => Select(arcanistData));
+            }
+            if (continueButton != null)
+            {
+                continueButton.onClick.AddListener(ContinueSaved);
+                continueButton.gameObject.SetActive(saveSystem != null && saveSystem.HasSave());
             }
 
             if (player == null || panelRoot == null)
@@ -97,6 +112,10 @@ namespace AshenVeil.UI
             {
                 arcanistLabel.text = UiTextSource.Get(arcanistData.ClassNameKey);
             }
+            if (continueLabel != null)
+            {
+                continueLabel.text = UiTextSource.Get("ui.intro.continue");
+            }
         }
 
         private void Select(PlayerClassData classData)
@@ -104,6 +123,27 @@ namespace AshenVeil.UI
             if (player != null && classData != null)
             {
                 player.SetClass(classData);
+            }
+
+            // A fresh class pick starts a new run, overwriting the previous save (Docs/12).
+            if (saveSystem != null)
+            {
+                saveSystem.BeginNewRun();
+            }
+
+            Time.timeScale = 1f;
+            if (panelRoot != null)
+            {
+                panelRoot.SetActive(false);
+            }
+        }
+
+        /// <summary>Continue button: restores the save and unpauses. Stays on this screen when loading fails.</summary>
+        private void ContinueSaved()
+        {
+            if (saveSystem == null || !saveSystem.ContinueRun())
+            {
+                return;
             }
 
             Time.timeScale = 1f;

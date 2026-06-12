@@ -410,7 +410,8 @@ namespace AshenVeil.EditorTools
             panel.SetActive(false);
         }
 
-        private static Button CreateMenuButton(Transform parent, string name, Vector2 anchoredPosition,
+        // Internal so other builder menus (e.g. Build Save System) can add matching buttons.
+        internal static Button CreateMenuButton(Transform parent, string name, Vector2 anchoredPosition,
             Vector2 size, out TextMeshProUGUI label)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
@@ -943,7 +944,7 @@ namespace AshenVeil.EditorTools
             rt.offsetMax = Vector2.zero;
         }
 
-        private static void SetReference(SerializedObject so, string fieldName, Object value)
+        internal static void SetReference(SerializedObject so, string fieldName, Object value)
         {
             SerializedProperty property = so.FindProperty(fieldName);
             if (property == null)

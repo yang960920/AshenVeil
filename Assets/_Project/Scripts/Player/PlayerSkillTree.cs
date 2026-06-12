@@ -68,6 +68,16 @@ namespace AshenVeil.Player
             return model.Purchase(nodeId);
         }
 
+        /// <summary>Purchased node ids for save capture. Empty when no tree is initialized.</summary>
+        public System.Collections.Generic.IReadOnlyCollection<string> PurchasedNodeIds =>
+            model != null ? model.PurchasedNodeIds : Array.Empty<string>();
+
+        /// <summary>Restores purchased nodes from save data (no point spending). No-op without a tree.</summary>
+        public void LoadPurchased(System.Collections.Generic.IEnumerable<string> nodeIds)
+        {
+            model?.LoadPurchased(nodeIds);
+        }
+
         /// <summary>True when the skill is usable (its unlock node purchased or unlocked by default).</summary>
         public bool IsUnlocked(SkillData skill)
         {
