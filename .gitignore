@@ -38,6 +38,14 @@ sysinfo.txt
 # per-platform content state binaries are regenerated on every build)
 /[Aa]ssets/AddressableAssetsData/*.bin*
 /[Aa]ssets/AddressableAssetsData/**/*.bin*
+# Addressables auto-generated files and per-platform build-state folders
+/[Aa]ssets/AddressableAssetsData/ProfileDataSourceSettings.asset
+/[Aa]ssets/AddressableAssetsData/ProfileDataSourceSettings.asset.meta
+/[Aa]ssets/AddressableAssetsData/[Ww]indows/
+/[Aa]ssets/AddressableAssetsData/[Ww]indows.meta
+
+# Scriptable Build Pipeline cache (regenerated on every Addressables/player build)
+/[Pp]roject[Ss]ettings/ScriptableBuildPipeline.json
 
 # Visual Studio / VSCode / Rider local files
 .vs/
