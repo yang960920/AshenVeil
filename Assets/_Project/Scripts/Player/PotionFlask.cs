@@ -1,0 +1,123 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using AshenVeil.Combat;
+
+namespace AshenVeil.Player
+{
+    /// <summary>
+    /// Diablo/PoE-style health flask. Holds a fixed number of charges; each charge drunk with the
+    /// "1" key restores a percentage of the player's MAX health. Charges regenerate over time while
+    /// below the maximum. Rapid drinking is allowed - charges are the only gate (no use cooldown).
+    /// A future town healer NPC tops every charge off at once via <see cref="RefillAll"/>.
+    /// Attach to: Player.prefab (same GameObject as Health).
+    /// </summary>
+    [RequireComponent(typeof(Health))]
+    public class PotionFlask : MonoBehaviour
+    {
+        [Tooltip("Maximum number of charges the flask can hold.")]
+        [SerializeField] private int maxCharges = 5;
+
+        [Tooltip("Fraction of MAX health restored per drink (0.40 = 40%).")]
+        [Range(0f, 1f)]
+        [SerializeField] private float healFraction = 0.40f;
+
+        [Tooltip("Seconds to regenerate one charge while below maximum. 0 disables regeneration.")]
+        [SerializeField] private float secondsPerCharge = 15f;
+
+        // Runtime state - intentionally not serialized, matching Health's runtime fields.
+        private Health health;
+        private int charges;
+        private float rechargeTimer;
+
+        /// <summary>Remaining charges.</summary>
+        public int Charges => charges;
+
+        /// <summary>Maximum charges the flask can hold.</summary>
+        public int MaxCharges => Mathf.Max(0, maxCharges);
+
+        /// <summary>Progress (0..1) toward the next charge. Returns 1 when the flask is already full.</summary>
+        public float RechargeProgress =>
+            charges >= MaxCharges || secondsPerCharge <= 0f
+                ? 1f
+                : Mathf.Clamp01(rechargeTimer / secondsPerCharge);
+
+        private void Awake()
+        {
+            health = GetComponent<Health>();
+            charges = MaxCharges; // start full
+        }
+
+        private void Update()
+        {
+            // Paused (class select / demo end screens): ignore input AND freeze recharge.
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
+            Recharge();
+
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.digit1Key.wasPressedThisFrame)
+            {
+                TryDrink();
+            }
+        }
+
+        private void Recharge()
+        {
+            if (charges >= MaxCharges || secondsPerCharge <= 0f)
+            {
+                rechargeTimer = 0f;
+                return;
+            }
+
+            rechargeTimer += Time.deltaTime;
+            // A long frame could fill more than one charge; grant them all.
+            while (rechargeTimer >= secondsPerCharge && charges < MaxCharges)
+            {
+                rechargeTimer -= secondsPerCharge;
+                charges++;
+            }
+            if (charges >= MaxCharges)
+            {
+                rechargeTimer = 0f;
+            }
+        }
+
+        /// <summary>
+        /// Drinks one charge: restores healFraction of MAX health. Does nothing when out of charges,
+        /// dead, or already at full HP (so a charge is never wasted). Rapid drinking is allowed.
+        /// Returns true when a charge was actually consumed.
+        /// </summary>
+        public bool TryDrink()
+        {
+            if (charges <= 0 || health == null || health.IsDead)
+            {
+                return false;
+            }
+            if (health.CurrentHealth >= health.MaxHealth)
+            {
+                return false; // already full - do not waste a charge
+            }
+
+            health.Heal(health.MaxHealth * healFraction);
+            charges--;
+            return true;
+        }
+
+        /// <summary>Refills every charge at once. Called by the future town healer NPC.</summary>
+        public void RefillAll()
+        {
+            charges = MaxCharges;
+            rechargeTimer = 0f;
+        }
+
+        private void OnValidate()
+        {
+            if (maxCharges < 0) maxCharges = 0;
+            if (secondsPerCharge < 0f) secondsPerCharge = 0f;
+            healFraction = Mathf.Clamp01(healFraction);
+        }
+    }
+}

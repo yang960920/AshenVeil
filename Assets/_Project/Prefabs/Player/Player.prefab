@@ -28,6 +28,7 @@ GameObject:
   - component: {fileID: 1919191919191919191}
   - component: {fileID: 2020202020202020202}
   - component: {fileID: 2222222222222222222}
+  - component: {fileID: 2323232323232323232}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -420,3 +421,18 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   flashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   flashDuration: 0.08
+--- !u!114 &2323232323232323232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d2a9f4c8b1e4a6db3f05c2e1a9d6b04, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PotionFlask
+  maxCharges: 5
+  healFraction: 0.4
+  secondsPerCharge: 15

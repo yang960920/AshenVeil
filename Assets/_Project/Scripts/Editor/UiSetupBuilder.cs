@@ -26,6 +26,7 @@ namespace AshenVeil.EditorTools
         private const string CanvasName = "HUD_Canvas";
         private const string SlotPrefabPath = "Assets/_Project/Prefabs/UI/ItemSlot.prefab";
         private const string NodeButtonPrefabPath = "Assets/_Project/Prefabs/UI/SkillNodeButton.prefab";
+        private const string PotionIconPath = "Assets/_Project/Art/UI/Icons/Items/Item_EmberPotion.png";
 
         [MenuItem("AshenVeil/Setup/Build Gameplay HUD")]
         public static void BuildGameplayHud()
@@ -270,6 +271,153 @@ namespace AshenVeil.EditorTools
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log("AshenVeil boss UI built and wired. Save the scene (Ctrl+S) to keep it.");
+        }
+
+        /// <summary>
+        /// Adds the HUD potion-flask widget (icon + charge count + recharge bar) to an existing
+        /// HUD_Canvas. Run AFTER Build Gameplay HUD and after Player.prefab has a PotionFlask.
+        /// The flask itself reads the "1" key; this widget only displays its state.
+        /// Aborts when PotionWidget already exists.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Build Potion HUD")]
+        public static void BuildPotionHud()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Build Potion HUD must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            GameObject canvasGo = GameObject.Find(CanvasName);
+            if (canvasGo == null)
+            {
+                Debug.LogError($"'{CanvasName}' not found. Run AshenVeil > Setup > Build Gameplay HUD first.");
+                return;
+            }
+
+            if (GameObject.Find("PotionWidget") != null)
+            {
+                Debug.LogError("'PotionWidget' already exists in the scene. Delete it first to rebuild.");
+                return;
+            }
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null)
+            {
+                Debug.LogError("No GameObject tagged 'Player' in the open scene.");
+                return;
+            }
+
+            var flask = player.GetComponent<PotionFlask>();
+            if (flask == null)
+            {
+                Debug.LogError("Player has no PotionFlask component. Add PotionFlask to Player.prefab first, then re-run.");
+                return;
+            }
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PotionIconPath);
+            if (sprite == null)
+            {
+                Debug.LogWarning($"Potion icon sprite not found at {PotionIconPath} (is its Texture Type set to Sprite?). The widget will show an empty icon; assign the sprite to PotionWidget/Icon later.");
+            }
+
+            var root = new GameObject("PotionWidget", typeof(RectTransform));
+            root.transform.SetParent(canvasGo.transform, false);
+            var rt = (RectTransform)root.transform;
+            rt.anchorMin = new Vector2(0.5f, 0f);
+            rt.anchorMax = new Vector2(0.5f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.anchoredPosition = new Vector2(392f, 16f);
+            rt.sizeDelta = new Vector2(72f, 96f);
+
+            var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+            iconGo.transform.SetParent(root.transform, false);
+            var iconRt = (RectTransform)iconGo.transform;
+            iconRt.anchorMin = new Vector2(0.5f, 0f);
+            iconRt.anchorMax = new Vector2(0.5f, 0f);
+            iconRt.pivot = new Vector2(0.5f, 0f);
+            iconRt.anchoredPosition = new Vector2(0f, 18f);
+            iconRt.sizeDelta = new Vector2(64f, 64f);
+            var iconImage = iconGo.GetComponent<Image>();
+            iconImage.raycastTarget = false;
+            iconImage.preserveAspect = true;
+            if (sprite != null)
+            {
+                iconImage.sprite = sprite;
+            }
+
+            TextMeshProUGUI keyText = CreateText(root.transform, "KeyText", 15f, TextAlignmentOptions.TopLeft);
+            keyText.fontStyle = FontStyles.Bold;
+            keyText.text = "1";
+            var keyRt = (RectTransform)keyText.transform;
+            keyRt.anchorMin = new Vector2(0f, 1f);
+            keyRt.anchorMax = new Vector2(0f, 1f);
+            keyRt.pivot = new Vector2(0f, 1f);
+            keyRt.anchoredPosition = new Vector2(2f, -2f);
+            keyRt.sizeDelta = new Vector2(22f, 22f);
+
+            TextMeshProUGUI chargeText = CreateText(root.transform, "ChargeText", 24f, TextAlignmentOptions.BottomRight);
+            chargeText.fontStyle = FontStyles.Bold;
+            var chargeRt = (RectTransform)chargeText.transform;
+            chargeRt.anchorMin = new Vector2(1f, 0f);
+            chargeRt.anchorMax = new Vector2(1f, 0f);
+            chargeRt.pivot = new Vector2(1f, 0f);
+            chargeRt.anchoredPosition = new Vector2(-2f, 14f);
+            chargeRt.sizeDelta = new Vector2(40f, 32f);
+
+            GameObject sliderGo = DefaultControls.CreateSlider(new DefaultControls.Resources());
+            sliderGo.name = "RechargeBar";
+            sliderGo.transform.SetParent(root.transform, false);
+            var sliderRt = (RectTransform)sliderGo.transform;
+            sliderRt.anchorMin = new Vector2(0.5f, 0f);
+            sliderRt.anchorMax = new Vector2(0.5f, 0f);
+            sliderRt.pivot = new Vector2(0.5f, 0f);
+            sliderRt.anchoredPosition = new Vector2(0f, 4f);
+            sliderRt.sizeDelta = new Vector2(64f, 8f);
+
+            var slider = sliderGo.GetComponent<Slider>();
+            slider.interactable = false;
+            slider.transition = Selectable.Transition.None;
+            slider.navigation = new Navigation { mode = Navigation.Mode.None };
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 1f;
+            slider.handleRect = null;
+            slider.targetGraphic = null;
+            Transform handleArea = sliderGo.transform.Find("Handle Slide Area");
+            if (handleArea != null)
+            {
+                Object.DestroyImmediate(handleArea.gameObject);
+            }
+            Transform background = sliderGo.transform.Find("Background");
+            if (background != null)
+            {
+                background.GetComponent<Image>().color = new Color(0.1f, 0.1f, 0.12f, 0.9f);
+            }
+            var fillArea = (RectTransform)sliderGo.transform.Find("Fill Area");
+            if (fillArea != null)
+            {
+                fillArea.anchorMin = Vector2.zero;
+                fillArea.anchorMax = Vector2.one;
+                fillArea.offsetMin = Vector2.zero;
+                fillArea.offsetMax = Vector2.zero;
+                var fill = (RectTransform)fillArea.Find("Fill");
+                if (fill != null)
+                {
+                    fill.sizeDelta = Vector2.zero;
+                    fill.GetComponent<Image>().color = new Color(0.75f, 0.2f, 0.2f, 1f);
+                }
+            }
+
+            var ui = root.AddComponent<PotionHudUI>();
+            var so = new SerializedObject(ui);
+            SetReference(so, "flask", flask);
+            SetReference(so, "chargeText", chargeText);
+            SetReference(so, "rechargeSlider", slider);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            Debug.Log("AshenVeil potion HUD built and wired. Save the scene (Ctrl+S) to keep it.");
         }
 
         /// <summary>

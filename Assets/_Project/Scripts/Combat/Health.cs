@@ -84,6 +84,20 @@ namespace AshenVeil.Combat
         }
 
         /// <summary>
+        /// Restores up to <paramref name="amount"/> health, clamped to the maximum. Ignored when
+        /// dead or when amount is not positive. Used by the potion flask and other heal effects.
+        /// </summary>
+        public void Heal(float amount)
+        {
+            if (isDead || amount <= 0f)
+            {
+                return;
+            }
+
+            currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        }
+
+        /// <summary>
         /// Brings a dead combatant back to life at full health. Ignored when not dead.
         /// This is the ONLY path out of the dead state; used by the player respawn flow.
         /// </summary>
