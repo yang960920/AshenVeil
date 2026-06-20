@@ -19,6 +19,8 @@ MonoBehaviour:
   contactDamage: 14
   attackCooldown: 1.4
   xpReward: 20
+  detectionRadius: 9
+  deaggroRadius: 0
   tint: {r: 0.5, g: 0.25, b: 0.2, a: 1}
   scale: 1.4
   keepDistance: 0

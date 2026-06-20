@@ -38,7 +38,7 @@ namespace AshenVeil.Enemy
 
         private void Update()
         {
-            if (ownHealth.IsDead)
+            if (ownHealth.IsDead || !controller.IsInCombat)
             {
                 return;
             }

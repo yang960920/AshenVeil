@@ -36,6 +36,13 @@ namespace AshenVeil.Enemy
         [Tooltip("XP granted to the player on death.")]
         [SerializeField] private int xpReward = 10;
 
+        [Header("Detection (0 radius = chase immediately)")]
+        [Tooltip("Distance at which an idle enemy notices the player and enters combat. 0 = no gate: chases immediately (use for tight tutorial rooms). On wide maps set this near the camera's half-width (e.g. ~10) so enemies wake as they come on-screen.")]
+        [SerializeField] private float detectionRadius = 0f;
+
+        [Tooltip("Distance beyond which an engaged enemy gives up and returns to idle after a short delay. 0 = never de-aggro (chase to death). Keep larger than Detection Radius to avoid flicker.")]
+        [SerializeField] private float deaggroRadius = 0f;
+
         [Header("Presentation")]
         [Tooltip("Sprite tint for this variant (placeholder art reads by color).")]
         [SerializeField] private Color tint = Color.red;
@@ -94,6 +101,8 @@ namespace AshenVeil.Enemy
         public float ContactDamage => contactDamage;
         public float AttackCooldown => attackCooldown;
         public int XpReward => xpReward;
+        public float DetectionRadius => detectionRadius;
+        public float DeaggroRadius => deaggroRadius;
         public Color Tint => tint;
         public float Scale => scale;
         public float KeepDistance => keepDistance;
@@ -119,6 +128,12 @@ namespace AshenVeil.Enemy
             contactDamage = Mathf.Max(0f, contactDamage);
             attackCooldown = Mathf.Max(0.1f, attackCooldown);
             xpReward = Mathf.Max(0, xpReward);
+            detectionRadius = Mathf.Max(0f, detectionRadius);
+            deaggroRadius = Mathf.Max(0f, deaggroRadius);
+            if (deaggroRadius > 0f && deaggroRadius < detectionRadius)
+            {
+                deaggroRadius = detectionRadius;
+            }
             scale = Mathf.Max(0.1f, scale);
             keepDistance = Mathf.Max(0f, keepDistance);
             fireRange = Mathf.Max(0f, fireRange);

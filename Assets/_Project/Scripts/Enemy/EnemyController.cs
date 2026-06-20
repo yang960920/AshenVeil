@@ -29,6 +29,13 @@ namespace AshenVeil.Enemy
         [Tooltip("Seconds between contact hits while touching the player. Overwritten by the definition when one is applied.")]
         [SerializeField] private float attackCooldown = 1f;
 
+        [Header("Detection")]
+        [Tooltip("Distance at which an idle enemy notices the player and switches to combat. 0 = no gate: chase immediately (legacy / tight rooms). Overwritten by the definition when one is applied.")]
+        [SerializeField] private float detectionRadius = 0f;
+
+        [Tooltip("Distance beyond which an engaged enemy gives up and returns to idle after a short delay. 0 = never de-aggro (chase to death). Overwritten by the definition when one is applied.")]
+        [SerializeField] private float deaggroRadius = 0f;
+
         private Rigidbody2D body;
         private Health ownHealth;
         private Transform target;
@@ -39,11 +46,42 @@ namespace AshenVeil.Enemy
         private float speedBoostMultiplier = 1f;
         private bool definitionApplied;
 
+        private enum AggroState { Idle, Combat }
+        private AggroState aggroState = AggroState.Idle;
+        private float deaggroTimer;
+
+        /// <summary>Seconds an engaged enemy must stay beyond Deaggro Radius before returning to idle.</summary>
+        private const float DeaggroDelay = 3f;
+
         /// <summary>Current chase target (the player), or null before resolution.</summary>
         public Transform Target => target;
 
         /// <summary>The chase target's Health, used by the behavior components on this prefab.</summary>
         public Health TargetHealth => targetHealth;
+
+        /// <summary>True once this enemy has detected the player and entered combat. Behavior
+        /// components (ranged, pulse) gate their attacks on this so idle enemies never harm the player.</summary>
+        public bool IsInCombat => aggroState == AggroState.Combat;
+
+        /// <summary>Forces this enemy straight into combat (e.g. boss-summoned adds that should be
+        /// hostile the instant they appear, regardless of detection radius).</summary>
+        public void ForceCombat()
+        {
+            aggroState = AggroState.Combat;
+            deaggroTimer = 0f;
+        }
+
+        /// <summary>Returns this enemy to the pre-combat idle state. Exposed for the map-reset
+        /// (town respawn) flow so regenerated enemies start dormant again.</summary>
+        public void ResetToIdle()
+        {
+            aggroState = AggroState.Idle;
+            deaggroTimer = 0f;
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
+            }
+        }
 
         private void Awake()
         {
@@ -119,6 +157,8 @@ namespace AshenVeil.Enemy
             contactDamage = data.ContactDamage;
             attackCooldown = data.AttackCooldown;
             keepDistance = data.KeepDistance;
+            detectionRadius = data.DetectionRadius;
+            deaggroRadius = data.DeaggroRadius;
 
             if (ownHealth == null)
             {
@@ -192,12 +232,68 @@ namespace AshenVeil.Enemy
             {
                 attackTimer -= Time.deltaTime;
             }
+
+            UpdateAggroState();
+        }
+
+        /// <summary>
+        /// Idle/Combat transition. With detectionRadius == 0 the enemy is always in combat
+        /// (legacy global chase, used for tight tutorial rooms). With a positive radius it idles
+        /// until the player comes within detectionRadius, then chases; if deaggroRadius is positive
+        /// it returns to idle after staying beyond that radius for DeaggroDelay seconds (the wider
+        /// deaggro radius gives hysteresis that prevents flicker). Mirrors BossController.aggroRange.
+        /// </summary>
+        private void UpdateAggroState()
+        {
+            if (detectionRadius <= 0f)
+            {
+                aggroState = AggroState.Combat;
+                return;
+            }
+
+            if (target == null)
+            {
+                return;
+            }
+
+            float distance = Vector2.Distance(target.position, transform.position);
+            if (aggroState == AggroState.Idle)
+            {
+                if (distance <= detectionRadius)
+                {
+                    aggroState = AggroState.Combat;
+                    deaggroTimer = 0f;
+                }
+                return;
+            }
+
+            // Combat: optionally give up when the player gets far enough away for long enough.
+            if (deaggroRadius > 0f && distance > deaggroRadius)
+            {
+                deaggroTimer += Time.deltaTime;
+                if (deaggroTimer >= DeaggroDelay)
+                {
+                    aggroState = AggroState.Idle;
+                    deaggroTimer = 0f;
+                }
+            }
+            else
+            {
+                deaggroTimer = 0f;
+            }
         }
 
         private void FixedUpdate()
         {
             // Stop moving once this enemy is dead or the player is gone / dead.
             if (target == null || ownHealth.IsDead || (targetHealth != null && targetHealth.IsDead))
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            // Idle enemies hold position until they detect the player (camera/detection-radius aggro).
+            if (aggroState == AggroState.Idle)
             {
                 body.linearVelocity = Vector2.zero;
                 return;

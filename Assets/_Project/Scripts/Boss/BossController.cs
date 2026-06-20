@@ -282,6 +282,7 @@ namespace AshenVeil.Boss
                     add.ApplyDefinition(addData);
                 }
                 add.SetTarget(target, targetHealth);
+                add.ForceCombat(); // summoned adds are hostile the instant they appear, regardless of detection radius
 
                 XpReward xpReward = add.GetComponent<XpReward>();
                 if (xpReward != null && progression != null)

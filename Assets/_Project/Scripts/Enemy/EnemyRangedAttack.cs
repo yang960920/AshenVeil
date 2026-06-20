@@ -46,7 +46,7 @@ namespace AshenVeil.Enemy
                 cooldownTimer -= Time.deltaTime;
             }
 
-            if (ownHealth.IsDead || controller.Target == null
+            if (ownHealth.IsDead || !controller.IsInCombat || controller.Target == null
                 || controller.TargetHealth == null || controller.TargetHealth.IsDead)
             {
                 return;
