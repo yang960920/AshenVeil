@@ -94,3 +94,39 @@ Alternatives considered: settings-only save (recommended as the smaller slice) a
 Impact: needs stable item identity for serialization (ItemData assets currently have no ID field - serialize by asset name or add an explicit id), save triggers (class select, level up, equip/unequip, pickup/discard, boss kill, quit), versioned JSON for forward compatibility, and a Continue button on the class select screen. Implemented as the next code slice after the dungeon map verification passes; design details go through the standard Before Coding plan.
 
 Owner: Project owner (decision), implementation planned by Claude Code.
+
+### 2026-06-20 — Enemy aggro: camera-range detection replaces global auto-chase
+
+Decision: regular enemies no longer chase from spawn. EnemyData gains detectionRadius (idle until the player is within it, then enter combat) and deaggroRadius (0 = chase to death once engaged). All 8 current EnemyData assets are set to detectionRadius 9 / deaggroRadius 0 — 9 world units ≈ the camera's horizontal half-width (orthographic size 5, ~8.9 units), so enemies wake roughly as they come on-screen. detectionRadius 0 keeps the legacy immediate-swarm behavior as a per-enemy fallback. Boss-summoned adds force combat on spawn; ranged/pulse behaviors are gated so idle enemies never harm the player. Implemented and human-verified in Play Mode on 2026-06-20.
+
+Reason: the owner wants enemies to engage on approach rather than swarming the whole map at once, especially as maps get wider. The boss already had this exact aggroRange→fighting pattern, so it was ported to regular enemies.
+
+Alternatives considered: literal camera-viewport detection (Renderer.isVisible / WorldToViewportPoint) — rejected as non-deterministic across zoom/aspect/DPI and prone to editor-camera false wakes; a detection radius tuned to screen half-width gives the same "wakes on camera" feel deterministically and is per-enemy tunable.
+
+Impact: EnemyController gains an Idle/Combat state machine and ForceCombat()/ResetToIdle() (the latter pre-exposed for the future map-reset/town-respawn flow); EnemyData gains detectionRadius/deaggroRadius; EnemyRangedAttack/EnemyPulse gate on combat state; BossController forces combat on summoned adds. 5 scripts + 8 data assets. de-aggro is off (chase to death) for now; a positive deaggroRadius can be added later if enemy trains on wide maps become a problem.
+
+Owner: Project owner (request + value tuning to 9), implemented by Claude Code.
+
+### 2026-06-20 — Demo scope tightened to 2–3 maps; boss-gated progression with town-NPC farming reset
+
+Decision: the Oct 2026 Next Fest demo targets 2–3 maps total (wider, more varied), not the 9-map full vision. Progression is linear and boss-gated: defeating a dungeon's boss once permanently unlocks the next dungeon. Trash + unique + boss monsters do NOT respawn on their own; they regenerate only when the player returns to town and presses a "regenerate" button on the healer NPC — a farming/re-fight loop. The unlock gate is permanent (non-volatile, saved); the map reset is volatile (runtime-only). Re-killing a regenerated boss never re-locks progression.
+
+Reason: owner direction for a focused, finishable demo. The permanent-gate / volatile-reset split lets players farm bosses for gear without ever softlocking forward progress.
+
+Alternatives considered: full town hub with multi-scene loading + vendor/quest NPCs (per the 2026-06-19 planning docs) — deferred to Early Access as a new-major-system risk; pure sequential corridor (current code) — kept as the spine. Working direction is a hybrid: same-scene sequential spine + a minimal town/sortie-camp area for healing and the regenerate button, with multi-scene/vendor/quest pushed to EA.
+
+Impact: future slices — (1) boss lifecycle refactor (Destroy → SetActive(false) + ResetEncounter, add bossId), the shared foundation for the gate and the reset; (2) SaveData boss-clear flag + a runtime DungeonGate; (3) EnemySpawner.ResetField + a MapResetService, first behind a debug key, then promoted to a town healer-NPC button. This narrows the 2026-06-12 "no scene-transition system" stance only to allow a same-scene mini-hub; multi-scene stays out of demo scope.
+
+Owner: Project owner (scope + mechanics), design/sequencing by Claude Code.
+
+### 2026-06-20 — In-game character art: Diablo quarter-view sprites via ComfyUI; production spec fixed
+
+Decision: in-game character sprites use a Diablo-style painted look at a high-angle 3/4 quarter-view (camera looking down ~40°), generated with ComfyUI/ChatGPT from the capsule key art (identity/palette anchor) and hand-cleaned. Confirmed production spec: 512×512 per frame for heroes (256² normal monsters, 512² bosses, up to 1024² for giants); transparent PNG; feet at bottom-center, same canvas every frame; baked ground shadows removed (separate blob shadow). Import at PPU ≈ 256, Bilinear filter (not Point — painted, not pixel art), pivot Bottom Center, giving a ~2-world-unit character (~216 px on screen at 1080p, headroom for 1440p/4K; camera orthographic size 5 → 10 world units tall). Directions: front/Down first, then Up/Right (Left = flipX mirror); 8-direction diagonals only for heroes if time allows. Frame counts ~12–16 for the hero. Death normalization anchors all frames to the standing foot point (the body falls), unlike Idle/Walk/Attack which re-center feet per frame. Full spec in Docs/Planning/ArtDelivery §3.0.
+
+Reason: the capsule art established the look; the owner is producing the first Berserker set (Idle/Walk/Attack/Death) this way. The old ArtBible pixel-art numbers (≈80 px character, 96 px canvas, PPU 32, Point filter) were for the pixel-art path and do not apply to this painted approach.
+
+Alternatives considered: strict pixel art (rejected — owner chose the painted Diablo look); 1024² masters (rejected — native detail is ~290 px, so 1024 is empty upscale; 512 is the honest target).
+
+Impact: supersedes the ArtBible §1 pixel numbers for characters (documented in ArtDelivery §3.0). First delivery: Berserker Idle/Walk/Attack/Death as normalized transparent frames → Claude Code imports at PPU 256 / Bottom Center and builds clips + Animator. AI provenance to be logged in Docs/17 when frames enter the build.
+
+Owner: Project owner (art direction + generation), spec by Claude Code.
