@@ -16,6 +16,10 @@ namespace AshenVeil.Player
         private Rigidbody2D body;
         private Vector2 moveInput;
 
+        /// <summary>Intended velocity from input (direction * speed), independent of physics collisions.
+        /// PlayerAnimator reads this so an enemy shoving the player never triggers the walk animation.</summary>
+        public Vector2 PlannedVelocity => moveInput * moveSpeed;
+
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();

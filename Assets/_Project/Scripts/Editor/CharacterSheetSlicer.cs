@@ -26,6 +26,8 @@ namespace AshenVeil.EditorTools
         private const string IdleSheetPath = "Assets/_Project/Art/Characters/Berserker_Idle.png";
 
         private const string WalkSheetPath = "Assets/_Project/Art/Characters/Berserker_Walk.png";
+        private const string AttackSheetPath = "Assets/_Project/Art/Characters/Berserker_Attack.png";
+        private const string DeathSheetPath = "Assets/_Project/Art/Characters/Berserker_Death.png";
 
         [MenuItem("AshenVeil/Sprites/Slice Berserker Idle (4x3)")]
         public static void SliceBerserkerIdle()
@@ -57,6 +59,37 @@ namespace AshenVeil.EditorTools
                 pixelsPerUnit: 256,
                 pivot: new Vector2(0.5f, 0.134f),
                 namePrefix: "Berserker_Walk_");
+        }
+
+        [MenuItem("AshenVeil/Sprites/Slice Berserker Attack (4x3)")]
+        public static void SliceBerserkerAttack()
+        {
+            // 12 frames (recompose already dropped the unused 4th row of the source).
+            SliceGrid(
+                assetPath: AttackSheetPath,
+                columns: 4,
+                rows: 3,
+                frameCount: 12,
+                cellWidth: 384,
+                cellHeight: 448,
+                pixelsPerUnit: 256,
+                pivot: new Vector2(0.5f, 0.134f),
+                namePrefix: "Berserker_Attack_");
+        }
+
+        [MenuItem("AshenVeil/Sprites/Slice Berserker Death (4x3)")]
+        public static void SliceBerserkerDeath()
+        {
+            SliceGrid(
+                assetPath: DeathSheetPath,
+                columns: 4,
+                rows: 3,
+                frameCount: 12,
+                cellWidth: 384,
+                cellHeight: 448,
+                pixelsPerUnit: 256,
+                pivot: new Vector2(0.5f, 0.134f),
+                namePrefix: "Berserker_Death_");
         }
 
         /// <summary>

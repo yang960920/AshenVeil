@@ -1,32 +1,57 @@
 using UnityEngine;
+using AshenVeil.Combat;
 
 namespace AshenVeil.Player
 {
     /// <summary>
-    /// Drives the player's Animator from movement: feeds the current speed to the "Speed"
-    /// float parameter (so the Idle &lt;-&gt; Walk transitions fire) and mirrors the sprite
-    /// horizontally to face the travel direction.
-    /// Attach to: Player.prefab (same GameObject as the Rigidbody2D, SpriteRenderer and
-    /// Animator). Auto-wired by AshenVeil &gt; Sprites &gt; Apply Berserker Locomotion To Player.
+    /// Drives the player's Animator from gameplay intent (not raw physics, so enemy shoves never
+    /// trigger movement):
+    /// - Speed from PlayerMovement's planned (input) velocity (Idle &lt;-&gt; Walk),
+    /// - "Attack" trigger when PlayerAttack swings (one-shot attack clip),
+    /// - "Dead" bool from Health (one-shot death clip, returns to Idle on revive),
+    /// - facing (flipX): the travel direction while moving, but locked to the cursor (PlayerAim)
+    ///   for the duration of an attack so the swing matches the hit direction.
+    /// Attach to: Player.prefab (same GameObject as Rigidbody2D, SpriteRenderer, Animator,
+    /// PlayerMovement, PlayerAim, PlayerAttack and Health). Auto-wired by
+    /// AshenVeil &gt; Sprites &gt; Apply Berserker Animator To Player.
     /// </summary>
     [RequireComponent(typeof(Animator))]
     public class PlayerAnimator : MonoBehaviour
     {
-        [Tooltip("Animator whose Speed parameter is driven. Defaults to the Animator on this GameObject.")]
+        [Tooltip("Animator driven by this component. Defaults to the Animator on this GameObject.")]
         [SerializeField] private Animator animator;
 
-        [Tooltip("Body whose velocity magnitude becomes the Speed parameter. Defaults to the Rigidbody2D on this GameObject.")]
-        [SerializeField] private Rigidbody2D body;
+        [Tooltip("Movement whose planned (input) velocity drives Speed and walk facing. Defaults to the PlayerMovement here.")]
+        [SerializeField] private PlayerMovement movement;
 
-        [Tooltip("Sprite flipped on the X axis to face left/right. Defaults to the SpriteRenderer on this GameObject.")]
+        [Tooltip("Aim used to face the cursor while attacking. Defaults to the PlayerAim here.")]
+        [SerializeField] private PlayerAim aim;
+
+        [Tooltip("Sprite flipped on X to face left/right. Defaults to the SpriteRenderer here.")]
         [SerializeField] private SpriteRenderer spriteRenderer;
 
-        [Tooltip("Speed below this counts as standing still (stays Idle, no facing flip). World units per second.")]
+        [Tooltip("Attack source; its OnAttacked event fires the Attack trigger. Defaults to the PlayerAttack here.")]
+        [SerializeField] private PlayerAttack attack;
+
+        [Tooltip("Health whose IsDead drives the Dead bool. Defaults to the Health here.")]
+        [SerializeField] private Health health;
+
+        [Tooltip("Fallback velocity source if PlayerMovement is missing. Defaults to the Rigidbody2D here.")]
+        [SerializeField] private Rigidbody2D body;
+
+        [Tooltip("Planned speed below this counts as standing still (stays Idle, no facing flip). World units/sec.")]
         [SerializeField] private float moveThreshold = 0.1f;
 
-        private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        [Tooltip("How long after an attack starts the facing stays locked to the cursor. Match the attack clip length (~0.85s).")]
+        [SerializeField] private float attackFaceDuration = 0.85f;
 
-        // Editor convenience: resolve references when the component is first added.
+        private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        private static readonly int AttackHash = Animator.StringToHash("Attack");
+        private static readonly int DeadHash = Animator.StringToHash("Dead");
+
+        private bool facingLeft;
+        private float attackFaceTimer;
+
         private void Reset()
         {
             ResolveReferences();
@@ -37,11 +62,32 @@ namespace AshenVeil.Player
             ResolveReferences();
         }
 
+        private void OnEnable()
+        {
+            ResolveReferences();
+            if (attack != null)
+            {
+                attack.OnAttacked += HandleAttacked;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (attack != null)
+            {
+                attack.OnAttacked -= HandleAttacked;
+            }
+        }
+
         private void ResolveReferences()
         {
             if (animator == null) animator = GetComponent<Animator>();
-            if (body == null) body = GetComponent<Rigidbody2D>();
+            if (movement == null) movement = GetComponent<PlayerMovement>();
+            if (aim == null) aim = GetComponent<PlayerAim>();
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (attack == null) attack = GetComponent<PlayerAttack>();
+            if (health == null) health = GetComponent<Health>();
+            if (body == null) body = GetComponent<Rigidbody2D>();
         }
 
         private void Update()
@@ -51,15 +97,51 @@ namespace AshenVeil.Player
                 return;
             }
 
-            Vector2 velocity = body != null ? body.linearVelocity : Vector2.zero;
-            animator.SetFloat(SpeedHash, velocity.magnitude);
+            // Intent, not physics: an enemy ramming the player must not read as "walking".
+            Vector2 planned = movement != null ? movement.PlannedVelocity
+                : (body != null ? body.linearVelocity : Vector2.zero);
 
-            // Only flip when there is meaningful horizontal travel, so the facing does not
-            // jitter while idle or moving straight up/down.
-            if (spriteRenderer != null && Mathf.Abs(velocity.x) > moveThreshold)
+            animator.SetFloat(SpeedHash, planned.magnitude);
+
+            if (health != null)
             {
-                spriteRenderer.flipX = velocity.x < 0f;
+                animator.SetBool(DeadHash, health.IsDead); // Any State -> Death, and back on revive.
             }
+
+            // Facing: locked to the attack's cursor direction during its window, otherwise the
+            // travel direction (only flips on a clear horizontal component, so vertical does not jitter).
+            if (attackFaceTimer > 0f)
+            {
+                attackFaceTimer -= Time.deltaTime;
+            }
+            else if (Mathf.Abs(planned.x) > moveThreshold)
+            {
+                facingLeft = planned.x < 0f;
+            }
+
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.flipX = facingLeft;
+            }
+        }
+
+        private void HandleAttacked()
+        {
+            // Dead players do not swing; guard so a late event cannot interrupt the death pose.
+            if (animator == null || (health != null && health.IsDead))
+            {
+                return;
+            }
+
+            animator.SetTrigger(AttackHash);
+
+            // Commit the facing to where the cursor was at the click, held for the swing so it does
+            // not flip mid-animation. Near-vertical aim keeps the current facing.
+            if (aim != null && Mathf.Abs(aim.AimDirection.x) > 0.1f)
+            {
+                facingLeft = aim.AimDirection.x < 0f;
+            }
+            attackFaceTimer = attackFaceDuration;
         }
     }
 }

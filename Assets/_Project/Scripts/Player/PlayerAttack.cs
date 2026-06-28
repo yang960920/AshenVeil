@@ -40,6 +40,10 @@ namespace AshenVeil.Player
         // Reused each attack so a single target is damaged only once, even if it has several colliders.
         private readonly HashSet<Health> hitTargets = new HashSet<Health>();
 
+        /// <summary>Raised once each time a basic attack actually fires (after the cooldown gate).
+        /// PlayerAnimator listens to this to play the attack animation.</summary>
+        public event System.Action OnAttacked;
+
         private void Awake()
         {
             ownHealth = GetComponent<Health>();
@@ -99,6 +103,7 @@ namespace AshenVeil.Player
                     PerformAttack(resolved);
                 }
                 cooldownTimer = resolved.Cooldown;
+                OnAttacked?.Invoke();
             }
         }
 

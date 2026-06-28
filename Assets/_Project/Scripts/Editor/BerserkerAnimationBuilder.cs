@@ -7,42 +7,38 @@ using UnityEngine;
 namespace AshenVeil.EditorTools
 {
     /// <summary>
-    /// Builds the Berserker locomotion animation set from the sliced sheets and wires it onto
-    /// the Player prefab.
+    /// Builds the full Berserker animator from the sliced sheets and wires it onto the Player prefab.
     ///
-    /// Menu: AshenVeil > Sprites > Build Berserker Locomotion (Idle+Walk)
-    ///   - Builds a looping Idle clip (from Berserker_Idle.png) and Walk clip (from
-    ///     Berserker_Walk.png), then a controller with a "Speed" float parameter and
-    ///     Idle &lt;-&gt; Walk transitions (Speed &gt; threshold => Walk, &lt; threshold => Idle).
-    ///     Rebuilds the clips and controller in place, keeping their asset GUIDs stable so an
-    ///     already-wired Player prefab keeps its reference. Only writes assets under
-    ///     Assets/_Project/Animation/Berserker/.
+    /// Menu: AshenVeil > Sprites > Build Berserker Animator (Idle/Walk/Attack/Death)
+    ///   - Looping Idle (Berserker_Idle.png) and Walk (Berserker_Walk.png) clips, one-shot Attack
+    ///     (Berserker_Attack.png) and Death (Berserker_Death.png) clips, plus a controller:
+    ///       params: Speed (float), Attack (trigger), Dead (bool)
+    ///       Idle(default) <-> Walk on Speed; Idle/Walk -> Attack on the Attack trigger, Attack ->
+    ///       Idle on exit time; Any State -> Death when Dead, Death -> Idle when not Dead (revive).
+    ///     Clips and controller are rebuilt in place (stable GUIDs) so a wired prefab keeps its refs.
     ///
-    /// Menu: AshenVeil > Sprites > Apply Berserker Locomotion To Player
-    ///   - Sets the Player prefab's SpriteRenderer to Idle frame 0, resets the tint to white
-    ///     (placeholder used a blue tint), adds/assigns an Animator with the locomotion
-    ///     controller, and adds the PlayerAnimator driver. Touches Player.prefab, so kept as a
-    ///     separate explicit (git-revertible) action.
-    ///
-    /// Both menu items are idempotent and re-runnable. After re-running Build, the controller is
-    /// rebuilt in place, so Apply does not need to be re-run unless the prefab was reverted.
+    /// Menu: AshenVeil > Sprites > Apply Berserker Animator To Player
+    ///   - Sets the SpriteRenderer to Idle frame 0, resets the tint to white, and adds/assigns an
+    ///     Animator (with the controller) plus the PlayerAnimator driver.
     /// </summary>
     public static class BerserkerAnimationBuilder
     {
         private const string IdleSheetPath = "Assets/_Project/Art/Characters/Berserker_Idle.png";
         private const string WalkSheetPath = "Assets/_Project/Art/Characters/Berserker_Walk.png";
+        private const string AttackSheetPath = "Assets/_Project/Art/Characters/Berserker_Attack.png";
+        private const string DeathSheetPath = "Assets/_Project/Art/Characters/Berserker_Death.png";
         private const string AnimFolder = "Assets/_Project/Animation/Berserker";
         private const string ControllerPath = AnimFolder + "/Berserker_Locomotion.controller";
         private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Player/Player.prefab";
 
-        // Idle ~1.2s loop (calm breathing); Walk a touch faster. Tune here and re-run Build.
         private const float IdleFps = 10f;
         private const float WalkFps = 12f;
-        // Speed (world units/sec) above which the player is considered walking.
+        private const float AttackFps = 14f;  // a quick swing
+        private const float DeathFps = 12f;
         private const float MoveThreshold = 0.1f;
 
-        [MenuItem("AshenVeil/Sprites/Build Berserker Locomotion (Idle+Walk)")]
-        public static void BuildLocomotion()
+        [MenuItem("AshenVeil/Sprites/Build Berserker Animator (Idle/Walk/Attack/Death)")]
+        public static void BuildAnimator()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -52,9 +48,11 @@ namespace AshenVeil.EditorTools
 
             EnsureFolder(AnimFolder);
 
-            AnimationClip idleClip = BuildClip(IdleSheetPath, "Berserker_Idle", IdleFps);
-            AnimationClip walkClip = BuildClip(WalkSheetPath, "Berserker_Walk", WalkFps);
-            if (idleClip == null || walkClip == null)
+            AnimationClip idle = BuildClip(IdleSheetPath, "Berserker_Idle", IdleFps, loop: true);
+            AnimationClip walk = BuildClip(WalkSheetPath, "Berserker_Walk", WalkFps, loop: true);
+            AnimationClip attack = BuildClip(AttackSheetPath, "Berserker_Attack", AttackFps, loop: false);
+            AnimationClip death = BuildClip(DeathSheetPath, "Berserker_Death", DeathFps, loop: false);
+            if (idle == null || walk == null || attack == null || death == null)
             {
                 return;
             }
@@ -78,35 +76,51 @@ namespace AshenVeil.EditorTools
             }
 
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("Dead", AnimatorControllerParameterType.Bool);
 
             AnimatorState idleState = stateMachine.AddState("Idle");
-            idleState.motion = idleClip;
+            idleState.motion = idle;
             AnimatorState walkState = stateMachine.AddState("Walk");
-            walkState.motion = walkClip;
+            walkState.motion = walk;
+            AnimatorState attackState = stateMachine.AddState("Attack");
+            attackState.motion = attack;
+            AnimatorState deathState = stateMachine.AddState("Death");
+            deathState.motion = death;
             stateMachine.defaultState = idleState;
 
-            AnimatorStateTransition toWalk = idleState.AddTransition(walkState);
-            toWalk.hasExitTime = false;
-            toWalk.hasFixedDuration = true;
-            toWalk.duration = 0f;
-            toWalk.AddCondition(AnimatorConditionMode.Greater, MoveThreshold, "Speed");
+            // Locomotion.
+            AddTransition(idleState, walkState, AnimatorConditionMode.Greater, MoveThreshold, "Speed");
+            AddTransition(walkState, idleState, AnimatorConditionMode.Less, MoveThreshold, "Speed");
 
-            AnimatorStateTransition toIdle = walkState.AddTransition(idleState);
-            toIdle.hasExitTime = false;
-            toIdle.hasFixedDuration = true;
-            toIdle.duration = 0f;
-            toIdle.AddCondition(AnimatorConditionMode.Less, MoveThreshold, "Speed");
+            // Attack: interrupt locomotion on the trigger, auto-return when the one-shot finishes.
+            AddTransition(idleState, attackState, AnimatorConditionMode.If, 0f, "Attack");
+            AddTransition(walkState, attackState, AnimatorConditionMode.If, 0f, "Attack");
+            AnimatorStateTransition attackToIdle = attackState.AddTransition(idleState);
+            attackToIdle.hasExitTime = true;
+            attackToIdle.exitTime = 0.95f;
+            attackToIdle.hasFixedDuration = true;
+            attackToIdle.duration = 0f;
+
+            // Death: from anywhere when Dead, back to Idle on revive (Dead = false).
+            AnimatorStateTransition anyToDeath = stateMachine.AddAnyStateTransition(deathState);
+            anyToDeath.hasExitTime = false;
+            anyToDeath.hasFixedDuration = true;
+            anyToDeath.duration = 0f;
+            anyToDeath.canTransitionToSelf = false;
+            anyToDeath.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+            AddTransition(deathState, idleState, AnimatorConditionMode.IfNot, 0f, "Dead");
 
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("BerserkerAnimationBuilder: built Idle + Walk clips and locomotion controller " +
-                      $"(Speed > {MoveThreshold} => Walk).\n  Controller: {ControllerPath}");
+            Debug.Log("BerserkerAnimationBuilder: built Idle/Walk/Attack/Death clips and the animator " +
+                      $"(Speed, Attack trigger, Dead bool).\n  Controller: {ControllerPath}");
         }
 
-        [MenuItem("AshenVeil/Sprites/Apply Berserker Locomotion To Player")]
-        public static void ApplyLocomotionToPlayer()
+        [MenuItem("AshenVeil/Sprites/Apply Berserker Animator To Player")]
+        public static void ApplyAnimatorToPlayer()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -117,7 +131,7 @@ namespace AshenVeil.EditorTools
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null)
             {
-                Debug.LogError("No locomotion controller found. Run 'AshenVeil > Sprites > Build Berserker Locomotion (Idle+Walk)' first.");
+                Debug.LogError("No controller found. Run 'AshenVeil > Sprites > Build Berserker Animator (Idle/Walk/Attack/Death)' first.");
                 return;
             }
 
@@ -154,7 +168,7 @@ namespace AshenVeil.EditorTools
                 }
 
                 PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefabPath);
-                Debug.Log($"BerserkerAnimationBuilder: wired locomotion onto Player prefab " +
+                Debug.Log("BerserkerAnimationBuilder: wired the animator onto the Player prefab " +
                           $"(sprite = {idleFrames[0].name}, color = white, Animator + controller + PlayerAnimator).");
             }
             finally
@@ -163,8 +177,19 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        /// <summary>Builds a looping sprite AnimationClip from a sliced sheet, rebuilt in place if it already exists.</summary>
-        private static AnimationClip BuildClip(string sheetPath, string clipName, float fps)
+        /// <summary>Adds a zero-duration, no-exit-time transition with a single condition.</summary>
+        private static void AddTransition(AnimatorState from, AnimatorState to,
+            AnimatorConditionMode mode, float threshold, string parameter)
+        {
+            AnimatorStateTransition transition = from.AddTransition(to);
+            transition.hasExitTime = false;
+            transition.hasFixedDuration = true;
+            transition.duration = 0f;
+            transition.AddCondition(mode, threshold, parameter);
+        }
+
+        /// <summary>Builds a sprite AnimationClip from a sliced sheet, rebuilt in place if it already exists.</summary>
+        private static AnimationClip BuildClip(string sheetPath, string clipName, float fps, bool loop)
         {
             Sprite[] frames = LoadFrames(sheetPath);
             if (frames == null)
@@ -172,8 +197,7 @@ namespace AshenVeil.EditorTools
                 return null;
             }
 
-            // The asset's main-object name must match the file name, or Unity warns
-            // "Main Object Name '' does not match filename". Set it before saving/copying.
+            // The asset's main-object name must match the file name, or Unity warns.
             var clip = new AnimationClip { name = clipName, frameRate = fps };
             var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
             var keyframes = new ObjectReferenceKeyframe[frames.Length];
@@ -184,7 +208,7 @@ namespace AshenVeil.EditorTools
             AnimationUtility.SetObjectReferenceCurve(clip, binding, keyframes);
 
             AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
-            settings.loopTime = true;
+            settings.loopTime = loop;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
 
             string path = $"{AnimFolder}/{clipName}.anim";
@@ -204,7 +228,7 @@ namespace AshenVeil.EditorTools
             Object[] all = AssetDatabase.LoadAllAssetsAtPath(sheetPath);
             if (all == null || all.Length == 0)
             {
-                Debug.LogError($"No texture found at '{sheetPath}'.");
+                Debug.LogError($"No texture found at '{sheetPath}'. Slice it via the AshenVeil > Sprites menu first.");
                 return null;
             }
 
