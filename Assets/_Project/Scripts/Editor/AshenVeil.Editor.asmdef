@@ -3,6 +3,7 @@
     "rootNamespace": "AshenVeil.EditorTools",
     "references": [
         "AshenVeil.Runtime",
+        "Unity.2D.Sprite.Editor",
         "Unity.InputSystem",
         "Unity.Localization",
         "Unity.Localization.Editor",

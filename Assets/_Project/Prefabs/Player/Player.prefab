@@ -29,6 +29,8 @@ GameObject:
   - component: {fileID: 2020202020202020202}
   - component: {fileID: 2222222222222222222}
   - component: {fileID: 2323232323232323232}
+  - component: {fileID: 878033397958400067}
+  - component: {fileID: 6757338476651251522}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -100,8 +102,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0, g: 0.06715846, b: 1, a: 1}
+  m_Sprite: {fileID: -246250476, guid: d889dd859cc5e1e409445c9145af89af, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -174,8 +176,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.134}
+    oldSize: {x: 1.5, y: 1.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -196,6 +198,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.Health
   maxHealth: 100
+  defense: 0
 --- !u!114 &7641811122658202827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -402,7 +405,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b7ad7c29d164407bb77ef7f5931ac1a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.PlayerItemDropper
   dropPrefab: {fileID: 3017169781720975417, guid: f6033008c107a174e85df91f2eeb7a16, type: 3}
   dropDistance: 1.5
@@ -416,7 +419,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e97c012fbae642859b163d5917dd89fd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.HitFlash
   spriteRenderer: {fileID: 0}
   flashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
@@ -431,8 +434,46 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d2a9f4c8b1e4a6db3f05c2e1a9d6b04, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PotionFlask
   maxCharges: 5
   healFraction: 0.4
   secondsPerCharge: 15
+--- !u!95 &878033397958400067
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ebb86f3a523af2c41856b5431010619c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6757338476651251522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 024a31f318b79ec4d84673ee5163fed5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerAnimator
+  animator: {fileID: 878033397958400067}
+  body: {fileID: 5596718705085528064}
+  spriteRenderer: {fileID: 2921428865790008465}
+  moveThreshold: 0.1
