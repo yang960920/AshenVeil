@@ -78,32 +78,35 @@ The demo should reach its strongest moment within 15–25 minutes.
 
 ## Class Roadmap
 
-AshenVeil is planned around five long-term playable class archetypes. The Steam Next Fest demo intentionally ships only a subset of them; the full roster is Early Access roadmap content. Store copy, trailers, and marketing must not promise all five classes for the demo.
+AshenVeil is planned around six long-term playable class archetypes. The Steam Next Fest demo intentionally ships only a subset of them; the full roster is Early Access roadmap content. Store copy, trailers, and marketing must not promise all six classes for the demo.
 
 ### Long-Term Class Archetypes
 
-| # | Class | Korean Meaning | Role | Design Inspiration (internal only) |
+| # | Class (English source) | Korean Name (fixed 2026-06-29) | Role | Design Inspiration (internal only) |
 |---|---|---|---|---|
-| 1 | Ashbound Berserker | 잿빛에 묶인 광전사 | Melee bruiser; beginner-friendly; hit-feel showcase | barbarian-style melee warrior |
-| 2 | Dawnwarden | 새벽의 수호기사 | Holy knight; defense, aura, shield, support-like melee | paladin-style guardian |
-| 3 | Veil Huntress | 장막의 여사냥꾼 | Ranged physical attacker; traps; mobility | amazon-style ranged hunter |
-| 4 | Ember Arcanist | 잿불의 비전술사 | Ranged magic; AoE; trailer-friendly visual skills | sorceress-style caster |
-| 5 | Thornbinder | 가시와 자연을 묶는 자 | Nature magic; poison; thorns; later summon/transformation | druid-style nature caster |
+| 1 | Ashbound Berserker | 광전사 | Melee bruiser; beginner-friendly; hit-feel showcase | barbarian-style melee warrior |
+| 2 | Dawnwarden | 성기사 | Holy knight; defense, aura, shield, support-like melee | paladin-style guardian |
+| 3 | Veil Huntress | 발키리 | Ranged physical attacker; traps; mobility | amazon-style ranged hunter |
+| 4 | Ember Arcanist | 원소술사 | Ranged magic; AoE; trailer-friendly visual skills | sorceress-style caster |
+| 5 | Thornbinder | 드루이드 | Nature magic; poison; thorns; later summon/transformation | druid-style nature caster |
+| 6 | Ashen Shade | 어쌔신 | Melee/stealth burst; daggers; evasion and mobility | assassin-style rogue |
 
-The "Design Inspiration" column is internal direction only. The words **Barbarian, Paladin, Amazon, Sorceress, and Druid must never appear in player-facing text**, UI, store copy, or marketing. See the Forbidden section of `CLAUDE.md`.
+The "Design Inspiration" column is internal direction only. The English words **Barbarian, Paladin, Amazon, Sorceress, Assassin, and Druid must never appear in English player-facing text**, UI, store copy, or marketing. The English source names above are the only English class names that ship. See the Forbidden section of `CLAUDE.md`.
+
+**Korean naming exception (2026-06-29):** the owner fixed the Korean class display names to standard, widely-used genre terms — 광전사 / 원소술사 / 드루이드 / 발키리 / 성기사 / 어쌔신 — judging them common genre vocabulary rather than Diablo-specific in Korean. This relaxes the "evocative, not literal" localization preference for the Korean locale only; the English-side rule above is unchanged. See `Docs/12_DECISION_LOG.md` (2026-06-29) and `Docs/10_LOCALIZATION_STEAM_MARKETING.md`.
 
 ### Steam Next Fest Demo Class Scope
 
 - **Demo playable target (2 classes):** Ashbound Berserker, Ember Arcanist
 - **Stretch goal (1 class, only if time allows):** Veil Huntress
-- **Early Access roadmap (post-demo):** Dawnwarden, Thornbinder
+- **Early Access roadmap (post-demo):** Dawnwarden, Thornbinder, Ashen Shade
 
 Scope control:
 
 - The Next Fest demo target is **2 playable classes**.
 - The 3rd class, Veil Huntress, is a **stretch goal only** and must not be presented as guaranteed demo content.
-- Dawnwarden and Thornbinder are **Early Access roadmap content**, not demo content.
-- Do not overpromise all 5 classes for the demo in any store page, trailer, or marketing copy.
+- Dawnwarden, Thornbinder, and Ashen Shade are **Early Access roadmap content**, not demo content.
+- Do not overpromise all 6 classes for the demo in any store page, trailer, or marketing copy.
 
 ## Avoid
 

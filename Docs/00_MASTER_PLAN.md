@@ -39,7 +39,7 @@ The demo should contain:
 
 - Multiplayer
 - Online accounts
-- All 5 playable classes in the Next Fest demo (demo target is 2 classes, with 1 stretch class)
+- All 6 playable classes in the Next Fest demo (demo target is 2 classes, with 1 stretch class)
 - Expansion beyond the approved demo class scope without explicit user approval
 - Complex crafting
 - Full story campaign

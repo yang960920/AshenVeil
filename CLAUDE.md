@@ -24,7 +24,7 @@ The target is a stable Steam Next Fest demo, not a complete ARPG.
 
 ## Class Scope Control
 
-AshenVeil has a long-term five-class roadmap (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`).
+AshenVeil has a long-term six-class roadmap (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`).
 
 Do not implement new playable classes beyond the approved demo scope without explicit user approval.
 
@@ -32,7 +32,9 @@ Approved demo class scope:
 
 - Demo target (2 classes): Ashbound Berserker, Ember Arcanist
 - Stretch goal (only if time allows): Veil Huntress
-- Early Access roadmap (not demo content): Dawnwarden, Thornbinder
+- Early Access roadmap (not demo content): Dawnwarden, Thornbinder, Ashen Shade
+
+Korean class display names use standard genre terms by the owner's 2026-06-29 decision (광전사 / 원소술사 / 드루이드 / 발키리 / 성기사 / 어쌔신; see `Docs/12_DECISION_LOG.md`). English source names stay the evocative custom names above.
 
 ## Working Area
 

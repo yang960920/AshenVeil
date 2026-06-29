@@ -149,9 +149,10 @@ steam.short_description
 Class names are player-facing and follow these localization rules:
 
 - **All class names must use localization keys.** Do not hardcode class names in UI, menus, character select, or store copy.
-- **English class names are the source names:** Ashbound Berserker, Dawnwarden, Veil Huntress, Ember Arcanist, Thornbinder.
-- Korean, Japanese, Simplified Chinese, and Traditional Chinese versions must **preserve the intended meaning and mood** rather than being literal word-for-word translations. A natural, evocative name in each language is preferred over a mechanical translation.
-- The internal design-inspiration words (Barbarian, Paladin, Amazon, Sorceress, Druid) must never appear in any localized class name or other player-facing text.
+- **English class names are the source names:** Ashbound Berserker, Dawnwarden, Veil Huntress, Ember Arcanist, Thornbinder, Ashen Shade.
+- Japanese, Simplified Chinese, and Traditional Chinese versions should **preserve the intended meaning and mood** rather than being literal word-for-word translations. A natural, evocative name in each language is preferred over a mechanical translation.
+- **Korean class names (fixed 2026-06-29):** the owner fixed Korean to standard, widely-used genre terms — 광전사 / 원소술사 / 드루이드 / 발키리 / 성기사 / 어쌔신 — overriding the "evocative, not literal" preference for the Korean locale only. The owner judged these common genre vocabulary, not Diablo-specific in Korean. See `Docs/12_DECISION_LOG.md` (2026-06-29).
+- The internal design-inspiration English words (Barbarian, Paladin, Amazon, Sorceress, Assassin, Druid) must never appear in **English** player-facing text. They are not the source names — the evocative English names above are. Korean is the documented exception (it uses the standard terms above by the owner's 2026-06-29 decision).
 
 Example class name keys:
 
@@ -161,23 +162,25 @@ class.dawnwarden.name
 class.veil_huntress.name
 class.ember_arcanist.name
 class.thornbinder.name
+class.ashen_shade.name
 ```
 
 ## Class Localization Key Plan
 
-Initial localization keys for the five long-term classes. Each class uses a `.name` key and a `.desc` key. English is the source name; the Korean column records the intended meaning and tone, not a literal word-for-word translation.
+Initial localization keys for the six long-term classes. Each class uses a `.name` key and a `.desc` key. English is the source name; the Korean column records the fixed Korean display names (owner decision 2026-06-29), not an evocative or word-for-word translation.
 
-| Class | `.name` key | `.desc` key | English source name | Korean meaning |
+| Class | `.name` key | `.desc` key | English source name | Korean name (fixed 2026-06-29) |
 |---|---|---|---|---|
-| Ashbound Berserker | `class.ashbound_berserker.name` | `class.ashbound_berserker.desc` | Ashbound Berserker | 잿빛에 묶인 광전사 |
-| Ember Arcanist | `class.ember_arcanist.name` | `class.ember_arcanist.desc` | Ember Arcanist | 잿불의 비전술사 |
-| Veil Huntress | `class.veil_huntress.name` | `class.veil_huntress.desc` | Veil Huntress | 장막의 여사냥꾼 |
-| Dawnwarden | `class.dawnwarden.name` | `class.dawnwarden.desc` | Dawnwarden | 새벽의 수호기사 |
-| Thornbinder | `class.thornbinder.name` | `class.thornbinder.desc` | Thornbinder | 가시와 자연을 묶는 자 |
+| Ashbound Berserker | `class.ashbound_berserker.name` | `class.ashbound_berserker.desc` | Ashbound Berserker | 광전사 |
+| Ember Arcanist | `class.ember_arcanist.name` | `class.ember_arcanist.desc` | Ember Arcanist | 원소술사 |
+| Veil Huntress | `class.veil_huntress.name` | `class.veil_huntress.desc` | Veil Huntress | 발키리 |
+| Dawnwarden | `class.dawnwarden.name` | `class.dawnwarden.desc` | Dawnwarden | 성기사 |
+| Thornbinder | `class.thornbinder.name` | `class.thornbinder.desc` | Thornbinder | 드루이드 |
+| Ashen Shade | `class.ashen_shade.name` | `class.ashen_shade.desc` | Ashen Shade | 어쌔신 |
 
-**Translation rule:** Korean, Japanese, Simplified Chinese, and Traditional Chinese class names must preserve the intended meaning and fantasy tone. Do not translate word-for-word; choose a natural, evocative name in each language.
+**Translation rule:** Japanese, Simplified Chinese, and Traditional Chinese class names must preserve the intended meaning and fantasy tone (do not translate word-for-word; choose a natural, evocative name in each language). Korean is the exception — the owner fixed Korean to standard genre terms on 2026-06-29 (see the table's Korean column and `Docs/12_DECISION_LOG.md`).
 
-Demo scope reminder: only Ashbound Berserker and Ember Arcanist are demo classes, with Veil Huntress as a stretch goal. Dawnwarden and Thornbinder keys are reserved for Early Access. See `Docs/02_GAME_CONCEPT_AND_SCOPE.md`.
+Demo scope reminder: only Ashbound Berserker and Ember Arcanist are demo classes, with Veil Huntress as a stretch goal. Dawnwarden, Thornbinder, and Ashen Shade keys are reserved for Early Access. See `Docs/02_GAME_CONCEPT_AND_SCOPE.md`.
 
 ## Localization Implementation Plan
 
@@ -259,8 +262,8 @@ Short description draft:
 > 선택하고, 무리를 가르고, 처치할 때마다 강해져 장막의 파수꾼과 맞서라.
 >
 > **두 가지 전투 방식**
-> 분노를 연료 삼는 근접 전사 '잿빛에 묶인 광전사', 또는 잿불과 장막불을
-> 다루는 원거리 시전자 '잿불의 비전술사'. 각 클래스는 4개의 액티브 스킬과
+> 분노를 연료 삼는 근접 전사 '광전사', 또는 잿불과 장막불을 다루는
+> 원거리 시전자 '원소술사'. 각 클래스는 4개의 액티브 스킬과
 > 전용 스킬 트리를 가집니다.
 >
 > **의미 있는 전리품**
@@ -277,7 +280,7 @@ Short description draft:
 > 함께할 수 있도록 AshenVeil을 찜해 주세요.
 
 Store copy rules: the long description must only promise what the demo/EA
-roadmap actually contains (no five-class promise for the demo, no multiplayer,
+roadmap actually contains (no six-class promise for the demo, no multiplayer,
 no procedural worlds). When store copy is surfaced in-game, it must move to
 `steam.*` localization keys.
 

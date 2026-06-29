@@ -169,7 +169,7 @@ Every new MonoBehaviour must include:
 
 ## Player Class Architecture
 
-Player classes must be **data-driven**. The five-class roadmap (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`) is too large to support one hand-written controller per class.
+Player classes must be **data-driven**. The six-class roadmap (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`) is too large to support one hand-written controller per class.
 
 Recommended future structure:
 

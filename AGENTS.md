@@ -54,7 +54,7 @@ See `Docs/10_LOCALIZATION_STEAM_MARKETING.md` for the localization policy and ke
 
 Flag any implementation that adds playable classes beyond the approved demo scope without explicit approval.
 
-Approved demo scope is 2 playable classes (Ashbound Berserker, Ember Arcanist), with Veil Huntress as a stretch goal only. Dawnwarden and Thornbinder are Early Access roadmap classes and must not be implemented for the Next Fest demo without explicit user approval. See `Docs/02_GAME_CONCEPT_AND_SCOPE.md`.
+Approved demo scope is 2 playable classes (Ashbound Berserker, Ember Arcanist), with Veil Huntress as a stretch goal only. Dawnwarden, Thornbinder, and Ashen Shade are Early Access roadmap classes and must not be implemented for the Next Fest demo without explicit user approval. The long-term roster is six classes; Korean class display names were fixed to standard genre terms on 2026-06-29 (see `Docs/12_DECISION_LOG.md`). See `Docs/02_GAME_CONCEPT_AND_SCOPE.md`.
 
 ## Do Not
 

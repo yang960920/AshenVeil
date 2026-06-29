@@ -92,9 +92,9 @@ is the source language and changes there are content changes, not translations.
 
 | OK | Key | English | Korean draft |
 |---|---|---|---|
-| | class.ashbound_berserker.name | Ashbound Berserker | 잿빛에 묶인 광전사 |
+| ✅ 2026-06-29 | class.ashbound_berserker.name | Ashbound Berserker | 광전사 |
 | | class.ashbound_berserker.desc | A relentless melee warrior fueled by fury. | 분노를 연료 삼아 몰아치는 근접 전사. |
-| | class.ember_arcanist.name | Ember Arcanist | 잿불의 비전술사 |
+| ✅ 2026-06-29 | class.ember_arcanist.name | Ember Arcanist | 원소술사 |
 | | class.ember_arcanist.desc | A ranged caster wielding ember and veilfire. | 잿불과 장막불을 다루는 원거리 시전자. |
 
 ## Boss_Text
@@ -144,9 +144,10 @@ is the source language and changes there are content changes, not translations.
 
 Items the drafter (Claude) flags as most likely to need owner taste decisions:
 
-- `class.ashbound_berserker.name` - "잿빛에 묶인 광전사" matches the Docs/10
-  intended meaning but is long for buttons; a shorter evocative form (e.g.
-  "재속박 광전사") may fit the UI better.
+- `class.ashbound_berserker.name` / `class.ember_arcanist.name` - RESOLVED
+  2026-06-29: the owner fixed Korean class names to standard genre terms
+  (광전사 / 원소술사), which also fixes the earlier "long for buttons" concern.
+  See `Docs/12_DECISION_LOG.md` (2026-06-29).
 - `ui.death.respawn_prefix` / `ui.skilltree.points_prefix` - prefix
   concatenation reads slightly stiff in Korean word order; acceptable for the
   demo, smart-string conversion is the long-term fix.

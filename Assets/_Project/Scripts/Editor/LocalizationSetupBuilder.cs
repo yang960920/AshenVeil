@@ -120,10 +120,11 @@ namespace AshenVeil.EditorTools
             { "ui.skilltree.owned", "습득함" },
             { "ui.hud.level_prefix", "Lv. " },
 
-            // Classes
-            { "class.ashbound_berserker.name", "잿빛에 묶인 광전사" },
+            // Classes (Korean display names fixed by the owner 2026-06-29 per Docs/12: standard
+            // genre terms; the English source names in UiTextSource are unchanged).
+            { "class.ashbound_berserker.name", "광전사" },
             { "class.ashbound_berserker.desc", "분노를 연료 삼아 몰아치는 근접 전사." },
-            { "class.ember_arcanist.name", "잿불의 비전술사" },
+            { "class.ember_arcanist.name", "원소술사" },
             { "class.ember_arcanist.desc", "잿불과 장막불을 다루는 원거리 시전자." },
 
             // Demo intro (class select)
