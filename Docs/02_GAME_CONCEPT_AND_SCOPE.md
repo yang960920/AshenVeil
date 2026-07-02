@@ -52,7 +52,7 @@ The demo should reach its strongest moment within 15–25 minutes.
 
 1. Title screen
 2. Short intro text or visual
-3. Player starts in ruined camp or shrine
+3. Player starts in the Town hub (Emberkeeper healer + dungeon waystone; Docs/12 2026-06-21)
 4. Tutorial fight
 5. First loot drop
 6. Skill unlock or equipment upgrade
@@ -68,7 +68,7 @@ The demo should reach its strongest moment within 15–25 minutes.
 |---|---|
 | Playable classes | 2 demo target, +1 stretch goal (see Class Roadmap) |
 | Active skills | 4 per playable class |
-| Maps | 2 combat maps + 1 small hub or intro space |
+| Maps | Town hub + tutorial field + 1 large boss-gated dungeon (editor-baked room grid ~10x the original arena, corner boss room, in-map waypoints; Docs/12 2026-07-03) |
 | Normal enemies | 6 |
 | Elite enemies | 2 |
 | Bosses | 1 main boss, optional mini-boss |

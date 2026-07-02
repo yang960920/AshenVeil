@@ -26,8 +26,9 @@ The demo should contain:
 - 5 total classes are long-term roadmap content, not a demo promise (see `Docs/02_GAME_CONCEPT_AND_SCOPE.md`)
 - One complete combat style per playable class
 - Four active skills per playable class
+- A minimal Town hub scene (healer/regenerate NPC + dungeon waystone; Docs/12 2026-06-21)
 - One tutorial/combat field
-- One dungeon map
+- One large boss-gated dungeon map: an editor-baked room grid roughly 10x the original arena, with a corner boss room and an in-map waypoint network (Docs/12 2026-07-03)
 - One boss encounter
 - Randomized loot
 - Inventory and equipment
@@ -44,7 +45,7 @@ The demo should contain:
 - Complex crafting
 - Full story campaign
 - Runtime generative AI
-- Large procedural world generation
+- Runtime procedural world generation (per-run random maps). A seeded editor tool that bakes one fixed dungeon layout into the shipped scene is allowed — every player gets the same map (Docs/12 2026-07-03)
 - Overly complex localization
 
 ## Development Philosophy
