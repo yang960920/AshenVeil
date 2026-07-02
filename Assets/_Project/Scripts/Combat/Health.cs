@@ -41,6 +41,10 @@ namespace AshenVeil.Combat
         /// <summary>Raised when a dead combatant is brought back to life via Revive.</summary>
         public event Action OnRevived;
 
+        /// <summary>Raised whenever current or max health changes (damage, heal, restore, configure).
+        /// SaveSystem listens so HP changes mark the save dirty and persist on quit/continue.</summary>
+        public event Action OnChanged;
+
         private void Awake()
         {
             currentHealth = maxHealth;
@@ -55,6 +59,7 @@ namespace AshenVeil.Combat
             maxHealth = Mathf.Max(1f, newMaxHealth);
             currentHealth = maxHealth;
             isDead = false;
+            OnChanged?.Invoke();
         }
 
         /// <summary>
@@ -66,6 +71,7 @@ namespace AshenVeil.Combat
         {
             maxHealth = Mathf.Max(1f, newMaxHealth);
             currentHealth = Mathf.Min(currentHealth, maxHealth);
+            OnChanged?.Invoke();
         }
 
         /// <summary>Overrides defense. Called when effective stats change at runtime.</summary>
@@ -80,7 +86,20 @@ namespace AshenVeil.Combat
             if (!isDead)
             {
                 currentHealth = maxHealth;
+                OnChanged?.Invoke();
             }
+        }
+
+        /// <summary>
+        /// Sets current health to a specific value (save/load restore), clamped to [0, max], so HP
+        /// persists across scene changes instead of free-healing. A continued run is alive, so this is
+        /// only called with a positive value; it marks dead only if the value is non-positive.
+        /// </summary>
+        public void SetCurrentHealth(float value)
+        {
+            currentHealth = Mathf.Clamp(value, 0f, maxHealth);
+            isDead = currentHealth <= 0f;
+            OnChanged?.Invoke();
         }
 
         /// <summary>
@@ -95,6 +114,7 @@ namespace AshenVeil.Combat
             }
 
             currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+            OnChanged?.Invoke();
         }
 
         /// <summary>
@@ -111,6 +131,7 @@ namespace AshenVeil.Combat
             isDead = false;
             currentHealth = maxHealth;
             OnRevived?.Invoke();
+            OnChanged?.Invoke();
         }
 
         /// <summary>Applies damage. Ignored when already dead or when amount is not positive.</summary>
@@ -125,6 +146,7 @@ namespace AshenVeil.Combat
             currentHealth = Mathf.Max(0f, currentHealth - amount);
             float appliedDamage = previousHealth - currentHealth;
             OnDamaged?.Invoke(appliedDamage, currentHealth);
+            OnChanged?.Invoke();
 
             if (currentHealth <= 0f)
             {

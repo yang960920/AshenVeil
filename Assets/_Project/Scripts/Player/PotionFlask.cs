@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
@@ -34,6 +35,10 @@ namespace AshenVeil.Player
 
         /// <summary>Maximum charges the flask can hold.</summary>
         public int MaxCharges => Mathf.Max(0, maxCharges);
+
+        /// <summary>Raised whenever the charge count changes (drink, recharge, refill, restore).
+        /// SaveSystem listens so charge changes mark the save dirty and persist on quit/continue.</summary>
+        public event Action OnChargesChanged;
 
         /// <summary>Progress (0..1) toward the next charge. Returns 1 when the flask is already full.</summary>
         public float RechargeProgress =>
@@ -74,6 +79,7 @@ namespace AshenVeil.Player
 
             rechargeTimer += Time.deltaTime;
             // A long frame could fill more than one charge; grant them all.
+            int before = charges;
             while (rechargeTimer >= secondsPerCharge && charges < MaxCharges)
             {
                 rechargeTimer -= secondsPerCharge;
@@ -82,6 +88,10 @@ namespace AshenVeil.Player
             if (charges >= MaxCharges)
             {
                 rechargeTimer = 0f;
+            }
+            if (charges != before)
+            {
+                OnChargesChanged?.Invoke();
             }
         }
 
@@ -103,14 +113,27 @@ namespace AshenVeil.Player
 
             health.Heal(health.MaxHealth * healFraction);
             charges--;
+            OnChargesChanged?.Invoke();
             return true;
         }
 
-        /// <summary>Refills every charge at once. Called by the future town healer NPC.</summary>
+        /// <summary>Refills every charge at once. Called by the town healer NPC.</summary>
         public void RefillAll()
         {
             charges = MaxCharges;
             rechargeTimer = 0f;
+            OnChargesChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// Restores the charge count (save/load), clamped to [0, MaxCharges], so charges persist across
+        /// scene changes instead of refilling on every transition. Resets the recharge timer.
+        /// </summary>
+        public void SetCharges(int value)
+        {
+            charges = Mathf.Clamp(value, 0, MaxCharges);
+            rechargeTimer = 0f;
+            OnChargesChanged?.Invoke();
         }
 
         private void OnValidate()

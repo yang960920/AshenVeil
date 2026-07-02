@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+using AshenVeil.Combat;
+using AshenVeil.Player;
 using AshenVeil.Progression;
 using AshenVeil.Save;
 using AshenVeil.Skills;
@@ -141,6 +143,81 @@ namespace AshenVeil.Tests.EditMode
             Assert.AreEqual(1, parsed.equipped.Count);
             Assert.AreEqual(2, parsed.equipped[0].slot);
             Assert.AreEqual("item.cinderhide_vest", parsed.equipped[0].itemId);
+        }
+
+        [Test]
+        public void SaveData_JsonRoundTrip_PreservesClearedBossIds()
+        {
+            var data = new SaveData { classKey = "class.ashbound_berserker.name" };
+            data.clearedBossIds.Add("veilwarden");
+            data.clearedBossIds.Add("ashqueen");
+
+            var parsed = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(data));
+
+            CollectionAssert.AreEqual(new[] { "veilwarden", "ashqueen" }, parsed.clearedBossIds);
+        }
+
+        [Test]
+        public void SaveData_OldJsonWithoutClearedBossIds_LoadsAsEmptyList()
+        {
+            // A pre-gate save file (version 1) has no clearedBossIds field; it must still load,
+            // leaving the new list empty rather than null, and must not bump/reject the version.
+            const string legacyJson =
+                "{\"version\":1,\"classKey\":\"class.ashbound_berserker.name\",\"level\":3," +
+                "\"xpIntoLevel\":7,\"skillPoints\":2,\"purchasedNodes\":[],\"bagItemIds\":[],\"equipped\":[]}";
+
+            var parsed = JsonUtility.FromJson<SaveData>(legacyJson);
+
+            Assert.AreEqual(SaveData.CurrentVersion, parsed.version);
+            Assert.AreEqual(3, parsed.level);
+            Assert.IsNotNull(parsed.clearedBossIds, "Missing field must deserialize to an empty list, not null.");
+            Assert.AreEqual(0, parsed.clearedBossIds.Count);
+            Assert.AreEqual(-1f, parsed.currentHealth, "Old saves carry the -1 sentinel so restore falls back to full HP.");
+            Assert.AreEqual(-1, parsed.potionCharges, "Old saves carry the -1 sentinel so restore falls back to full charges.");
+        }
+
+        [Test]
+        public void SaveData_JsonRoundTrip_PreservesHealthAndCharges()
+        {
+            var data = new SaveData { currentHealth = 42.5f, potionCharges = 3 };
+
+            var parsed = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(data));
+
+            Assert.AreEqual(42.5f, parsed.currentHealth);
+            Assert.AreEqual(3, parsed.potionCharges);
+        }
+
+        [Test]
+        public void SetCurrentHealth_RestoresExactValueWithoutFullHealing()
+        {
+            var go = new GameObject("HealthHolder");
+            created.Add(go);
+            Health health = go.AddComponent<Health>();
+            health.Configure(100f); // current = max = 100
+
+            health.SetCurrentHealth(30f);
+            Assert.AreEqual(30f, health.CurrentHealth, "Restore must keep the saved HP, not heal to full.");
+            Assert.IsFalse(health.IsDead);
+
+            health.SetCurrentHealth(999f);
+            Assert.AreEqual(100f, health.CurrentHealth, "Restore must clamp to max HP.");
+        }
+
+        [Test]
+        public void SetCharges_RestoresExactValueClampedToRange()
+        {
+            var go = new GameObject("FlaskHolder");
+            created.Add(go);
+            PotionFlask flask = go.AddComponent<PotionFlask>(); // RequireComponent adds Health
+
+            flask.SetCharges(2);
+            Assert.AreEqual(2, flask.Charges, "Restore must keep the saved charge count, not refill.");
+
+            flask.SetCharges(999);
+            Assert.AreEqual(flask.MaxCharges, flask.Charges, "Restore must clamp to MaxCharges.");
+
+            flask.SetCharges(-5);
+            Assert.AreEqual(0, flask.Charges, "Restore must clamp negatives to 0.");
         }
     }
 }

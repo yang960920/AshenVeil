@@ -32,6 +32,26 @@ namespace AshenVeil.Save
 
         /// <summary>Worn items, one entry per occupied slot.</summary>
         public List<EquippedEntry> equipped = new List<EquippedEntry>();
+
+        /// <summary>
+        /// BossController.BossId of every boss cleared at least once (permanent dungeon-gate unlocks,
+        /// Docs/12 2026-06-20). Additive and back-compatible: this field is absent from pre-gate save
+        /// files, where JsonUtility leaves it as this empty list (no clears) instead of failing - so
+        /// the format version stays 1 and old saves still load. Volatile field/monster regeneration is
+        /// runtime-only and deliberately NOT saved here.
+        /// </summary>
+        public List<string> clearedBossIds = new List<string>();
+
+        /// <summary>
+        /// Current health at snapshot time, so HP persists across scene changes / continues instead of
+        /// free-healing on every transition (the town healer is the intended restore). -1 = unsaved
+        /// (pre-feature/old files) -> restored to full for back-compatibility.
+        /// </summary>
+        public float currentHealth = -1f;
+
+        /// <summary>Potion-flask charges at snapshot time (same persistence rationale as currentHealth).
+        /// -1 = unsaved -> restored to full.</summary>
+        public int potionCharges = -1;
     }
 
     /// <summary>One worn item: the EquipmentSlot enum value and the item's stable id.</summary>

@@ -68,6 +68,9 @@ namespace AshenVeil.Enemy
         private SpawnScheduler scheduler;
         private int aliveCount;
 
+        // Live instances spawned by THIS spawner, tracked so ResetField can clear them.
+        private readonly List<EnemyController> spawnedEnemies = new List<EnemyController>();
+
         private void Start()
         {
             ResolvePlayer();
@@ -167,6 +170,7 @@ namespace AshenVeil.Enemy
         {
             EnemyController enemy = Instantiate(enemyPrefab, PickSpawnPosition(), Quaternion.identity);
             aliveCount++;
+            spawnedEnemies.Add(enemy);
 
             EnemyData picked = PickDefinition();
             if (picked != null)
@@ -188,14 +192,52 @@ namespace AshenVeil.Enemy
             Health enemyHealth = enemy.GetComponent<Health>();
             if (enemyHealth != null)
             {
-                // OnDied fires exactly once per Health, so this decrement cannot double-count.
-                enemyHealth.OnDied += () => aliveCount--;
+                // OnDied fires exactly once per Health; the handler is also Max(0,..)-guarded so a
+                // stray double-callback can never drive aliveCount negative.
+                enemyHealth.OnDied += () => HandleSpawnedDeath(enemy);
             }
             else
             {
                 // Without a Health the slot could never free up; release it immediately.
-                aliveCount--;
                 Debug.LogError("Spawned enemy has no Health component; it will not count against the alive cap.", enemy);
+                HandleSpawnedDeath(enemy);
+            }
+        }
+
+        /// <summary>Frees an alive slot on death/cleanup. Guarded so aliveCount never goes negative.</summary>
+        private void HandleSpawnedDeath(EnemyController enemy)
+        {
+            aliveCount = Mathf.Max(0, aliveCount - 1);
+            spawnedEnemies.Remove(enemy);
+        }
+
+        /// <summary>
+        /// Clears this spawner's live enemies and respawns the initial burst - the town-NPC field
+        /// regenerate (Docs/12 2026-06-20/06-21). Runtime-only; touches no progression/save state.
+        /// Destroying enemies here does not fire their OnDied, so aliveCount is reset directly.
+        /// </summary>
+        public void ResetField()
+        {
+            for (int i = spawnedEnemies.Count - 1; i >= 0; i--)
+            {
+                if (spawnedEnemies[i] != null)
+                {
+                    Destroy(spawnedEnemies[i].gameObject);
+                }
+            }
+            spawnedEnemies.Clear();
+            aliveCount = 0;
+            scheduler = new SpawnScheduler(spawnInterval, maxAlive);
+
+            if (enemyPrefab == null)
+            {
+                return;
+            }
+
+            int burst = Mathf.Min(initialCount, maxAlive);
+            for (int i = 0; i < burst; i++)
+            {
+                Spawn();
             }
         }
 

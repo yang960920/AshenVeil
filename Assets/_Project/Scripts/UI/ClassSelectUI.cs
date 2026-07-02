@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using AshenVeil.Player;
 using AshenVeil.Save;
+using AshenVeil.World;
 
 namespace AshenVeil.UI
 {
@@ -10,6 +11,9 @@ namespace AshenVeil.UI
     /// Demo intro: pauses the game at scene start and lets the player pick one of the two demo
     /// classes (Docs/02 demo structure). Selecting a class re-applies class data through
     /// PlayerController.SetClass and unpauses. Also shows the controls reference.
+    /// When the scene was entered through an in-game portal (SceneFlow.EnteredViaPortal, Docs/12
+    /// 2026-06-21) it auto-restores the run from the save and skips the screen, so travelling between
+    /// Town and Combat never re-prompts for a class or blocks progress.
     /// All strings come from UiTextSource per the localization isolation rule.
     /// Attach to: the ClassSelectPanel object under HUD_Canvas
     /// (created by AshenVeil > Setup > Build Demo Flow UI).
@@ -55,6 +59,10 @@ namespace AshenVeil.UI
         [Tooltip("Continue button label, filled from ui.intro.continue.")]
         [SerializeField] private TMP_Text continueLabel;
 
+        // Set when the scene was entered via a portal; the restore is deferred to the first Update
+        // so it runs after every Start (notably PlayerController.Start, which rebuilds the skill tree).
+        private bool pendingPortalRestore;
+
         private void Start()
         {
             ApplyTexts();
@@ -80,6 +88,40 @@ namespace AshenVeil.UI
                 return;
             }
 
+            // Arrived mid-run via a portal: restore from the save and skip the class-select screen.
+            // Defer the actual restore to the first Update so it runs AFTER every Start - notably
+            // PlayerController.Start, which re-applies class data and rebuilds the skill tree and would
+            // otherwise wipe the just-restored purchases. Keep the panel hidden and the game frozen
+            // until then so no live frame slips through.
+            if (SceneFlow.EnteredViaPortal)
+            {
+                SceneFlow.EnteredViaPortal = false; // one-shot: consume it
+                pendingPortalRestore = true;
+                panelRoot.SetActive(false);
+                Time.timeScale = 0f;
+                return;
+            }
+
+            panelRoot.SetActive(true);
+            Time.timeScale = 0f;
+        }
+
+        private void Update()
+        {
+            if (!pendingPortalRestore)
+            {
+                return;
+            }
+            pendingPortalRestore = false;
+
+            // Every Start has now run, so restoring here can't be clobbered by a later Start.
+            if (saveSystem != null && saveSystem.ContinueRun())
+            {
+                Time.timeScale = 1f; // panel is already hidden
+                return;
+            }
+
+            // Restore failed (missing/invalid save): fall back to the normal class-select screen.
             panelRoot.SetActive(true);
             Time.timeScale = 0f;
         }

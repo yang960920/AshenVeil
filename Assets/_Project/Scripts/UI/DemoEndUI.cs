@@ -6,17 +6,22 @@ using AshenVeil.Boss;
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// Demo ending: listens for BossController.OnBossDefeated, then pauses the game and shows
-    /// the thank-you screen with the wishlist CTA (Docs/08 boss fight requirement). The
-    /// wishlist button stays hidden until a store URL is configured, so the demo never shows
-    /// a dead link. Continue unpauses for free-roam play.
+    /// Demo ending: listens for BossController.OnBossDefeatedId and reacts ONLY when the dead boss's
+    /// bossId matches finalBossId, then pauses the game and shows the thank-you screen with the
+    /// wishlist CTA (Docs/08 boss fight requirement). In the 2-3 map structure (Docs/12 2026-06-20)
+    /// earlier bosses are progression bosses that open dungeon gates and must not end the demo, so
+    /// the screen is gated on the final boss only. The wishlist button stays hidden until a store URL
+    /// is configured, so the demo never shows a dead link. Continue unpauses for free-roam play.
     /// All strings come from UiTextSource per the localization isolation rule.
     /// Attach to: the DemoEndPanel object under HUD_Canvas
     /// (created by AshenVeil > Setup > Build Demo Flow UI).
     /// </summary>
     public class DemoEndUI : MonoBehaviour
     {
-        [Tooltip("Dim panel shown when the boss dies. The game is paused while it is visible.")]
+        [Tooltip("Only the boss whose BossController.bossId equals this ends the demo. Keep it the FINAL boss id; progression/gate bosses must use a different id so they never trigger this screen.")]
+        [SerializeField] private string finalBossId = "veilwarden";
+
+        [Tooltip("Dim panel shown when the final boss dies. The game is paused while it is visible.")]
         [SerializeField] private GameObject panelRoot;
 
         [Tooltip("Title text, filled from ui.demoend.title.")]
@@ -42,12 +47,12 @@ namespace AshenVeil.UI
 
         private void OnEnable()
         {
-            BossController.OnBossDefeated += HandleBossDefeated;
+            BossController.OnBossDefeatedId += HandleBossDefeated;
         }
 
         private void OnDisable()
         {
-            BossController.OnBossDefeated -= HandleBossDefeated;
+            BossController.OnBossDefeatedId -= HandleBossDefeated;
         }
 
         private void Start()
@@ -100,8 +105,15 @@ namespace AshenVeil.UI
             }
         }
 
-        private void HandleBossDefeated()
+        private void HandleBossDefeated(string bossId)
         {
+            // Only the final boss ends the demo; progression bosses that open dungeon gates must
+            // never pause the game or show the wishlist screen (Docs/12 2026-06-20).
+            if (bossId != finalBossId)
+            {
+                return;
+            }
+
             if (panelRoot != null)
             {
                 panelRoot.SetActive(true);

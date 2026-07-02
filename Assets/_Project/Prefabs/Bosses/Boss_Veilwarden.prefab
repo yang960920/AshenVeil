@@ -197,6 +197,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Boss.BossController
   bossNameKey: boss.veilwarden.name
+  bossId: veilwarden
   aggroRange: 8
   moveSpeed: 1.6
   patternInterval: 3.5

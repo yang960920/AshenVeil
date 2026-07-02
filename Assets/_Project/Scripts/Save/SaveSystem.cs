@@ -8,6 +8,7 @@ using AshenVeil.Inventory;
 using AshenVeil.Items;
 using AshenVeil.Player;
 using AshenVeil.Progression;
+using AshenVeil.World;
 
 namespace AshenVeil.Save
 {
@@ -29,6 +30,9 @@ namespace AshenVeil.Save
         [Tooltip("Player to capture/restore. Falls back to the Player tag when empty.")]
         [SerializeField] private PlayerController player;
 
+        [Tooltip("Tracks permanent boss-clear progression. Falls back to a scene search when empty.")]
+        [SerializeField] private DungeonProgress dungeonProgress;
+
         [Tooltip("Minimum seconds between autosave writes; changes inside the window coalesce into one write.")]
         [SerializeField] private float writeCooldown = 1f;
 
@@ -37,17 +41,36 @@ namespace AshenVeil.Save
         private PlayerSkillTree skillTree;
         private PlayerProgression progression;
         private Health health;
+        private PotionFlask flask;
 
         // Autosaving stays off until a run starts, so sitting on the class select screen
         // (or the restore process itself) can never write or clobber a save file.
         private bool sessionActive;
         private bool dirty;
+        private bool initialized;
         private float lastWriteTime = float.NegativeInfinity;
 
         private static string SaveFilePath => Path.Combine(Application.persistentDataPath, FileName);
 
         private void Start()
         {
+            EnsureInitialized();
+        }
+
+        /// <summary>
+        /// Resolves the player and its components, finds DungeonProgress, and subscribes the autosave
+        /// triggers - exactly once. Safe to call from Start or from the public entry points before
+        /// Start has run: ClassSelectUI restores during its OWN Start on portal entry, so without this
+        /// the restore could race SaveSystem.Start and silently drop level/inventory/equipment/skills.
+        /// Runs after all Awakes (its callers are Start/runtime), so the player's components are ready.
+        /// </summary>
+        private void EnsureInitialized()
+        {
+            if (initialized)
+            {
+                return;
+            }
+
             if (player == null)
             {
                 GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
@@ -68,12 +91,29 @@ namespace AshenVeil.Save
             skillTree = player.GetComponent<PlayerSkillTree>();
             progression = player.GetComponent<PlayerProgression>();
             health = player.GetComponent<Health>();
+            flask = player.GetComponent<PotionFlask>();
+
+            if (dungeonProgress == null)
+            {
+                dungeonProgress = FindFirstObjectByType<DungeonProgress>(FindObjectsInactive.Include);
+            }
+            if (dungeonProgress == null)
+            {
+                Debug.LogWarning("SaveSystem found no DungeonProgress; boss-clear/gate progress will not be saved. Add a DungeonProgress object to the scene.", this);
+            }
 
             if (inventory != null) inventory.OnChanged += MarkDirty;
             if (equipment != null) equipment.OnChanged += MarkDirty;
             if (skillTree != null) skillTree.OnChanged += MarkDirty;
             if (progression != null) progression.OnChanged += MarkDirty;
+            if (health != null) health.OnChanged += MarkDirty;
+            if (flask != null) flask.OnChargesChanged += MarkDirty;
             BossController.OnBossDefeated += MarkDirty;
+            // Also catch progression changes from non-boss-death paths (future debug unlocks, QA
+            // tools, NPC/event triggers). MarkDirty still no-ops until a run is active.
+            DungeonProgress.OnChanged += MarkDirty;
+
+            initialized = true;
         }
 
         private void OnDestroy()
@@ -82,7 +122,10 @@ namespace AshenVeil.Save
             if (equipment != null) equipment.OnChanged -= MarkDirty;
             if (skillTree != null) skillTree.OnChanged -= MarkDirty;
             if (progression != null) progression.OnChanged -= MarkDirty;
+            if (health != null) health.OnChanged -= MarkDirty;
+            if (flask != null) flask.OnChargesChanged -= MarkDirty;
             BossController.OnBossDefeated -= MarkDirty;
+            DungeonProgress.OnChanged -= MarkDirty;
         }
 
         private void Update()
@@ -113,7 +156,12 @@ namespace AshenVeil.Save
         /// </summary>
         public void BeginNewRun()
         {
+            EnsureInitialized();
             sessionActive = true;
+            if (dungeonProgress != null)
+            {
+                dungeonProgress.ResetAll();
+            }
             SaveNow();
         }
 
@@ -125,6 +173,8 @@ namespace AshenVeil.Save
         /// </summary>
         public bool ContinueRun()
         {
+            EnsureInitialized(); // restore may be driven from ClassSelectUI.Start, before our own Start
+
             SaveData data = ReadFile();
             if (data == null || player == null || registry == null)
             {
@@ -164,6 +214,7 @@ namespace AshenVeil.Save
         /// <summary>Captures and writes the current state immediately (respects nothing but sessionActive).</summary>
         public void SaveNow()
         {
+            EnsureInitialized();
             if (!sessionActive || player == null)
             {
                 return;
@@ -248,6 +299,21 @@ namespace AshenVeil.Save
                 }
             }
 
+            if (dungeonProgress != null)
+            {
+                data.clearedBossIds.AddRange(dungeonProgress.ClearedBossIds);
+            }
+
+            // Persist live HP and potion charges so scene changes don't free-heal the player.
+            if (health != null)
+            {
+                data.currentHealth = health.CurrentHealth;
+            }
+            if (flask != null)
+            {
+                data.potionCharges = flask.Charges;
+            }
+
             return data;
         }
 
@@ -302,10 +368,28 @@ namespace AshenVeil.Save
                 }
             }
 
-            // A continued run starts at full health, mirroring a fresh class pick.
+            if (dungeonProgress != null)
+            {
+                dungeonProgress.LoadClearedBosses(data.clearedBossIds);
+            }
+
+            // Restore live HP and potion charges so travelling between scenes preserves them (the town
+            // healer is the intended way to recover). Sentinel < 0 means an old/pre-feature save with no
+            // stored value: fall back to full, matching the previous continue-at-full behaviour.
             if (health != null)
             {
-                health.HealFull();
+                if (data.currentHealth > 0f)
+                {
+                    health.SetCurrentHealth(data.currentHealth);
+                }
+                else
+                {
+                    health.HealFull();
+                }
+            }
+            if (flask != null)
+            {
+                flask.SetCharges(data.potionCharges >= 0 ? data.potionCharges : flask.MaxCharges);
             }
         }
     }

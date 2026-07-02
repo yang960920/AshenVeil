@@ -14,7 +14,9 @@ namespace AshenVeil.Boss
     /// Cleaving Arc (wide frontal box), Ashfall Circle (ground circles that explode), and
     /// Call the Hollow (summons adds via the roster system). At 50% HP it enters phase 2:
     /// faster patterns, faster movement, and extra circles. Death raises OnBossDefeated
-    /// (the demo ending listens), drops loot via LootDropper, and grants XP via XpReward.
+    /// (the demo ending listens) and OnBossDefeatedId (world progression / gates listen),
+    /// drops loot via LootDropper, and grants XP via XpReward. It deactivates rather than
+    /// destroys itself so ResetEncounter can re-arm it for the town field-regenerate loop.
     /// Attach to: Boss_Veilwarden.prefab (requires Health and Rigidbody2D).
     /// </summary>
     [RequireComponent(typeof(Health))]
@@ -24,9 +26,19 @@ namespace AshenVeil.Boss
         /// <summary>Raised once when the boss dies. The demo ending UI subscribes to this.</summary>
         public static event Action OnBossDefeated;
 
+        /// <summary>Raised once when this boss dies, carrying its <see cref="BossId"/>. World/dungeon
+        /// progression (DungeonProgress) listens to record the permanent clear that opens gates.</summary>
+        public static event Action<string> OnBossDefeatedId;
+
         [Header("Identity")]
         [Tooltip("Localization key for the boss display name shown on the boss bar.")]
         [SerializeField] private string bossNameKey = "boss.veilwarden.name";
+
+        [Tooltip("Stable id for this boss. Save data records it as a cleared-boss flag and DungeonGate.requiredBossId matches against it. Keep unique and unchanged once shipped.")]
+        [SerializeField] private string bossId = DefaultBossId;
+
+        /// <summary>Fallback id used when bossId is left blank, so a gate unlock / clear save never silently fails.</summary>
+        private const string DefaultBossId = "veilwarden";
 
         [Header("Aggro / Movement")]
         [Tooltip("Distance at which the fight starts and the boss bar appears.")]
@@ -96,6 +108,8 @@ namespace AshenVeil.Boss
 
         private Health ownHealth;
         private Rigidbody2D body;
+        private SpriteRenderer spriteRenderer;
+        private Color originalColor = Color.white;
         private Transform target;
         private Health targetHealth;
         private bool fighting;
@@ -104,10 +118,29 @@ namespace AshenVeil.Boss
         private float patternTimer;
         private int patternIndex;
 
+        /// <summary>Stable identifier used by save data and DungeonGate to track this boss's clear.</summary>
+        public string BossId => bossId;
+
         private void Awake()
         {
             ownHealth = GetComponent<Health>();
             body = GetComponent<Rigidbody2D>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null)
+            {
+                originalColor = spriteRenderer.color;
+            }
+
+            // Runtime guard: a blank id would make the gate unlock and clear-save silently no-op.
+            if (string.IsNullOrWhiteSpace(bossId))
+            {
+                Debug.LogWarning($"BossController on '{name}' has a blank bossId; falling back to '{DefaultBossId}'. Set a unique bossId in the inspector.", this);
+                bossId = DefaultBossId;
+            }
+            else
+            {
+                bossId = bossId.Trim();
+            }
         }
 
         private void OnEnable()
@@ -196,7 +229,6 @@ namespace AshenVeil.Boss
             phase2 = true;
 
             // Visual cue: shift the placeholder sprite toward red.
-            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
             if (spriteRenderer != null)
             {
                 spriteRenderer.color = new Color(0.85f, 0.15f, 0.3f, 1f);
@@ -331,12 +363,50 @@ namespace AshenVeil.Boss
 
             BossHealthBarUI.HideBar();
             OnBossDefeated?.Invoke();
-            Destroy(gameObject);
+            OnBossDefeatedId?.Invoke(bossId);
+
+            // Deactivate instead of Destroy so the encounter can be re-armed later via
+            // ResetEncounter for the town-NPC field-regenerate loop (Docs/12 2026-06-20). The other
+            // Health.OnDied handlers on this prefab (XpReward, LootDropper) run in this same event
+            // invocation and act on the player / spawn standalone objects, so deactivating here is safe.
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Re-arms a defeated boss for a re-fight (town-NPC field-regenerate flow, a later slice).
+        /// Reactivates the object, revives Health to full, clears phase/fight state, and restores the
+        /// sprite tint so the next encounter starts clean. The boss idles until the player re-enters
+        /// aggro range, just like a fresh scene load. Minimal hook only - nothing calls it yet, and
+        /// it deliberately does not respawn adds or reset the field (that is the next slice).
+        /// </summary>
+        public void ResetEncounter()
+        {
+            if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
+
+            ownHealth.Revive();
+            fighting = false;
+            phase2 = false;
+            casting = false;
+            patternIndex = 0;
+            patternTimer = patternInterval;
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
+            }
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.color = originalColor;
+            }
         }
 
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()
         {
+            // Trim stray whitespace and recover a blank id so the gate/save link never breaks silently.
+            bossId = string.IsNullOrWhiteSpace(bossId) ? DefaultBossId : bossId.Trim();
             if (aggroRange < 1f) aggroRange = 1f;
             if (moveSpeed < 0f) moveSpeed = 0f;
             if (patternInterval < 0.5f) patternInterval = 0.5f;
