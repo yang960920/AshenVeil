@@ -373,11 +373,11 @@ namespace AshenVeil.Boss
         }
 
         /// <summary>
-        /// Re-arms a defeated boss for a re-fight (town-NPC field-regenerate flow, a later slice).
-        /// Reactivates the object, revives Health to full, clears phase/fight state, and restores the
-        /// sprite tint so the next encounter starts clean. The boss idles until the player re-enters
-        /// aggro range, just like a fresh scene load. Minimal hook only - nothing calls it yet, and
-        /// it deliberately does not respawn adds or reset the field (that is the next slice).
+        /// Re-arms a defeated boss for a re-fight (town-NPC field-regenerate flow). Reactivates the
+        /// object, revives Health to full, clears phase/fight state, and restores the sprite tint so
+        /// the next encounter starts clean. The boss idles until the player re-enters aggro range,
+        /// just like a fresh scene load. Called by MapResetService.RegenerateField, which clears live
+        /// enemies and re-bursts spawners around this call - this method resets boss state only.
         /// </summary>
         public void ResetEncounter()
         {

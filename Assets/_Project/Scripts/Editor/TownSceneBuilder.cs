@@ -20,8 +20,9 @@ namespace AshenVeil.EditorTools
     /// room, an Emberkeeper healer, and a Waystone portal into the combat scene. Finally it makes Town
     /// the first Build Settings scene (combat second).
     ///
-    /// Re-run safe: aborts if 01_Town.unity already exists (delete it to rebuild). Combat-side changes
-    /// (the Portal_To_Town return portal) are authored directly in 04_Test_Combat, not here.
+    /// Re-run safe: when 01_Town.unity already exists it asks for confirmation, then overwrites it
+    /// with a fresh clone (manual Town edits are lost). Combat-side changes (the Portal_To_Town
+    /// return portal) are authored directly in 04_Test_Combat, not here.
     /// </summary>
     public static class TownSceneBuilder
     {

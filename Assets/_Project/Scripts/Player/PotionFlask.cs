@@ -9,7 +9,7 @@ namespace AshenVeil.Player
     /// Diablo/PoE-style health flask. Holds a fixed number of charges; each charge drunk with the
     /// "1" key restores a percentage of the player's MAX health. Charges regenerate over time while
     /// below the maximum. Rapid drinking is allowed - charges are the only gate (no use cooldown).
-    /// A future town healer NPC tops every charge off at once via <see cref="RefillAll"/>.
+    /// The town healer (TownHealer.Rest) tops every charge off at once via <see cref="RefillAll"/>.
     /// Attach to: Player.prefab (same GameObject as Health).
     /// </summary>
     [RequireComponent(typeof(Health))]

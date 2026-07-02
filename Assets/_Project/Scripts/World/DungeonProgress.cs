@@ -9,15 +9,15 @@ namespace AshenVeil.World
     /// Runtime store of permanent world progression: the set of bosses cleared at least once.
     /// This is the non-volatile half of the Docs/12 (2026-06-20) boss-gated progression split -
     /// clears are written to the save file (SaveData.clearedBossIds) and never roll back when a
-    /// regenerated boss is re-killed. The volatile field/monster regenerate is a separate later
-    /// slice and is intentionally NOT tracked here.
+    /// regenerated boss is re-killed. The volatile field/monster regenerate (MapResetService)
+    /// is intentionally NOT tracked here.
     ///
     /// Listens to <see cref="BossController.OnBossDefeatedId"/> so any boss death records its clear
     /// automatically; <see cref="DungeonGate"/> queries this (and its <see cref="OnChanged"/> event)
     /// to open permanently once the required boss is cleared.
     ///
     /// Attach to: the DungeonProgress GameObject (one per scene; a plain scene object, no
-    /// DontDestroyOnLoad because the demo is single-scene). SaveSystem reads/writes it.
+    /// DontDestroyOnLoad - SaveSystem re-fills it from clearedBossIds after every scene load).
     /// </summary>
     public class DungeonProgress : MonoBehaviour
     {
