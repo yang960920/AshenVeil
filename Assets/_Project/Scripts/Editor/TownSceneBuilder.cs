@@ -39,7 +39,8 @@ namespace AshenVeil.EditorTools
         // consume the regenerate request before the player ever reaches the dungeon. Missing names skip.
         private static readonly string[] CombatOnlyObjects =
         {
-            "TutorialField", "DungeonField", "DungeonGate_Demo01", "Portal_To_Town", "MapResetService",
+            "TutorialField", "DungeonField", "DungeonGridField", "DungeonGate_Demo01", "Portal_To_Town",
+            "MapResetService",
         };
 
         // Small walled town room, inclusive cell bounds, centred on the origin.

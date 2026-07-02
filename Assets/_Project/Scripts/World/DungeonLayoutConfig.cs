@@ -29,7 +29,7 @@ namespace AshenVeil.World
         [Tooltip("Interior cells per room side; walls are 1 shared cell thick and 1 cell = 1 world unit. Clamped 17..64 - below 17 a centered spawner's 4-8 unit spawn ring would reach into walls (EnemySpawner does no geometry check).")]
         [SerializeField] private int roomInterior = 23;
 
-        [Tooltip("Cells removed from a shared wall to form a door (also the outer-wall corridor opening). Clamped 1..roomInterior-2; 3 matches the existing corridor convention.")]
+        [Tooltip("Cells removed from a shared wall to form a door (also the outer-wall corridor opening). Clamped 1..roomInterior-2. NOTE: the demo's tutorial-field corridor is fixed at 3 rows, so Build Dungeon Grid refuses any value other than 3.")]
         [SerializeField] private int doorWidth = 3;
 
         [Header("Special Rooms")]

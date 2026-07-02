@@ -86,6 +86,14 @@ namespace AshenVeil.EditorTools
                 return;
             }
 
+            // The 10x room grid (Build Dungeon Grid, Docs/12 2026-07-03) replaced this legacy arena
+            // and occupies the same world area; stamping both would corrupt the baked map.
+            if (GameObject.Find("DungeonGridField") != null)
+            {
+                Debug.LogError("'DungeonGridField' exists - the legacy 40x30 dungeon was replaced by AshenVeil > Setup > Build Dungeon Grid. Delete 'DungeonGridField' first if you really want the legacy arena back.");
+                return;
+            }
+
             GameObject tutorial = GameObject.Find(TutorialRootName);
             Transform tutorialWallsTransform = tutorial != null ? tutorial.transform.Find("Walls") : null;
             Tilemap tutorialWalls = tutorialWallsTransform != null ? tutorialWallsTransform.GetComponent<Tilemap>() : null;

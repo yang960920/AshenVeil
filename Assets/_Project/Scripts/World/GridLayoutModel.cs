@@ -124,6 +124,12 @@ namespace AshenVeil.World
         public bool hasWaypoint;
         public int waypointX;
         public int waypointY;
+
+        /// <summary>Rooms walked from the entry along the door graph (entry = 0). Derived data, not
+        /// part of <see cref="DungeonLayout.Signature"/>; the baker uses it to tier enemy density
+        /// (light near the entry, elite-heavy toward the boss).</summary>
+        public int distanceFromEntry;
+
         public List<PillarSpot> pillars = new List<PillarSpot>();
     }
 
@@ -262,6 +268,7 @@ namespace AshenVeil.World
 
             CreateRooms(layout);
             BuildDoors(layout, rng);
+            ComputeEntryDistances(layout);
             // Waypoints before spawners: waypoint rooms become safe rooms (no spawner).
             PlaceWaypoints(layout);
             PlaceSpawners(layout);
@@ -407,6 +414,17 @@ namespace AshenVeil.World
                 door.cellMinY = roomB.interiorMinY - 1;
             }
             return door;
+        }
+
+        // Deterministic (no RNG): BFS depth from the entry over the door graph, stored per room for
+        // the baker's density tiers. Every room is reachable (spanning tree), so no -1 survives.
+        private static void ComputeEntryDistances(DungeonLayout layout)
+        {
+            int[] distance = MultiSourceBfs(BuildAdjacency(layout), new List<int> { layout.entryRoomIndex });
+            for (int i = 0; i < layout.rooms.Count; i++)
+            {
+                layout.rooms[i].distanceFromEntry = distance[i];
+            }
         }
 
         private static void PlaceSpawners(DungeonLayout layout)

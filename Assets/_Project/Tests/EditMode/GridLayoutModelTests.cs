@@ -492,6 +492,56 @@ namespace AshenVeil.Tests.EditMode
         }
 
         [Test]
+        public void Generate_DistanceFromEntry_MatchesIndependentBfsDepth()
+        {
+            // The baker tiers enemy density by this field (light near the entry, elite-heavy deep),
+            // so it must be the exact door-graph BFS depth for every room.
+            for (int seed = 0; seed < SweepSeeds; seed++)
+            {
+                DungeonLayout layout = GridLayoutModel.Generate(Defaults(seed));
+
+                var adjacency = new List<int>[layout.rooms.Count];
+                for (int i = 0; i < adjacency.Length; i++)
+                {
+                    adjacency[i] = new List<int>();
+                }
+                foreach (DungeonDoor door in layout.doors)
+                {
+                    adjacency[door.roomAIndex].Add(door.roomBIndex);
+                    adjacency[door.roomBIndex].Add(door.roomAIndex);
+                }
+
+                var distance = new int[layout.rooms.Count];
+                for (int i = 0; i < distance.Length; i++)
+                {
+                    distance[i] = -1;
+                }
+                var queue = new Queue<int>();
+                distance[layout.entryRoomIndex] = 0;
+                queue.Enqueue(layout.entryRoomIndex);
+                while (queue.Count > 0)
+                {
+                    int current = queue.Dequeue();
+                    foreach (int next in adjacency[current])
+                    {
+                        if (distance[next] < 0)
+                        {
+                            distance[next] = distance[current] + 1;
+                            queue.Enqueue(next);
+                        }
+                    }
+                }
+
+                for (int i = 0; i < distance.Length; i++)
+                {
+                    Assert.AreEqual(distance[i], layout.rooms[i].distanceFromEntry,
+                        $"seed {seed}: room {i} distanceFromEntry mismatch");
+                }
+                Assert.AreEqual(0, layout.rooms[layout.entryRoomIndex].distanceFromEntry);
+            }
+        }
+
+        [Test]
         public void Generate_BossExitOpening_SitsOnOuterWallOfBossCorner()
         {
             // The DungeonGate site: an outer-wall opening at the boss room, distinct from the boss
