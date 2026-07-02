@@ -259,3 +259,27 @@ Follow-up needed:
   2. Before committing, keep unrelated/generated-looking changes out of the gameplay commit unless intentionally accepted (`NotoSansKR-Regular SDF.asset`, URP/global settings, UnityConnect settings were already dirty in this workspace).
   3. Next feature slice should build on the Town spine rather than returning to the old direct-combat-start flow.
 ```
+
+### 2026-07-03 — 10x map scope decision, doc consistency pass, and layout-model slice
+
+```text
+Date: 2026-07-03
+Tool: Claude Code (Fable 5) + multi-agent audit/review workflows
+Purpose: Owner asked whether the demo map can grow ~10x for October (one square room template repeated randomly, boss room in a corner, waypoints) and requested a full code/doc consistency audit before any implementation.
+Prompt summary:
+  - Audit every script and doc for consistency (45-agent parallel survey; 32 mismatch claims, 30 confirmed after adversarial verification).
+  - Owner answered four scope questions: editor-baked seeded generation (not runtime), in-map waypoint network (reverses the single-Waystone planning choice), expand inside 04_Test_Combat, and commit the pending town slice first.
+  - Commit the town/reset slice, log the decision (Docs/12 2026-07-03), refresh Docs/00/02/03, fix four stale code comments.
+  - Implement expansion slice 1: pure C# seeded GridLayoutModel + DungeonLayoutConfig ScriptableObject + EditMode tests.
+Result:
+  - Commits: a07caf2 (town/reset slice), d6d35b2 (slice docs), ac76e16 (editor churn), 093e9f5 (scope decision + doc refresh), fe22852 (stale comments), plus the slice-1 feature commit.
+  - GridLayoutModel produces the default 6x4 grid of 23-cell rooms (~10.6x the old arena) with guaranteed connectivity, a single-door corner boss room, per-room spawners, farthest-spread waypoints, and clearance-checked pillars; DungeonLayout.Signature() enables grep-verification of bakes.
+  - Verified outside Unity with a standalone .NET harness: 300 default seeds + 7 setting variants x 50 seeds, zero invariant violations; Unity-facing files compile-checked; adversarial multi-lens review workflow run on the new files.
+Verification:
+  - Unity Test Runner run and the owner Play Mode pass are pending (this slice changes no scenes, so the game plays identically until slice 2 bakes the grid).
+Follow-up needed:
+  1. Slice 2: DungeonGridBuilder editor menu stamps the layout into 04_Test_Combat (reuse MapSetupBuilder primitives; add new root names to TownSceneBuilder.CombatOnlyObjects; keep existing bossId/gate wiring).
+  2. Slice 3: spawner proximity activation, wall-safe spawn positions, staggered initial bursts, loot-drop cap.
+  3. Slice 4: waypoint component + live teleport + CameraFollow snap + respawn-at-last-waypoint (session-only).
+  4. Slice 5: SaveData.unlockedWaypointIds additive persistence + camera bounds clamp + boss-room aggro tuning.
+```
