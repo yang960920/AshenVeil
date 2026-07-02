@@ -230,3 +230,32 @@ Open follow-ups:
 Resolved follow-ups (historical context):
   - "Per-skill damage multiplier on SkillData" (carried since the equipment slice): RESOLVED - damageMultiplier now exists and PlayerAttack/SkillCaster pass it to DamageCalculator.
 ```
+
+### 2026-06-21 — Town start, boss gate, and healer regenerate loop
+
+```text
+Date: 2026-06-21
+Tool: Claude Code + Codex review prompts
+Purpose: Move the current demo spine to a minimal Town start and implement the permanent boss-gate / volatile field-regenerate loop.
+Prompt summary:
+  - First implement "boss defeated -> DungeonGate unlock -> save/load persistence" without expanding into full town, vendor, quest, or map-select scope.
+  - Then confirm the demo now starts in a dedicated minimal `01_Town.unity` scene, not the old combat-start flow.
+  - Add `Emberkeeper` in Town, scene portals between Town and Combat, HP/potion preservation across scene loads, and a runtime-only healer regenerate request.
+  - Finally implement `EnemySpawner.ResetField()`, `DungeonResetRequest`, and `MapResetService` so Town healer use regenerates the combat field without resetting `DungeonProgress`.
+Result:
+  - `01_Town.unity` is Build Index 0; `04_Test_Combat.unity` is Build Index 1.
+  - Town contains `PlayerSpawn`, `TownField`, `Emberkeeper`, and `Waystone_To_Dungeon01`; Combat contains `Portal_To_Town`, `DungeonGate_Demo01`, and `MapResetService`.
+  - `BossController` has `bossId`, boss-id defeat events, and `ResetEncounter()`.
+  - `SaveData` / `SaveSystem` persist cleared boss ids, current HP, and potion charges.
+  - `Health` and `PotionFlask` expose change events so HP/potion changes mark the save dirty.
+  - `TownHealer.Rest()` heals/refills and queues a runtime-only Dungeon01 reset request.
+  - `MapResetService.RegenerateField()` clears live enemies, resets spawners, and re-arms bosses without touching permanent progress.
+  - `TownSceneBuilder` strips combat objects by component and can rebuild the Town scene.
+Verification:
+  - Owner Play Mode measurement completed on 2026-06-21 and was reported satisfactory.
+  - Current source contains 111 EditMode `[Test]` cases, including the new boss gate, town flow, save HP/potion, and map reset contracts.
+Follow-up needed:
+  1. Next session should start with a Codex review pass over the current diff, especially scene wiring, reset lifecycle, save/load edge cases, and git safety.
+  2. Before committing, keep unrelated/generated-looking changes out of the gameplay commit unless intentionally accepted (`NotoSansKR-Regular SDF.asset`, URP/global settings, UnityConnect settings were already dirty in this workspace).
+  3. Next feature slice should build on the Town spine rather than returning to the old direct-combat-start flow.
+```

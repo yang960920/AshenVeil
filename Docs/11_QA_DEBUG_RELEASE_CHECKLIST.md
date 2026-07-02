@@ -12,7 +12,8 @@
 ## Daily Smoke Test
 
 - Launch game
-- Start demo
+- Start demo from `01_Town`
+- Confirm `Waystone_To_Dungeon01` enters `04_Test_Combat`
 - Move player
 - Attack enemy
 - Pick up loot
@@ -21,7 +22,19 @@
 - Use all skills
 - Enter boss fight
 - End demo
+- Return to Town through `Portal_To_Town`
 - Quit game
+
+## Town / Dungeon Loop Test
+
+- Town has no enemies, enemy spawners, boss, or dungeon gate objects.
+- `Emberkeeper` restores health and refills `PotionFlask` charges.
+- Damaged HP and spent potion charges persist across Town <-> Combat transitions until the healer is used.
+- `Emberkeeper` queues one runtime-only Dungeon01 regeneration request.
+- Entering Combat after healer use regenerates normal enemies and Veilwarden without duplicating enemies.
+- Killing Veilwarden for the first time opens `DungeonGate_Demo01` and keeps it open after save/load.
+- Re-killing a regenerated Veilwarden never re-locks `DungeonGate_Demo01`.
+- Existing Korean UI, potion input (`1`), and camera-range enemy aggro still work.
 
 ## Combat Test
 

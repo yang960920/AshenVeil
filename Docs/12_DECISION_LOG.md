@@ -130,3 +130,39 @@ Alternatives considered: strict pixel art (rejected — owner chose the painted 
 Impact: supersedes the ArtBible §1 pixel numbers for characters (documented in ArtDelivery §3.0). First delivery: Berserker Idle/Walk/Attack/Death as normalized transparent frames → Claude Code imports at PPU 256 / Bottom Center and builds clips + Animator. AI provenance to be logged in Docs/17 when frames enter the build.
 
 Owner: Project owner (art direction + generation), spec by Claude Code.
+
+### 2026-06-21 — Demo start moves to a minimal Town scene
+
+Decision: the demo will start in a dedicated minimal Town scene, not directly in the current combat scene and not in a same-scene town/sortie-camp area. The Town scene is approved as the new first playable scene and should contain only the foundation needed for the loop: player spawn, healer/regenerate interaction, and a dungeon entry portal/waystone into the current combat map. This supersedes the 2026-06-20 working direction of a same-scene mini-hub, but it does not approve the full 9-map town hub, vendor economy, quest system, or large multi-NPC town slice.
+
+Reason: owner direction on 2026-06-21. The owner wants the player to start from town and wants the healer/regenerate loop placed in its long-term home now, avoiding throwaway same-scene camp work before the map loop expands.
+
+Alternatives considered: (1) keep the 2026-06-20 same-scene mini-hub and move it later — lowest short-term risk but creates planned rework; (2) implement the full planning-doc town hub now — too broad for the immediate slice; (3) minimal Town scene first — chosen as the narrowest architecture change that matches the confirmed start flow.
+
+Impact: next implementation order changes. Before EnemySpawner.ResetField is promoted to a healer button, the project needs a minimal scene-flow slice: create a Town scene, make it the build/start scene, add a small SceneFlow/portal route between Town and the current combat scene, preserve player class/progression/inventory/equipment/skill state across scene changes using the existing save/runtime state patterns, and keep boss-clear/DungeonGate progress permanent. Town healer can then call heal + PotionFlask.RefillAll + request/regenerate dungeon field without resetting DungeonProgress. Full vendor/quest/map-select systems remain out of this immediate slice.
+
+Owner: Project owner (explicit confirmation), sequencing by Codex/Claude Code.
+
+### 2026-06-21 — Town-to-dungeon farming loop implemented as the current demo spine
+
+Decision: the minimal Town scene, dungeon portal route, healer rest/regenerate interaction, boss-gated DungeonGate unlock, and runtime-only field reset loop are now the accepted current demo spine. The player starts in `01_Town`, uses `Waystone_To_Dungeon01` to enter `04_Test_Combat`, can return through `Portal_To_Town`, and can use `Emberkeeper` to heal, refill potions, and queue a one-shot regeneration request for Dungeon01. This keeps permanent progression and volatile field reset separate: `DungeonProgress` / `clearedBossIds` / `DungeonGate_Demo01` remain saved and permanent, while enemy and boss regeneration is runtime-only.
+
+Reason: the owner completed Play Mode measurement on 2026-06-21 and reported the result as satisfactory. The implemented loop now matches the 2026-06-20 boss-gated/farming-reset decision and the 2026-06-21 Town-start decision without expanding into full town, vendor, quest, or map-select scope.
+
+Alternatives considered: (1) defer healer regeneration until after another map - rejected because the healer's long-term home is already the Town scene; (2) reset progression together with the field - rejected because it can re-lock gates and violates the permanent unlock rule; (3) direct cross-scene object references from Town to Combat - rejected in favor of a runtime-only one-shot request consumed by `MapResetService`.
+
+Impact: `01_Town` is now a real start scene, `04_Test_Combat` owns combat-only reset service objects, scene transitions preserve live HP and potion charges, `Health` and `PotionFlask` changes mark the save dirty, and `EnemySpawner.ResetField()` / `MapResetService.RegenerateField()` support re-fighting the current field without undoing boss-clear progress. The next implementation should build on this loop rather than returning to the old direct-combat-start flow.
+
+Owner: Project owner (Play Mode acceptance), implemented by Claude Code, reviewed/documented by Codex.
+
+### 2026-06-29 — Korean class names fixed to standard genre terms; roster expands to six with a new Ashen Shade (어쌔신)
+
+Decision: the Korean class display names are fixed as 광전사 (Ashbound Berserker), 원소술사 (Ember Arcanist), 드루이드 (Thornbinder), 발키리 (Veil Huntress), 성기사 (Dawnwarden), and 어쌔신 (Ashen Shade). The long-term roster grows from five to six archetypes: a new sixth class — English source name **Ashen Shade**, Korean 어쌔신, an assassin-style rogue — is added as Early Access roadmap content. English source names are unchanged; only the Korean locale changes. Demo scope is untouched: Ashbound Berserker and Ember Arcanist remain the only demo classes, Veil Huntress the lone stretch goal, and Dawnwarden/Thornbinder/Ashen Shade stay Early Access.
+
+Reason: the owner — a Korean speaker — wants clean, instantly recognizable Korean class names instead of the longer evocative phrases (e.g. 잿빛에 묶인 광전사 → 광전사). The owner judged 드루이드/성기사/어쌔신 acceptable because they are standard, widely used genre vocabulary in Korean rather than Diablo-specific. This relaxes the Docs/10 "evocative, not literal" rule and the design-inspiration-word ban for the Korean locale only.
+
+Alternatives considered: (1) keep the evocative Korean phrases — rejected, the owner wants short recognizable names; (2) also rename the English source names — rejected, the owner explicitly keeps English as-is ("영어소스는 그대로 유지하고 한글만 바꿀게요"); (3) coin custom Korean names to avoid 드루이드/어쌔신 and preserve anti-Diablo branding in Korean — rejected by the owner as unnecessary.
+
+Impact: runtime data change is limited to the two demo classes' Korean entries (`Class_Text_ko.asset` + the `KoreanDraft` source in `LocalizationSetupBuilder.cs`). 드루이드/발키리/성기사/어쌔신 exist only in docs because Veil Huntress/Dawnwarden/Thornbinder/Ashen Shade have no runtime class assets yet (only Ashbound Berserker and Ember Arcanist ship as `PlayerClassData`). Localization keys are unchanged (`class.*.name` stays stable), so saves and EditMode tests are unaffected; ja/zh tables keep English fallback. The English-side rule still bans Barbarian/Paladin/Amazon/Sorceress/Assassin/Druid in English player-facing text, with Korean as the documented exception. `Docs/02`, `Docs/10`, `Docs/18`, and `CLAUDE.md` updated to match; the new class uses reserved keys `class.ashen_shade.name` / `class.ashen_shade.desc`.
+
+Owner: Project owner (naming decision + Ashen Shade English-name choice), implemented by Claude Code.
