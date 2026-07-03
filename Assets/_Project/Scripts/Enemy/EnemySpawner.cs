@@ -3,16 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Progression;
+using AshenVeil.World;
 
 namespace AshenVeil.Enemy
 {
     /// <summary>
-    /// Keeps the combat field populated: spawns enemy prefab instances around this GameObject's
-    /// position on an interval, up to a concurrent alive cap, and injects the player target into
-    /// each instance (EnemyController.SetTarget + XpReward.SetTarget) so spawned enemies never
-    /// rely on the Find-by-tag fallback. Spawning pauses while the player is dead and resumes
-    /// after respawn. Timing rules live in the unit-tested <see cref="SpawnScheduler"/>.
-    /// Attach to: an empty "EnemySpawner" GameObject placed in the scene (e.g. 04_Test_Combat).
+    /// Populates its room: spawns enemy prefab instances scattered in a ring around this
+    /// GameObject's position on scene start, and injects the player target into each instance
+    /// (EnemyController.SetTarget + XpReward.SetTarget) so spawned enemies never rely on the
+    /// Find-by-tag fallback. There is deliberately NO over-time respawn (owner decision
+    /// 2026-07-03), and kills are recorded in the runtime-only <see cref="DungeonFieldState"/>
+    /// ledger so a cleared room STAYS cleared across town round trips: Start spawns only
+    /// initialCount minus the recorded kills. The healer's explicit dungeon reset wipes the
+    /// ledger (MapResetService), and <see cref="ResetField"/> wipes this spawner's entry before
+    /// respawning the full population (mid-play regenerate).
+    /// Attach to: the "EnemySpawner_R#" GameObjects baked by DungeonGridBuilder (04_Test_Combat).
     /// </summary>
     public class EnemySpawner : MonoBehaviour
     {
@@ -41,15 +46,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Player transform injected into spawned enemies. When null, the Player tag is searched once in Start.")]
         [SerializeField] private Transform player;
 
-        [Header("Timing")]
-        [Tooltip("Seconds between spawns once the field is below the alive cap.")]
-        [SerializeField] private float spawnInterval = 4f;
-
-        [Tooltip("Maximum enemies from this spawner alive at the same time.")]
-        [SerializeField] private int maxAlive = 6;
-
-        [Tooltip("Enemies spawned immediately when the scene starts (clamped to Max Alive).")]
-        [SerializeField] private int initialCount = 3;
+        [Header("Population")]
+        [Tooltip("Enemies spawned on scene start (and again on ResetField). This is the room's whole population - there is no over-time respawn.")]
+        [SerializeField] private int initialCount = 10;
 
         [Header("Placement")]
         [Tooltip("Minimum spawn distance from this spawner's position, in world units.")]
@@ -65,45 +64,38 @@ namespace AshenVeil.Enemy
 
         private Health playerHealth;
         private PlayerProgression playerProgression;
-        private SpawnScheduler scheduler;
-        private int aliveCount;
 
         // Live instances spawned by THIS spawner, tracked so ResetField can clear them.
         private readonly List<EnemyController> spawnedEnemies = new List<EnemyController>();
 
+        /// <summary>
+        /// Ledger key in <see cref="DungeonFieldState"/>. The baked spawner names
+        /// (EnemySpawner_R#) are scene-unique; spawners sharing a name would share a ledger entry.
+        /// </summary>
+        private string SpawnerId => gameObject.name;
+
         private void Start()
         {
             ResolvePlayer();
-            scheduler = new SpawnScheduler(spawnInterval, maxAlive);
+            SpawnRemaining();
+        }
 
+        /// <summary>
+        /// Spawns the room population minus the kills already recorded for this spawner, so a
+        /// cleared room stays cleared across town round trips until a dungeon reset wipes the
+        /// ledger. The one-time cost of the whole field's burst on scene load is a known
+        /// trade-off; stagger it in the spawner-scale-safety slice if needed.
+        /// </summary>
+        private void SpawnRemaining()
+        {
             if (enemyPrefab == null)
             {
                 Debug.LogError("EnemySpawner has no enemy prefab assigned; nothing will spawn.", this);
                 return;
             }
 
-            int burst = Mathf.Min(initialCount, maxAlive);
-            for (int i = 0; i < burst; i++)
-            {
-                Spawn();
-            }
-        }
-
-        private void Update()
-        {
-            if (enemyPrefab == null || scheduler == null)
-            {
-                return;
-            }
-
-            // Pause pressure while the player is dead; the scheduler keeps its "ready" state,
-            // so the field refills promptly after respawn.
-            if (playerHealth != null && playerHealth.IsDead)
-            {
-                return;
-            }
-
-            if (scheduler.Tick(Time.deltaTime, aliveCount))
+            int remaining = Mathf.Max(0, initialCount - DungeonFieldState.GetKilled(SpawnerId));
+            for (int i = 0; i < remaining; i++)
             {
                 Spawn();
             }
@@ -169,7 +161,6 @@ namespace AshenVeil.Enemy
         private void Spawn()
         {
             EnemyController enemy = Instantiate(enemyPrefab, PickSpawnPosition(), Quaternion.identity);
-            aliveCount++;
             spawnedEnemies.Add(enemy);
 
             EnemyData picked = PickDefinition();
@@ -192,29 +183,37 @@ namespace AshenVeil.Enemy
             Health enemyHealth = enemy.GetComponent<Health>();
             if (enemyHealth != null)
             {
-                // OnDied fires exactly once per Health; the handler is also Max(0,..)-guarded so a
-                // stray double-callback can never drive aliveCount negative.
-                enemyHealth.OnDied += () => HandleSpawnedDeath(enemy);
+                // OnDied fires exactly once per Health, and ONLY from the damage-death path (never
+                // from Destroy or scene unload), so the ledger counts real kills exclusively.
+                enemyHealth.OnDied += () => HandleSpawnedDeath(enemy, countAsKill: true);
             }
             else
             {
-                // Without a Health the slot could never free up; release it immediately.
-                Debug.LogError("Spawned enemy has no Health component; it will not count against the alive cap.", enemy);
-                HandleSpawnedDeath(enemy);
+                // Without a Health the instance can never leave the list on death; drop it now
+                // (not a kill - the ledger must not shrink the room for a broken prefab).
+                Debug.LogError("Spawned enemy has no Health component; it will not be tracked for field resets.", enemy);
+                HandleSpawnedDeath(enemy, countAsKill: false);
             }
         }
 
-        /// <summary>Frees an alive slot on death/cleanup. Guarded so aliveCount never goes negative.</summary>
-        private void HandleSpawnedDeath(EnemyController enemy)
+        /// <summary>Drops a dead instance from the tracking list and records real kills in the
+        /// ledger, so the room stays cleared across town round trips. Only still-tracked
+        /// instances count: a Destroy-pending enemy from a field reset can die to a same-frame
+        /// hit AFTER the ledger was wiped, and counting it would under-spawn the room on the
+        /// next entry (review 2026-07-03).</summary>
+        private void HandleSpawnedDeath(EnemyController enemy, bool countAsKill)
         {
-            aliveCount = Mathf.Max(0, aliveCount - 1);
-            spawnedEnemies.Remove(enemy);
+            bool wasTracked = spawnedEnemies.Remove(enemy);
+            if (countAsKill && wasTracked)
+            {
+                DungeonFieldState.RecordKill(SpawnerId);
+            }
         }
 
         /// <summary>
-        /// Clears this spawner's live enemies and respawns the initial burst - the town-NPC field
-        /// regenerate (Docs/12 2026-06-20/06-21). Runtime-only; touches no progression/save state.
-        /// Destroying enemies here does not fire their OnDied, so aliveCount is reset directly.
+        /// Clears this spawner's live enemies, forgets its kill ledger, and respawns the full
+        /// population - the mid-play field regenerate (Docs/12 2026-06-20/06-21). Runtime-only;
+        /// touches no progression/save state.
         /// </summary>
         public void ResetField()
         {
@@ -226,19 +225,13 @@ namespace AshenVeil.Enemy
                 }
             }
             spawnedEnemies.Clear();
-            aliveCount = 0;
-            scheduler = new SpawnScheduler(spawnInterval, maxAlive);
+            DungeonFieldState.ClearSpawner(SpawnerId);
 
             if (enemyPrefab == null)
             {
                 return;
             }
-
-            int burst = Mathf.Min(initialCount, maxAlive);
-            for (int i = 0; i < burst; i++)
-            {
-                Spawn();
-            }
+            SpawnRemaining();
         }
 
         /// <summary>
@@ -273,8 +266,6 @@ namespace AshenVeil.Enemy
         private void OnValidate()
         {
             if (roster == null) roster = new List<RosterEntry>();
-            if (spawnInterval < 0.1f) spawnInterval = 0.1f;
-            if (maxAlive < 0) maxAlive = 0;
             if (initialCount < 0) initialCount = 0;
             if (spawnRadiusMin < 0f) spawnRadiusMin = 0f;
             if (spawnRadiusMax < spawnRadiusMin) spawnRadiusMax = spawnRadiusMin;

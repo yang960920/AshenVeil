@@ -12,7 +12,7 @@ namespace AshenVeil.Tests.EditMode
     /// <summary>
     /// Covers the town-NPC field-regenerate slice (Docs/12 2026-06-20/06-21): the one-shot
     /// DungeonResetRequest hand-off, MapResetService leaving permanent progression alone,
-    /// EnemySpawner.ResetField counter hygiene, and the new Health/PotionFlask change events that feed
+    /// EnemySpawner.ResetField tracking-list hygiene, and the Health/PotionFlask change events that feed
     /// the save-dirty path. Full destroy/respawn and scene-entry consume are Play-Mode concerns.
     /// </summary>
     public class MapResetTests
@@ -23,12 +23,14 @@ namespace AshenVeil.Tests.EditMode
         public void SetUp()
         {
             DungeonResetRequest.Clear();
+            DungeonFieldState.Clear(); // ResetField touches the kill ledger; start from a clean one
         }
 
         [TearDown]
         public void TearDown()
         {
             DungeonResetRequest.Clear();
+            DungeonFieldState.Clear();
             foreach (Object obj in created)
             {
                 if (obj != null)
@@ -85,20 +87,41 @@ namespace AshenVeil.Tests.EditMode
                 "Regenerating the field must never clear permanent boss-clear progress.");
         }
 
-        // ---- EnemySpawner.ResetField counter hygiene ----
+        // ---- EnemySpawner.ResetField tracking-list hygiene ----
 
         [Test]
-        public void EnemySpawner_ResetField_WithoutPrefab_ZeroesAliveCount()
+        public void EnemySpawner_ResetField_WithoutPrefab_ClearsStaleTrackedEnemies()
         {
             var go = new GameObject("EnemySpawner");
             created.Add(go);
             EnemySpawner spawner = go.AddComponent<EnemySpawner>();
-            SetField(spawner, "aliveCount", 4); // simulate a stale live count
 
-            spawner.ResetField(); // no enemyPrefab assigned -> clears counters, no respawn
+            // Simulate a destroyed instance lingering in the tracking list between resets.
+            var tracked = (List<EnemyController>)GetField(spawner, "spawnedEnemies");
+            tracked.Add(null);
 
-            Assert.AreEqual(0, GetIntField(spawner, "aliveCount"),
-                "ResetField must zero aliveCount (no leftover, never negative).");
+            spawner.ResetField(); // no enemyPrefab assigned -> clears tracking, no respawn
+
+            Assert.AreEqual(0, tracked.Count,
+                "ResetField must clear the tracked-enemy list so stale entries never accumulate.");
+        }
+
+        [Test]
+        public void EnemySpawner_ResetField_ForgetsThisSpawnersKillLedger()
+        {
+            var go = new GameObject("EnemySpawner_R1");
+            created.Add(go);
+            EnemySpawner spawner = go.AddComponent<EnemySpawner>();
+
+            DungeonFieldState.RecordKill("EnemySpawner_R1");  // this spawner's room, partially cleared
+            DungeonFieldState.RecordKill("EnemySpawner_R2");  // another room must stay cleared
+
+            spawner.ResetField();
+
+            Assert.AreEqual(0, DungeonFieldState.GetKilled("EnemySpawner_R1"),
+                "ResetField must wipe its own ledger entry so the room repopulates fully.");
+            Assert.AreEqual(1, DungeonFieldState.GetKilled("EnemySpawner_R2"),
+                "ResetField must not touch other spawners' ledger entries.");
         }
 
         // ---- Health / PotionFlask change events feed SaveSystem.MarkDirty ----
@@ -137,18 +160,11 @@ namespace AshenVeil.Tests.EditMode
             Assert.AreEqual(2, changes, "SetCharges and RefillAll must each raise OnChargesChanged.");
         }
 
-        private static void SetField(object target, string name, object value)
+        private static object GetField(object target, string name)
         {
             FieldInfo field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.IsNotNull(field, $"Field '{name}' not found on {target.GetType().Name}.");
-            field.SetValue(target, value);
-        }
-
-        private static int GetIntField(object target, string name)
-        {
-            FieldInfo field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.IsNotNull(field, $"Field '{name}' not found on {target.GetType().Name}.");
-            return (int)field.GetValue(target);
+            return field.GetValue(target);
         }
     }
 }

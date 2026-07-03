@@ -7,6 +7,9 @@ namespace AshenVeil.Enemy
 {
     /// <summary>
     /// Simple chaser enemy: moves toward the player and deals contact damage while touching it.
+    /// Detection needs line of sight; after losing aggro (player far, or leashed too far from
+    /// its spawn point) the enemy walks back home, so rooms keep their packs and the safe entry
+    /// area never accumulates dragged-out enemies.
     /// Attach to: Enemy_HollowThrall.prefab (requires Rigidbody2D and Health on the same GameObject).
     /// Contact damage relies on non-trigger Collider2D components on both the enemy and the player.
     /// </summary>
@@ -38,6 +41,7 @@ namespace AshenVeil.Enemy
 
         private Rigidbody2D body;
         private Health ownHealth;
+        private int obstacleMask;
         private Transform target;
         private Health targetHealth;
         private float attackTimer;
@@ -46,12 +50,32 @@ namespace AshenVeil.Enemy
         private float speedBoostMultiplier = 1f;
         private bool definitionApplied;
 
-        private enum AggroState { Idle, Combat }
+        private enum AggroState { Idle, Combat, Returning }
         private AggroState aggroState = AggroState.Idle;
         private float deaggroTimer;
 
-        /// <summary>Seconds an engaged enemy must stay beyond Deaggro Radius before returning to idle.</summary>
+        // Spawn/scene position this enemy walks back to after losing aggro, so dragged-out packs
+        // never squat in the entry area / safe rooms (owner report 2026-07-03).
+        private Vector2 homePosition;
+        private bool homeCaptured;
+
+        // Boss adds (ForceCombat) have no meaningful home - never let the leash pull them out
+        // of the boss fight.
+        private bool leashExempt;
+
+        // Straight-line return steering can wedge on walls/pillars (no pathfinding); track
+        // progress so a stuck returner snaps home instead of grinding the wall forever.
+        private Vector2 lastReturnPosition;
+        private float returnStuckTimer;
+
+        /// <summary>Seconds an engaged enemy must stay beyond Deaggro Radius before giving up.</summary>
         private const float DeaggroDelay = 3f;
+
+        /// <summary>Distance to home at which a returning enemy is considered arrived.</summary>
+        private const float HomeArriveDistance = 0.75f;
+
+        /// <summary>Seconds of no return progress before the enemy snaps to home (wall wedge).</summary>
+        private const float ReturnStuckTeleportDelay = 1.5f;
 
         /// <summary>Current chase target (the player), or null before resolution.</summary>
         public Transform Target => target;
@@ -64,19 +88,23 @@ namespace AshenVeil.Enemy
         public bool IsInCombat => aggroState == AggroState.Combat;
 
         /// <summary>Forces this enemy straight into combat (e.g. boss-summoned adds that should be
-        /// hostile the instant they appear, regardless of detection radius).</summary>
+        /// hostile the instant they appear, regardless of detection radius). Also exempts it from
+        /// the home leash - an add must never abandon the boss fight to walk back to its summon
+        /// point when the player kites it around the boss room.</summary>
         public void ForceCombat()
         {
             aggroState = AggroState.Combat;
             deaggroTimer = 0f;
+            leashExempt = true;
         }
 
-        /// <summary>Returns this enemy to the pre-combat idle state. Exposed for the map-reset
-        /// (town respawn) flow so regenerated enemies start dormant again.</summary>
+        /// <summary>Returns this enemy to the pre-combat idle state. Public for reset/regeneration
+        /// flows; currently unused (MapResetService destroys and respawns instead).</summary>
         public void ResetToIdle()
         {
             aggroState = AggroState.Idle;
             deaggroTimer = 0f;
+            leashExempt = false;
             if (body != null)
             {
                 body.linearVelocity = Vector2.zero;
@@ -87,6 +115,8 @@ namespace AshenVeil.Enemy
         {
             body = GetComponent<Rigidbody2D>();
             ownHealth = GetComponent<Health>();
+            // 0 when the Obstacle layer does not exist; detection then falls back to distance-only.
+            obstacleMask = LayerMask.GetMask("Obstacle");
         }
 
         private void OnEnable()
@@ -107,6 +137,12 @@ namespace AshenVeil.Enemy
 
         private void Start()
         {
+            // Home = where this enemy stood on its first frame: the spawner's ring point for
+            // spawned instances (position is set at Instantiate), the authored spot for
+            // scene-placed ones, the summon point for boss adds.
+            homePosition = transform.position;
+            homeCaptured = true;
+
             // Scene-placed variants: apply the inspector-assigned definition once.
             // Spawner-spawned instances already received ApplyDefinition right after Instantiate.
             if (definition != null && !definitionApplied)
@@ -237,11 +273,17 @@ namespace AshenVeil.Enemy
         }
 
         /// <summary>
-        /// Idle/Combat transition. With detectionRadius == 0 the enemy is always in combat
-        /// (legacy global chase, used for tight tutorial rooms). With a positive radius it idles
-        /// until the player comes within detectionRadius, then chases; if deaggroRadius is positive
-        /// it returns to idle after staying beyond that radius for DeaggroDelay seconds (the wider
-        /// deaggro radius gives hysteresis that prevents flicker). Mirrors BossController.aggroRange.
+        /// Idle/Combat/Returning transitions. With detectionRadius == 0 the enemy is always in
+        /// combat (legacy global chase, used for tight tutorial rooms). With a positive radius it
+        /// idles until the player comes within detectionRadius AND is in line of sight, then
+        /// chases; if deaggroRadius is positive it gives up after staying beyond that radius from
+        /// the player - OR beyond it from its own home (leash: a slowly-kited enemy must not be
+        /// draggable across the map) - for DeaggroDelay seconds, then WALKS BACK to its home
+        /// position instead of squatting where it stood (owner report 2026-07-03: dragged-out
+        /// packs piled up in the entry area and left their room empty). A returning enemy
+        /// re-engages when the player is close with line of sight. De-aggro itself stays
+        /// distance-only: an enemy already in combat should not give up just because the player
+        /// steps behind a pillar. Mirrors BossController.aggroRange.
         /// </summary>
         private void UpdateAggroState()
         {
@@ -257,9 +299,12 @@ namespace AshenVeil.Enemy
             }
 
             float distance = Vector2.Distance(target.position, transform.position);
+            // A corpse never acquires (or re-acquires) aggro; respawned players re-trigger it.
+            bool targetAlive = targetHealth == null || !targetHealth.IsDead;
+
             if (aggroState == AggroState.Idle)
             {
-                if (distance <= detectionRadius)
+                if (targetAlive && distance <= detectionRadius && HasLineOfSight())
                 {
                     aggroState = AggroState.Combat;
                     deaggroTimer = 0f;
@@ -267,14 +312,43 @@ namespace AshenVeil.Enemy
                 return;
             }
 
-            // Combat: optionally give up when the player gets far enough away for long enough.
-            if (deaggroRadius > 0f && distance > deaggroRadius)
+            if (aggroState == AggroState.Returning)
+            {
+                // The player caught up mid-return: fight again instead of walking home immune.
+                if (targetAlive && distance <= detectionRadius && HasLineOfSight())
+                {
+                    aggroState = AggroState.Combat;
+                    deaggroTimer = 0f;
+                    return;
+                }
+                if (Vector2.Distance(homePosition, transform.position) <= HomeArriveDistance)
+                {
+                    aggroState = AggroState.Idle;
+                }
+                return;
+            }
+
+            // Combat: give up when the player stays far away - or when this enemy has strayed
+            // too far from home (leash) - for long enough, then head back. The leash pauses
+            // while the player is re-engageable (alive, in detection range, in sight): a
+            // Returning flip would re-engage next frame anyway, and the 1-frame blip would
+            // stutter movement and skip ranged/pulse attack ticks (review 2026-07-03).
+            bool playerTooFar = deaggroRadius > 0f && distance > deaggroRadius;
+            bool strayedTooFar = false;
+            if (!playerTooFar && deaggroRadius > 0f && homeCaptured && !leashExempt
+                && Vector2.Distance(homePosition, transform.position) > deaggroRadius)
+            {
+                strayedTooFar = !(targetAlive && distance <= detectionRadius && HasLineOfSight());
+            }
+            if (playerTooFar || strayedTooFar)
             {
                 deaggroTimer += Time.deltaTime;
                 if (deaggroTimer >= DeaggroDelay)
                 {
-                    aggroState = AggroState.Idle;
+                    aggroState = AggroState.Returning;
                     deaggroTimer = 0f;
+                    returnStuckTimer = 0f;
+                    lastReturnPosition = body != null ? body.position : (Vector2)transform.position;
                 }
             }
             else
@@ -283,10 +357,66 @@ namespace AshenVeil.Enemy
             }
         }
 
+        /// <summary>
+        /// True when no Obstacle-layer collider (walls, pillars, closed gates) blocks the straight
+        /// line to the target. Detection is otherwise a pure distance check, so without this an
+        /// idle enemy would aggro through room walls and get dragged into neighboring rooms
+        /// (owner report 2026-07-03: mobs piling up in the dungeon entry room).
+        /// </summary>
+        private bool HasLineOfSight()
+        {
+            if (obstacleMask == 0)
+            {
+                return true;
+            }
+            return !Physics2D.Linecast(transform.position, target.position, obstacleMask);
+        }
+
         private void FixedUpdate()
         {
-            // Stop moving once this enemy is dead or the player is gone / dead.
-            if (target == null || ownHealth.IsDead || (targetHealth != null && targetHealth.IsDead))
+            if (ownHealth.IsDead)
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            // Returning enemies walk home regardless of the player's state (even dead/gone).
+            if (aggroState == AggroState.Returning)
+            {
+                Vector2 toHome = homePosition - body.position;
+                if (toHome.sqrMagnitude <= HomeArriveDistance * HomeArriveDistance)
+                {
+                    body.linearVelocity = Vector2.zero;
+                    return;
+                }
+
+                // Straight-line steering wedges on walls/pillars (no pathfinding). When return
+                // progress stalls, snap home instead of grinding the wall forever.
+                float step = moveSpeed * Time.fixedDeltaTime;
+                if (Vector2.Distance(body.position, lastReturnPosition) < step * 0.25f)
+                {
+                    returnStuckTimer += Time.fixedDeltaTime;
+                    if (returnStuckTimer >= ReturnStuckTeleportDelay)
+                    {
+                        body.position = homePosition;
+                        body.linearVelocity = Vector2.zero;
+                        returnStuckTimer = 0f;
+                        aggroState = AggroState.Idle;
+                        return;
+                    }
+                }
+                else
+                {
+                    returnStuckTimer = 0f;
+                }
+                lastReturnPosition = body.position;
+
+                body.linearVelocity = toHome.normalized * moveSpeed;
+                return;
+            }
+
+            // Stop moving while the player is gone / dead.
+            if (target == null || (targetHealth != null && targetHealth.IsDead))
             {
                 body.linearVelocity = Vector2.zero;
                 return;

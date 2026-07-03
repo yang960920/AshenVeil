@@ -221,9 +221,8 @@ namespace AshenVeil.EditorTools
 
             var serialized = new SerializedObject(spawnerGo.GetComponent<EnemySpawner>());
             serialized.FindProperty("enemyPrefab").objectReferenceValue = prefabController;
-            serialized.FindProperty("spawnInterval").floatValue = 3.5f;
-            serialized.FindProperty("maxAlive").intValue = 8;
-            serialized.FindProperty("initialCount").intValue = 4;
+            // One-shot population (no over-time respawn since 2026-07-03); 8 matches the old cap.
+            serialized.FindProperty("initialCount").intValue = 8;
 
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)

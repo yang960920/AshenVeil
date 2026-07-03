@@ -20,7 +20,8 @@ namespace AshenVeil.EditorTools
     /// the tutorial field's east wall, door/entry/boss-exit openings, 2x2 pillars, a walled dead-end
     /// stub behind the boss exit (so the opened gate never leads into the void), the rebuilt
     /// DungeonGate_Demo01 in the boss exit opening, one EnemySpawner per non-waypoint normal room
-    /// with DEPTH-TIERED density (light rosters near the entry, elite-heavy toward the boss;
+    /// with a DEPTH-TIERED one-shot population (10/12/14 per room, light rosters near the entry,
+    /// elite-heavy toward the boss; no over-time respawn - the town rest refills the field;
     /// waypoint rooms stay safe rooms), and Boss_Veilwarden moved to the boss room center.
     /// The full layout Signature is logged for grep-verification of the bake.
     /// Idempotent guard: aborts when DungeonGridField exists. Requires Build Tutorial Field first.
@@ -55,12 +56,11 @@ namespace AshenVeil.EditorTools
         private const int BossExitStubDepth = 3;
 
         /// <summary>One enemy-density tier; rooms use the deepest tier whose MinDepth they reach.
-        /// Density stays near the historical ~1 enemy per 150 cells: a 23-cell room holds 3-5.</summary>
+        /// InitialCount is the room's WHOLE population (owner decision 2026-07-03: at least 10 per
+        /// room, no over-time respawn - the town rest refills the field via MapResetService).</summary>
         private struct DensityTier
         {
             public int MinDepth;
-            public float SpawnInterval;
-            public int MaxAlive;
             public int InitialCount;
             public (string suffix, int weight)[] Roster;
         }
@@ -72,7 +72,7 @@ namespace AshenVeil.EditorTools
         {
             new DensityTier
             {
-                MinDepth = 1, SpawnInterval = 4.5f, MaxAlive = 3, InitialCount = 2,
+                MinDepth = 1, InitialCount = 10,
                 Roster = new[]
                 {
                     ("HollowThrall", 90), ("RotHound", 90), ("BoneArcher", 55),
@@ -81,7 +81,7 @@ namespace AshenVeil.EditorTools
             },
             new DensityTier
             {
-                MinDepth = 3, SpawnInterval = 4.0f, MaxAlive = 4, InitialCount = 2,
+                MinDepth = 3, InitialCount = 12,
                 Roster = new[]
                 {
                     ("HollowThrall", 80), ("RotHound", 80), ("BoneArcher", 60),
@@ -91,7 +91,7 @@ namespace AshenVeil.EditorTools
             },
             new DensityTier
             {
-                MinDepth = 5, SpawnInterval = 3.5f, MaxAlive = 5, InitialCount = 3,
+                MinDepth = 5, InitialCount = 14,
                 Roster = new[]
                 {
                     ("HollowThrall", 80), ("RotHound", 80), ("BoneArcher", 70),
@@ -416,8 +416,6 @@ namespace AshenVeil.EditorTools
 
                 var serialized = new SerializedObject(spawnerGo.GetComponent<EnemySpawner>());
                 serialized.FindProperty("enemyPrefab").objectReferenceValue = prefabController;
-                serialized.FindProperty("spawnInterval").floatValue = tier.SpawnInterval;
-                serialized.FindProperty("maxAlive").intValue = tier.MaxAlive;
                 serialized.FindProperty("initialCount").intValue = tier.InitialCount;
                 if (player != null)
                 {

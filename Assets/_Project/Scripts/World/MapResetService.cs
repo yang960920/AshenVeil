@@ -8,9 +8,13 @@ namespace AshenVeil.World
     /// <summary>
     /// Regenerates the combat field on demand (the town-NPC re-fight loop, Docs/12 2026-06-20/06-21).
     /// On scene entry it consumes a one-shot <see cref="DungeonResetRequest"/> (queued by the town
-    /// healer) and runs <see cref="RegenerateField"/>: clears every live enemy (spawner-spawned,
-    /// hand-placed, and boss-summoned adds), resets each spawner to its initial burst, and re-arms each
-    /// boss via <see cref="BossController.ResetEncounter"/>.
+    /// healer's dungeon-reset choice) in Awake - BEFORE any spawner's Start - wiping the
+    /// <see cref="DungeonFieldState"/> kill ledger so the scene's own Start bursts ARE the refill
+    /// (no destroy + double re-burst on the entry frame), then re-arms each boss on the first
+    /// Update via <see cref="BossController.ResetEncounter"/> (after every Start, so bosses are
+    /// fully initialized). Without a pending request the ledger is left alone, so cleared rooms
+    /// stay cleared across town round trips. <see cref="RegenerateField"/> (full clear + spawner
+    /// re-burst + boss re-arm) stays available for mid-play callers such as the debug key.
     ///
     /// It NEVER touches DungeonProgress / clearedBossIds / DungeonGate, so re-killing a regenerated boss
     /// never re-locks progression (boss-clear and gate unlocks stay permanent in the save).
@@ -31,18 +35,31 @@ namespace AshenVeil.World
         [Tooltip("Dev only: press R to force a regenerate in Play mode. Keep off for the demo build.")]
         [SerializeField] private bool debugRegenerateKey = false;
 
+        private bool resetRequested;
         private bool consumedRequest;
+
+        private void Awake()
+        {
+            // Consume before any spawner's Start (all Awakes precede all Starts on scene load):
+            // wiping the kill ledger here lets the spawners' own Start bursts BE the refill,
+            // instead of a destroy + double re-burst on the entry frame (review 2026-07-03).
+            resetRequested = DungeonResetRequest.Consume(fieldId);
+            if (resetRequested)
+            {
+                DungeonFieldState.Clear();
+            }
+        }
 
         private void Update()
         {
-            // Consume the queued request on the first frame - after every Start has run, so spawners
-            // have already done their initial burst and bosses exist before we regenerate.
+            // Boss re-arm waits for the first frame - after every Start has run, so bosses exist
+            // and are fully initialized before ResetEncounter.
             if (!consumedRequest)
             {
                 consumedRequest = true;
-                if (DungeonResetRequest.Consume(fieldId))
+                if (resetRequested)
                 {
-                    RegenerateField();
+                    RearmBosses();
                 }
             }
 
@@ -77,8 +94,16 @@ namespace AshenVeil.World
                 }
             }
 
-            // 3) Re-arm each boss. ResetEncounter revives/clears its state only; it does NOT alter
-            //    DungeonProgress, so an already-cleared boss stays cleared and its gate stays open.
+            // 3) Re-arm each boss.
+            RearmBosses();
+        }
+
+        /// <summary>
+        /// Re-arms every boss. ResetEncounter revives/clears its state only; it does NOT alter
+        /// DungeonProgress, so an already-cleared boss stays cleared and its gate stays open.
+        /// </summary>
+        private void RearmBosses()
+        {
             foreach (BossController boss in ResolveBosses())
             {
                 if (boss != null)
