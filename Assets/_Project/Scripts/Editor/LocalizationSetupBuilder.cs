@@ -138,6 +138,12 @@ namespace AshenVeil.EditorTools
             { "ui.demoend.wishlist", "Steam 찜 목록에 추가" },
             { "ui.demoend.continue", "계속 플레이" },
 
+            // Town healer dialogue
+            { "ui.healer.title", "잿불지기" },
+            { "ui.healer.heal", "휴식 (체력·물약 회복)" },
+            { "ui.healer.reset", "던전 초기화" },
+            { "ui.healer.close", "그대로 두기" },
+
             // Boss
             { "boss.veilwarden.name", "장막의 파수꾼" },
 

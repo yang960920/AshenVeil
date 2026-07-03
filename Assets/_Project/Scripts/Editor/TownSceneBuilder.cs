@@ -1,10 +1,13 @@
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
+using UnityEngine.UI;
 using AshenVeil.Boss;
 using AshenVeil.Enemy;
+using AshenVeil.UI;
 using AshenVeil.World;
 
 namespace AshenVeil.EditorTools
@@ -102,7 +105,8 @@ namespace AshenVeil.EditorTools
             StripCombatObjects();
             PlacePlayerAndSpawn();
             BuildTownRoom();
-            CreateHealer();
+            HealerDialogueUI dialogue = CreateHealerDialogue();
+            CreateHealer(dialogue);
             CreatePortalToCombat();
 
             EditorSceneManager.MarkSceneDirty(town);
@@ -211,10 +215,76 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        private static void CreateHealer()
+        private static void CreateHealer(HealerDialogueUI dialogue)
         {
             GameObject go = CreateMarker("Emberkeeper", HealerPosition, new Color(0.25f, 0.65f, 0.4f, 0.95f));
-            go.AddComponent<TownHealer>(); // BoxCollider2D added first by CreateMarker satisfies RequireComponent
+            var healer = go.AddComponent<TownHealer>(); // BoxCollider2D added first by CreateMarker satisfies RequireComponent
+            if (dialogue != null)
+            {
+                var so = new SerializedObject(healer);
+                UiSetupBuilder.SetReference(so, "dialogue", dialogue);
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        /// <summary>
+        /// Builds the Emberkeeper choice dialogue (Rest / Reset the Dungeon / Leave) under the
+        /// cloned HUD_Canvas and returns it for the healer wiring. The panel starts hidden;
+        /// HealerDialogueUI toggles it at runtime.
+        /// </summary>
+        private static HealerDialogueUI CreateHealerDialogue()
+        {
+            GameObject canvasGo = GameObject.Find("HUD_Canvas");
+            if (canvasGo == null)
+            {
+                Debug.LogError("HUD_Canvas missing in the Town clone; the healer dialogue was not created (E falls back to instant heal).");
+                return null;
+            }
+
+            var root = new GameObject("HealerDialoguePanel", typeof(RectTransform));
+            root.transform.SetParent(canvasGo.transform, false);
+            UiSetupBuilder.StretchFull((RectTransform)root.transform);
+
+            var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image));
+            panel.transform.SetParent(root.transform, false);
+            UiSetupBuilder.StretchFull((RectTransform)panel.transform);
+            panel.GetComponent<Image>().color = new Color(0.03f, 0.03f, 0.05f, 0.8f);
+
+            TextMeshProUGUI title = UiSetupBuilder.CreateText(panel.transform, "TitleText", 34f, TextAlignmentOptions.Center);
+            title.fontStyle = FontStyles.Bold;
+            title.color = new Color(0.95f, 0.8f, 0.45f, 1f);
+            UiSetupBuilder.PlaceCentered((RectTransform)title.transform, new Vector2(0f, 120f), new Vector2(700f, 50f));
+
+            Button healButton = UiSetupBuilder.CreateMenuButton(panel.transform, "HealButton",
+                new Vector2(0f, 30f), new Vector2(340f, 54f), out TextMeshProUGUI healLabel);
+            Button resetButton = UiSetupBuilder.CreateMenuButton(panel.transform, "ResetButton",
+                new Vector2(0f, -40f), new Vector2(340f, 54f), out TextMeshProUGUI resetLabel);
+            // Reddish tint: this choice refills the whole dungeon, visually set apart from resting.
+            resetButton.GetComponent<Image>().color = new Color(0.45f, 0.2f, 0.2f, 1f);
+            Button closeButton = UiSetupBuilder.CreateMenuButton(panel.transform, "CloseButton",
+                new Vector2(0f, -110f), new Vector2(340f, 54f), out TextMeshProUGUI closeLabel);
+
+            var ui = root.AddComponent<HealerDialogueUI>();
+            var so = new SerializedObject(ui);
+            UiSetupBuilder.SetReference(so, "panelRoot", panel);
+            UiSetupBuilder.SetReference(so, "titleText", title);
+            UiSetupBuilder.SetReference(so, "healButton", healButton);
+            UiSetupBuilder.SetReference(so, "healLabel", healLabel);
+            UiSetupBuilder.SetReference(so, "resetButton", resetButton);
+            UiSetupBuilder.SetReference(so, "resetLabel", resetLabel);
+            UiSetupBuilder.SetReference(so, "closeButton", closeButton);
+            UiSetupBuilder.SetReference(so, "closeLabel", closeLabel);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            panel.SetActive(false);
+
+            // Keep the death overlay above the dialogue, matching the HUD builder's ordering rule.
+            Transform deathOverlay = canvasGo.transform.Find("DeathOverlay");
+            if (deathOverlay != null)
+            {
+                deathOverlay.SetAsLastSibling();
+            }
+            return ui;
         }
 
         private static void CreatePortalToCombat()

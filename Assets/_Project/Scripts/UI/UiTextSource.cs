@@ -109,6 +109,12 @@ namespace AshenVeil.UI
             { "ui.demoend.wishlist", "Wishlist on Steam" },
             { "ui.demoend.continue", "Keep Playing" },
 
+            // Town healer dialogue
+            { "ui.healer.title", "The Emberkeeper" },
+            { "ui.healer.heal", "Rest and Recover" },
+            { "ui.healer.reset", "Reset the Dungeon" },
+            { "ui.healer.close", "Leave" },
+
             // Boss
             { "boss.veilwarden.name", "The Veilwarden" },
 

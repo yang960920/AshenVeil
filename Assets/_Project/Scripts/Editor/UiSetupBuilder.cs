@@ -577,7 +577,7 @@ namespace AshenVeil.EditorTools
             return button;
         }
 
-        private static void PlaceCentered(RectTransform rt, Vector2 anchoredPosition, Vector2 size)
+        internal static void PlaceCentered(RectTransform rt, Vector2 anchoredPosition, Vector2 size)
         {
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
@@ -1062,7 +1062,8 @@ namespace AshenVeil.EditorTools
             grid.constraintCount = columns;
         }
 
-        private static TextMeshProUGUI CreateText(Transform parent, string name, float fontSize, TextAlignmentOptions alignment)
+        // Internal so other builder menus (e.g. Build Town Scene) can create matching labels.
+        internal static TextMeshProUGUI CreateText(Transform parent, string name, float fontSize, TextAlignmentOptions alignment)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -1084,7 +1085,7 @@ namespace AshenVeil.EditorTools
             rt.sizeDelta = new Vector2(width, height);
         }
 
-        private static void StretchFull(RectTransform rt)
+        internal static void StretchFull(RectTransform rt)
         {
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.one;

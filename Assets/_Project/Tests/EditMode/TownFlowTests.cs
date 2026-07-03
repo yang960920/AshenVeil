@@ -10,13 +10,14 @@ using AshenVeil.World;
 namespace AshenVeil.Tests.EditMode
 {
     /// <summary>
-    /// Covers the Town slice contracts (Docs/12 2026-06-21): TownHealer fully heals and refills the
-    /// flask without touching permanent DungeonProgress, and SceneFlow's portal flag stays a safe
-    /// one-shot. Scene loading itself (SceneFlow.GoToScene with a real scene, ScenePortal triggers)
-    /// is a Play-Mode concern and is left to the manual checklist.
+    /// Covers the Town slice contracts (Docs/12 2026-06-21, choice dialogue 2026-07-03): TownHealer's
+    /// Rest choice fully heals and refills the flask WITHOUT queueing a dungeon reset or touching
+    /// permanent DungeonProgress, its Reset choice queues exactly the one-shot request, and
+    /// SceneFlow's portal flag stays a safe one-shot. Scene loading and the dialogue UI itself are
+    /// Play-Mode concerns left to the manual checklist.
     ///
     /// EditMode note: Unity does not run MonoBehaviour lifecycle on AddComponent, so private wiring is
-    /// set via reflection and the public Rest()/flag are driven directly.
+    /// set via reflection and the public choice methods/flag are driven directly.
     /// </summary>
     public class TownFlowTests
     {
@@ -26,7 +27,7 @@ namespace AshenVeil.Tests.EditMode
         public void TearDown()
         {
             SceneFlow.EnteredViaPortal = false;
-            DungeonResetRequest.Clear(); // TownHealer.Rest() queues a request; don't leak it into other tests
+            DungeonResetRequest.Clear(); // RequestDungeonReset queues a request; don't leak it into other tests
             foreach (Object obj in created)
             {
                 if (obj != null)
@@ -40,7 +41,7 @@ namespace AshenVeil.Tests.EditMode
         // ---- TownHealer ----
 
         [Test]
-        public void TownHealer_Rest_FullyHealsAndRefills_WithoutResettingProgress()
+        public void TownHealer_RestoreVitals_FullyHealsAndRefills_WithoutResetOrProgressChange()
         {
             var playerGo = new GameObject("Player");
             created.Add(playerGo);
@@ -62,22 +63,38 @@ namespace AshenVeil.Tests.EditMode
             SetField(healer, "playerHealth", health);
             SetField(healer, "playerFlask", flask);
 
-            healer.Rest();
+            healer.RestoreVitals();
 
             Assert.AreEqual(100f, health.CurrentHealth, "Resting must fully restore health.");
             Assert.AreEqual(flask.MaxCharges, flask.Charges, "Resting must refill every potion charge.");
+            Assert.IsFalse(DungeonResetRequest.HasPending,
+                "Resting alone must NOT queue a dungeon reset - that is the separate dialogue choice (2026-07-03).");
             Assert.IsTrue(progress.IsBossCleared("veilwarden"), "Resting must NOT reset permanent boss-clear progress.");
         }
 
         [Test]
-        public void TownHealer_Rest_NoPlayerWired_DoesNotThrow()
+        public void TownHealer_RestoreVitals_NoPlayerWired_DoesNotThrow()
         {
             var healerGo = new GameObject("Emberkeeper");
             created.Add(healerGo);
             healerGo.AddComponent<BoxCollider2D>();
             TownHealer healer = healerGo.AddComponent<TownHealer>();
 
-            Assert.DoesNotThrow(() => healer.Rest(), "Resting with no player in range must be a safe no-op.");
+            Assert.DoesNotThrow(() => healer.RestoreVitals(), "Resting with no player in range must be a safe no-op.");
+        }
+
+        [Test]
+        public void TownHealer_RequestDungeonReset_QueuesTheOneShotRequest()
+        {
+            var healerGo = new GameObject("Emberkeeper");
+            created.Add(healerGo);
+            healerGo.AddComponent<BoxCollider2D>();
+            TownHealer healer = healerGo.AddComponent<TownHealer>();
+
+            healer.RequestDungeonReset();
+
+            Assert.IsTrue(DungeonResetRequest.Consume("dungeon01"),
+                "The reset choice must queue a request under the healer's default field id.");
         }
 
         // ---- SceneFlow ----
