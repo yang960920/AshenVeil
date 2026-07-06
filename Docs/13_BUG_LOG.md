@@ -69,3 +69,105 @@ Suspected Cause: The player Rigidbody2D stayed Dynamic after death; zeroing velo
 Fixed By: commit 8bd43db - HandleDeath switches the Rigidbody2D to Kinematic; EnemyController stops chasing a dead player.
 Test Result: Pass - the dead player stays in place.
 ```
+
+### BUG-004 — E key triple-bound: interacting also casts the E-slot skill
+
+```text
+Bug ID: BUG-004
+Date: 2026-07-06
+Build: post-healer-dialogue (commit c18ee5f)
+Severity: P1
+Area: Player / Input / Town
+Symptom: Pressing E at the Emberkeeper opens the dialogue AND casts the E-slot skill; on a portal, E can fire skill + travel together.
+Reproduction Steps: Stand in the healer trigger with the E-slot skill unlocked and press E.
+Expected: E inside an interaction zone belongs to the interaction only.
+Actual: SkillCaster, TownHealer, and ScenePortal each polled Keyboard.current.eKey independently; nothing consumed the key.
+Suspected Cause: Three independent eKey.wasPressedThisFrame polls with no shared ownership.
+Fixed By: commit 6026e09 - new static InteractionZones counter; healer/portal register the player in-zone (released on trigger exit AND OnDisable so scene changes cannot leak it); SkillCaster skips the E cast while PlayerInside. Same commit adds Time.timeScale == 0 and dead-player guards to TownHealer/ScenePortal.
+Test Result: Pending owner Play Mode pass (compile + town E-interaction checklist).
+```
+
+### BUG-005 — Demo ending re-appears on every regenerated boss re-kill
+
+```text
+Bug ID: BUG-005
+Date: 2026-07-06
+Build: post-town-reset-loop (commit a07caf2)
+Severity: P1
+Area: UI / Boss / Progression
+Symptom: Re-killing Veilwarden after a town dungeon reset pauses the game and shows the demo-ending screen again on every farming loop.
+Reproduction Steps: Kill the boss, rest at the healer with Reset the Dungeon, re-enter, kill the boss again.
+Expected: The ending shows once per save (first-ever clear); farming re-kills only give loot.
+Actual: DemoEndUI listened to the raw BossController.OnBossDefeatedId, which fires on every kill.
+Suspected Cause: No first-clear distinction existed on the boss-death event path.
+Fixed By: commit e5c464e - DungeonProgress raises a new OnBossFirstCleared only when a boss id enters the cleared set (never on load; ResetAll re-arms it for a new run); DemoEndUI listens to that, with the raw every-kill event kept only as a fallback for scenes without DungeonProgress. EditMode tests pin the contract.
+Test Result: EditMode tests added (first-clear once / not-on-load / reset re-arms / fallback routing); Play Mode farming-loop pass pending.
+```
+
+### BUG-006 — Respawn countdown freezes forever if the game pauses during death
+
+```text
+Bug ID: BUG-006
+Date: 2026-07-06
+Build: post-town-reset-loop (commit a07caf2)
+Severity: P1
+Area: Player / UI
+Symptom: If Time.timeScale hits 0 during the 3s death countdown (e.g. final boss and player die on the same frame and DemoEndUI pauses), the player never respawns and is stuck under the death overlay.
+Reproduction Steps: Kill the final boss with a killing blow that also kills the player (boss contact/circle on the same frame).
+Expected: The respawn countdown always completes.
+Actual: PlayerRespawner counted down with Time.deltaTime, which is 0 while paused.
+Suspected Cause: Scaled time used for a flow that must survive pauses.
+Fixed By: commit f004764 - countdown uses Time.unscaledDeltaTime.
+Test Result: Pending owner Play Mode pass.
+```
+
+### BUG-007 — Healer dialogue and portals respond to E while the game is paused
+
+```text
+Bug ID: BUG-007
+Date: 2026-07-06
+Build: post-healer-dialogue (commit c18ee5f)
+Severity: P2
+Area: Town / Input
+Symptom: With a modal screen up (class select / demo end pause), E could still toggle the healer dialogue or trigger a scene load underneath it.
+Reproduction Steps: Overlap the healer/portal trigger while a pausing screen is open, press E.
+Expected: Paused means no world interaction, matching SkillCaster/PlayerAttack/PotionFlask.
+Actual: TownHealer.Update and ScenePortal.Update had no Time.timeScale gate (and no dead-player gate).
+Suspected Cause: The pause convention was applied to combat inputs only.
+Fixed By: commit 6026e09 (together with BUG-004) - timeScale == 0 and IsDead guards in both Updates; walk-in portals also refuse a dead player.
+Test Result: Pending owner Play Mode pass.
+```
+
+### BUG-008 — Call the Hollow adds outlive the boss and chase forever
+
+```text
+Bug ID: BUG-008
+Date: 2026-07-06
+Build: post-return-home AI (commit 6d76323)
+Severity: P2
+Area: Boss / Enemy
+Symptom: Adds summoned during the fight keep chasing the player after the boss dies; being leash-exempt (ForceCombat) they never de-aggro or return home, surviving until a scene reload or field reset.
+Reproduction Steps: Let the boss cast Call the Hollow, kill the boss without killing the adds.
+Expected: The summons die with their summoner.
+Actual: BossController.HandleDeath deactivated the boss but never cleaned up its adds.
+Suspected Cause: No tracking list for summoned instances.
+Fixed By: commit 6ffad28 - summonedAdds list; destroyed in HandleDeath and ResetEncounter. Destroy skips Health.OnDied, so the cleanup grants no XP and drops no loot.
+Test Result: Pending owner Play Mode pass.
+```
+
+### BUG-009 — Autosave during the death window writes the transient 0-HP state
+
+```text
+Bug ID: BUG-009
+Date: 2026-07-06
+Build: post-town-reset-loop (commit a07caf2)
+Severity: P3
+Area: Save
+Symptom: Dying marks the save dirty (Health.OnChanged); the debounced autosave or a quit during the 3s countdown could write currentHealth = 0. On continue the <= 0 branch silently HealFulls, so die -> quit -> continue = full heal.
+Reproduction Steps: Die, quit during the countdown, relaunch, Continue.
+Expected: Saves never record a transient dead state; a continue after dying matches the respawn the quit interrupted (full HP - no death penalty in the demo).
+Actual: The 0-HP snapshot reached disk and was papered over by the sentinel fallback.
+Suspected Cause: No dead-state gate on the autosave/capture path.
+Fixed By: commit f004764 (together with BUG-006) - Update skips autosaves while the player is dead (dirty persists, written right after revive); Capture writes the explicit -1 restore-full sentinel when dead so quit-saves stay consistent.
+Test Result: Pending owner Play Mode pass (die -> quit -> continue check).
+```
