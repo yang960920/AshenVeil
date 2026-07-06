@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Enemy;
@@ -117,6 +118,10 @@ namespace AshenVeil.Boss
         private bool casting;
         private float patternTimer;
         private int patternIndex;
+
+        // Live Call the Hollow adds. They are ForceCombat/leash-exempt, so without explicit
+        // cleanup they would chase the player forever after the boss is dead (BUG-008).
+        private readonly List<EnemyController> summonedAdds = new List<EnemyController>();
 
         /// <summary>Stable identifier used by save data and DungeonGate to track this boss's clear.</summary>
         public string BossId => bossId;
@@ -315,6 +320,7 @@ namespace AshenVeil.Boss
                 }
                 add.SetTarget(target, targetHealth);
                 add.ForceCombat(); // summoned adds are hostile the instant they appear, regardless of detection radius
+                summonedAdds.Add(add);
 
                 XpReward xpReward = add.GetComponent<XpReward>();
                 if (xpReward != null && progression != null)
@@ -361,6 +367,10 @@ namespace AshenVeil.Boss
             fighting = false;
             body.linearVelocity = Vector2.zero;
 
+            // The Hollow die with their summoner. Destroy skips Health.OnDied, so the cleanup
+            // grants no XP and drops no loot (BUG-008).
+            DestroySummonedAdds();
+
             BossHealthBarUI.HideBar();
             OnBossDefeated?.Invoke();
             OnBossDefeatedId?.Invoke(bossId);
@@ -386,6 +396,11 @@ namespace AshenVeil.Boss
                 gameObject.SetActive(true);
             }
 
+            // MapResetService.RegenerateField already destroys every live enemy scene-wide, but
+            // ResetEncounter must also stand alone: stragglers from the last fight are cleaned up
+            // here (already-destroyed entries are skipped by the null check).
+            DestroySummonedAdds();
+
             ownHealth.Revive();
             fighting = false;
             phase2 = false;
@@ -400,6 +415,18 @@ namespace AshenVeil.Boss
             {
                 spriteRenderer.color = originalColor;
             }
+        }
+
+        private void DestroySummonedAdds()
+        {
+            for (int i = 0; i < summonedAdds.Count; i++)
+            {
+                if (summonedAdds[i] != null)
+                {
+                    Destroy(summonedAdds[i].gameObject);
+                }
+            }
+            summonedAdds.Clear();
         }
 
         // Clamps inspector input so invalid values never reach Play mode.
