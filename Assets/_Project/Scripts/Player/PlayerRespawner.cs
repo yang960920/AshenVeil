@@ -80,7 +80,10 @@ namespace AshenVeil.Player
                 return;
             }
 
-            countdown -= Time.deltaTime;
+            // Unscaled: if something pauses the game mid-death (e.g. the demo-end screen when the
+            // final boss and the player die on the same frame), a scaled countdown would freeze
+            // under the overlay and the player would never respawn (BUG-006).
+            countdown -= Time.unscaledDeltaTime;
 
             if (overlay != null)
             {

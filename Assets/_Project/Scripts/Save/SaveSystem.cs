@@ -130,6 +130,14 @@ namespace AshenVeil.Save
 
         private void Update()
         {
+            // Never autosave during the death/respawn window: the 0-HP state is transient (the
+            // respawn revives to full) and must not land on disk. dirty stays set, so the write
+            // happens right after the revive (BUG-009).
+            if (health != null && health.IsDead)
+            {
+                return;
+            }
+
             if (dirty && Time.unscaledTime - lastWriteTime >= writeCooldown)
             {
                 SaveNow();
@@ -305,9 +313,12 @@ namespace AshenVeil.Save
             }
 
             // Persist live HP and potion charges so scene changes don't free-heal the player.
+            // A dead player writes the -1 "restore full" sentinel instead of the transient 0:
+            // quitting mid-death-countdown then continues at full HP, exactly like the respawn
+            // it interrupted (no death penalty in the demo; BUG-009).
             if (health != null)
             {
-                data.currentHealth = health.CurrentHealth;
+                data.currentHealth = health.IsDead ? -1f : health.CurrentHealth;
             }
             if (flask != null)
             {
