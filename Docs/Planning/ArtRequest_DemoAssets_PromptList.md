@@ -1,0 +1,328 @@
+# 데모 아트 생성 요청 목록 — 타일 / 배치 오브젝트 / 몬스터 / 보스 (복붙용 프롬프트)
+
+작성일: 2026-07-06
+근거 규격: `ArtDelivery_RequiredAssets_SpriteSheet.md` §3.0 (페인티드 디아블로 룩 확정 규격, PPU 256), `Docs/12` 2026-06-20 아트 결정
+용도: 이 파일의 영어 프롬프트 블록을 이미지 생성기(GPT / ComfyUI)에 그대로 복붙해서 에셋을 뽑는다.
+
+## 0. 확정 스코프 (2026-07-06 오너 방향)
+
+- **맵 2개만**: 현재 10x 던전 그리드(`04_Test_Combat`) + 마을(`01_Town`). 추가 맵 없음.
+- **클래스 1개만**: Ashbound Berserker(광전사). 원소술사는 데모에서 제외.
+- 광전사 본체는 **오너가 3D 렌더링으로 별도 제작 중** — 현재 인게임 광전사 스프라이트는 확인용 임시본. 이 문서는 광전사 이미지를 요청하지 않고 §5의 **스케일 기준만** 제공한다.
+- 몬스터/보스는 **A-포즈(또는 중립 스탠드) 마스터 1장**씩 요청 → 오너의 AI/3D 애니메이션 생성 파이프라인 입력으로 사용.
+- 공식 스코프 문서(`Docs/02`, `Docs/12`, `CLAUDE.md` 클래스 스코프) 갱신은 오너 확정 후 별도 진행.
+
+---
+
+## 1. 공통 규칙 (모든 프롬프트에 이미 포함되어 있음 — 참고용)
+
+| 항목 | 값 |
+|---|---|
+| 스타일 | 다크 판타지, 페인티드(유화 질감) 게임 아트, 채도 낮은 잿빛 팔레트 + 불씨 주황 포인트 |
+| 시점 | 캐릭터/프롭: 높은 각도 3/4 쿼터뷰(카메라 약 40° 내려봄) · 타일: 완전 탑다운 |
+| 배경 | 단색 중립 배경(누끼는 기존 파이프라인에서 제거) · 바닥 그림자 금지(블롭 섀도 별도) |
+| 마스터 해상도 | 캐릭터류 1024×1024 (인게임 축소: 몬스터 256², 보스 512²는 내가 처리) |
+| 금지 | 텍스트/워터마크/잘린 신체/실사 사진풍 · 프롬프트에 타사 IP 이름 사용 금지(스타일 표절 리스크) |
+| 기록 | 생성된 모든 에셋은 `Docs/17_AI_GENERATED_ASSETS.md`에 로그 (Steam AI 고지 의무) |
+
+네거티브 프롬프트 칸이 있는 도구(ComfyUI)는 아래를 붙여넣기:
+
+```text
+photo, photorealistic, 3d render look, text, watermark, signature, cropped body, cut off, multiple characters, drop shadow on ground, blurry, low detail, bright saturated colors, cartoon, chibi
+```
+
+네거티브 칸이 없는 도구(GPT)는 프롬프트 끝의 "Avoid:" 줄이 그 역할을 한다.
+
+### A-포즈 공통 규격 (인간형 몬스터 §3, NPC §2.2)
+
+- 정면, 팔을 몸에서 45° 벌린 A-포즈, 다리는 어깨너비, 무기/소품은 손에 쥐지 않고 몸 옆이나 등에 부착
+- 전신이 잘리지 않게, 캔버스 중앙, 발끝까지 표시
+- 4족/기는 형(§3.2 Rot Hound, §3.6 Ember Crawler)은 A-포즈 불가 → **측면 중립 스탠드 포즈**로 명시되어 있음
+
+---
+
+## 2. 타일 (Tilemap용 — 완전 탑다운, 심리스)
+
+현재 셀 크기 1월드유닛 = 256px(PPU 256). **1024×1024 심리스 텍스처**로 받으면 내가 256px 타일 4×4 = 16변형으로 슬라이스한다. 타일은 투명 배경이 아니라 **꽉 찬 텍스처**다.
+
+### 2.1 던전 바닥 (필수)
+
+```text
+Seamless tileable dungeon floor texture, strict top-down view, dark fantasy painted game art style with gritty oil-paint texture. Ancient cracked stone flagstones covered in a thin layer of gray ash, scattered soot stains and faint ember flecks between the cracks, muted desaturated gray-brown palette with very subtle warm ember-orange accents, uniform ambient lighting, no directional shadows, no objects, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
+Avoid: photorealism, bright colors, visible seams, large unique landmarks that break tiling, text, watermark.
+```
+
+### 2.2 던전 벽 (필수)
+
+벽은 셀을 가득 채우는 블록으로 스탬프된다(위에서 본 벽 상판).
+
+```text
+Seamless tileable dungeon wall texture seen from directly above (top of a thick stone wall), strict top-down view, dark fantasy painted game art style. Blackened fitted stone blocks, charred mortar lines, ash dust in the crevices, darker and more solid than a floor texture so it clearly reads as impassable wall, muted near-black palette with faint gray highlights, uniform ambient lighting, no directional shadows, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
+Avoid: photorealism, bright colors, visible seams, perspective side view of the wall, text, watermark.
+```
+
+### 2.3 보스방 바닥 액센트 (선택)
+
+```text
+Seamless tileable dungeon floor texture, strict top-down view, dark fantasy painted game art style. Ritual chamber floor: dark basalt slabs with thin glowing ember-orange cracks running between the stones and faint scorched circular sigil fragments, ominous ceremonial mood, muted charcoal palette with restrained ember glow, uniform ambient lighting, no directional shadows, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
+Avoid: photorealism, bright colors, visible seams, readable symbols or letters, text, watermark.
+```
+
+### 2.4 마을 바닥 (필수)
+
+```text
+Seamless tileable ground texture for a small refugee camp town, strict top-down view, dark fantasy painted game art style. Packed dirt and sparse dry grass with scattered flat stones and light ash dusting, worn foot-path feel, muted earthy brown-gray palette with a hint of warm firelight tone, uniform ambient lighting, no directional shadows, no objects, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
+Avoid: photorealism, lush green grass, bright colors, visible seams, text, watermark.
+```
+
+### 2.5 마을 길/광장 액센트 (선택)
+
+```text
+Seamless tileable cobblestone path texture, strict top-down view, dark fantasy painted game art style. Rough weathered cobblestones partly sunken into packed dirt, ash dust in the gaps, muted gray-brown palette, uniform ambient lighting, no directional shadows, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
+Avoid: photorealism, bright colors, visible seams, text, watermark.
+```
+
+---
+
+## 3. 배치 오브젝트 / 프롭 (쿼터뷰, 단색 배경 → 누끼)
+
+프롭은 캐릭터와 같은 **약 40° 쿼터뷰**로 통일해야 씬에서 붕 떠 보이지 않는다. 받침/바닥면이 이미지 하단 중앙에 오게(임포트 피벗 Bottom Center). 표기한 크기는 인게임 목표 크기이며 마스터는 1024²로 받아도 된다.
+
+공통 프롬프트 꼬리(모든 프롭 블록에 이미 포함):
+`single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), dark fantasy painted game art style, muted ashen palette, base of the object at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.`
+
+### 3.1 던전 프롭
+
+| # | 프롭 | 용도 | 인게임 크기 목표 | 필수/선택 |
+|---|---|---|---|---|
+| 1 | 부서진 석조 기둥 | 방 안 2×2셀 기둥(충돌체) 비주얼 교체 | 2×2유닛 footprint | 필수 |
+| 2 | 재 화로(불씨) | 방/복도 분위기, 발광 포인트 | ~1유닛 | 필수 |
+| 3 | 뼈 무더기 | 바닥 장식(비충돌) | ~1유닛 | 필수 |
+| 4 | 돌무더기 잔해 | 바닥 장식(비충돌) | ~1유닛 | 필수 |
+| 5 | 금간 항아리 2~3종 | 바닥 장식(비충돌) | ~0.7유닛 | 선택 |
+| 6 | 부서진 잿빛 석상 | 랜드마크 장식 | ~2유닛 높이 | 선택 |
+| 7 | 웨이포인트 비석 (꺼짐/켜짐 2상태) | **슬라이스 4 웨이포인트 오브젝트** (R8/R10/R13 안전방) | ~1.5유닛 높이 | 필수 |
+| 8 | 보스방 제단 | 보스방 랜드마크 | ~2유닛 | 선택 |
+| 9 | 게이트 차단막(재의 장벽) | `DungeonGate_Demo01` 비주얼 | 3유닛 폭 | 선택 |
+
+```text
+[3.1-1 기둥] A single broken ancient stone pillar, square cross-section, charred and cracked with ash dust on its ledges, top jaggedly broken off, dark fantasy painted game art style with gritty oil-paint texture, muted gray-black palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base of the object at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, bright colors, multiple objects, text, watermark.
+```
+
+```text
+[3.1-2 화로] A single iron fire brazier on three legs filled with smoldering embers, faint warm ember-orange glow rising from gray coals, thin wisp of smoke, dark fantasy painted game art style, muted palette with one warm glow accent. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, large flames, bright colors, multiple objects, text, watermark.
+```
+
+```text
+[3.1-3 뼈 무더기] A small pile of old weathered bones and a cracked skull half-buried in gray ash, dark fantasy painted game art style, muted bone-white and gray palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, gore, blood, bright colors, multiple separate piles, text, watermark.
+```
+
+```text
+[3.1-4 잔해] A small heap of collapsed masonry rubble, broken stone blocks and dust, one block with a faint charred carving fragment, dark fantasy painted game art style, muted gray palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, bright colors, multiple separate heaps, text, watermark.
+```
+
+```text
+[3.1-5 항아리] A single cracked clay funeral urn with ash spilling from a broken rim, simple worn ornament band, dark fantasy painted game art style, muted terracotta-gray palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, bright colors, multiple objects, text, watermark.
+```
+> 항아리는 이 프롬프트로 2~3회 생성해 변형을 얻는다.
+
+```text
+[3.1-6 석상] A single broken weathered stone statue of a hooded mourning figure, missing one arm, covered in ash streaks, standing on a low square pedestal, dark fantasy painted game art style, muted gray palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), pedestal base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, recognizable real-world religious symbols, bright colors, text, watermark.
+```
+
+```text
+[3.1-7a 웨이포인트(꺼짐)] A single dormant ancient waystone obelisk, dark gray standing stone with carved spiral groove channels that are cold and unlit, slightly tilted, ash at its base, dark fantasy painted game art style, muted palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, glow, bright colors, text, watermark.
+```
+
+```text
+[3.1-7b 웨이포인트(켜짐)] The same ancient waystone obelisk now awakened: the carved spiral groove channels glow warm ember-orange from within, small floating ember particles around the tip, dark fantasy painted game art style, muted palette with a single strong ember glow accent. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, blue or green glow, bright saturated colors, text, watermark.
+```
+> 7a를 먼저 뽑고, 같은 세션/시드에서 7b를 변형 생성하면 실루엣이 일치한다.
+
+```text
+[3.1-8 제단] A single low ritual altar of blackened stone, cracked slab top with faint ember-orange fissures, melted candle stubs and gray ash on top, dark fantasy painted game art style, muted charcoal palette with restrained ember glow. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, readable symbols, gore, bright colors, text, watermark.
+```
+
+```text
+[3.1-9 게이트 차단막] A wide barrier of intertwined ash-gray thorned branches and smoldering embers sealing a doorway, wall-to-wall horizontal barricade, faint ember-orange glow inside the weave, dark fantasy painted game art style, muted palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Wide format if available, otherwise square 1024x1024 with the barrier filling the width.
+Avoid: photorealism, green vegetation, bright colors, text, watermark.
+```
+
+### 3.2 마을 프롭
+
+| # | 프롭 | 용도 | 인게임 크기 목표 | 필수/선택 |
+|---|---|---|---|---|
+| 1 | 잿불지기(Emberkeeper) NPC | 힐러 NPC 본체 (현재 색깔 사각형) | 캐릭터 ~2유닛 (영웅급 512²) | **필수** |
+| 2 | 웨이스톤 포탈 | `Waystone_To_Dungeon01` 비주얼 | ~2유닛 높이 | 필수 |
+| 3 | 모닥불 | 마을 중앙 분위기 | ~1유닛 | 필수 |
+| 4 | 낡은 천막 | 피난 캠프 분위기 | ~2.5유닛 | 선택 |
+| 5 | 나무 울타리 조각 | 마을 경계 장식 | ~1유닛 단위 | 선택 |
+| 6 | 상자/나무통 세트 | 장식 | ~0.8유닛 | 선택 |
+| 7 | 랜턴 기둥 | 발광 포인트 | ~1.5유닛 높이 | 선택 |
+| 8 | 잿불지기 초상화 | 힐러 대화창 확장 대비 | 512² 세로 초상 | 선택 |
+
+```text
+[3.2-1 잿불지기 NPC · A-포즈] Full body dark fantasy character concept, single character: an elderly ash-keeper healer, weathered kind face, long gray hooded robe streaked with soot, a bundle of dried herbs and a small ember lantern hanging from the belt (not held in hands), warm ember-orange glow from the lantern, gritty painted oil-paint texture, muted ashen palette with one warm accent. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, neutral expression, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, weapons, aggressive pose, bright colors, cropped body, multiple characters, text, watermark.
+```
+
+```text
+[3.2-2 웨이스톤 포탈] A single large town waystone: an arched standing stone gate fragment with a soft ember-orange rune-less glow filling its inner gap like a calm portal surface, worn carvings on the frame, dark fantasy painted game art style, muted palette with one warm glow accent. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, readable runes or letters, blue sci-fi glow, bright colors, text, watermark.
+```
+
+```text
+[3.2-3 모닥불] A single small campfire with low warm flames over glowing embers, ring of blackened stones, one charred log, dark fantasy painted game art style, muted palette with one warm ember accent. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, tall bright flames, bright colors, text, watermark.
+```
+
+```text
+[3.2-4 천막] A single worn refugee tent of patched gray canvas over wooden poles, sagging roofline, small bundle of supplies at the entrance, dark fantasy painted game art style, muted earthy palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, bright colors, people, text, watermark.
+```
+
+```text
+[3.2-5 울타리] A single short section of crude wooden fence, two weathered posts with rough crossbars, slightly leaning, dark fantasy painted game art style, muted gray-brown palette. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, bright colors, text, watermark.
+```
+
+```text
+[3.2-6 상자/통] A single weathered wooden supply crate with rope binding, next to it one old wooden barrel with iron bands, dark fantasy painted game art style, muted gray-brown palette. Game props, high-angle three-quarter top-down view (camera tilted about 40 degrees), bases at the bottom center, entirely visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, bright colors, text, watermark.
+```
+> 이 블록만 예외로 2오브젝트(상자+통) — 받아서 내가 분리한다. 분리가 번거로우면 따로따로 생성해도 된다.
+
+```text
+[3.2-7 랜턴 기둥] A single tall wooden lamp post with a hanging iron lantern, warm ember-orange candlelight inside the glass, slightly crooked post, dark fantasy painted game art style, muted palette with one warm accent. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, electric light, bright colors, text, watermark.
+```
+
+```text
+[3.2-8 잿불지기 초상화 · 선택] Bust portrait of an elderly ash-keeper healer, weathered kind face with soot-streaked wrinkles, gray hood partially up, warm ember lantern light from below-left, dark fantasy painted portrait style, gritty oil-paint texture, muted ashen palette with one warm accent, gaze slightly off-camera, dignified and gentle mood, plain dark background, no text. Square format, 1024x1024.
+Avoid: photorealism, smiling teeth, bright colors, modern clothing, text, watermark.
+```
+
+### 3.3 전투/루팅 연출 프롭
+
+```text
+[3.3-1 적 투사체 (필수)] A single small magical projectile orb of compressed gray ash with a smoldering ember core, short faint trail of ash particles behind it, flying toward the right, dark fantasy painted game art style, muted palette with one ember accent. Single game effect sprite, side view, centered, flat solid neutral dark background, no text. Square format, 512x512.
+Avoid: photorealism, blue or green energy, long bright trail, text, watermark.
+```
+> 현재 적 원거리(뼈 궁수/재 술사)와 보스가 공용 `Projectile.prefab` 하나를 쓴다. 우선 이 1종으로 전체 교체, 화살 등 분화는 이후.
+
+```text
+[3.3-2 아이템 드랍 자루 (선택)] A single small loot bundle: a light-gray cloth pouch tied with cord, nearly monochrome pale gray so it can be tinted by rarity color in engine, simple readable silhouette, dark fantasy painted game art style. Single game prop, high-angle three-quarter top-down view (camera tilted about 40 degrees), base at the bottom center, entire object visible, flat solid neutral dark background, no ground shadow, no text. Square format, 512x512.
+Avoid: photorealism, strong colors (must stay near-white/gray for engine tinting), gold coins, text, watermark.
+```
+> 주의: 드랍 스프라이트는 엔진에서 `RarityColors`로 틴트되므로 **바탕이 밝은 무채색**이어야 한다.
+
+---
+
+## 4. 몬스터 A-포즈 마스터 (8종 — 필수)
+
+각 1장, 1024×1024, 오너의 애니메이션 생성 파이프라인 입력용. 인게임 최종 크기는 `EnemyData.scale`로 제어하므로 **이미지 안에서는 전신 비례만 정확하면 된다**. 아래 표의 "체감 크기"는 실루엣 설계 참고용(영웅 = 2.0유닛 기준).
+
+> **틴트 주의(내 처리)**: 지금은 8종이 색 틴트로 구분되는 임시 상태다. 진짜 아트가 들어오면 `EnemyData`의 tint를 흰색으로 되돌린다 — 아래 "고유색"은 틴트가 아니라 **아트 자체에 넣을 포인트 컬러**다.
+
+| # | 몬스터 | 역할(행동 로직 기존 구현) | 속도/HP | 체감 크기 | 고유 포인트 컬러 |
+|---|---|---|---|---|---|
+| 1 | Hollow Thrall | 기본 근접 추격 | 2.5 / 40 | 1.9유닛 | 잿빛+붉은 눈 |
+| 2 | Rot Hound | 고속 4족 돌격 | 4.2 / 25 | 1.1유닛(몸길이 1.6) | 부패 녹갈색 |
+| 3 | Bone Archer | 원거리, 거리 유지 | 2.0 / 30 | 1.8유닛 | 뼈 백황색 |
+| 4 | Ash Caster | 원거리 시전형 | 1.6 / 35 | 1.9유닛 | 보랏빛 재 |
+| 5 | Grave Brute | 저속 탱커 근접 | 1.8 / 90 | 2.4유닛 | 흙갈색 |
+| 6 | Ember Crawler | 접촉 자폭 | 3.5 / 20 | 0.7유닛 | 불씨 주황 |
+| 7 | Cursed Captain | 엘리트, 아군 가속 오라 | 2.6 / 180 | 2.2유닛 | 저주 보라 |
+| 8 | Burning Warden | 엘리트, 화염 펄스 | 2.2 / 200 | 2.2유닛 | 화염 주황 |
+
+```text
+[4-1 Hollow Thrall] Full body dark fantasy monster concept, single creature: an emaciated undead husk of a former villager, gaunt ash-gray dried skin stretched over bone, sunken face with faint dull red pinprick eyes, tattered burial rags, long-fingered clawed hands, slight forward hunch in the neck only, gritty painted oil-paint texture, muted ashen palette with a faint red eye accent. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, gore, blood pools, weapons, armor, bright colors, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-2 Rot Hound] Full body dark fantasy monster concept, single creature: a decayed hound, lean four-legged predator with patchy mange-ridden hide, exposed ribs on one flank, rot-green discoloration along the spine, torn ears, bared teeth, gritty painted oil-paint texture, muted gray palette with sickly green-brown accents. Neutral standing pose in full side view facing right, all four legs visible and planted, tail visible, entire body visible, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, cute dog features, gore, bright colors, jumping or running pose, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-3 Bone Archer] Full body dark fantasy monster concept, single creature: an animated skeleton archer, bleached yellow-white bones held together by scraps of dried sinew and a rotted leather strap harness, a crude shortbow slung across the back and a thin quiver at the hip (not held in hands), skull with hollow black eye sockets, gritty painted oil-paint texture, muted bone palette. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, drawing the bow, heavy armor, glowing eyes, bright colors, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-4 Ash Caster] Full body dark fantasy monster concept, single creature: a hooded cultist sorcerer, face hidden in shadow under a deep hood except a faint violet glow, layered dark robes dusted with ash, ritual cords and small bone charms on the belt, a short gnarled wand tucked into the sash (not held in hands), thin pale corpse-like hands, gritty painted oil-paint texture, muted charcoal palette with restrained violet accents. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, casting pose, spell effects, bright colors, visible face, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-5 Grave Brute] Full body dark fantasy monster concept, single creature: a hulking grave golem, massive top-heavy body fused from grave soil, broken headstone fragments and old coffin planks, small dim head sunken between huge shoulders, oversized forearms with stone-knuckled fists, moss and ash in the crevices, gritty painted oil-paint texture, muted earth-brown and gray palette. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs apart and firmly planted, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, sleek muscles, weapons, bright colors, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-6 Ember Crawler] Full body dark fantasy monster concept, single creature: a fire-bellied insectoid crawler the size of a large dog, low six-legged chitin body, charred black carapace plates, swollen glowing ember-orange abdomen with cracked shell showing inner fire (it explodes on contact), small head with simple mandibles, gritty painted oil-paint texture, muted black palette with one strong ember-orange glow accent. Neutral standing pose in full side view facing right, all legs visible and planted, entire body visible, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, wings, spider realism, explosion effect, bright colors elsewhere, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-7 Cursed Captain] Full body dark fantasy monster concept, single creature: an elite undead commander, tall corpse knight in battered dark plate armor with a torn officer's half-cape, a cursed war-banner pole strapped upright to the back (aura visual anchor), gaunt gray face with cold violet-glowing eyes, an old longsword sheathed at the hip (not held in hands), faint violet curse-wisp accents around the banner, gritty painted oil-paint texture, muted iron palette with restrained violet accents. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, heroic noble look, bright colors, drawn weapon, cropped body, multiple creatures, text, watermark.
+```
+
+```text
+[4-8 Burning Warden] Full body dark fantasy monster concept, single creature: an elite burning sentinel, heavy charred plate armor with glowing ember-orange cracks between every plate as if the body inside is made of fire, faceless closed helm with a thin horizontal glowing slit, embers drifting off the shoulders (fire pulse visual anchor), no weapon, gritty painted oil-paint texture, muted blackened-iron palette with strong ember-orange crack glow. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, open flames engulfing the body, bright yellow fire, visible face, cropped body, multiple creatures, text, watermark.
+```
+
+---
+
+## 5. 보스: Veilwarden (필수 · 1장)
+
+인게임 512², 체감 크기 ~3.2유닛(영웅의 1.6배). 패턴 연동 디자인 훅: **대검(Cleaving Arc 전방 부채꼴)** / **재의 장판(Ashfall Circle)** / **소환(Call the Hollow)** / **2페이즈에 붉게 변함** → 아트에 "붉어질 수 있는 균열/코어"가 있어야 페이즈 연출이 산다.
+
+```text
+[5-1 Veilwarden · A-포즈] Full body dark fantasy BOSS concept, single towering creature: the Veilwarden, a colossal sentinel twice the height of a man, ancient blackened ceremonial armor fused with hardened ash, a tattered gray funeral veil shrouding the helm and shoulders like a hooded curtain, deep ember-orange core glowing through cracks in the chest plate (turns red in its enraged phase), a massive two-handed cleaver blade strapped across the back (not held in hands), heavy deliberate presence, gritty painted oil-paint texture, muted charcoal palette with one strong ember core accent. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs apart and firmly planted, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
+Avoid: photorealism, visible face, skeletal fantasy cliche, bright colors, drawn weapon, action pose, cropped body, multiple creatures, text, watermark.
+```
+
+---
+
+## 6. (참고) 광전사 스케일 기준 — 이미지 요청 아님
+
+오너 3D 렌더링 작업물이 이 기준과 맞으면 몬스터와 크기가 정합된다.
+
+- 인게임 영웅 = **2.0월드유닛** 높이 (512² 프레임, 캐릭터 실높이 ~350px 기준, PPU 256, 발 피벗 Bottom Center)
+- 몬스터 체감 크기는 §4 표 참조 (예: Grave Brute는 영웅의 1.2배, 보스는 1.6배)
+- 애니메이션 세트(데모 필수): Idle / Walk / Attack / Death — 기존 `BerserkerAnimationBuilder` 파이프라인 그대로 재사용 가능(같은 그리드 규격으로 주면 재슬라이스만 하면 됨)
+
+---
+
+## 7. 후순위 목록 (지금 안 뽑아도 되지만 잊지 않기 위해 기록)
+
+| 항목 | 규격 | 비고 |
+|---|---|---|
+| 광전사 스킬 아이콘 4종 (기본/Q/E/R) | 128² 투명 PNG | 스킬바가 현재 텍스트 라벨 |
+| 아이템 아이콘 ~12종 | 128² 투명 PNG | 기존 12아이템, 슬롯 UI가 현재 무아이콘 |
+| 블롭 그림자 | 타원 PNG 1장 | 단순해서 내가 직접 생성 가능 |
+| 보스 텔레그래프 마커 | 현 `AreaTelegraph` 사각 placeholder | 절차적 유지 가능, 급하지 않음 |
+| ja/zh 폰트 폴백 | - | 아트 아님, 로컬라이제이션 후속 |
+
+---
+
+## 8. 납품/수령 체크리스트 (내가 받으면 하는 일)
+
+1. 수령 에셋 전부 `Docs/17_AI_GENERATED_ASSETS.md`에 생성 도구/날짜/프롬프트 기록 (Steam AI 고지)
+2. 타일: 1024² 심리스 → 256px 16변형 슬라이스 → Tile 에셋 교체 (기존 Tile GUID 유지, 씬 재베이크 불필요)
+3. 프롭: 누끼 확인(흰 테두리 프린지 주의 — 기존 파이프라인 이슈) → PPU 256, Pivot Bottom Center 임포트
+4. 몬스터/보스: A-포즈 마스터는 애니메이션 파이프라인 입력으로 오너에게 반환; 최종 시트가 오면 슬라이스 → 클립 → `EnemyData` tint를 흰색으로 리셋
+5. 웨이포인트 비석 2상태는 슬라이스 4 구현 시 꺼짐/켜짐 스프라이트로 연결
