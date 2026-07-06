@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using AshenVeil.Boss;
 using AshenVeil.UI;
+using AshenVeil.World;
 
 namespace AshenVeil.Tests.EditMode
 {
@@ -31,6 +32,8 @@ namespace AshenVeil.Tests.EditMode
         {
             // HandleBossDefeated pauses via Time.timeScale; never leak that into other tests.
             Time.timeScale = originalTimeScale;
+            // The fallback-routing tests set the DungeonProgress singleton; never leak it either.
+            SetDungeonProgressInstance(null);
             foreach (Object obj in created)
             {
                 if (obj != null)
@@ -80,6 +83,34 @@ namespace AshenVeil.Tests.EditMode
 
             Assert.IsTrue(panel.activeSelf, "The final boss must show the demo-ending screen.");
             Assert.AreEqual(0f, Time.timeScale, "The final boss must pause the game.");
+        }
+
+        [Test]
+        public void DemoEnd_EveryKillFallback_ShowsWhenNoDungeonProgressExists()
+        {
+            DemoEndUI demoEnd = NewDemoEnd(out GameObject panel, "veilwarden");
+            Time.timeScale = 1f;
+            SetDungeonProgressInstance(null);
+
+            Invoke(demoEnd, "HandleBossDefeatedEveryKill", "veilwarden");
+
+            Assert.IsTrue(panel.activeSelf, "Without a DungeonProgress the legacy every-kill trigger must still end the demo.");
+        }
+
+        [Test]
+        public void DemoEnd_EveryKillFallback_SkipsWhenDungeonProgressExists()
+        {
+            DemoEndUI demoEnd = NewDemoEnd(out GameObject panel, "veilwarden");
+            Time.timeScale = 1f;
+
+            var progressGo = new GameObject("DungeonProgress");
+            created.Add(progressGo);
+            SetDungeonProgressInstance(progressGo.AddComponent<DungeonProgress>());
+
+            Invoke(demoEnd, "HandleBossDefeatedEveryKill", "veilwarden");
+
+            Assert.IsFalse(panel.activeSelf, "With a DungeonProgress present, only OnBossFirstCleared may show the ending - a raw kill must not.");
+            Assert.AreEqual(1f, Time.timeScale, "A skipped fallback must not pause the game.");
         }
 
         // ---- BossController: blank bossId defense ----
@@ -139,6 +170,13 @@ namespace AshenVeil.Tests.EditMode
             MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.IsNotNull(method, $"Method '{methodName}' not found on {target.GetType().Name}.");
             method.Invoke(target, args);
+        }
+
+        private static void SetDungeonProgressInstance(DungeonProgress value)
+        {
+            FieldInfo field = typeof(DungeonProgress).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.IsNotNull(field, "DungeonProgress.instance static field not found.");
+            field.SetValue(null, value);
         }
     }
 }

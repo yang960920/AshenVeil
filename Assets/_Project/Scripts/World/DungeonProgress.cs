@@ -29,6 +29,16 @@ namespace AshenVeil.World
         /// or a reset). Gates subscribe to refresh regardless of initialization order.</summary>
         public static event Action OnChanged;
 
+        /// <summary>Raised only when a boss id is recorded as cleared for the FIRST time this save -
+        /// never on a re-kill of a regenerated boss and never when a save is loaded. One-shot
+        /// celebrations (the demo ending screen) subscribe to this instead of the raw boss-death
+        /// event, so the town farming loop can re-fight bosses without re-triggering them (BUG-005).</summary>
+        public static event Action<string> OnBossFirstCleared;
+
+        /// <summary>True while a live DungeonProgress exists in the scene. Lets fallback consumers
+        /// (DemoEndUI in progression-less test scenes) know whether first-clear routing is available.</summary>
+        public static bool HasInstance => instance != null;
+
         private readonly HashSet<string> clearedBosses = new HashSet<string>();
 
         private void Awake()
@@ -89,6 +99,7 @@ namespace AshenVeil.World
             if (clearedBosses.Add(bossId))
             {
                 OnChanged?.Invoke();
+                OnBossFirstCleared?.Invoke(bossId);
             }
         }
 

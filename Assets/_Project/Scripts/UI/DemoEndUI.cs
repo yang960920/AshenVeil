@@ -2,16 +2,21 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using AshenVeil.Boss;
+using AshenVeil.World;
 
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// Demo ending: listens for BossController.OnBossDefeatedId and reacts ONLY when the dead boss's
-    /// bossId matches finalBossId, then pauses the game and shows the thank-you screen with the
-    /// wishlist CTA (Docs/08 boss fight requirement). In the 2-3 map structure (Docs/12 2026-06-20)
-    /// earlier bosses are progression bosses that open dungeon gates and must not end the demo, so
-    /// the screen is gated on the final boss only. The wishlist button stays hidden until a store URL
-    /// is configured, so the demo never shows a dead link. Continue unpauses for free-roam play.
+    /// Demo ending: reacts ONLY when the final boss (finalBossId) is cleared for the FIRST time
+    /// this save - via DungeonProgress.OnBossFirstCleared - then pauses the game and shows the
+    /// thank-you screen with the wishlist CTA (Docs/08 boss fight requirement). Re-killing a
+    /// regenerated boss through the town farming loop never re-shows the screen (BUG-005); a new
+    /// run resets progression, so its first kill triggers it again. In scenes without a
+    /// DungeonProgress (tests / legacy), the raw BossController.OnBossDefeatedId kill event is the
+    /// fallback trigger. In the 2-3 map structure (Docs/12 2026-06-20) earlier bosses are
+    /// progression bosses that open dungeon gates and must not end the demo, so the screen is
+    /// gated on the final boss only. The wishlist button stays hidden until a store URL is
+    /// configured, so the demo never shows a dead link. Continue unpauses for free-roam play.
     /// All strings come from UiTextSource per the localization isolation rule.
     /// Attach to: the DemoEndPanel object under HUD_Canvas
     /// (created by AshenVeil > Setup > Build Demo Flow UI).
@@ -47,12 +52,14 @@ namespace AshenVeil.UI
 
         private void OnEnable()
         {
-            BossController.OnBossDefeatedId += HandleBossDefeated;
+            DungeonProgress.OnBossFirstCleared += HandleBossDefeated;
+            BossController.OnBossDefeatedId += HandleBossDefeatedEveryKill;
         }
 
         private void OnDisable()
         {
-            BossController.OnBossDefeatedId -= HandleBossDefeated;
+            DungeonProgress.OnBossFirstCleared -= HandleBossDefeated;
+            BossController.OnBossDefeatedId -= HandleBossDefeatedEveryKill;
         }
 
         private void Start()
@@ -103,6 +110,18 @@ namespace AshenVeil.UI
             {
                 continueLabel.text = UiTextSource.Get("ui.demoend.continue");
             }
+        }
+
+        /// <summary>Fallback for scenes without a DungeonProgress (tests / legacy setups): keep the
+        /// legacy every-kill trigger. With one present, OnBossFirstCleared drives the screen instead,
+        /// so a regenerated boss re-kill (town farming loop) never re-shows the ending (BUG-005).</summary>
+        private void HandleBossDefeatedEveryKill(string bossId)
+        {
+            if (DungeonProgress.HasInstance)
+            {
+                return;
+            }
+            HandleBossDefeated(bossId);
         }
 
         private void HandleBossDefeated(string bossId)

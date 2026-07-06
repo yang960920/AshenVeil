@@ -95,6 +95,67 @@ namespace AshenVeil.Tests.EditMode
         }
 
         [Test]
+        public void MarkBossCleared_RaisesFirstClearedOnlyOnFirstClear()
+        {
+            DungeonProgress progress = NewProgress();
+            var firstCleared = new List<string>();
+            void Handler(string bossId) => firstCleared.Add(bossId);
+
+            DungeonProgress.OnBossFirstCleared += Handler;
+            try
+            {
+                progress.MarkBossCleared("veilwarden");
+                progress.MarkBossCleared("veilwarden");
+                Assert.AreEqual(1, firstCleared.Count, "A regenerated-boss re-kill must not re-raise the first-clear event.");
+                Assert.AreEqual("veilwarden", firstCleared[0]);
+            }
+            finally
+            {
+                DungeonProgress.OnBossFirstCleared -= Handler;
+            }
+        }
+
+        [Test]
+        public void LoadClearedBosses_DoesNotRaiseFirstCleared()
+        {
+            DungeonProgress progress = NewProgress();
+            int firstClears = 0;
+            void Handler(string bossId) => firstClears++;
+
+            DungeonProgress.OnBossFirstCleared += Handler;
+            try
+            {
+                progress.LoadClearedBosses(new[] { "veilwarden" });
+                Assert.AreEqual(0, firstClears, "Loading a save must never replay first-clear celebrations.");
+            }
+            finally
+            {
+                DungeonProgress.OnBossFirstCleared -= Handler;
+            }
+        }
+
+        [Test]
+        public void ResetAll_AllowsFirstClearedToFireAgain()
+        {
+            DungeonProgress progress = NewProgress();
+            int firstClears = 0;
+            void Handler(string bossId) => firstClears++;
+
+            DungeonProgress.OnBossFirstCleared += Handler;
+            try
+            {
+                progress.MarkBossCleared("veilwarden");
+                progress.ResetAll();
+                progress.MarkBossCleared("veilwarden");
+                Assert.AreEqual(2, firstClears, "A fresh run's first kill must trigger the celebration again.");
+            }
+            finally
+            {
+                DungeonProgress.OnBossFirstCleared -= Handler;
+            }
+        }
+
+        [Test]
         public void IsBossCleared_FalseForEmptyNullOrUnknown()
         {
             DungeonProgress progress = NewProgress();
