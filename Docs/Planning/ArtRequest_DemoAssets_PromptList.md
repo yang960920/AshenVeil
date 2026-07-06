@@ -83,6 +83,17 @@ Seamless tileable cobblestone path texture, strict top-down view, dark fantasy p
 Avoid: photorealism, bright colors, visible seams, text, watermark.
 ```
 
+### 2.6 던전 벽 앞면 (B안 채택 시 필수) — 2026-07-06 추가
+
+벽의 수직면(앞면). 상판(§2.2)과 짝을 이뤄 유사 입체 벽을 만든다. **생성할 때 wall.png(상판)를 참고 이미지로 함께 업로드**해서 같은 석재 스타일/색으로 나오게 할 것. 가로 방향만 심리스면 된다(세로는 한 줄만 쓴다).
+
+```text
+Vertical stone wall surface seen straight on (the front face of a dungeon wall), dark fantasy painted game art style matching the attached wall-top texture: the same blackened fitted stone blocks and charred mortar. Lit softly from above - slightly brighter along the top edge, falling to near-black at the bottom edge so it reads as a tall surface meeting the floor in shadow. Muted near-black palette with faint gray highlights, no directional side shadows, no text. The texture must tile seamlessly on the LEFT and RIGHT edges. Square format, 1024x1024.
+Avoid: photorealism, top-down view, bright colors, visible vertical seams, moss or vegetation, text, watermark.
+```
+
+> 수령 후 처리: 세로 밴드 하나(1024×256)를 잘라 4변형 × 256px로 슬라이스하고, 이웃 인식 벽 타일(WallFaceTile)을 구현해 "아래가 바닥인 벽 칸"에만 앞면을 그린다. 상판(§2.2)은 그대로 재사용 — 순수 비주얼 작업, 충돌/베이크 불변.
+
 ---
 
 ## 3. 배치 오브젝트 / 프롭 (쿼터뷰, 단색 배경 → 누끼)

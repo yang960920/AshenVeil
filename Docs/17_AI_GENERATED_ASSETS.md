@@ -59,3 +59,17 @@ Used In: 04_Test_Combat dungeon Ground tilemap (all floor cells referencing Tile
 Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies. CONFIRM the base image model's commercial-use license. Old placeholder dark tint (0.16/0.14/0.18) removed - PatternTile locks color to white.
 Approved for Demo: Pending owner Play Mode pass of the applied floor.
 ```
+
+### Dungeon wall tileset — seamless dark stone-block texture (2026-07-06)
+
+```text
+Asset Name: Dungeon wall-top tiles (16-piece pattern set)
+File Path: Assets/_Project/Art/Tilesets/DungeonWall/DungeonWall_r{0-3}_c{0-3}.png (game-ready 256px slices). Source master ArtSource/wall.png (1254x1254, gitignored).
+AI Tool: GPT/ChatGPT image generation (owner-run). Game-side processing by Claude Code via System.Drawing: bicubic resize 1254->1024, 4x4 slice.
+Prompt Summary: Docs/Planning/ArtRequest_DemoAssets_PromptList.md section 2.2 (seamless wall-top texture, blackened fitted stone blocks, strict top-down, painted dark fantasy).
+Generated Date: 2026-07-06
+Edited By: Claude Code (slice/import metas PPU 256 Bilinear; Tile_DungeonWall.asset converted in place to PatternTile, same GUID, colliderType Grid = full cell, geometrically identical to the old square-sprite collider - no scene re-bake).
+Used In: 04_Test_Combat dungeon Walls tilemap (all wall/pillar cells referencing Tile_DungeonWall).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies. CONFIRM the base image model's commercial-use license. This texture is the wall TOP; the plan-B front-face texture (ArtRequest section 2.6) will pair with it for the pseudo-3D wall look and REUSES this asset unchanged.
+Approved for Demo: Pending owner Play Mode pass.
+```
