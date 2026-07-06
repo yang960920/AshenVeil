@@ -5,16 +5,34 @@ namespace AshenVeil.Player
 {
     /// <summary>
     /// Top-down player movement driven by the new Input System (WASD / arrow keys).
+    /// Movement into bodyBlockLayers (the Enemy layer: monsters and the boss) is clamped with a
+    /// collide-and-slide sweep, so the player's 1000-mass body can never plow enemies around -
+    /// both sides body-block instead of pushing (owner request 2026-07-06; the reverse direction
+    /// was already blocked by the mass). Contact damage is unaffected: enemies still drive into
+    /// the player themselves to land their ram attack.
     /// Attach to: Player.prefab (requires a Rigidbody2D on the same GameObject).
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerMovement : MonoBehaviour
     {
+        // Stop this far short of a blocking body so the solver never has to separate an overlap
+        // (any overlap correction against mass 1 would read as a shove). Same skin idea as the dash.
+        private const float BlockSkin = 0.05f;
+
+        // A second pass lets a slide off the first contact still respect another one
+        // (e.g. the corner between two packed enemies).
+        private const int SlideIterations = 2;
+
         [Tooltip("Movement speed in world units per second. Overwritten at runtime by PlayerController from PlayerClassData.")]
         [SerializeField] private float moveSpeed = 5f;
 
+        [Tooltip("Layers the player's body must not push (the Enemy layer). Movement into them stops at contact and slides along them; empty = legacy solver pushing.")]
+        [SerializeField] private LayerMask bodyBlockLayers;
+
         private Rigidbody2D body;
+        private Collider2D bodyCollider;
         private Vector2 moveInput;
+        private readonly RaycastHit2D[] castBuffer = new RaycastHit2D[8];
 
         /// <summary>Intended velocity from input (direction * speed), independent of physics collisions.
         /// PlayerAnimator reads this so an enemy shoving the player never triggers the walk animation.</summary>
@@ -23,6 +41,17 @@ namespace AshenVeil.Player
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+
+            // Sweep only the physics (non-trigger) collider; the pickup trigger is larger than
+            // the body and would block movement a full radius early (same rule as the dash sweep).
+            foreach (Collider2D candidate in GetComponents<Collider2D>())
+            {
+                if (!candidate.isTrigger)
+                {
+                    bodyCollider = candidate;
+                    break;
+                }
+            }
         }
 
         /// <summary>Sets the movement speed. Called by PlayerController to apply class data.</summary>
@@ -38,7 +67,62 @@ namespace AshenVeil.Player
 
         private void FixedUpdate()
         {
-            body.linearVelocity = moveInput * moveSpeed;
+            body.linearVelocity = ClampAgainstBlockers(moveInput * moveSpeed);
+        }
+
+        /// <summary>
+        /// Collide-and-slide against bodyBlockLayers: the velocity component that would drive the
+        /// body into a blocker within this physics step is cancelled (approach is still allowed
+        /// until BlockSkin short of contact), while the tangential component survives so the
+        /// player slides around enemies instead of pushing them.
+        /// </summary>
+        private Vector2 ClampAgainstBlockers(Vector2 velocity)
+        {
+            if (bodyBlockLayers.value == 0 || bodyCollider == null)
+            {
+                return velocity;
+            }
+
+            ContactFilter2D filter = new ContactFilter2D();
+            filter.SetLayerMask(bodyBlockLayers);
+            filter.useTriggers = false;
+
+            for (int iteration = 0; iteration < SlideIterations; iteration++)
+            {
+                if (velocity.sqrMagnitude < 0.0001f)
+                {
+                    return Vector2.zero;
+                }
+
+                float step = velocity.magnitude * Time.fixedDeltaTime;
+                int hitCount = bodyCollider.Cast(velocity.normalized, filter, castBuffer, step + BlockSkin);
+                bool corrected = false;
+                for (int i = 0; i < hitCount; i++)
+                {
+                    RaycastHit2D hit = castBuffer[i];
+                    float into = Vector2.Dot(velocity, hit.normal); // negative while approaching
+                    if (into >= 0f)
+                    {
+                        continue;
+                    }
+
+                    // The approach may close the remaining gap this step, but never the skin.
+                    float allowed = Mathf.Max(0f, hit.distance - BlockSkin) / Time.fixedDeltaTime;
+                    float excess = -into - allowed;
+                    if (excess > 0f)
+                    {
+                        velocity += hit.normal * excess;
+                        corrected = true;
+                    }
+                }
+
+                if (!corrected)
+                {
+                    break;
+                }
+            }
+
+            return velocity;
         }
 
         /// <summary>Reads WASD / arrow key input from the keyboard as a direction of magnitude at most 1.</summary>

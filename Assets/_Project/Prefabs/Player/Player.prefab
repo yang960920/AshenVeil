@@ -212,6 +212,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerMovement
   moveSpeed: 5
+  bodyBlockLayers:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &1234567890123456789
 MonoBehaviour:
   m_ObjectHideFlags: 0
