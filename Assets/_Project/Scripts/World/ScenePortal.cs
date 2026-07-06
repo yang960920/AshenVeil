@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using AshenVeil.Combat;
 using AshenVeil.Player;
 
 namespace AshenVeil.World
@@ -21,18 +22,23 @@ namespace AshenVeil.World
         [SerializeField] private bool walkInActivate = false;
 
         private bool playerInRange;
+        private bool zoneRegistered;
+        private Health playerHealth;
 
         /// <summary>Destination scene file name, for tests/tools.</summary>
         public string TargetSceneName => targetSceneName;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.GetComponentInParent<PlayerController>() == null)
+            PlayerController player = other.GetComponentInParent<PlayerController>();
+            if (player == null)
             {
                 return;
             }
+            playerHealth = player.GetComponent<Health>();
             playerInRange = true;
-            if (walkInActivate)
+            RegisterZone();
+            if (walkInActivate && !PlayerIsDead())
             {
                 Travel();
             }
@@ -45,11 +51,58 @@ namespace AshenVeil.World
                 return;
             }
             playerInRange = false;
+            ReleaseZone();
+        }
+
+        // Scene unloads / disabling never fire OnTriggerExit2D, so the zone must be released
+        // here too or the E-skill suppression would leak into the next scene (BUG-004).
+        private void OnDisable()
+        {
+            ReleaseZone();
+        }
+
+        // The player prefab has two colliders (body + pickup trigger), so enter/exit can fire
+        // more than once; the flag keeps the InteractionZones counter balanced regardless.
+        private void RegisterZone()
+        {
+            if (!zoneRegistered)
+            {
+                zoneRegistered = true;
+                InteractionZones.Enter();
+            }
+        }
+
+        private void ReleaseZone()
+        {
+            if (zoneRegistered)
+            {
+                zoneRegistered = false;
+                InteractionZones.Exit();
+            }
+        }
+
+        private bool PlayerIsDead()
+        {
+            return playerHealth != null && playerHealth.IsDead;
         }
 
         private void Update()
         {
+            // Paused (class select / demo end screens): a modal screen must not let E load a
+            // scene underneath it. Mirrors SkillCaster / PlayerAttack / PotionFlask (BUG-007).
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (walkInActivate || !playerInRange)
+            {
+                return;
+            }
+
+            // A corpse standing on a portal must not travel mid-respawn-countdown; the save
+            // would capture the transient dead state.
+            if (PlayerIsDead())
             {
                 return;
             }

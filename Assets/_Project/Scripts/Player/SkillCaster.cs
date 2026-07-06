@@ -5,6 +5,7 @@ using AshenVeil.Combat;
 using AshenVeil.Core;
 using AshenVeil.Skills;
 using AshenVeil.UI;
+using AshenVeil.World;
 
 namespace AshenVeil.Player
 {
@@ -107,7 +108,9 @@ namespace AshenVeil.Player
             }
 
             if (keyboard.qKey.wasPressedThisFrame) TryCast(1);
-            if (keyboard.eKey.wasPressedThisFrame) TryCast(2);
+            // E doubles as the interact key (healer, portals). Inside an interaction zone the
+            // press belongs to the interaction, never to the E-slot skill (BUG-004).
+            if (keyboard.eKey.wasPressedThisFrame && !InteractionZones.PlayerInside) TryCast(2);
             if (keyboard.rKey.wasPressedThisFrame) TryCast(3);
         }
 

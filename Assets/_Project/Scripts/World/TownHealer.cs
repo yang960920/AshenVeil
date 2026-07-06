@@ -34,6 +34,7 @@ namespace AshenVeil.World
         private PotionFlask playerFlask;
         private bool playerInRange;
         private bool dialogueSearched;
+        private bool zoneRegistered;
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -46,6 +47,7 @@ namespace AshenVeil.World
             playerHealth = player.GetComponent<Health>();
             playerFlask = player.GetComponent<PotionFlask>();
             playerInRange = true;
+            RegisterZone();
             if (walkInActivate)
             {
                 OpenDialogue();
@@ -59,6 +61,7 @@ namespace AshenVeil.World
                 return;
             }
             playerInRange = false;
+            ReleaseZone();
 
             // Walking away closes the dialogue; the field reference is enough (never opened = never resolved).
             if (dialogue != null && dialogue.IsOpen)
@@ -67,9 +70,49 @@ namespace AshenVeil.World
             }
         }
 
+        // Scene unloads / disabling never fire OnTriggerExit2D, so the zone must be released
+        // here too or the E-skill suppression would leak into the next scene (BUG-004).
+        private void OnDisable()
+        {
+            ReleaseZone();
+        }
+
+        // The player prefab has two colliders (body + pickup trigger), so enter/exit can fire
+        // more than once; the flag keeps the InteractionZones counter balanced regardless.
+        private void RegisterZone()
+        {
+            if (!zoneRegistered)
+            {
+                zoneRegistered = true;
+                InteractionZones.Enter();
+            }
+        }
+
+        private void ReleaseZone()
+        {
+            if (zoneRegistered)
+            {
+                zoneRegistered = false;
+                InteractionZones.Exit();
+            }
+        }
+
         private void Update()
         {
+            // Paused (class select / demo end screens): a modal screen must not let E open the
+            // dialogue underneath it. Mirrors SkillCaster / PlayerAttack / PotionFlask (BUG-007).
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (walkInActivate || !playerInRange)
+            {
+                return;
+            }
+
+            // A corpse cannot talk to the healer during the respawn countdown.
+            if (playerHealth != null && playerHealth.IsDead)
             {
                 return;
             }
