@@ -92,7 +92,9 @@ Vertical stone wall surface seen straight on (the front face of a dungeon wall),
 Avoid: photorealism, top-down view, bright colors, visible vertical seams, moss or vegetation, text, watermark.
 ```
 
-> 수령 후 처리: 세로 밴드 하나(1024×256)를 잘라 4변형 × 256px로 슬라이스하고, 이웃 인식 벽 타일(WallFaceTile)을 구현해 "아래가 바닥인 벽 칸"에만 앞면을 그린다. 상판(§2.2)은 그대로 재사용 — 순수 비주얼 작업, 충돌/베이크 불변.
+> 수령 후 처리: 세로 밴드 하나(1024×256)를 잘라 4변형 × 256px로 슬라이스하고, 이웃 인식 벽 타일(WallFaceTile)이 "아래가 바닥인 벽 칸"에만 앞면을 그린다. 상판(§2.2)은 그대로 재사용 — 순수 비주얼 작업, 충돌/베이크 불변.
+>
+> **2026-07-06 상태: B안 구현 완료.** `WallFaceTile`이 적용되어 있고, 실제 아트가 오기 전까지 wall.png에서 합성한 임시 앞면(상단 하이라이트 + 하단 그림자)이 들어가 있다. 이 프롬프트로 진짜 앞면을 뽑으면 `Assets/_Project/Art/Tilesets/DungeonWallFace/DungeonWallFace_c0~c3.png` **4개 파일 내용만 교체**하면 된다(파일명/GUID 유지 → 코드·에셋 수정 불필요).
 
 ---
 

@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca35b2cf78174bb1852d2f790c3176be, type: 3}
+  m_Script: {fileID: 11500000, guid: 5a8a273029b848b990d96d77cf16693c, type: 3}
   m_Name: Tile_DungeonWall
-  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.World.PatternTile
-  sprites:
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.World.WallFaceTile
+  topSprites:
   - {fileID: 21300000, guid: d72651ba1b3c41588c45e38df2574a9a, type: 3}
   - {fileID: 21300000, guid: c18f09255d3a4f13a756072b571bc880, type: 3}
   - {fileID: 21300000, guid: bed45a17ca044e96af4c0ad93f5c0cd1, type: 3}
@@ -29,6 +29,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0c6933c6f89d469492e5103c1c90d180, type: 3}
   - {fileID: 21300000, guid: 68d89e885cd846e1880ed5c6e84862bc, type: 3}
   - {fileID: 21300000, guid: a9d49c6f1cfc4ebbb9e0b14f7e14fbf1, type: 3}
-  gridWidth: 4
-  gridHeight: 4
+  topGridWidth: 4
+  topGridHeight: 4
+  faceSprites:
+  - {fileID: 21300000, guid: 89a9aaee8e1246f38dbd5cedc2cbd2b8, type: 3}
+  - {fileID: 21300000, guid: 2967ce09866e4b4886abf7986b656197, type: 3}
+  - {fileID: 21300000, guid: dff1e6da2de946aa8189d63ed9d6a8e6, type: 3}
+  - {fileID: 21300000, guid: 443193c58a834f7bac070b69e68facaa, type: 3}
   colliderType: 2

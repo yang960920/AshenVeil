@@ -73,3 +73,17 @@ Used In: 04_Test_Combat dungeon Walls tilemap (all wall/pillar cells referencing
 Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies. CONFIRM the base image model's commercial-use license. This texture is the wall TOP; the plan-B front-face texture (ArtRequest section 2.6) will pair with it for the pseudo-3D wall look and REUSES this asset unchanged.
 Approved for Demo: Pending owner Play Mode pass.
 ```
+
+### Dungeon wall front-face — interim synthesized band (2026-07-06)
+
+```text
+Asset Name: Dungeon wall front-face tiles (4 interim variants)
+File Path: Assets/_Project/Art/Tilesets/DungeonWallFace/DungeonWallFace_c{0-3}.png
+AI Tool: Derived from the AI-generated ArtSource/wall.png (see the wall-top entry above) - NOT a separate generation. Claude Code cut a 1024x256 band and baked top-lit shading (top highlight, vertical falloff, floor contact shadow) via System.Drawing.
+Prompt Summary: interim stand-in for ArtRequest section 2.6 (wall front face); the real generated face texture will REPLACE these 4 files in place (same filenames/GUIDs, no code or asset change).
+Generated Date: 2026-07-06
+Edited By: Claude Code (band cut + gradient shading + 4x 256px slices, PPU 256; consumed by the new WallFaceTile on floor-adjacent wall cells).
+Used In: 04_Test_Combat dungeon Walls tilemap - wall cells bordering open ground to the south (plan-B pseudo-3D walls).
+Risk Notes: Same provenance/disclosure status as ArtSource/wall.png. Interim quality accepted until the section 2.6 texture lands.
+Approved for Demo: Interim - to be replaced by the real section 2.6 face texture.
+```
