@@ -45,3 +45,17 @@ Used In: player character animation (Berserker) — Berserker_Locomotion.control
 Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies. CONFIRM the base image model's commercial-use license. The ComfyUI decontamination punched ~6k interior transparent holes (erased highlights) per sheet; owner accepts (no visible in-game impact). Source masters are hand-arranged reference grids kept out of git.
 Approved for Demo: Yes (owner-generated and selected) - pending base-model license + prompt record.
 ```
+
+### Dungeon floor tileset — seamless flagstone texture (2026-07-06)
+
+```text
+Asset Name: Dungeon floor tiles (16-piece pattern set)
+File Path: Assets/_Project/Art/Tilesets/DungeonFloor/DungeonFloor_r{0-3}_c{0-3}.png (game-ready 256px slices). Source master ArtSource/tile.png (1254x1254, gitignored - ArtSource/ holds AI masters).
+AI Tool: GPT/ChatGPT image generation (owner-run). Game-side processing by Claude Code via System.Drawing: bicubic resize 1254->1024, 4x4 slice into 16x 256px pieces ordered bottom-left row-major.
+Prompt Summary: Docs/Planning/ArtRequest_DemoAssets_PromptList.md section 2.1 (seamless tileable dungeon floor, cracked ash-dusted flagstones, ember flecks, strict top-down, painted dark fantasy). Seam check passed: 2x2 tiled composite shows no visible cross seams.
+Generated Date: 2026-07-06
+Edited By: Claude Code (resize/slice/import metas PPU 256 Bilinear; new PatternTile TileBase spreads the 4x4 grid across cells so the seamless continuity survives - Tile_DungeonGround.asset converted in place, same GUID, no scene re-bake).
+Used In: 04_Test_Combat dungeon Ground tilemap (all floor cells referencing Tile_DungeonGround, including the corridor).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies. CONFIRM the base image model's commercial-use license. Old placeholder dark tint (0.16/0.14/0.18) removed - PatternTile locks color to white.
+Approved for Demo: Pending owner Play Mode pass of the applied floor.
+```

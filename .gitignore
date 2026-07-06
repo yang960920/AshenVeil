@@ -95,3 +95,6 @@ anthropic_api_key.txt
 # Optional: large local exports
 ExportedBuilds/
 LocalBuilds/
+
+# AI art source masters (prompts + provenance logged in Docs/17; game-ready slices live in Assets/_Project/Art/)
+ArtSource/
