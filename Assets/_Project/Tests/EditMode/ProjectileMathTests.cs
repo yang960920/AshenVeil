@@ -75,5 +75,35 @@ namespace AshenVeil.Tests.EditMode
             Vector2 rotated = ProjectileMath.Rotate(Vector2.right, 90f);
             Assert.AreEqual(0f, (rotated - Vector2.up).magnitude, Tolerance);
         }
+
+        [Test]
+        public void FillSpreadDirections_MatchesAllocatingVariant()
+        {
+            Vector2[] allocated = ProjectileMath.SpreadDirections(new Vector2(3f, 4f), 5, 40f);
+            var buffer = new Vector2[8];
+
+            int written = ProjectileMath.FillSpreadDirections(new Vector2(3f, 4f), 5, 40f, buffer);
+
+            Assert.AreEqual(5, written);
+            for (int i = 0; i < written; i++)
+            {
+                Assert.AreEqual(0f, (allocated[i] - buffer[i]).magnitude, Tolerance);
+            }
+        }
+
+        [Test]
+        public void FillSpreadDirections_ClampsToBufferLength()
+        {
+            var buffer = new Vector2[3];
+            int written = ProjectileMath.FillSpreadDirections(Vector2.right, 5, 40f, buffer);
+            Assert.AreEqual(3, written);
+        }
+
+        [Test]
+        public void FillSpreadDirections_NullBufferOrZeroCount_WritesNothing()
+        {
+            Assert.AreEqual(0, ProjectileMath.FillSpreadDirections(Vector2.right, 3, 40f, null));
+            Assert.AreEqual(0, ProjectileMath.FillSpreadDirections(Vector2.right, 0, 40f, new Vector2[4]));
+        }
     }
 }

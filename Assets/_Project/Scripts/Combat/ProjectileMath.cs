@@ -21,21 +21,40 @@ namespace AshenVeil.Combat
                 return new Vector2[0];
             }
 
+            var directions = new Vector2[count];
+            FillSpreadDirections(direction, count, totalSpreadDegrees, directions);
+            return directions;
+        }
+
+        /// <summary>
+        /// Non-allocating variant of <see cref="SpreadDirections"/>: fills <paramref name="results"/>
+        /// with the same fan geometry and returns the count written (clamped to the buffer length).
+        /// Hot-path callers (ProjectilePool - ranged enemies fire constantly on the big grid) pass a
+        /// reusable buffer so every shot stops costing a heap allocation.
+        /// </summary>
+        public static int FillSpreadDirections(Vector2 direction, int count, float totalSpreadDegrees, Vector2[] results)
+        {
+            if (results == null || count <= 0)
+            {
+                return 0;
+            }
+            count = Mathf.Min(count, results.Length);
+
             Vector2 center = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
             if (count == 1)
             {
-                return new[] { center };
+                results[0] = center;
+                return 1;
             }
 
             float spread = Mathf.Abs(totalSpreadDegrees);
-            var directions = new Vector2[count];
             for (int i = 0; i < count; i++)
             {
                 // Evenly spaced from -spread/2 to +spread/2 inclusive.
                 float angle = -spread * 0.5f + spread * i / (count - 1);
-                directions[i] = Rotate(center, angle);
+                results[i] = Rotate(center, angle);
             }
-            return directions;
+            return count;
         }
 
         /// <summary>Rotates a vector by the given angle in degrees (counter-clockwise).</summary>

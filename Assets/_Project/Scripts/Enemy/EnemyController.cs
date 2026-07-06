@@ -77,6 +77,15 @@ namespace AshenVeil.Enemy
         /// <summary>Seconds of no return progress before the enemy snaps to home (wall wedge).</summary>
         private const float ReturnStuckTeleportDelay = 1.5f;
 
+        /// <summary>Frames between line-of-sight raycasts. The linecast is the dominant per-frame
+        /// physics cost with hundreds of live enemies on the 10x grid (every idle enemy in
+        /// detection range casts); re-checking every few frames instead of every frame cuts that
+        /// by the interval factor, and ~0.1s of extra detection latency is imperceptible.</summary>
+        private const int LosCheckIntervalFrames = 6;
+
+        private bool cachedLineOfSight;
+        private int nextLosCheckFrame;
+
         /// <summary>Current chase target (the player), or null before resolution.</summary>
         public Transform Target => target;
 
@@ -117,6 +126,9 @@ namespace AshenVeil.Enemy
             ownHealth = GetComponent<Health>();
             // 0 when the Obstacle layer does not exist; detection then falls back to distance-only.
             obstacleMask = LayerMask.GetMask("Obstacle");
+            // Stagger the per-instance raycast cadence so a packed room does not fire all its
+            // line-of-sight checks on the same frame (instance ids are effectively arbitrary).
+            nextLosCheckFrame = Mathf.Abs(GetInstanceID()) % LosCheckIntervalFrames;
         }
 
         private void OnEnable()
@@ -369,7 +381,16 @@ namespace AshenVeil.Enemy
             {
                 return true;
             }
-            return !Physics2D.Linecast(transform.position, target.position, obstacleMask);
+
+            // Throttled: the linecast runs at most once per LosCheckIntervalFrames per enemy
+            // (and at most once per frame across this method's multiple call sites); between
+            // checks the cached result is reused.
+            if (Time.frameCount >= nextLosCheckFrame)
+            {
+                cachedLineOfSight = !Physics2D.Linecast(transform.position, target.position, obstacleMask);
+                nextLosCheckFrame = Time.frameCount + LosCheckIntervalFrames;
+            }
+            return cachedLineOfSight;
         }
 
         private void FixedUpdate()
@@ -387,6 +408,10 @@ namespace AshenVeil.Enemy
                 if (toHome.sqrMagnitude <= HomeArriveDistance * HomeArriveDistance)
                 {
                     body.linearVelocity = Vector2.zero;
+                    // Arrival must flip to Idle here, not only in UpdateAggroState: that method
+                    // early-outs when the target is gone, which would otherwise leave a returner
+                    // with no player stuck in Returning forever.
+                    aggroState = AggroState.Idle;
                     return;
                 }
 

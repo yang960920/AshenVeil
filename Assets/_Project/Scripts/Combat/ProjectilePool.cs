@@ -19,6 +19,10 @@ namespace AshenVeil.Combat
 
         private static ProjectilePool instance;
 
+        // Reusable direction buffer for SpawnSpread; grows to the largest fan ever fired. Contents
+        // are overwritten on every call, so no reset is needed between Play sessions.
+        private static Vector2[] spreadBuffer = new Vector2[8];
+
         private readonly Queue<Projectile> available = new Queue<Projectile>();
 
         private void Awake()
@@ -65,11 +69,15 @@ namespace AshenVeil.Combat
                 return;
             }
 
-            Vector2[] directions = ProjectileMath.SpreadDirections(direction, count, totalSpreadDegrees);
-            for (int i = 0; i < directions.Length; i++)
+            if (count > spreadBuffer.Length)
+            {
+                spreadBuffer = new Vector2[Mathf.NextPowerOfTwo(count)];
+            }
+            int written = ProjectileMath.FillSpreadDirections(direction, count, totalSpreadDegrees, spreadBuffer);
+            for (int i = 0; i < written; i++)
             {
                 Projectile projectile = instance.available.Count > 0 ? instance.available.Dequeue() : instance.CreateInstance();
-                projectile.Launch(origin, directions[i], attackValue, damageMultiplier, speed, maxDistance, targetLayers, instance);
+                projectile.Launch(origin, spreadBuffer[i], attackValue, damageMultiplier, speed, maxDistance, targetLayers, instance);
             }
         }
 
