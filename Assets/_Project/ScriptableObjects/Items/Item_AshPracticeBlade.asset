@@ -23,3 +23,5 @@ MonoBehaviour:
   statModifiers:
   - statType: 0
     value: 5
+  - statType: 3
+    value: 8
