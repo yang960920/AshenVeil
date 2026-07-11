@@ -319,6 +319,38 @@ Avoid: photorealism, visible face, skeletal fantasy cliche, bright colors, drawn
 - 몬스터 체감 크기는 §4 표 참조 (예: Grave Brute는 영웅의 1.2배, 보스는 1.6배)
 - 애니메이션 세트(데모 필수): Idle / Walk / Attack / Death — 기존 `BerserkerAnimationBuilder` 파이프라인 그대로 재사용 가능(같은 그리드 규격으로 주면 재슬라이스만 하면 됨)
 
+### 6.1 광전사 8방향 Walk 재렌더 요청 스펙 (2026-07-11 오너 결정)
+
+2026-07-11 통합한 24프레임 납품본(`Unity_Walk_8Dir_24Frames`)의 Play Mode 실측 결과 두 가지 문제 확인 → **재렌더 결정**. 프레임 자체는 깨끗함(모션 블러/프레임 블렌딩/누끼 잔여물 없음 — 픽셀 분석으로 확인). 문제는 렌더 세팅 두 가지:
+
+| 문제 | 원인 (측정값) | 요청 스펙 |
+|---|---|---|
+| 걷기만 뿌옇게 보임 | 카메라가 멀어서 몸통이 512 캔버스에 ~215px (2026-07-07 납품본은 ~313px) → PPU를 176으로 낮춰 월드 크기를 맞추면서 화면 확대율 ~1.45배 증가 | 카메라를 당겨 **몸통(정수리~지면) 310~330px** — PPU 256 복귀 |
+| 재생 중 잔상(judder) | 24프레임 @ 18fps = 포즈당 55.6ms 유지 (이전 32 @ 24fps = 41.7ms) → 프레임 간 이동량 33% 증가 | **방향당 32프레임**, 재생 24fps — 보행 주기 1.33초 유지 |
+
+원본 `.blend`(`warrior_unarmed_walk_retargeted_v2.blend`, 42프레임 @30fps 루프)가 납품 폴더에 있으므로 재출력만 하면 된다. 렌더 파이프라인에 복붙할 요청 블록:
+
+```text
+Re-render the 8-direction walk cycle (warrior_unarmed_walk_retargeted_v2.blend, source loop frames 1-42 @ 30fps) with everything identical to the Unity_Walk_8Dir_24Frames delivery EXCEPT the two changes below.
+
+CHANGE 1 - framing (fixes blurriness in engine):
+- Move the camera closer so the character's body height (top of head to the ground line, weapon excluded) is 310-330 px in the 512x512 canvas. The previous 24-frame delivery had only ~215 px.
+- Keep the ground line on the SAME pixel row across all frames and all 8 directions, roughly 105-125 px above the bottom canvas edge.
+- Nothing may clip the canvas in ANY frame of ANY direction - watch the axe head, which dips below the feet on some frames. If it cannot fit, keep the ground line consistent and reduce the scale slightly rather than letting anything clip.
+
+CHANGE 2 - sampling (fixes ghosting/judder in playback):
+- 32 frames per direction instead of 24, evenly sampled over the full 42-frame loop (same resampling rule as before, f00 = source frame 1.0). Recommended Unity playback: Samples 24 (exact period value is 23.41 fps; 24 keeps the 1.33 s stride cadence).
+
+KEEP IDENTICAL to the previous delivery:
+- 512x512 transparent PNG per frame, straight (non-premultiplied) alpha, clean anti-aliased edges, no white fringe, no ground shadow, no baked motion blur.
+- Same camera elevation/angle, same lighting, same character look.
+- Walk in place: forward root motion removed, vertical bob and lateral sway kept.
+- Same folder layout and naming: individual_512/direction_XX_YYYdeg/walk_dXX_fNN.png (f00-f31), plus metadata.json (direction degrees, sample times, recommended fps) and an all-directions preview sheet. The 256 px variant is not needed.
+- State the direction order explicitly in metadata.json. The 24-frame delivery was dir00..dir07 = SE, E, NE, N, NW, W, SW, S (45-degree counter-clockwise steps); keeping that order is preferred but not required - it will be verified frame by frame on receipt either way.
+```
+
+> **수령 후 처리(내 작업, 이번 24프레임 통합과 동일한 방식)**: 방향 매핑 육안 재검증 → 8×4/32프레임 시트(4096×2048) 합성 → 같은 파일 자리 교체(GUID 보존, controller/prefab 무수정) → `CharacterSheetSlicer` 상수를 8×4/32/PPU 256으로, `BerserkerAnimationBuilder.Walk8Fps`를 24로 복귀 → 지면선 재측정으로 발 피벗 갱신 → `Docs/17` 기록. 비압축 텍스처 메모리는 ~201MB → ~268MB로 되돌아감(2026-07-07에 오너 수용했던 수준).
+
 ---
 
 ## 7. 후순위 목록 (지금 안 뽑아도 되지만 잊지 않기 위해 기록)
