@@ -29,6 +29,12 @@ namespace AshenVeil.Player
         [Tooltip("Layers the player's body must not push (the Enemy layer). Movement into them stops at contact and slides along them; empty = legacy solver pushing.")]
         [SerializeField] private LayerMask bodyBlockLayers;
 
+        [Tooltip("Attack whose committed melee swing locks movement (owner decision 2026-07-11). Defaults to the PlayerAttack on this GameObject; empty = no lock.")]
+        [SerializeField] private PlayerAttack attack;
+
+        [Tooltip("Skill caster whose committed Q leap locks movement input (the leap itself moves the body). Defaults to the SkillCaster on this GameObject; empty = no lock.")]
+        [SerializeField] private SkillCaster caster;
+
         private Rigidbody2D body;
         private Collider2D bodyCollider;
         private Vector2 moveInput;
@@ -41,6 +47,14 @@ namespace AshenVeil.Player
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            if (attack == null)
+            {
+                attack = GetComponent<PlayerAttack>();
+            }
+            if (caster == null)
+            {
+                caster = GetComponent<SkillCaster>();
+            }
 
             // Sweep only the physics (non-trigger) collider; the pickup trigger is larger than
             // the body and would block movement a full radius early (same rule as the dash sweep).
@@ -62,7 +76,12 @@ namespace AshenVeil.Player
 
         private void Update()
         {
-            moveInput = ReadMoveInput();
+            // The melee swing and the Q leap are committed actions: the INPUT is dropped (not
+            // just the velocity) so PlannedVelocity reads zero and the animator never leaves the
+            // committed facing. During the leap, SkillCaster moves the body itself.
+            bool committed = (attack != null && attack.IsAttacking)
+                || (caster != null && caster.IsLeaping);
+            moveInput = committed ? Vector2.zero : ReadMoveInput();
         }
 
         private void FixedUpdate()

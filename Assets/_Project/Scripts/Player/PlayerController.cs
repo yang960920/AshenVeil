@@ -230,6 +230,10 @@ namespace AshenVeil.Player
             if (attack != null && classData != null)
             {
                 attack.Configure(classData.PrimarySkill, effective.Get(StatType.AttackPower));
+                // AttackSpeed stat is percent points (+20 = 1.2x); PlayerAttack scales the swing,
+                // hit timing and cooldown, and PlayerAnimator mirrors it into the Animator so the
+                // attack animation speeds up to match.
+                attack.SetAttackSpeedBonus(effective.Get(StatType.AttackSpeed));
             }
 
             if (caster != null)

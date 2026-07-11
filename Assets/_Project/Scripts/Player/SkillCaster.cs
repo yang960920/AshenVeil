@@ -14,6 +14,10 @@ namespace AshenVeil.Player
     /// basic attack owned by PlayerAttack). W is deliberately NOT used - it belongs to WASD movement.
     /// Resolves effective values through PlayerSkillTree, applies the Docs/06 damage formula per
     /// target, and tracks one cooldown per skill.
+    /// The Dash kind (Q, Ruin Leap) is a committed run-jump-attack (owner decision 2026-07-11):
+    /// the aim direction is locked at the cast, the flight interpolates to the swept destination
+    /// over the clip's run+jump frames, the landing AoE fires at leapHitTime (clip f23), and
+    /// movement/basic attacks stay locked for leapDuration. Death cancels the leap.
     /// Attach to: Player.prefab (expects Health, PlayerAim, PlayerStats, PlayerSkillTree, Rigidbody2D).
     /// </summary>
     public class SkillCaster : MonoBehaviour
@@ -32,6 +36,15 @@ namespace AshenVeil.Player
         [Tooltip("Bonus damage added to skill base damage. Set at runtime by PlayerController from the player's effective stats.")]
         [SerializeField] private float attackPower;
 
+        [Tooltip("Q leap only: time from the cast until the landing impact, matching the main hit frame of the 48-frame 13fps clip (f23 = 23/13 s; delivery suggests f22-f24). The player travels from the cast point to the dash destination over this window.")]
+        [SerializeField] private float leapHitTime = 23f / 13f;
+
+        [Tooltip("Q leap only: full clip length (48 frames @ 13fps). Movement input stays locked and no new basic attack or leap can start until it ends.")]
+        [SerializeField] private float leapDuration = 48f / 13f;
+
+        [Tooltip("Basic attack whose committed swing blocks starting the leap (and vice versa). Defaults to the PlayerAttack on this GameObject.")]
+        [SerializeField] private PlayerAttack attack;
+
         private Health ownHealth;
         private PlayerAim aim;
         private PlayerStats stats;
@@ -46,6 +59,23 @@ namespace AshenVeil.Player
         // Cooldown end time (Time.time based) per skill asset.
         private readonly Dictionary<SkillData, float> cooldownUntil = new Dictionary<SkillData, float>();
 
+        // In-flight Q leap: the player is committed for leapDuration; the position interpolates
+        // from leapStart to leapDestination and the landing AoE fires at leapHitTime (clip f23).
+        private float leapTimer;
+        private float leapElapsed;
+        private bool leapHitPending;
+        private Vector2 leapStart;
+        private Vector2 leapDestination;
+        private ResolvedSkill pendingLeap;
+
+        /// <summary>Raised when the Q leap starts, with the locked aim direction. PlayerAnimator
+        /// listens to fire the QSkill trigger and aim the directional clip.</summary>
+        public event System.Action<Vector2> OnLeapStarted;
+
+        /// <summary>True while the Q leap is in progress. PlayerMovement locks movement,
+        /// PlayerAnimator freezes the facing and PlayerAttack refuses new swings for its duration.</summary>
+        public bool IsLeaping => leapTimer > 0f;
+
         private void Awake()
         {
             ownHealth = GetComponent<Health>();
@@ -53,6 +83,10 @@ namespace AshenVeil.Player
             stats = GetComponent<PlayerStats>();
             skillTree = GetComponent<PlayerSkillTree>();
             body = GetComponent<Rigidbody2D>();
+            if (attack == null)
+            {
+                attack = GetComponent<PlayerAttack>();
+            }
 
             // The dash sweeps only the physics (non-trigger) collider; the pickup trigger is
             // larger than the body and would otherwise stop dashes a full radius early.
@@ -96,6 +130,8 @@ namespace AshenVeil.Player
                 return;
             }
 
+            TickLeap();
+
             if (ownHealth == null || ownHealth.IsDead || skillTree == null)
             {
                 return;
@@ -122,8 +158,16 @@ namespace AshenVeil.Player
                 return;
             }
 
-            AudioManager.Play(AudioCue.SkillCast);
             ResolvedSkill resolved = skillTree.Resolve(skill);
+
+            // The leap is a committed action like the basic swing: neither commit can start
+            // while the other one is running (and the leap never restarts itself mid-flight).
+            if (resolved.Kind == SkillKind.Dash && (IsLeaping || (attack != null && attack.IsAttacking)))
+            {
+                return;
+            }
+
+            AudioManager.Play(AudioCue.SkillCast);
             Execute(resolved);
             cooldownUntil[skill] = Time.time + resolved.Cooldown;
         }
@@ -196,17 +240,68 @@ namespace AshenVeil.Player
                 }
             }
 
-            Vector2 destination = (Vector2)transform.position + direction * distance;
-            if (body != null)
+            // Commit the leap (owner decision 2026-07-11, run-jump-attack clip): the direction is
+            // locked now, the flight interpolates in FixedUpdate over the run+jump frames, and
+            // the landing (position snap + AoE) fires at leapHitTime = the clip's impact frame.
+            leapStart = body != null ? body.position : (Vector2)transform.position;
+            leapDestination = leapStart + direction * distance;
+            leapElapsed = 0f;
+            leapTimer = leapDuration;
+            leapHitPending = true;
+            pendingLeap = resolved;
+            OnLeapStarted?.Invoke(direction);
+        }
+
+        /// <summary>Advances the committed leap: cancels it on death (Death interrupts Q) and
+        /// fires the landing impact - destination snap plus the AoE circle - at leapHitTime.</summary>
+        private void TickLeap()
+        {
+            if (leapTimer <= 0f)
             {
-                body.position = destination;
-            }
-            else
-            {
-                transform.position = destination;
+                return;
             }
 
-            DamageCircle(destination, resolved);
+            leapTimer -= Time.deltaTime;
+            leapElapsed += Time.deltaTime;
+
+            if (ownHealth != null && ownHealth.IsDead)
+            {
+                leapTimer = 0f;
+                leapHitPending = false;
+                return;
+            }
+
+            if (leapHitPending && leapElapsed >= leapHitTime)
+            {
+                leapHitPending = false;
+                if (body != null)
+                {
+                    body.position = leapDestination;
+                }
+                else
+                {
+                    transform.position = leapDestination;
+                }
+                DamageCircle(leapDestination, pendingLeap);
+            }
+        }
+
+        private void FixedUpdate()
+        {
+            // Carry the flight: MovePosition drives the motion (PlayerMovement zeroes the input
+            // velocity while IsLeaping), reaching the destination exactly at the impact frame.
+            if (leapTimer > 0f && leapHitPending && body != null)
+            {
+                float progress = Mathf.Clamp01(leapElapsed / Mathf.Max(0.01f, leapHitTime));
+                body.MovePosition(Vector2.Lerp(leapStart, leapDestination, progress));
+            }
+        }
+
+        private void OnDisable()
+        {
+            // Mirrors PlayerAttack: a disable mid-leap must not leave a stale movement lock.
+            leapTimer = 0f;
+            leapHitPending = false;
         }
 
         private void ExecuteBuff(ResolvedSkill resolved)

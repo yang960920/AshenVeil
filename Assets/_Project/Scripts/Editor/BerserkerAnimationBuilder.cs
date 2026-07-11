@@ -10,17 +10,18 @@ namespace AshenVeil.EditorTools
     /// Builds the full Berserker animator from the sliced sheets and wires it onto the Player prefab.
     ///
     /// Menu: AshenVeil > Sprites > Build Berserker Animator (Idle/Walk/Attack/Death)
-    ///   - Looping Idle (Berserker_Idle.png) clip, an 8-direction Walk blend tree (the 8
-    ///     Walk8/Berserker_Walk8_*.png sheets on a SimpleDirectional2D tree over DirX/DirY —
-    ///     sprite curves cannot blend, so the highest-weight clip wins, which snaps cleanly to
-    ///     the nearest of the 8 directions and keeps frame phase across turns), one-shot Attack
-    ///     (Berserker_Attack.png) and Death (Berserker_Death.png) clips, plus a controller:
-    ///       params: Speed (float), Attack (trigger), Dead (bool), DirX/DirY (float, walk facing)
+    ///   - 8-direction Idle, Walk, one-shot Attack and one-shot Death blend trees (the
+    ///     Idle8/Walk8/Attack8/Death8 Berserker_*8_*.png sheets on SimpleDirectional2D trees
+    ///     over DirX/DirY — sprite curves cannot blend, so the highest-weight clip wins, which
+    ///     snaps cleanly to the nearest of the 8 directions and keeps frame phase across
+    ///     turns), plus a controller:
+    ///       params: Speed (float), Attack (trigger), Dead (bool), DirX/DirY (float, facing),
+    ///       AttackSpeed (float, Attack state speed multiplier driven by the equipment stat)
     ///       Idle(default) <-> Walk on Speed; Idle/Walk -> Attack on the Attack trigger, Attack ->
     ///       Idle on exit time; Any State -> Death when Dead, Death -> Idle when not Dead (revive).
     ///     Clips and controller are rebuilt in place (stable GUIDs) so a wired prefab keeps its refs.
-    ///     The legacy side-view Berserker_Walk clip is still rebuilt as a fallback asset but is no
-    ///     longer referenced by the controller.
+    ///     The legacy side-view Berserker_Idle and Berserker_Walk clips are still rebuilt as
+    ///     fallback assets but are no longer referenced by the controller.
     ///
     /// Menu: AshenVeil > Sprites > Apply Berserker Animator To Player
     ///   - Sets the SpriteRenderer to Idle frame 0, resets the tint to white, and adds/assigns an
@@ -33,6 +34,10 @@ namespace AshenVeil.EditorTools
         private const string AttackSheetPath = "Assets/_Project/Art/Characters/Berserker_Attack.png";
         private const string DeathSheetPath = "Assets/_Project/Art/Characters/Berserker_Death.png";
         private const string Walk8Folder = "Assets/_Project/Art/Characters/Walk8";
+        private const string Idle8Folder = "Assets/_Project/Art/Characters/Idle8";
+        private const string Attack8Folder = "Assets/_Project/Art/Characters/Attack8";
+        private const string Death8Folder = "Assets/_Project/Art/Characters/Death8";
+        private const string Q8Folder = "Assets/_Project/Art/Characters/Q8";
 
         /// <summary>
         /// Blend positions for the 8 walk clips, index-aligned with
@@ -56,13 +61,23 @@ namespace AshenVeil.EditorTools
         private const string PlayerPrefabPath = "Assets/_Project/Prefabs/Player/Player.prefab";
 
         private const float IdleFps = 10f;
+        // 32-frame idle at 17fps ~= the delivery's exact 16.84fps (1.9s source loop -> 1.88s).
+        private const float Idle8Fps = 17f;
         private const float WalkFps = 12f;
-        // 24-frame cycle at 18fps = 1.33s per loop, the same cadence as the previous 32 @
-        // 24fps and the legacy 16 @ 12fps walk, so the stride keeps matching the tuned move
-        // speed (no new foot sliding).
-        private const float Walk8Fps = 18f;
-        private const float AttackFps = 14f;  // a quick swing
-        private const float DeathFps = 12f;
+        // 32-frame cycle at 24fps = 1.33s per loop (delivery's exact period is 23.41fps),
+        // the same cadence as the legacy 16 @ 12fps walk, so the stride keeps matching the
+        // tuned move speed (no new foot sliding).
+        private const float Walk8Fps = 24f;
+        private const float AttackFps = 14f;  // legacy side-view swing (fallback asset)
+        // 32-frame horizontal swing at 13fps ~= the delivery's exact 12.92fps (2.46s, plays once).
+        private const float Attack8Fps = 13f;
+        private const float DeathFps = 12f;   // legacy side-view fall (fallback asset)
+        // 32-frame falling-forward death at 12fps ~= the delivery's exact 12.08fps (2.67s,
+        // plays once; the non-looping clip holds f31 while the Death state stays active).
+        private const float Death8Fps = 12f;
+        // 48-frame run-jump-attack (Q leap) at 13fps ~= the delivery's exact 12.82fps (3.69s,
+        // plays once; the landing impact frame is f23 - SkillCaster.leapHitTime mirrors it).
+        private const float Q8Fps = 13f;
         private const float MoveThreshold = 0.1f;
 
         [MenuItem("AshenVeil/Sprites/Build Berserker Animator (Idle/Walk/Attack/Death)")]
@@ -76,8 +91,8 @@ namespace AshenVeil.EditorTools
 
             EnsureFolder(AnimFolder);
 
+            // Legacy side-view idle/walk/attack/death: rebuilt as fallback assets, no longer wired into the controller.
             AnimationClip idle = BuildClip(IdleSheetPath, "Berserker_Idle", IdleFps, loop: true);
-            // Legacy side-view walk: rebuilt as a fallback asset, no longer wired into the controller.
             AnimationClip walk = BuildClip(WalkSheetPath, "Berserker_Walk", WalkFps, loop: true);
             AnimationClip attack = BuildClip(AttackSheetPath, "Berserker_Attack", AttackFps, loop: false);
             AnimationClip death = BuildClip(DeathSheetPath, "Berserker_Death", DeathFps, loop: false);
@@ -95,7 +110,59 @@ namespace AshenVeil.EditorTools
                 if (walk8[i] == null)
                 {
                     Debug.LogError("BerserkerAnimationBuilder: missing 8-dir walk sheet. Run " +
-                        "'AshenVeil > Sprites > Slice Berserker Walk 8-Dir (8 sheets, 8x3)' first.");
+                        "'AshenVeil > Sprites > Slice Berserker Walk 8-Dir (8 sheets, 8x4)' first.");
+                    return;
+                }
+            }
+
+            var idle8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                idle8[i] = BuildClip($"{Idle8Folder}/Berserker_Idle8_{suffixes[i]}.png",
+                    $"Berserker_Idle8_{suffixes[i]}", Idle8Fps, loop: true);
+                if (idle8[i] == null)
+                {
+                    Debug.LogError("BerserkerAnimationBuilder: missing 8-dir idle sheet. Run " +
+                        "'AshenVeil > Sprites > Slice Berserker Idle 8-Dir (8 sheets, 8x4)' first.");
+                    return;
+                }
+            }
+
+            var attack8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                attack8[i] = BuildClip($"{Attack8Folder}/Berserker_Attack8_{suffixes[i]}.png",
+                    $"Berserker_Attack8_{suffixes[i]}", Attack8Fps, loop: false);
+                if (attack8[i] == null)
+                {
+                    Debug.LogError("BerserkerAnimationBuilder: missing 8-dir attack sheet. Run " +
+                        "'AshenVeil > Sprites > Slice Berserker Attack 8-Dir (8 sheets, 8x4, 768px)' first.");
+                    return;
+                }
+            }
+
+            var death8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                death8[i] = BuildClip($"{Death8Folder}/Berserker_Death8_{suffixes[i]}.png",
+                    $"Berserker_Death8_{suffixes[i]}", Death8Fps, loop: false);
+                if (death8[i] == null)
+                {
+                    Debug.LogError("BerserkerAnimationBuilder: missing 8-dir death sheet. Run " +
+                        "'AshenVeil > Sprites > Slice Berserker Death 8-Dir (8 sheets, 8x4, 768px)' first.");
+                    return;
+                }
+            }
+
+            var q8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                q8[i] = BuildClip($"{Q8Folder}/Berserker_Q8_{suffixes[i]}.png",
+                    $"Berserker_Q8_{suffixes[i]}", Q8Fps, loop: false);
+                if (q8[i] == null)
+                {
+                    Debug.LogError("BerserkerAnimationBuilder: missing 8-dir Q-skill sheet. Run " +
+                        "'AshenVeil > Sprites > Slice Berserker QSkill 8-Dir (8 sheets, 8x6, 1024px)' first.");
                     return;
                 }
             }
@@ -133,9 +200,12 @@ namespace AshenVeil.EditorTools
             controller.AddParameter("Dead", AnimatorControllerParameterType.Bool);
             controller.AddParameter("DirX", AnimatorControllerParameterType.Float);
             controller.AddParameter("DirY", AnimatorControllerParameterType.Float);
+            controller.AddParameter("AttackSpeed", AnimatorControllerParameterType.Float);
+            controller.AddParameter("QSkill", AnimatorControllerParameterType.Trigger);
 
             // Default facing = south (toward the camera), so the tree has a valid direction
-            // even before PlayerAnimator writes the first moving frame.
+            // even before PlayerAnimator writes the first moving frame. AttackSpeed defaults to
+            // 1 (the authored swing rate) until PlayerAnimator mirrors the stat-driven value.
             AnimatorControllerParameter[] parameters = controller.parameters;
             foreach (AnimatorControllerParameter parameter in parameters)
             {
@@ -143,11 +213,28 @@ namespace AshenVeil.EditorTools
                 {
                     parameter.defaultFloat = -1f;
                 }
+                else if (parameter.name == "AttackSpeed")
+                {
+                    parameter.defaultFloat = 1f;
+                }
             }
             controller.parameters = parameters;
 
             AnimatorState idleState = stateMachine.AddState("Idle");
-            idleState.motion = idle;
+            var idleTree = new BlendTree
+            {
+                name = "Idle8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(idleTree, controller);
+            for (int i = 0; i < idle8.Length; i++)
+            {
+                idleTree.AddChild(idle8[i], Walk8Positions[i]);
+            }
+            idleState.motion = idleTree;
 
             var walkTree = new BlendTree
             {
@@ -165,9 +252,55 @@ namespace AshenVeil.EditorTools
             AnimatorState walkState = stateMachine.AddState("Walk");
             walkState.motion = walkTree;
             AnimatorState attackState = stateMachine.AddState("Attack");
-            attackState.motion = attack;
+            var attackTree = new BlendTree
+            {
+                name = "Attack8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(attackTree, controller);
+            for (int i = 0; i < attack8.Length; i++)
+            {
+                attackTree.AddChild(attack8[i], Walk8Positions[i]);
+            }
+            attackState.motion = attackTree;
+            // Attack-speed items scale the swing: the state plays at the AttackSpeed multiplier
+            // (PlayerAnimator mirrors PlayerAttack.AttackSpeed into the parameter every frame).
+            attackState.speedParameterActive = true;
+            attackState.speedParameter = "AttackSpeed";
+            AnimatorState qState = stateMachine.AddState("QSkill");
+            var qTree = new BlendTree
+            {
+                name = "Q8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(qTree, controller);
+            for (int i = 0; i < q8.Length; i++)
+            {
+                qTree.AddChild(q8[i], Walk8Positions[i]);
+            }
+            qState.motion = qTree;
+
             AnimatorState deathState = stateMachine.AddState("Death");
-            deathState.motion = death;
+            var deathTree = new BlendTree
+            {
+                name = "Death8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(deathTree, controller);
+            for (int i = 0; i < death8.Length; i++)
+            {
+                deathTree.AddChild(death8[i], Walk8Positions[i]);
+            }
+            deathState.motion = deathTree;
             stateMachine.defaultState = idleState;
 
             // Locomotion.
@@ -183,6 +316,17 @@ namespace AshenVeil.EditorTools
             attackToIdle.hasFixedDuration = true;
             attackToIdle.duration = 0f;
 
+            // Q leap: interrupts locomotion on the trigger, returns to Idle when the one-shot
+            // run-jump-attack finishes. The basic Attack cannot interrupt it (no transition);
+            // Any State -> Death still overrides it.
+            AddTransition(idleState, qState, AnimatorConditionMode.If, 0f, "QSkill");
+            AddTransition(walkState, qState, AnimatorConditionMode.If, 0f, "QSkill");
+            AnimatorStateTransition qToIdle = qState.AddTransition(idleState);
+            qToIdle.hasExitTime = true;
+            qToIdle.exitTime = 0.95f;
+            qToIdle.hasFixedDuration = true;
+            qToIdle.duration = 0f;
+
             // Death: from anywhere when Dead, back to Idle on revive (Dead = false).
             AnimatorStateTransition anyToDeath = stateMachine.AddAnyStateTransition(deathState);
             anyToDeath.hasExitTime = false;
@@ -196,8 +340,8 @@ namespace AshenVeil.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("BerserkerAnimationBuilder: built Idle/Attack/Death clips, 8 directional walk " +
-                      "clips on a SimpleDirectional2D blend tree (DirX/DirY), and the animator " +
+            Debug.Log("BerserkerAnimationBuilder: built Attack/Death clips, 8 directional idle and " +
+                      "walk clips on SimpleDirectional2D blend trees (DirX/DirY), and the animator " +
                       $"(Speed, Attack trigger, Dead bool).\n  Controller: {ControllerPath}");
         }
 

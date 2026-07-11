@@ -9,12 +9,12 @@ namespace AshenVeil.Player
     /// - Speed from PlayerMovement's planned (input) velocity (Idle &lt;-&gt; Walk),
     /// - DirX/DirY: the normalized travel direction feeding the 8-direction Walk blend tree
     ///   (latched while moving so the heading survives input flicker),
-    /// - "Attack" trigger when PlayerAttack swings (one-shot attack clip),
-    /// - "Dead" bool from Health (one-shot death clip, returns to Idle on revive),
-    /// - facing (flipX): only for the side-view states (Idle/Attack/Death) — the walk sprites
-    ///   already face their travel direction, so mirroring them would swap east/west. Facing is
-    ///   the travel direction while moving, but locked to the cursor (PlayerAim) for the
-    ///   duration of an attack so the swing matches the hit direction.
+    /// - "Attack" trigger when PlayerAttack swings (one-shot 8-direction attack tree, aimed at
+    ///   the cursor via DirX/DirY so the sprite matches the locked hit-box direction),
+    /// - "Dead" bool from Health (one-shot 8-direction death tree that falls toward the last
+    ///   facing and holds the final frame; returns to Idle on revive),
+    /// - facing (flipX): inert while all four states are directional — kept only so a future
+    ///   side-view state (or the legacy fallback clips) would mirror east/west again.
     /// Attach to: Player.prefab (same GameObject as Rigidbody2D, SpriteRenderer, Animator,
     /// PlayerMovement, PlayerAim, PlayerAttack and Health). Auto-wired by
     /// AshenVeil &gt; Sprites &gt; Apply Berserker Animator To Player.
@@ -37,6 +37,9 @@ namespace AshenVeil.Player
         [Tooltip("Attack source; its OnAttacked event fires the Attack trigger. Defaults to the PlayerAttack here.")]
         [SerializeField] private PlayerAttack attack;
 
+        [Tooltip("Skill caster; its OnLeapStarted event fires the QSkill trigger aimed at the locked direction. Defaults to the SkillCaster here.")]
+        [SerializeField] private SkillCaster caster;
+
         [Tooltip("Health whose IsDead drives the Dead bool. Defaults to the Health here.")]
         [SerializeField] private Health health;
 
@@ -54,7 +57,13 @@ namespace AshenVeil.Player
         private static readonly int DeadHash = Animator.StringToHash("Dead");
         private static readonly int DirXHash = Animator.StringToHash("DirX");
         private static readonly int DirYHash = Animator.StringToHash("DirY");
+        private static readonly int AttackSpeedHash = Animator.StringToHash("AttackSpeed");
+        private static readonly int QSkillHash = Animator.StringToHash("QSkill");
+        private static readonly int QSkillStateHash = Animator.StringToHash("QSkill");
         private static readonly int WalkStateHash = Animator.StringToHash("Walk");
+        private static readonly int IdleStateHash = Animator.StringToHash("Idle");
+        private static readonly int AttackStateHash = Animator.StringToHash("Attack");
+        private static readonly int DeathStateHash = Animator.StringToHash("Death");
 
         private bool facingLeft;
         private float attackFaceTimer;
@@ -76,6 +85,10 @@ namespace AshenVeil.Player
             {
                 attack.OnAttacked += HandleAttacked;
             }
+            if (caster != null)
+            {
+                caster.OnLeapStarted += HandleLeapStarted;
+            }
         }
 
         private void OnDisable()
@@ -84,12 +97,17 @@ namespace AshenVeil.Player
             {
                 attack.OnAttacked -= HandleAttacked;
             }
+            if (caster != null)
+            {
+                caster.OnLeapStarted -= HandleLeapStarted;
+            }
         }
 
         private void ResolveReferences()
         {
             if (animator == null) animator = GetComponent<Animator>();
             if (movement == null) movement = GetComponent<PlayerMovement>();
+            if (caster == null) caster = GetComponent<SkillCaster>();
             if (aim == null) aim = GetComponent<PlayerAim>();
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (attack == null) attack = GetComponent<PlayerAttack>();
@@ -110,9 +128,15 @@ namespace AshenVeil.Player
 
             animator.SetFloat(SpeedHash, planned.magnitude);
 
-            // 8-direction walk heading: written only while there is real input, so the last
-            // direction persists into the Walk tree when input flickers between frames.
-            if (planned.magnitude > moveThreshold)
+            // Attack-speed items scale the swing: the Attack state's speed multiplier reads this
+            // parameter, so the animation always matches PlayerAttack's scaled timers.
+            animator.SetFloat(AttackSpeedHash, attack != null ? attack.AttackSpeed : 1f);
+
+            // 8-direction heading: written only while there is real input, so the last direction
+            // persists into the Walk/Idle trees. Frozen during the committed melee swing and the
+            // Q leap — both aimed at the cursor, and script order must not overwrite that.
+            if (planned.magnitude > moveThreshold && (attack == null || !attack.IsAttacking)
+                && (caster == null || !caster.IsLeaping))
             {
                 Vector2 direction = planned.normalized;
                 animator.SetFloat(DirXHash, direction.x);
@@ -137,13 +161,34 @@ namespace AshenVeil.Player
 
             if (spriteRenderer != null)
             {
-                // The directional walk sprites already face where they travel; mirroring them
-                // would swap east/west. flipX stays a side-view (Idle/Attack/Death) concern.
-                // State info lags the script update by one animator evaluation — invisible at
-                // gameplay frame rates since the walk transitions have zero duration.
-                bool inDirectionalWalk =
-                    animator.GetCurrentAnimatorStateInfo(0).shortNameHash == WalkStateHash;
-                spriteRenderer.flipX = !inDirectionalWalk && facingLeft;
+                // All four states (walk/idle/attack/death) are directional now; mirroring any of
+                // them would swap east/west, so flipX is effectively always off. The hash check
+                // stays so a future side-view state (or the legacy fallback clips) would flip again.
+                int stateHash = animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
+                bool inDirectionalState = stateHash == WalkStateHash || stateHash == IdleStateHash
+                    || stateHash == AttackStateHash || stateHash == DeathStateHash
+                    || stateHash == QSkillStateHash;
+                spriteRenderer.flipX = !inDirectionalState && facingLeft;
+            }
+        }
+
+        private void HandleLeapStarted(Vector2 direction)
+        {
+            // Dead players do not leap; guard like the attack path.
+            if (animator == null || (health != null && health.IsDead))
+            {
+                return;
+            }
+
+            animator.SetTrigger(QSkillHash);
+
+            // Aim the directional run-jump-attack clip at the locked cast direction so the
+            // sprite matches the flight path and the landing AoE.
+            if (direction.sqrMagnitude > 0.0001f)
+            {
+                direction.Normalize();
+                animator.SetFloat(DirXHash, direction.x);
+                animator.SetFloat(DirYHash, direction.y);
             }
         }
 
@@ -157,8 +202,17 @@ namespace AshenVeil.Player
 
             animator.SetTrigger(AttackHash);
 
-            // Commit the facing to where the cursor was at the click, held for the swing so it does
-            // not flip mid-animation. Near-vertical aim keeps the current facing.
+            // Aim the directional attack at the cursor: the Attack8 blend tree reads DirX/DirY
+            // and the melee hit box locks the same aim direction, so sprite and damage align.
+            if (aim != null && aim.AimDirection.sqrMagnitude > 0.0001f)
+            {
+                Vector2 aimDirection = aim.AimDirection.normalized;
+                animator.SetFloat(DirXHash, aimDirection.x);
+                animator.SetFloat(DirYHash, aimDirection.y);
+            }
+
+            // Legacy side-view facing (only the Death state still flips): commit to where the
+            // cursor was at the click. Near-vertical aim keeps the current facing.
             if (aim != null && Mathf.Abs(aim.AimDirection.x) > 0.1f)
             {
                 facingLeft = aim.AimDirection.x < 0f;
