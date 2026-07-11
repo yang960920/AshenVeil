@@ -7,10 +7,14 @@ namespace AshenVeil.Player
     /// Drives the player's Animator from gameplay intent (not raw physics, so enemy shoves never
     /// trigger movement):
     /// - Speed from PlayerMovement's planned (input) velocity (Idle &lt;-&gt; Walk),
+    /// - DirX/DirY: the normalized travel direction feeding the 8-direction Walk blend tree
+    ///   (latched while moving so the heading survives input flicker),
     /// - "Attack" trigger when PlayerAttack swings (one-shot attack clip),
     /// - "Dead" bool from Health (one-shot death clip, returns to Idle on revive),
-    /// - facing (flipX): the travel direction while moving, but locked to the cursor (PlayerAim)
-    ///   for the duration of an attack so the swing matches the hit direction.
+    /// - facing (flipX): only for the side-view states (Idle/Attack/Death) — the walk sprites
+    ///   already face their travel direction, so mirroring them would swap east/west. Facing is
+    ///   the travel direction while moving, but locked to the cursor (PlayerAim) for the
+    ///   duration of an attack so the swing matches the hit direction.
     /// Attach to: Player.prefab (same GameObject as Rigidbody2D, SpriteRenderer, Animator,
     /// PlayerMovement, PlayerAim, PlayerAttack and Health). Auto-wired by
     /// AshenVeil &gt; Sprites &gt; Apply Berserker Animator To Player.
@@ -48,6 +52,9 @@ namespace AshenVeil.Player
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
         private static readonly int AttackHash = Animator.StringToHash("Attack");
         private static readonly int DeadHash = Animator.StringToHash("Dead");
+        private static readonly int DirXHash = Animator.StringToHash("DirX");
+        private static readonly int DirYHash = Animator.StringToHash("DirY");
+        private static readonly int WalkStateHash = Animator.StringToHash("Walk");
 
         private bool facingLeft;
         private float attackFaceTimer;
@@ -103,6 +110,15 @@ namespace AshenVeil.Player
 
             animator.SetFloat(SpeedHash, planned.magnitude);
 
+            // 8-direction walk heading: written only while there is real input, so the last
+            // direction persists into the Walk tree when input flickers between frames.
+            if (planned.magnitude > moveThreshold)
+            {
+                Vector2 direction = planned.normalized;
+                animator.SetFloat(DirXHash, direction.x);
+                animator.SetFloat(DirYHash, direction.y);
+            }
+
             if (health != null)
             {
                 animator.SetBool(DeadHash, health.IsDead); // Any State -> Death, and back on revive.
@@ -121,7 +137,13 @@ namespace AshenVeil.Player
 
             if (spriteRenderer != null)
             {
-                spriteRenderer.flipX = facingLeft;
+                // The directional walk sprites already face where they travel; mirroring them
+                // would swap east/west. flipX stays a side-view (Idle/Attack/Death) concern.
+                // State info lags the script update by one animator evaluation — invisible at
+                // gameplay frame rates since the walk transitions have zero duration.
+                bool inDirectionalWalk =
+                    animator.GetCurrentAnimatorStateInfo(0).shortNameHash == WalkStateHash;
+                spriteRenderer.flipX = !inDirectionalWalk && facingLeft;
             }
         }
 

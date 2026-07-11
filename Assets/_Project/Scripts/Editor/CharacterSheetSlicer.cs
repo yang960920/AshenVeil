@@ -29,6 +29,18 @@ namespace AshenVeil.EditorTools
         private const string AttackSheetPath = "Assets/_Project/Art/Characters/Berserker_Attack.png";
         private const string DeathSheetPath = "Assets/_Project/Art/Characters/Berserker_Death.png";
 
+        private const string Walk8Folder = "Assets/_Project/Art/Characters/Walk8";
+
+        /// <summary>
+        /// 8-direction walk sheet suffixes, index-aligned with
+        /// BerserkerAnimationBuilder.Walk8Positions so sheet names, clip names and blend
+        /// positions stay in sync. NOTE: this is the project's canonical compass order, NOT
+        /// the delivery order — the 2026-07-11 24-frame delivery rotates the other way
+        /// (dir00..dir07 = SE, E, NE, N, NW, W, SW, S; verified frame by frame), and the
+        /// mapping is applied when the delivered frames are composed into the named sheets.
+        /// </summary>
+        public static readonly string[] Walk8Suffixes = { "SE", "S", "SW", "W", "NW", "N", "NE", "E" };
+
         [MenuItem("AshenVeil/Sprites/Slice Berserker Idle (4x3)")]
         public static void SliceBerserkerIdle()
         {
@@ -77,6 +89,33 @@ namespace AshenVeil.EditorTools
                 namePrefix: "Berserker_Attack_");
         }
 
+        [MenuItem("AshenVeil/Sprites/Slice Berserker Walk 8-Dir (8 sheets, 8x3)")]
+        public static void SliceBerserkerWalk8()
+        {
+            // 8 direction sheets composed from the 2026-07-11 24-frame Blender delivery:
+            // 4096x1536 each, a clean 8x3 grid of 512x512 cells, 24 frames per direction.
+            // The new render camera frames the figure smaller than the old 32-frame sheets
+            // (~215px body height vs ~313px), so PPU 176 (= 256 * 215/313) keeps the
+            // character the same world size as Idle/Attack/Death when states swap.
+            // Feet pivot 0.23 = the measured median ground line (row 394 of 512, ~118px
+            // above the cell bottom); the baseline wobbles per frame with the stride, so
+            // fine-tune after a Play Mode look if the switch to Idle visibly pops vertically.
+            foreach (string suffix in Walk8Suffixes)
+            {
+                SliceGrid(
+                    assetPath: $"{Walk8Folder}/Berserker_Walk8_{suffix}.png",
+                    columns: 8,
+                    rows: 3,
+                    frameCount: 24,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: 176,
+                    pivot: new Vector2(0.5f, 0.23f),
+                    namePrefix: $"Berserker_Walk8_{suffix}_",
+                    maxTextureSize: 4096); // full-res cells; the default 2048 would halve them
+            }
+        }
+
         [MenuItem("AshenVeil/Sprites/Slice Berserker Death (4x3)")]
         public static void SliceBerserkerDeath()
         {
@@ -101,7 +140,8 @@ namespace AshenVeil.EditorTools
         /// Reusable for future sheets (walk, attack) by adding another menu item that calls this.
         /// </summary>
         public static void SliceGrid(string assetPath, int columns, int rows, int frameCount,
-            int cellWidth, int cellHeight, int pixelsPerUnit, Vector2 pivot, string namePrefix)
+            int cellWidth, int cellHeight, int pixelsPerUnit, Vector2 pivot, string namePrefix,
+            int maxTextureSize = 2048)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -123,7 +163,7 @@ namespace AshenVeil.EditorTools
             importer.mipmapEnabled = false;
             importer.alphaIsTransparency = true;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.maxTextureSize = 2048;
+            importer.maxTextureSize = maxTextureSize;
             // Uncompressed: block compression (BC7/DXT) bleeds light colour across the alpha edge
             // of a dark character, which reads as a white fringe. One character sheet is cheap.
             importer.textureCompression = TextureImporterCompression.Uncompressed;

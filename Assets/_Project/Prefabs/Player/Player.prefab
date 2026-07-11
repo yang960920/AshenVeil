@@ -102,7 +102,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -246250476, guid: d889dd859cc5e1e409445c9145af89af, type: 3}
+  m_Sprite: {fileID: 1868539129, guid: ac01db4a6dc8db348b99a063dfa198ff, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -176,8 +176,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.134}
-    oldSize: {x: 1.5, y: 1.75}
+    pivot: {x: 0.5, y: 0.205}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -477,6 +477,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerAnimator
   animator: {fileID: 878033397958400067}
-  body: {fileID: 5596718705085528064}
+  movement: {fileID: 0}
+  aim: {fileID: 0}
   spriteRenderer: {fileID: 2921428865790008465}
+  attack: {fileID: 0}
+  health: {fileID: 0}
+  body: {fileID: 5596718705085528064}
   moveThreshold: 0.1
+  attackFaceDuration: 0.85
