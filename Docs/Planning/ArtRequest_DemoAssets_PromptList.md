@@ -241,6 +241,24 @@ Avoid: photorealism, strong colors (must stay near-white/gray for engine tinting
 
 ---
 
+## 3.4 UI 프레임 (선택 — 2026-07-14 추가, 대화창 스타일 업그레이드용)
+
+현재 잿불지기 대화창은 프로시저럴 스타일(2~3px 잿빛 황동 테두리 + 암흑 충전면)이다. 더 장식적인 룩을 원하면 아래 2종을 9-slice로 받아 교체한다. **9-slice 규격: 1024² 마스터, 테두리 장식이 가장자리 ~96px 안에만 있고 중앙부는 단순/평탄해야 늘려도 안 깨진다.**
+
+```text
+[3.4-1 대화창 프레임] An ornate rectangular UI panel frame for a dark fantasy game dialogue window, blackened iron border with subtle ash-brass inlay corners and faint ember-orange rivets, decorative elements confined to the outer 96 pixels of the border, the large center area a plain very dark charcoal surface suitable for stretching, painted game art style, muted palette. Strict front view, square format, 1024x1024, no text.
+Avoid: photorealism, bright colors, ornament in the center area, readable symbols, text, watermark.
+```
+
+```text
+[3.4-2 버튼 프레임] A rectangular UI button frame for a dark fantasy game, worn blackened metal border with a thin ash-brass edge line, decorative elements confined to the outer 32 pixels, plain dark center suitable for stretching and tinting, painted game art style, muted palette. Strict front view, wide rectangle centered in a square 1024x1024 canvas (button aspect about 5:1), no text.
+Avoid: photorealism, bright colors, ornament in the center, gems, text, watermark.
+```
+
+> 수령 후 처리: 9-slice border 설정으로 임포트 → `TownSceneBuilder`의 CreateFramedBox/CreateFramedButton이 스프라이트를 쓰도록 교체(현 색상 프레임은 폴백 유지). 인벤토리/스킬트리 등 다른 패널에도 같은 프레임을 확장 적용할 수 있다.
+
+---
+
 ## 4. 몬스터 A-포즈 마스터 (8종 — 필수)
 
 각 1장, 1024×1024, 오너의 애니메이션 생성 파이프라인 입력용. 인게임 최종 크기는 `EnemyData.scale`로 제어하므로 **이미지 안에서는 전신 비례만 정확하면 된다**. 아래 표의 "체감 크기"는 실루엣 설계 참고용(영웅 = 2.0유닛 기준).
@@ -373,3 +391,33 @@ KEEP IDENTICAL to the previous delivery:
 3. 프롭: 누끼 확인(흰 테두리 프린지 주의 — 기존 파이프라인 이슈) → PPU 256, Pivot Bottom Center 임포트
 4. 몬스터/보스: A-포즈 마스터는 애니메이션 파이프라인 입력으로 오너에게 반환; 최종 시트가 오면 슬라이스 → 클립 → `EnemyData` tint를 흰색으로 리셋
 5. 웨이포인트 비석 2상태는 슬라이스 4 구현 시 꺼짐/켜짐 스프라이트로 연결
+
+---
+
+## 9. 마을 블록아웃 플레이스홀더 범례 (2026-07-14 추가)
+
+`01_Town` 씬에 아트가 들어갈 자리를 색 박스로 미리 배치해뒀다(`AshenVeil > Setup > Build Town Scene`이 생성, `ArtPlaceholders` 루트 아래). **아트를 하나 납품할 때마다 "몇 번 항목"인지 말해주면, 해당 박스의 스프라이트만 교체한다** — 위치/크기는 이미 잡혀 있으므로 다른 작업이 필요 없다.
+
+| 씬 오브젝트 이름 | 아트 항목 | 색 | 형태/크기(월드유닛) | 위치 |
+|---|---|---|---|---|
+| ~~`PH_2.5_Road`~~ | §2.5 자갈길 텍스처 | **납품 완료 2026-07-14** (TownRoad 타일 16변형, Road 타일맵 스탬프) | - | 광장→웨이스톤 (y=0) |
+| `PH_3.2-3_Campfire` | §3.2-3 모닥불 | **납품 완료 2026-07-14** (Campfire.png 16프레임 애니메이션) | - | 광장 중앙 (-6, 1) |
+| `PH_3.2-4_Tent_A/B/C` | §3.2-4 천막 | **납품 완료 2026-07-14** (Tent.png) | - | 서쪽 캠프 클러스터 |
+| `PH_3.2-5_Fence_A/B/C` | §3.2-5 울타리 | **납품 완료 2026-07-14** (Fence.png) | - | 캠프 북쪽 경계 |
+| `PH_3.2-6_Crates_A/B` | §3.2-6 상자/통 | **납품 완료 2026-07-14** (CrateBarrel.png) | - | 천막 옆 |
+| `PH_3.2-7_Lantern_A/B` | §3.2-7 랜턴 기둥 | **납품 완료 2026-07-14** (LanternPost.png) | - | 길가 1/3, 2/3 지점 |
+| `Emberkeeper` | §3.2-1 잿불지기 NPC | 초록 | 1.8×2.6 | 광장 서쪽 (-10, 0) |
+| `Waystone_To_Dungeon01` | §3.2-2 웨이스톤 포탈 | 파랑 | 1.8×2.6 | 동쪽 끝 (12, 0) |
+
+### 교체 절차 (내 작업)
+
+1. PNG 수령 → 누끼/프린지 확인 → PPU 256, Pivot Bottom Center로 임포트
+2. 해당 플레이스홀더의 SpriteRenderer에 스프라이트 할당, **tint를 흰색으로**, scale을 1로 복원 (크기는 PPU가 결정)
+3. `Docs/17`에 생성 기록 (Steam AI 고지)
+4. 길(§2.5)만 예외: 텍스처를 타일로 슬라이스해서 Tilemap 교체 — 박스는 자리 표시용
+
+### 참고
+
+- 타일 텍스처(§2.1/2.2/2.4)는 씬에 자리 표시가 필요 없다 — 기존 Tile 에셋 내용만 교체(GUID 유지, 재베이크 불필요).
+- 던전 프롭(§3.1 기둥/화로/뼈/잔해/항아리/석상/웨이포인트 비석/제단/차단막)의 블록아웃은 별도 패스로 `04_Test_Combat`에 배치 예정 — 마을 방식과 동일한 규칙을 쓴다.
+- 마을 재빌드(메뉴 재실행)는 플레이스홀더 위치를 이 문서 기준으로 되돌린다. 에디터에서 손으로 위치를 옮겼다면 확정 좌표를 알려줄 것 — 빌더에 반영해서 재빌드에도 유지되게 한다.

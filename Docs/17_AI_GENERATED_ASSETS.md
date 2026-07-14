@@ -239,3 +239,46 @@ Verified Transitions: Walk <-> Idle; locomotion -> Attack/Q/Buff/R; one-shot rec
 Verified Runtime Behavior: 8-direction mapping and facing locks, hit/apply timing, committed input locks and recovery, no duplicate R hit, and no visible Transform/root-motion jump.
 Remaining Records Only: generating-tool/model commercial-use documentation, Steam AI disclosure alignment and Git LFS policy. These are administrative/repository tasks, not unfinished animation implementation.
 ```
+
+### Town art set - tiles, props, healer portrait (2026-07-14)
+
+```text
+Tool: Owner's image-generation pipeline (GPT image gen), prompts from
+      Docs/Planning/ArtRequest_DemoAssets_PromptList.md sections 2.4, 2.5,
+      3.2-4/5/6/7/8.
+Delivered: 마을타일 (town ground, ArtRequest 2.4), 마을_길 (road, 2.5),
+      천막 (tent, 3.2-4), 울타리 (fence, 3.2-5), 상자+통 (crate+barrel, 3.2-6),
+      랜턴 기둥 (lantern post, 3.2-7), 잿불지기_초상화 (healer portrait, 3.2-8).
+Integrated As: Assets/_Project/Art/Town/{TownGround, TownRoad, Fence,
+      CrateBarrel, LanternPost, Tent, EmberkeeperPortrait}.png
+      - Tiles: resized 1254->1024, sliced 4x4 = 16 variants @ 256px (PPU 256);
+        TownSceneBuilder mirrors them into Tile assets under
+        Art/Tilesets/Town/ and stamps ground + road with a seeded random.
+      - Props: Single sprites, pivot at measured content bottom-center,
+        per-asset PPU chosen for the in-game target size (fence 900,
+        crate set 740, lantern 760, tent 350); uncompressed (1254px is not
+        BC-block aligned, and GPT cutouts carry white-fringe risk).
+      - Portrait: UI sprite on the healer dialogue panel.
+Replaced: the colored blockout placeholders from the 2026-07-14 town pass
+      (campfire and Emberkeeper/waystone bodies still await their art).
+Steam AI disclosure: yes, include in the AI-generated content notice.
+```
+
+### Town campfire - 16-frame animated sheet (2026-07-14)
+
+```text
+Tool: Owner's image-generation pipeline, prompt base ArtRequest 3.2-3.
+Delivered: 모닥불_투명.png (1254², RGBA, 4x4 = 16 flicker frames on one
+      slightly-perspectived plate).
+Integrated As: Assets/_Project/Art/Town/Campfire.png - resized to 1024²,
+      grid-bleed below each cell's stone-ring bottom erased (flame tips of
+      the row below poked into cell bottoms), sliced 16 x 256px with
+      PER-SPRITE measured pivots (ring bottoms drift 188..242px by grid row,
+      column centers drift too; per-cell pivots cancel it so the ring stays
+      planted during playback). PPU 180 (~1.13 unit ring).
+Animation: TownSceneBuilder builds Animation/Town/Campfire_Burn.anim
+      (ping-pong 0..15..1 @ 12fps - the sheet ramps small-to-tall, a
+      straight loop would snap) + Campfire.controller, Animator wired on
+      PH_3.2-3_Campfire at town build.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+```
