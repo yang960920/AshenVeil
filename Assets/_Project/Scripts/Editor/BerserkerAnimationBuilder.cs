@@ -16,7 +16,9 @@ namespace AshenVeil.EditorTools
     ///     snaps cleanly to the nearest of the 8 directions and keeps frame phase across
     ///     turns), plus a controller:
     ///       params: Speed (float), Attack (trigger), Dead (bool), DirX/DirY (float, facing),
-    ///       AttackSpeed (float, Attack state speed multiplier driven by the equipment stat)
+    ///       AttackSpeed (float, Attack state speed multiplier driven by the equipment stat),
+    ///       LocomotionPlayback (float, Walk state speed multiplier PlayerAnimator scales with
+    ///       the planned move speed for foot-slide mitigation)
     ///       Idle(default) <-> Walk on Speed; Idle/Walk -> Attack on the Attack trigger, Attack ->
     ///       Idle on exit time; Any State -> Death when Dead, Death -> Idle when not Dead (revive).
     ///     Clips and controller are rebuilt in place (stable GUIDs) so a wired prefab keeps its refs.
@@ -202,10 +204,12 @@ namespace AshenVeil.EditorTools
             controller.AddParameter("DirY", AnimatorControllerParameterType.Float);
             controller.AddParameter("AttackSpeed", AnimatorControllerParameterType.Float);
             controller.AddParameter("QSkill", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("LocomotionPlayback", AnimatorControllerParameterType.Float);
 
             // Default facing = south (toward the camera), so the tree has a valid direction
-            // even before PlayerAnimator writes the first moving frame. AttackSpeed defaults to
-            // 1 (the authored swing rate) until PlayerAnimator mirrors the stat-driven value.
+            // even before PlayerAnimator writes the first moving frame. AttackSpeed and
+            // LocomotionPlayback default to 1 (the authored clip rates) until PlayerAnimator
+            // mirrors the stat-driven / speed-scaled values.
             AnimatorControllerParameter[] parameters = controller.parameters;
             foreach (AnimatorControllerParameter parameter in parameters)
             {
@@ -214,6 +218,10 @@ namespace AshenVeil.EditorTools
                     parameter.defaultFloat = -1f;
                 }
                 else if (parameter.name == "AttackSpeed")
+                {
+                    parameter.defaultFloat = 1f;
+                }
+                else if (parameter.name == "LocomotionPlayback")
                 {
                     parameter.defaultFloat = 1f;
                 }
@@ -251,6 +259,11 @@ namespace AshenVeil.EditorTools
             }
             AnimatorState walkState = stateMachine.AddState("Walk");
             walkState.motion = walkTree;
+            // Foot-slide mitigation: the walk cycle plays at the LocomotionPlayback multiplier
+            // (PlayerAnimator scales it with the planned move speed; 1 = the authored 24fps).
+            // The state's own speed stays 1 so the multiplier is the single tuning knob.
+            walkState.speedParameterActive = true;
+            walkState.speedParameter = "LocomotionPlayback";
             AnimatorState attackState = stateMachine.AddState("Attack");
             var attackTree = new BlendTree
             {

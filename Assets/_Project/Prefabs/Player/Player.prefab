@@ -485,3 +485,6 @@ MonoBehaviour:
   body: {fileID: 5596718705085528064}
   moveThreshold: 0.1
   attackFaceDuration: 0.85
+  locomotionReferenceMoveSpeed: 5
+  locomotionPlaybackAtReferenceSpeed: 2
+  maxLocomotionPlayback: 4

@@ -7,6 +7,9 @@ namespace AshenVeil.Player
     /// Drives the player's Animator from gameplay intent (not raw physics, so enemy shoves never
     /// trigger movement):
     /// - Speed from PlayerMovement's planned (input) velocity (Idle &lt;-&gt; Walk),
+    /// - LocomotionPlayback: the Walk state's speed multiplier, scaled from the planned speed
+    ///   (playbackAtReference * speed / referenceSpeed, clamped) so the stride tracks the world
+    ///   speed and future move-speed gear; parked at 1 while stationary,
     /// - DirX/DirY: the normalized travel direction feeding the 8-direction Walk blend tree
     ///   (latched while moving so the heading survives input flicker),
     /// - "Attack" trigger when PlayerAttack swings (one-shot 8-direction attack tree, aimed at
@@ -52,7 +55,24 @@ namespace AshenVeil.Player
         [Tooltip("How long after an attack starts the facing stays locked to the cursor. Match the attack clip length (~0.85s).")]
         [SerializeField] private float attackFaceDuration = 0.85f;
 
+        [Tooltip("Anchor speed (world units/sec) at which Walk plays at exactly the reference playback below. The owner-approved stride ratio was measured at 5 with playback 2 - do NOT retune this when the class moveSpeed changes, or the matched ratio breaks.")]
+        [Min(0.01f)]
+        [SerializeField] private float locomotionReferenceMoveSpeed = 5f;
+
+        [Tooltip("Walk playback multiplier applied at the reference move speed (1 = authored 24fps cycle). Foot-slide mitigation; 2.0 is an experimental starting value, tune in Play Mode.")]
+        [Min(0.1f)]
+        [SerializeField] private float locomotionPlaybackAtReferenceSpeed = 2f;
+
+        [Tooltip("Upper clamp for the Walk playback multiplier so move-speed gear can never spin the legs absurdly fast.")]
+        [Min(0.1f)]
+        [SerializeField] private float maxLocomotionPlayback = 4f;
+
+        // Never let the Walk playback multiplier reach 0: a paused walk cycle would freeze the
+        // sprite mid-stride while the body keeps moving (worse than the slide it mitigates).
+        private const float MinLocomotionPlayback = 0.1f;
+
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        private static readonly int LocomotionPlaybackHash = Animator.StringToHash("LocomotionPlayback");
         private static readonly int AttackHash = Animator.StringToHash("Attack");
         private static readonly int DeadHash = Animator.StringToHash("Dead");
         private static readonly int DirXHash = Animator.StringToHash("DirX");
@@ -127,6 +147,19 @@ namespace AshenVeil.Player
                 : (body != null ? body.linearVelocity : Vector2.zero);
 
             animator.SetFloat(SpeedHash, planned.magnitude);
+
+            // Foot-slide mitigation: only the Walk state binds LocomotionPlayback as its speed
+            // multiplier, so the stride tracks the planned world speed (and any move-speed gear)
+            // instead of always playing the authored 24fps cycle. Parked at 1 while stationary so
+            // Walk never re-enters at a stale rate. Animator.speed (global) is never touched.
+            float locomotionPlayback = 1f;
+            if (planned.magnitude > moveThreshold)
+            {
+                locomotionPlayback = locomotionPlaybackAtReferenceSpeed * planned.magnitude
+                    / Mathf.Max(0.01f, locomotionReferenceMoveSpeed);
+            }
+            animator.SetFloat(LocomotionPlaybackHash,
+                Mathf.Clamp(locomotionPlayback, MinLocomotionPlayback, maxLocomotionPlayback));
 
             // Attack-speed items scale the swing: the Attack state's speed multiplier reads this
             // parameter, so the animation always matches PlayerAttack's scaled timers.
