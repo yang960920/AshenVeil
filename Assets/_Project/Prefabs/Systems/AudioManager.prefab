@@ -50,3 +50,9 @@ MonoBehaviour:
   levelUpClip: {fileID: 0}
   playerDeathClip: {fileID: 0}
   enemyDeathClip: {fileID: 0}
+  townAmbienceClip: {fileID: 8300000, guid: 9b7d8dc97f4748bf923eabf29b42f14b, type: 3}
+  dungeonSafeAmbienceClip: {fileID: 8300000, guid: 26ae7b5bd5bd4cbb80460bc32220f880, type: 3}
+  dungeonAmbienceClip: {fileID: 8300000, guid: c8fa59fa4cca43f6903219b5bf90c961, type: 3}
+  startingZone: 1
+  ambienceVolume: 0.5
+  ambienceCrossfadeSeconds: 1.5

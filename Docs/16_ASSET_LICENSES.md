@@ -58,3 +58,31 @@ Notes: Added for the Phase 4 localization foundation after Korean rendered as
        font asset via AshenVeil > Setup > Build Korean Font Fallback. Japanese
        and Chinese will need their own Noto subset fonts in a later pass.
 ```
+
+### Caves and Dungeons (Sonus Novum)
+
+```text
+Asset Name: Caves and Dungeons (dark ambient music pack)
+File Path: Assets/_Project/Audio/BGM/Ancient_Wilderness_Loop_A.wav
+           Assets/_Project/Audio/BGM/Ethereal_Rites_Loop_A.wav
+           Assets/_Project/Audio/BGM/Ash_and_Dust_Loop_A.wav
+Source: Unity Asset Store (My Assets), publisher Sonus Novum
+Author: Sonus Novum
+License: Unity Asset Store EULA (standard Extension Asset terms)
+Commercial Use Allowed: Yes (embedded in the game build)
+Modification Allowed: Yes
+Attribution Required: No
+Used In: AudioManager.prefab ambience slots - town (Ancient Wilderness),
+         dungeon-safe arrival space (Ethereal Rites), dungeon (Ash and Dust);
+         zone switching via AmbienceZoneTrigger in 04_Test_Combat.
+Date Added: 2026-07-14
+Notes: Only the three Loop A tracks are imported into the repo; the full pack
+       (1.5GB, 13 track sets with full/Loop A/Loop B versions) stays in the
+       local Asset Store cache and can be imported later if more tracks are
+       needed. Raw audio files must never be redistributed outside game builds
+       per the Asset Store EULA. Track-to-zone assignment is a title-based
+       placeholder pending the owner's listening pass - swap clips on
+       AudioManager.prefab to change it. Import settings: Streaming load type,
+       Vorbis quality 0.7 (publisher default was DecompressOnLoad / quality 1;
+       changed for long-loop memory use and build size).
+```
