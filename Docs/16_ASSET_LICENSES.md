@@ -92,18 +92,18 @@ Notes: Only the three Loop A tracks are imported into the repo; the full pack
 ```text
 Asset Name: 발소리.mp3 (footstep recording, 21s, 19 sliced one-shots)
 File Path: Assets/_Project/Audio/SFX/Footsteps/Footstep_01.wav ... Footstep_19.wav
-Source: Owner-provided download (Downloads/발소리.mp3) - ORIGINAL SOURCE
-        AND LICENSE UNCONFIRMED, owner to fill in before the demo ships.
-Author: Unknown (owner to confirm)
-License: Unknown (owner to confirm)
-Commercial Use Allowed: Unknown
-Modification Allowed: Assumed yes (sliced/normalized for use)
-Attribution Required: Unknown
+Source: Pixabay (owner download, confirmed 2026-07-15)
+Author: Pixabay contributor (uploader)
+License: Pixabay Content License
+Commercial Use Allowed: Yes (embedded in the game; standalone redistribution
+        of the raw audio is not allowed under the Pixabay license)
+Modification Allowed: Yes (sliced/normalized for use)
+Attribution Required: No
 Used In: PlayerFootsteps component on Player.prefab (walk-cycle-synced
          footstep pool, random one-shot per ground contact).
 Date Added: 2026-07-14
 Notes: The 21.26s stereo 24kHz mp3 was sliced into 19 mono 16-bit wav
        one-shots (50ms pre-roll, peak-normalized to -3dB, 5ms/40ms fades)
        via an offline decode script; the raw mp3 itself is NOT in the repo.
-       RELEASE BLOCKER until the source license is recorded here.
+       Source recorded 2026-07-15 - release blocker cleared.
 ```
