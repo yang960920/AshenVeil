@@ -1,0 +1,9 @@
+# Audio goes through Git LFS (owner decision 2026-07-14, after the 51.7MB wav
+# tripped GitHub's 50MB recommendation). Forward-only: the three ambience wavs
+# committed before this file stay regular git blobs - rewriting them into LFS
+# would need a history rewrite + force push, which project rules forbid.
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.aiff filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
