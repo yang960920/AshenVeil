@@ -282,3 +282,45 @@ Animation: TownSceneBuilder builds Animation/Town/Campfire_Burn.anim
       PH_3.2-3_Campfire at town build.
 Steam AI disclosure: yes, include in the AI-generated content notice.
 ```
+
+### Town palisade wall - top + face (2026-07-15)
+
+```text
+Tool: Owner's image-generation pipeline, prompts recorded in ArtRequest 2.7.
+Delivered: 벽 상판.png (log-end tops, seamless), 벽 앞면.png (vertical
+      sharpened palisade face, top-lit, gray fog above the tips).
+Integrated As: Assets/_Project/Art/Town/TownWallTop.png (resized 1254->1024,
+      16 x 256px variants) and TownWallFace.png (rows 0-313 band with tips +
+      rope resized to 1024x256 = 4 face variants; the fog sky was keyed out
+      by per-column top-down scan so the spike silhouette shows the dark
+      void, and the bottom 38% got a ground-contact shadow gradient).
+      TownSceneBuilder mirrors both into Art/Tilesets/Town/Tile_TownWall.asset
+      (WallFaceTile - same pseudo-3D scheme as the dungeon: south-facing
+      cells show the face, the rest the top pattern by cell position).
+Steam AI disclosure: yes, include in the AI-generated content notice.
+```
+
+### Emberkeeper NPC idle set + hut (2026-07-15)
+
+```text
+Tool: Owner's Codex 3D render pipeline (EmberWarden idle) + image pipeline (hut).
+Delivered: EmberWarden_Idle_Sheet_01/02.png (96 frames total, 512px cells,
+      8fps, 12s loop; sheet1 4096x4096 = frames 000-063, sheet2 4096x2048 =
+      064-095) and 잿불지기_오두막.png (hut with dirt-patch yard, 1254², RGBA).
+Integrated As: Assets/_Project/Art/Town/EmberWarden/ (both sheets, Multiple,
+      96 sprites EmberWarden_Idle_000..095, pivot (0.5, 0.134) - matches the
+      measured ground line (frame bottoms stable within 1px), PPU 256,
+      Full Rect, BC7 CompressedHQ => ~24MB runtime vs 96MB uncompressed) and
+      Art/Town/EmberkeeperHut.png (stray gray remnants cleaned, pivot at the
+      STRUCTURE base (0.5, 0.26) so the dirt yard stays walk-in-front,
+      PPU 256, uncompressed).
+Animation: TownSceneBuilder builds Animation/Town/EmberWarden_Idle.anim -
+      96 keys @ 8fps PLUS a closing key re-placing frame 000 at exactly 12.0s
+      (owner spec: every frame holds a full 1/8s, loop length exactly 12s -
+      deliberate departure from the older last-key-ends-clip pattern) +
+      EmberWarden.controller, Animator wired on the Emberkeeper marker.
+Verification: frames 000/063/064/095 rect math matches the delivery manifest;
+      sheet1->sheet2 (063->064) and loop (095->000) junctions visually
+      continuous; ground line stable (442-443px, +-1px).
+Steam AI disclosure: yes, include in the AI-generated content notice.
+```

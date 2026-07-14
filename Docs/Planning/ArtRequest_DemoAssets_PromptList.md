@@ -96,6 +96,20 @@ Avoid: photorealism, top-down view, bright colors, visible vertical seams, moss 
 >
 > **2026-07-06 상태: B안 구현 완료.** `WallFaceTile`이 적용되어 있고, 실제 아트가 오기 전까지 wall.png에서 합성한 임시 앞면(상단 하이라이트 + 하단 그림자)이 들어가 있다. 이 프롬프트로 진짜 앞면을 뽑으면 `Assets/_Project/Art/Tilesets/DungeonWallFace/DungeonWallFace_c0~c3.png` **4개 파일 내용만 교체**하면 된다(파일명/GUID 유지 → 코드·에셋 수정 불필요).
 
+## 2.7 마을 벽 (납품 완료 2026-07-15)
+
+피난 캠프 방책(palisade). 상판+앞면 2종 — 던전과 같은 WallFaceTile 유사 입체 방식으로 통합됨 (`Art/Tilesets/Town/Tile_TownWall.asset`). 사용한 프롬프트:
+
+```text
+[2.7-1 상판] Seamless tileable texture of the top of a wooden palisade wall seen from directly above (a tight row of rough log ends packed side by side), strict top-down view, dark fantasy painted game art style. Weathered gray-brown timber, slightly uneven log heights, ash dust settled in the gaps, clearly denser and darker than a floor texture so it reads as an impassable barrier, muted earthy palette, uniform ambient lighting, no directional shadows, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
+Avoid: photorealism, bright colors, visible seams, metal, green fresh wood, text, watermark.
+```
+
+```text
+[2.7-2 앞면] Vertical wooden palisade wall surface seen straight on (the front face of a camp stockade), dark fantasy painted game art style matching the attached wall-top texture: rough vertical logs lashed together with old rope, sharpened tops, weathered gray-brown timber. Lit softly from above - slightly brighter along the top edge, falling to near-black at the bottom edge so it reads as a tall surface meeting the ground in shadow. Muted earthy palette, no directional side shadows, no text. The texture must tile seamlessly on the LEFT and RIGHT edges. Square format, 1024x1024.
+Avoid: photorealism, top-down view, bright colors, visible vertical seams, green fresh wood, text, watermark.
+```
+
 ---
 
 ## 3. 배치 오브젝트 / 프롭 (쿼터뷰, 단색 배경 → 누끼)
@@ -402,11 +416,12 @@ KEEP IDENTICAL to the previous delivery:
 |---|---|---|---|---|
 | ~~`PH_2.5_Road`~~ | §2.5 자갈길 텍스처 | **납품 완료 2026-07-14** (TownRoad 타일 16변형, Road 타일맵 스탬프) | - | 광장→웨이스톤 (y=0) |
 | `PH_3.2-3_Campfire` | §3.2-3 모닥불 | **납품 완료 2026-07-14** (Campfire.png 16프레임 애니메이션) | - | 광장 중앙 (-6, 1) |
-| `PH_3.2-4_Tent_A/B/C` | §3.2-4 천막 | **납품 완료 2026-07-14** (Tent.png) | - | 서쪽 캠프 클러스터 |
+| `PH_3.2-4_Tent_A/B/C` | §3.2-4 천막 | **납품 완료 2026-07-14** (Tent.png) | - | 캠프 클러스터 (A는 2026-07-15 오두막 자리 확보로 동쪽 이동) |
+| `EmberkeeperHut` | 오두막 (2026-07-15 신규, 목록 외 납품) | **납품 완료** (구조물 밑선 피벗, 앞마당 보행 가능, 몸체만 차단) | - | 북서 (-12.8, 2.2 기준선) |
 | `PH_3.2-5_Fence_A/B/C` | §3.2-5 울타리 | **납품 완료 2026-07-14** (Fence.png) | - | 캠프 북쪽 경계 |
 | `PH_3.2-6_Crates_A/B` | §3.2-6 상자/통 | **납품 완료 2026-07-14** (CrateBarrel.png) | - | 천막 옆 |
 | `PH_3.2-7_Lantern_A/B` | §3.2-7 랜턴 기둥 | **납품 완료 2026-07-14** (LanternPost.png) | - | 길가 1/3, 2/3 지점 |
-| `Emberkeeper` | §3.2-1 잿불지기 NPC | 초록 | 1.8×2.6 | 광장 서쪽 (-10, 0) |
+| `Emberkeeper` | §3.2-1 잿불지기 NPC | **납품 완료 2026-07-15** (EmberWarden 96프레임 8fps 아이들, 12초 루프) | - | 광장 서쪽 (-10, 0) |
 | `Waystone_To_Dungeon01` | §3.2-2 웨이스톤 포탈 | 파랑 | 1.8×2.6 | 동쪽 끝 (12, 0) |
 
 ### 교체 절차 (내 작업)

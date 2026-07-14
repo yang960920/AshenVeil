@@ -136,6 +136,7 @@ namespace AshenVeil.EditorTools
             CreatePortalToCombat();
             CreateArtPlaceholders();
             ConfigureTownAmbience();
+            ConfigureTownCamera();
 
             EditorSceneManager.MarkSceneDirty(town);
             EditorSceneManager.SaveScene(town);
@@ -225,6 +226,7 @@ namespace AshenVeil.EditorTools
 
             Tile[] townGround = LoadOrCreateTownTiles("TownGround", "Tile_TownGround");
             Tile[] townRoad = LoadOrCreateTownTiles("TownRoad", "Tile_TownRoad");
+            TileBase townWall = LoadOrCreateTownWallTile();
 
             var gridGo = new GameObject("TownField", typeof(Grid));
             Tilemap ground = MapSetupBuilder.CreateTilemapChild(gridGo.transform, "Ground", sortingOrder: -10, layer: 0);
@@ -246,7 +248,7 @@ namespace AshenVeil.EditorTools
                     bool border = x == MinX || x == MaxX || y == MinY || y == MaxY;
                     if (border)
                     {
-                        walls.SetTile(cell, wallTile);
+                        walls.SetTile(cell, townWall != null ? townWall : (TileBase)wallTile);
                     }
                 }
             }
@@ -310,7 +312,36 @@ namespace AshenVeil.EditorTools
         private static void CreateHealer(HealerDialogueUI dialogue)
         {
             GameObject go = CreateMarker("Emberkeeper", HealerPosition, new Color(0.25f, 0.65f, 0.4f, 0.95f));
-            var healer = go.AddComponent<TownHealer>(); // BoxCollider2D added first by CreateMarker satisfies RequireComponent
+            var trigger = go.GetComponent<BoxCollider2D>(); // CreateMarker's 1x1 = the E-interaction range
+
+            // Solid feet blocker so the player cannot walk through her (owner 2026-07-14); the
+            // 1x1 trigger from CreateMarker stays the E-interaction range. Local units divide by
+            // the marker's 1.8 x 2.6 scale: world ~0.7 x 0.5 at the bottom of the body box.
+            var feet = go.AddComponent<BoxCollider2D>();
+            feet.size = new Vector2(0.39f, 0.19f);
+            feet.offset = new Vector2(0f, -0.4f);
+
+            // Delivered 96-frame idle set (owner 2026-07-15): swap the green box for the animated
+            // NPC. Feet-pivot art at scale 1 (512px cell / PPU 256 = 2 units tall), so both
+            // colliders are re-tuned in world units: trigger covers the body for the E range,
+            // the blocker only her feet (same quarter-view rule as the props).
+            Sprite[] idle = LoadEmberWardenFrames();
+            if (idle.Length >= 2)
+            {
+                go.transform.localScale = Vector3.one;
+                var sr = go.GetComponent<SpriteRenderer>();
+                sr.sprite = idle[0];
+                sr.color = Color.white;
+
+                trigger.size = new Vector2(2.4f, 2.6f);
+                trigger.offset = new Vector2(0f, 1.1f);
+                feet.size = new Vector2(0.7f, 0.5f);
+                feet.offset = new Vector2(0f, 0.25f);
+
+                AnimateEmberWarden(go, idle);
+            }
+
+            var healer = go.AddComponent<TownHealer>(); // trigger BoxCollider2D from CreateMarker satisfies RequireComponent
             if (dialogue != null)
             {
                 var so = new SerializedObject(healer);
@@ -495,7 +526,8 @@ namespace AshenVeil.EditorTools
         /// Docs/Planning/ArtRequest_DemoAssets_PromptList.md (legend in that doc's section 9).
         /// Names carry the art item id (PH_3.2-3_Campfire) so each delivered PNG replaces exactly
         /// one object's sprite (tint back to white, scale to 1) without touching anything else.
-        /// Purely visual: no colliders, so they can never block movement or interactions.
+        /// Delivered props also get a solid footprint collider (owner 2026-07-14) - see
+        /// CreatePlaceholder; blockout boxes and the road stay collider-free.
         /// </summary>
         private static void CreateArtPlaceholders()
         {
@@ -512,54 +544,217 @@ namespace AshenVeil.EditorTools
             // Campfire (3.2-3): the plaza's heart. The delivered sheet is 16 flicker frames,
             // so the campfire also gets a looping burn animation once the art exists.
             GameObject campfire = CreatePlaceholder(root.transform, "PH_3.2-3_Campfire", new Vector3(-6f, 1f, 0f),
-                Vector3.one, new Color(0.9f, 0.45f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Campfire");
+                Vector3.one, new Color(0.9f, 0.45f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Campfire",
+                footprint: new Vector2(1.0f, 0.4f), footprintCenter: new Vector2(0f, 0.2f));
             AnimateCampfire(campfire);
 
-            // Tents (3.2-4): refugee camp cluster in the west.
-            CreatePlaceholder(root.transform, "PH_3.2-4_Tent_A", new Vector3(-12f, 5f, 0f),
-                new Vector3(2.5f, 2f, 1f), new Color(0.55f, 0.4f, 0.25f, 0.95f), sortingOrder: 0, artFile: "Tent");
+            // Emberkeeper's hut (owner 2026-07-15): her home behind the plaza's west side, with
+            // crates and a lantern dressing the yard. The pivot sits at the STRUCTURE base (not
+            // the dirt-patch apron), so the player can stand on the front yard and still render
+            // in front; the footprint blocks only the hut body.
+            CreatePlaceholder(root.transform, "EmberkeeperHut", new Vector3(-12.8f, 3.8f, 0f),
+                new Vector3(4.5f, 3.6f, 1f), new Color(0.4f, 0.3f, 0.2f, 0.95f), sortingOrder: 0, artFile: "EmberkeeperHut",
+                footprint: new Vector2(3.4f, 1.7f), footprintCenter: new Vector2(0f, 0.85f));
+            CreatePlaceholder(root.transform, "PH_3.2-6_Crates_C", new Vector3(-10.2f, 1.6f, 0f),
+                new Vector3(0.8f, 0.8f, 1f), new Color(0.65f, 0.5f, 0.3f, 0.95f), sortingOrder: 0, artFile: "CrateBarrel",
+                footprint: new Vector2(1.35f, 0.5f), footprintCenter: new Vector2(0f, 0.25f));
+            CreatePlaceholder(root.transform, "PH_3.2-7_Lantern_C", new Vector3(-10.6f, 3.2f, 0f),
+                new Vector3(0.4f, 1.5f, 1f), new Color(0.85f, 0.75f, 0.3f, 0.95f), sortingOrder: 0, artFile: "LanternPost",
+                footprint: new Vector2(0.3f, 0.2f), footprintCenter: new Vector2(0f, 0.1f));
+
+            // Tents (3.2-4): refugee camp cluster - Tent_A moved east (owner 2026-07-15: the hut
+            // now occupies its old spot).
+            CreatePlaceholder(root.transform, "PH_3.2-4_Tent_A", new Vector3(-4.5f, 6.2f, 0f),
+                new Vector3(2.5f, 2f, 1f), new Color(0.55f, 0.4f, 0.25f, 0.95f), sortingOrder: 0, artFile: "Tent",
+                footprint: new Vector2(2.2f, 0.9f), footprintCenter: new Vector2(0f, 0.45f));
             CreatePlaceholder(root.transform, "PH_3.2-4_Tent_B", new Vector3(-8f, 6f, 0f),
-                new Vector3(2.5f, 2f, 1f), new Color(0.55f, 0.4f, 0.25f, 0.95f), sortingOrder: 0, artFile: "Tent");
+                new Vector3(2.5f, 2f, 1f), new Color(0.55f, 0.4f, 0.25f, 0.95f), sortingOrder: 0, artFile: "Tent",
+                footprint: new Vector2(2.2f, 0.9f), footprintCenter: new Vector2(0f, 0.45f));
             CreatePlaceholder(root.transform, "PH_3.2-4_Tent_C", new Vector3(-13f, -5f, 0f),
-                new Vector3(2.5f, 2f, 1f), new Color(0.55f, 0.4f, 0.25f, 0.95f), sortingOrder: 0, artFile: "Tent");
+                new Vector3(2.5f, 2f, 1f), new Color(0.55f, 0.4f, 0.25f, 0.95f), sortingOrder: 0, artFile: "Tent",
+                footprint: new Vector2(2.2f, 0.9f), footprintCenter: new Vector2(0f, 0.45f));
 
             // Fence sections (3.2-5): camp boundary north of the tents.
             CreatePlaceholder(root.transform, "PH_3.2-5_Fence_A", new Vector3(-13f, 7.5f, 0f),
-                new Vector3(1f, 0.3f, 1f), new Color(0.35f, 0.25f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Fence");
+                new Vector3(1f, 0.3f, 1f), new Color(0.35f, 0.25f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Fence",
+                footprint: new Vector2(0.95f, 0.25f), footprintCenter: new Vector2(0f, 0.12f));
             CreatePlaceholder(root.transform, "PH_3.2-5_Fence_B", new Vector3(-11f, 7.5f, 0f),
-                new Vector3(1f, 0.3f, 1f), new Color(0.35f, 0.25f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Fence");
+                new Vector3(1f, 0.3f, 1f), new Color(0.35f, 0.25f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Fence",
+                footprint: new Vector2(0.95f, 0.25f), footprintCenter: new Vector2(0f, 0.12f));
             CreatePlaceholder(root.transform, "PH_3.2-5_Fence_C", new Vector3(-9f, 7.5f, 0f),
-                new Vector3(1f, 0.3f, 1f), new Color(0.35f, 0.25f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Fence");
+                new Vector3(1f, 0.3f, 1f), new Color(0.35f, 0.25f, 0.15f, 0.95f), sortingOrder: 0, artFile: "Fence",
+                footprint: new Vector2(0.95f, 0.25f), footprintCenter: new Vector2(0f, 0.12f));
 
             // Crate/barrel set (3.2-6): supplies next to the tents.
-            CreatePlaceholder(root.transform, "PH_3.2-6_Crates_A", new Vector3(-10.5f, 4.5f, 0f),
-                new Vector3(0.8f, 0.8f, 1f), new Color(0.65f, 0.5f, 0.3f, 0.95f), sortingOrder: 0, artFile: "CrateBarrel");
+            CreatePlaceholder(root.transform, "PH_3.2-6_Crates_A", new Vector3(-9.5f, 5f, 0f),
+                new Vector3(0.8f, 0.8f, 1f), new Color(0.65f, 0.5f, 0.3f, 0.95f), sortingOrder: 0, artFile: "CrateBarrel",
+                footprint: new Vector2(1.35f, 0.5f), footprintCenter: new Vector2(0f, 0.25f));
             CreatePlaceholder(root.transform, "PH_3.2-6_Crates_B", new Vector3(-12f, -3.5f, 0f),
-                new Vector3(0.8f, 0.8f, 1f), new Color(0.65f, 0.5f, 0.3f, 0.95f), sortingOrder: 0, artFile: "CrateBarrel");
+                new Vector3(0.8f, 0.8f, 1f), new Color(0.65f, 0.5f, 0.3f, 0.95f), sortingOrder: 0, artFile: "CrateBarrel",
+                footprint: new Vector2(1.35f, 0.5f), footprintCenter: new Vector2(0f, 0.25f));
 
             // Lantern posts (3.2-7): light the road at thirds.
             CreatePlaceholder(root.transform, "PH_3.2-7_Lantern_A", new Vector3(0f, 1.5f, 0f),
-                new Vector3(0.4f, 1.5f, 1f), new Color(0.85f, 0.75f, 0.3f, 0.95f), sortingOrder: 0, artFile: "LanternPost");
+                new Vector3(0.4f, 1.5f, 1f), new Color(0.85f, 0.75f, 0.3f, 0.95f), sortingOrder: 0, artFile: "LanternPost",
+                footprint: new Vector2(0.3f, 0.2f), footprintCenter: new Vector2(0f, 0.1f));
             CreatePlaceholder(root.transform, "PH_3.2-7_Lantern_B", new Vector3(8f, 1.5f, 0f),
-                new Vector3(0.4f, 1.5f, 1f), new Color(0.85f, 0.75f, 0.3f, 0.95f), sortingOrder: 0, artFile: "LanternPost");
+                new Vector3(0.4f, 1.5f, 1f), new Color(0.85f, 0.75f, 0.3f, 0.95f), sortingOrder: 0, artFile: "LanternPost",
+                footprint: new Vector2(0.3f, 0.2f), footprintCenter: new Vector2(0f, 0.1f));
         }
 
         /// <summary>First sprite of a delivered town art file, or null while it is missing.</summary>
         private static Sprite LoadTownSprite(string fileName)
         {
+            return LoadTownSprites(fileName).FirstOrDefault();
+        }
+
+        /// <summary>All sprites of a delivered town art file in name order (empty while missing).</summary>
+        private static Sprite[] LoadTownSprites(string fileName)
+        {
             return AssetDatabase.LoadAllAssetsAtPath($"{TownArtFolder}/{fileName}.png")
                 .OfType<Sprite>()
-                .FirstOrDefault();
+                .OrderBy(s => s.name, System.StringComparer.Ordinal)
+                .ToArray();
+        }
+
+        /// <summary>
+        /// The Emberkeeper's 96 idle frames, spanning two delivered sheets (000-063 on sheet 01,
+        /// 064-095 on sheet 02). Three-digit sprite names keep the cross-sheet name sort correct.
+        /// Empty while the sheets have not been delivered.
+        /// </summary>
+        private static Sprite[] LoadEmberWardenFrames()
+        {
+            return AssetDatabase.LoadAllAssetsAtPath($"{TownArtFolder}/EmberWarden/EmberWarden_Idle_Sheet_01.png")
+                .Concat(AssetDatabase.LoadAllAssetsAtPath($"{TownArtFolder}/EmberWarden/EmberWarden_Idle_Sheet_02.png"))
+                .OfType<Sprite>()
+                .OrderBy(s => s.name, System.StringComparer.Ordinal)
+                .ToArray();
+        }
+
+        /// <summary>
+        /// Wires the 8fps looping idle onto the Emberkeeper. Unlike the builder's other loop
+        /// clips (whose length ends at the LAST key, giving the final frame near-zero display
+        /// time), this clip re-places frame 000 as a closing key at exactly 12.0s so all 96
+        /// frames hold a full 1/8s and the loop length is exactly 12 seconds (owner spec
+        /// 2026-07-15, a deliberate departure from the older pattern). Clip/controller are
+        /// rebuilt in place (stable GUIDs) under Animation/Town.
+        /// </summary>
+        private static void AnimateEmberWarden(GameObject npc, Sprite[] frames)
+        {
+            const float fps = 8f;
+            const string animFolder = "Assets/_Project/Animation/Town";
+            if (!AssetDatabase.IsValidFolder(animFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Animation", "Town");
+            }
+
+            var keys = new ObjectReferenceKeyframe[frames.Length + 1];
+            for (int i = 0; i < frames.Length; i++)
+            {
+                keys[i] = new ObjectReferenceKeyframe { time = i / fps, value = frames[i] };
+            }
+            keys[frames.Length] = new ObjectReferenceKeyframe { time = frames.Length / fps, value = frames[0] };
+
+            var clip = new AnimationClip { name = "EmberWarden_Idle", frameRate = fps };
+            AnimationUtility.SetObjectReferenceCurve(clip,
+                EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite"), keys);
+            AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.loopTime = true;
+            AnimationUtility.SetAnimationClipSettings(clip, settings);
+
+            string clipPath = $"{animFolder}/EmberWarden_Idle.anim";
+            AnimationClip existing = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+            if (existing != null)
+            {
+                EditorUtility.CopySerialized(clip, existing);
+                clip = existing;
+            }
+            else
+            {
+                AssetDatabase.CreateAsset(clip, clipPath);
+            }
+
+            string controllerPath = $"{animFolder}/EmberWarden.controller";
+            var controller = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(controllerPath);
+            if (controller == null)
+            {
+                controller = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPathWithClip(controllerPath, clip);
+            }
+
+            var animator = npc.AddComponent<Animator>();
+            animator.runtimeAnimatorController = controller;
+            animator.applyRootMotion = false;
+            AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>
+        /// Mirrors the delivered palisade textures (TownWallTop 4x4 variants + TownWallFace
+        /// horizontal variants) into a WallFaceTile asset - the same pseudo-3D wall scheme as the
+        /// dungeon: south-facing border cells show the palisade front, everything else the log-end
+        /// top pattern picked by cell position. Created once, then updated in place (stable GUID).
+        /// Returns null while the textures have not been delivered - the caller falls back to the
+        /// legacy solid wall tile.
+        /// </summary>
+        private static TileBase LoadOrCreateTownWallTile()
+        {
+            Sprite[] tops = LoadTownSprites("TownWallTop");
+            Sprite[] faces = LoadTownSprites("TownWallFace");
+            if (tops.Length < 16 || faces.Length == 0)
+            {
+                return null;
+            }
+
+            if (!AssetDatabase.IsValidFolder(TownTileFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/_Project/Art/Tilesets", "Town");
+            }
+
+            string path = $"{TownTileFolder}/Tile_TownWall.asset";
+            WallFaceTile tile = AssetDatabase.LoadAssetAtPath<WallFaceTile>(path);
+            if (tile == null)
+            {
+                tile = ScriptableObject.CreateInstance<WallFaceTile>();
+                tile.name = "Tile_TownWall";
+                AssetDatabase.CreateAsset(tile, path);
+            }
+
+            var so = new SerializedObject(tile);
+            SerializedProperty topList = so.FindProperty("topSprites");
+            topList.arraySize = 16;
+            for (int i = 0; i < 16; i++)
+            {
+                // WallFaceTile wants row-major from the image's BOTTOM-LEFT; the slices are
+                // named top-left first, so flip the row when filling the list.
+                int row = i / 4, col = i % 4;
+                topList.GetArrayElementAtIndex(i).objectReferenceValue = tops[(3 - row) * 4 + col];
+            }
+            so.FindProperty("topGridWidth").intValue = 4;
+            so.FindProperty("topGridHeight").intValue = 4;
+            SerializedProperty faceList = so.FindProperty("faceSprites");
+            faceList.arraySize = faces.Length;
+            for (int i = 0; i < faces.Length; i++)
+            {
+                faceList.GetArrayElementAtIndex(i).objectReferenceValue = faces[i];
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(tile);
+            AssetDatabase.SaveAssets();
+            return tile;
         }
 
         /// <summary>
         /// Art blockout entry (see CreateArtPlaceholders): the real sprite at
         /// Art/Town/{artFile}.png when delivered (white, scale 1 - the import PPU/pivot set the
-        /// world size), otherwise a collider-free colored box. Lantern posts sit on props via
-        /// sortingOrder, everything else keeps the given order.
+        /// world size), otherwise a collider-free colored box.
+        /// footprint/footprintCenter (world units, relative to the feet pivot): solid base
+        /// collider so the player cannot walk through the prop (owner 2026-07-14). Only the
+        /// FOOTPRINT blocks - the sprite's upper body stays walk-behind, quarter-view style.
+        /// Zero footprint = decorative walk-through. Blockers go on the Obstacle layer like the
+        /// walls, and only in the art branch (blockout boxes stay visual-only).
         /// </summary>
         private static GameObject CreatePlaceholder(Transform parent, string name, Vector3 position,
-            Vector3 scale, Color color, int sortingOrder, string artFile)
+            Vector3 scale, Color color, int sortingOrder, string artFile,
+            Vector2 footprint = default, Vector2 footprintCenter = default)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent);
@@ -578,6 +773,18 @@ namespace AshenVeil.EditorTools
                 go.transform.localScale = Vector3.one;
                 sr.sprite = art;
                 sr.color = Color.white;
+
+                if (footprint != Vector2.zero)
+                {
+                    int obstacleLayer = LayerMask.NameToLayer("Obstacle");
+                    if (obstacleLayer >= 0)
+                    {
+                        go.layer = obstacleLayer;
+                    }
+                    var blocker = go.AddComponent<BoxCollider2D>();
+                    blocker.size = footprint;
+                    blocker.offset = footprintCenter;
+                }
                 return go;
             }
 
@@ -654,6 +861,26 @@ namespace AshenVeil.EditorTools
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>
+        /// The Town clone inherits the combat scene's camera bounds; re-bake them to the town's
+        /// map rect (cells MinX..MaxX / MinY..MaxY -> world outer edges) so the view never shows
+        /// the void outside the walls (owner 2026-07-15, A option).
+        /// </summary>
+        private static void ConfigureTownCamera()
+        {
+            AshenVeil.Cameras.CameraFollow follow =
+                Object.FindFirstObjectByType<AshenVeil.Cameras.CameraFollow>(FindObjectsInactive.Include);
+            if (follow == null)
+            {
+                Debug.LogWarning("No CameraFollow in the Town clone; camera bounds not configured.");
+                return;
+            }
+
+            var so = new SerializedObject(follow);
+            so.FindProperty("worldBounds").rectValue = new Rect(MinX, MinY, MaxX - MinX + 1, MaxY - MinY + 1);
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>
