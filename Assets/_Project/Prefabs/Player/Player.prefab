@@ -176,7 +176,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.205}
+    pivot: {x: 0.5, y: 0.22460938}
     oldSize: {x: 2, y: 2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -215,6 +215,8 @@ MonoBehaviour:
   bodyBlockLayers:
     serializedVersion: 2
     m_Bits: 256
+  attack: {fileID: 0}
+  caster: {fileID: 0}
 --- !u!114 &1234567890123456789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,6 +246,10 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 256
+  meleeHitDelay: 0.7692308
+  attackDuration: 2.4615386
+  caster: {fileID: 0}
+  baseAttackSpeed: 1.37
 --- !u!114 &321811806391291883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,6 +404,13 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 512
   attackPower: 0
+  leapHitTime: 1.7692307
+  leapDuration: 3.6923077
+  buffApplyTime: 0.24242425
+  buffCastDuration: 0.90909094
+  radialHitTime: 0.5833333
+  radialCastDuration: 1.3333334
+  attack: {fileID: 0}
 --- !u!114 &2020202020202020202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,6 +494,7 @@ MonoBehaviour:
   aim: {fileID: 0}
   spriteRenderer: {fileID: 2921428865790008465}
   attack: {fileID: 0}
+  caster: {fileID: 0}
   health: {fileID: 0}
   body: {fileID: 5596718705085528064}
   moveThreshold: 0.1

@@ -45,6 +45,17 @@
 - Fight elite enemy
 - Fight boss
 
+## Berserker Animation Acceptance — Owner Verified 2026-07-12
+
+- [x] Walk: 8-direction mapping, loop cadence, sharpness, size and ground alignment
+- [x] Idle: 8-direction facing retention and Walk <-> Idle continuity
+- [x] Basic Attack: direction lock, attack-speed synchronization, hit timing and recovery
+- [x] Death: direction retention, Death priority, final-pose hold and revive transition
+- [x] QSkill / Ruin Leap: committed movement, landing hit and recovery
+- [x] BuffSkill / Blood Roar: cast direction lock, buff timing and input recovery
+- [x] RSkill / Execution Spin: final 2x playback, f14 single AOE, input lock/recovery and no Transform jump
+- [x] Cross-state regression: Walk, Idle, Attack, Death and skill animations operate together without an animation blocker
+
 ## Loot Test
 
 - Common item drops

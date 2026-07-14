@@ -34,6 +34,8 @@ namespace AshenVeil.EditorTools
         private const string Attack8Folder = "Assets/_Project/Art/Characters/Attack8";
         private const string Death8Folder = "Assets/_Project/Art/Characters/Death8";
         private const string Q8Folder = "Assets/_Project/Art/Characters/Q8";
+        private const string Buff8Folder = "Assets/_Project/Art/Characters/Buff8";
+        public const string RSkill360Low8Folder = "Assets/_Project/Art/Characters/RSkill360Low8";
 
         /// <summary>
         /// 8-direction walk sheet suffixes, index-aligned with
@@ -44,6 +46,26 @@ namespace AshenVeil.EditorTools
         /// mapping is applied when the delivered frames are composed into the named sheets.
         /// </summary>
         public static readonly string[] Walk8Suffixes = { "SE", "S", "SW", "W", "NW", "N", "NE", "E" };
+
+        /// <summary>
+        /// R-skill delivery folders and dXX indices, remapped into the project's canonical
+        /// compass order above. The package metadata order is dir00=SE, dir01=E, dir02=NE,
+        /// dir03=N, dir04=NW, dir05=W, dir06=SW, dir07=S and must never be inferred from the
+        /// clockwise project suffix order.
+        /// </summary>
+        public static readonly string[] RSkill360Low8DirectionFolders =
+        {
+            "direction_00_000deg", // SE
+            "direction_07_315deg", // S
+            "direction_06_270deg", // SW
+            "direction_05_225deg", // W
+            "direction_04_180deg", // NW
+            "direction_03_135deg", // N
+            "direction_02_090deg", // NE
+            "direction_01_045deg", // E
+        };
+
+        public static readonly int[] RSkill360Low8DirectionIndices = { 0, 7, 6, 5, 4, 3, 2, 1 };
 
         [MenuItem("AshenVeil/Sprites/Slice Berserker Idle (4x3)")]
         public static void SliceBerserkerIdle()
@@ -216,6 +238,86 @@ namespace AshenVeil.EditorTools
                     maxTextureSize: 8192,
                     compression: TextureImporterCompression.CompressedHQ);
             }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Slice Berserker Buff 8-Dir (8 sheets, 8x4, 768px)")]
+        public static void SliceBerserkerBuff8()
+        {
+            // Battlecry (E-slot SelfBuff cast) cells are 768px like the attack; the delivery's
+            // ground line sits 203px above the cell bottom -> pivot 203/768 = 0.26432292.
+            // Same pixel density and PPU 256, so the world feet point matches the other sets.
+            foreach (string suffix in Walk8Suffixes)
+            {
+                SliceGrid(
+                    assetPath: $"{Buff8Folder}/Berserker_Buff8_{suffix}.png",
+                    columns: 8,
+                    rows: 4,
+                    frameCount: 32,
+                    cellWidth: 768,
+                    cellHeight: 768,
+                    pixelsPerUnit: 256,
+                    pivot: new Vector2(0.5f, 0.26432292f),
+                    namePrefix: $"Berserker_Buff8_{suffix}_",
+                    maxTextureSize: 8192,
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Import Berserker RSkill 360 Low 8-Dir (256 individual, 768px)")]
+        public static void ImportBerserkerRSkill360Low8()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("CharacterSheetSlicer must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            const int frameCount = 32;
+            const int pixelsPerUnit = 256;
+            var pivot = new Vector2(0.5f, 172f / 768f);
+            int imported = 0;
+
+            for (int direction = 0; direction < RSkill360Low8DirectionFolders.Length; direction++)
+            {
+                string folder = RSkill360Low8DirectionFolders[direction];
+                int deliveryIndex = RSkill360Low8DirectionIndices[direction];
+                for (int frame = 0; frame < frameCount; frame++)
+                {
+                    string assetPath = $"{RSkill360Low8Folder}/{folder}/" +
+                        $"rskill_360low_d{deliveryIndex:00}_f{frame:00}.png";
+                    if (AssetImporter.GetAtPath(assetPath) is not TextureImporter importer)
+                    {
+                        Debug.LogError($"CharacterSheetSlicer: missing R-skill frame '{assetPath}'.");
+                        return;
+                    }
+
+                    // Keep the delivered 768x768 PNG as one full-rect Sprite. NPOT scaling must
+                    // stay disabled or Unity could resize 768px to a power-of-two texture.
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.spritePixelsPerUnit = pixelsPerUnit;
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.filterMode = FilterMode.Bilinear;
+                    importer.mipmapEnabled = false;
+                    importer.alphaIsTransparency = true;
+                    importer.wrapMode = TextureWrapMode.Clamp;
+                    importer.maxTextureSize = 1024;
+                    importer.textureCompression = TextureImporterCompression.CompressedHQ;
+
+                    var settings = new TextureImporterSettings();
+                    importer.ReadTextureSettings(settings);
+                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                    settings.spritePivot = pivot;
+                    settings.spriteMeshType = SpriteMeshType.FullRect;
+                    importer.SetTextureSettings(settings);
+
+                    importer.SaveAndReimport();
+                    imported++;
+                }
+            }
+
+            Debug.Log($"CharacterSheetSlicer: imported {imported} Berserker R-skill sprites " +
+                $"(8x32 individual 768px PNGs, PPU {pixelsPerUnit}, pivot {pivot}, BC7/CompressedHQ).");
         }
 
         [MenuItem("AshenVeil/Sprites/Slice Berserker Death (4x3)")]

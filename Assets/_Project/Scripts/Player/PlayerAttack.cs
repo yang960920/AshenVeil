@@ -43,7 +43,7 @@ namespace AshenVeil.Player
         [Tooltip("Melee only: full swing duration (32 frames @ 13fps). Movement and new basic attacks stay locked until it ends.")]
         [SerializeField] private float attackDuration = 32f / 13f;
 
-        [Tooltip("Skill caster whose committed Q leap blocks starting a basic attack. Defaults to the SkillCaster on this GameObject.")]
+        [Tooltip("Skill caster whose committed Q/E/R casts block starting a basic attack. Defaults to the SkillCaster on this GameObject.")]
         [SerializeField] private SkillCaster caster;
 
         [Tooltip("Base attack-speed multiplier before item bonuses (1 = the authored 2.46s swing; 1.37 = the owner-tuned ~1.8s swing, 2026-07-11). The AttackSpeed stat adds percent on top; the final multiplier scales the animation, hit timing, swing lock and cooldown together.")]
@@ -153,7 +153,7 @@ namespace AshenVeil.Player
             }
 
             if (attackPressed && cooldownTimer <= 0f && attackTimer <= 0f
-                && (caster == null || !caster.IsLeaping))
+                && (caster == null || !caster.IsBusy))
             {
                 AudioManager.Play(AudioCue.PlayerAttack);
                 ResolvedSkill resolved = skillTree != null ? skillTree.Resolve(skill) : ResolvedSkill.From(skill);

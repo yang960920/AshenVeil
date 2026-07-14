@@ -76,11 +76,12 @@ namespace AshenVeil.Player
 
         private void Update()
         {
-            // The melee swing and the Q leap are committed actions: the INPUT is dropped (not
+            // Committed attacks/skills drop the INPUT (not
             // just the velocity) so PlannedVelocity reads zero and the animator never leaves the
-            // committed facing. During the leap, SkillCaster moves the body itself.
+            // committed facing. During the leap, SkillCaster moves the body itself; other casts
+            // stay in place.
             bool committed = (attack != null && attack.IsAttacking)
-                || (caster != null && caster.IsLeaping);
+                || (caster != null && caster.IsBusy);
             moveInput = committed ? Vector2.zero : ReadMoveInput();
         }
 

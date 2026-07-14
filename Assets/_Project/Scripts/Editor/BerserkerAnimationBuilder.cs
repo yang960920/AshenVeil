@@ -40,6 +40,8 @@ namespace AshenVeil.EditorTools
         private const string Attack8Folder = "Assets/_Project/Art/Characters/Attack8";
         private const string Death8Folder = "Assets/_Project/Art/Characters/Death8";
         private const string Q8Folder = "Assets/_Project/Art/Characters/Q8";
+        private const string Buff8Folder = "Assets/_Project/Art/Characters/Buff8";
+        private const string RSkill360Low8Folder = CharacterSheetSlicer.RSkill360Low8Folder;
 
         /// <summary>
         /// Blend positions for the 8 walk clips, index-aligned with
@@ -80,6 +82,14 @@ namespace AshenVeil.EditorTools
         // 48-frame run-jump-attack (Q leap) at 13fps ~= the delivery's exact 12.82fps (3.69s,
         // plays once; the landing impact frame is f23 - SkillCaster.leapHitTime mirrors it).
         private const float Q8Fps = 13f;
+        // 32-frame battlecry (E-slot buff cast) at 11fps ~= the delivery's exact 10.94fps
+        // (2.91s, plays once; the buff lands at f08 - SkillCaster.buffApplyTime mirrors it).
+        private const float Buff8Fps = 11f;
+        // 32-frame low 360-degree radial melee R skill. The package recommends 12fps
+        // (exact source correspondence 12.4fps). Keep the clip authored at 12fps, then play
+        // only the R state at 2x so its effective visual rate is 24fps.
+        private const float RSkill360Low8Fps = 12f;
+        private const float RSkill360Low8PlaybackSpeed = 2f;
         private const float MoveThreshold = 0.1f;
 
         [MenuItem("AshenVeil/Sprites/Build Berserker Animator (Idle/Walk/Attack/Death)")]
@@ -169,6 +179,37 @@ namespace AshenVeil.EditorTools
                 }
             }
 
+            var buff8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                buff8[i] = BuildClip($"{Buff8Folder}/Berserker_Buff8_{suffixes[i]}.png",
+                    $"Berserker_Buff8_{suffixes[i]}", Buff8Fps, loop: false);
+                if (buff8[i] == null)
+                {
+                    Debug.LogError("BerserkerAnimationBuilder: missing 8-dir buff sheet. Run " +
+                        "'AshenVeil > Sprites > Slice Berserker Buff 8-Dir (8 sheets, 8x4, 768px)' first.");
+                    return;
+                }
+            }
+
+            var rSkill360Low8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                rSkill360Low8[i] = BuildClipFromIndividualFrames(
+                    $"{RSkill360Low8Folder}/{CharacterSheetSlicer.RSkill360Low8DirectionFolders[i]}",
+                    CharacterSheetSlicer.RSkill360Low8DirectionIndices[i],
+                    $"Berserker_R_360Low_{suffixes[i]}",
+                    RSkill360Low8Fps,
+                    loop: false);
+                if (rSkill360Low8[i] == null)
+                {
+                    Debug.LogError("BerserkerAnimationBuilder: missing 8-dir R-skill frames. Run " +
+                        "'AshenVeil > Sprites > Import Berserker RSkill 360 Low 8-Dir " +
+                        "(256 individual, 768px)' first.");
+                    return;
+                }
+            }
+
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null)
             {
@@ -204,6 +245,8 @@ namespace AshenVeil.EditorTools
             controller.AddParameter("DirY", AnimatorControllerParameterType.Float);
             controller.AddParameter("AttackSpeed", AnimatorControllerParameterType.Float);
             controller.AddParameter("QSkill", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("BuffSkill", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("RSkill", AnimatorControllerParameterType.Trigger);
             controller.AddParameter("LocomotionPlayback", AnimatorControllerParameterType.Float);
 
             // Default facing = south (toward the camera), so the tree has a valid direction
@@ -299,6 +342,42 @@ namespace AshenVeil.EditorTools
             }
             qState.motion = qTree;
 
+            AnimatorState buffState = stateMachine.AddState("BuffSkill");
+            var buffTree = new BlendTree
+            {
+                name = "Buff8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(buffTree, controller);
+            for (int i = 0; i < buff8.Length; i++)
+            {
+                buffTree.AddChild(buff8[i], Walk8Positions[i]);
+            }
+            buffState.motion = buffTree;
+            // Owner pace decision 2026-07-11: the 2.91s battlecry plays at 3x (~0.97s cast).
+            // SkillCaster.buffApplyTime/buffCastDuration are authored against this speed.
+            buffState.speed = 3f;
+
+            AnimatorState rSkillState = stateMachine.AddState("RSkill");
+            var rSkillTree = new BlendTree
+            {
+                name = "RSkill360Low8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(rSkillTree, controller);
+            for (int i = 0; i < rSkill360Low8.Length; i++)
+            {
+                rSkillTree.AddChild(rSkill360Low8[i], Walk8Positions[i]);
+            }
+            rSkillState.motion = rSkillTree;
+            rSkillState.speed = RSkill360Low8PlaybackSpeed;
+
             AnimatorState deathState = stateMachine.AddState("Death");
             var deathTree = new BlendTree
             {
@@ -340,6 +419,36 @@ namespace AshenVeil.EditorTools
             qToIdle.hasFixedDuration = true;
             qToIdle.duration = 0f;
 
+            // Battlecry (E-slot buff cast): same one-shot pattern as the leap; the basic Attack
+            // cannot interrupt it and Any State -> Death still overrides it.
+            AddTransition(idleState, buffState, AnimatorConditionMode.If, 0f, "BuffSkill");
+            AddTransition(walkState, buffState, AnimatorConditionMode.If, 0f, "BuffSkill");
+            AnimatorStateTransition buffToIdle = buffState.AddTransition(idleState);
+            buffToIdle.hasExitTime = true;
+            buffToIdle.exitTime = 0.95f;
+            buffToIdle.hasFixedDuration = true;
+            buffToIdle.duration = 0f;
+
+            // Execution Spin (R): lock the already-latched direction for the whole one-shot.
+            // Only locomotion can enter it, no Attack/Q/Buff/R transition can interrupt or
+            // self-reenter it, and Any State -> Death below remains the sole interruption.
+            AddTransition(idleState, rSkillState, AnimatorConditionMode.If, 0f, "RSkill");
+            AddTransition(walkState, rSkillState, AnimatorConditionMode.If, 0f, "RSkill");
+
+            AnimatorStateTransition rSkillToWalk = rSkillState.AddTransition(walkState);
+            rSkillToWalk.hasExitTime = true;
+            rSkillToWalk.exitTime = 1f;
+            rSkillToWalk.hasFixedDuration = true;
+            rSkillToWalk.duration = 0f;
+            rSkillToWalk.AddCondition(AnimatorConditionMode.Greater, MoveThreshold, "Speed");
+
+            AnimatorStateTransition rSkillToIdle = rSkillState.AddTransition(idleState);
+            rSkillToIdle.hasExitTime = true;
+            rSkillToIdle.exitTime = 1f;
+            rSkillToIdle.hasFixedDuration = true;
+            rSkillToIdle.duration = 0f;
+            rSkillToIdle.AddCondition(AnimatorConditionMode.Less, MoveThreshold, "Speed");
+
             // Death: from anywhere when Dead, back to Idle on revive (Dead = false).
             AnimatorStateTransition anyToDeath = stateMachine.AddAnyStateTransition(deathState);
             anyToDeath.hasExitTime = false;
@@ -353,9 +462,9 @@ namespace AshenVeil.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("BerserkerAnimationBuilder: built Attack/Death clips, 8 directional idle and " +
-                      "walk clips on SimpleDirectional2D blend trees (DirX/DirY), and the animator " +
-                      $"(Speed, Attack trigger, Dead bool).\n  Controller: {ControllerPath}");
+            Debug.Log("BerserkerAnimationBuilder: built the Berserker directional locomotion, " +
+                      "Attack/Death/Q/Buff/R clips and SimpleDirectional2D trees (DirX/DirY), " +
+                      $"including the committed RSkill state.\n  Controller: {ControllerPath}");
         }
 
         [MenuItem("AshenVeil/Sprites/Apply Berserker Animator To Player")]
@@ -432,6 +541,37 @@ namespace AshenVeil.EditorTools
         {
             Sprite[] frames = LoadFrames(sheetPath);
             if (frames == null)
+            {
+                return null;
+            }
+
+            return BuildClip(frames, clipName, fps, loop);
+        }
+
+        /// <summary>Builds a 32-frame directional R-skill clip from the delivered individual PNGs.</summary>
+        private static AnimationClip BuildClipFromIndividualFrames(string folderPath, int deliveryIndex,
+            string clipName, float fps, bool loop)
+        {
+            const int frameCount = 32;
+            var frames = new Sprite[frameCount];
+            for (int frame = 0; frame < frameCount; frame++)
+            {
+                string path = $"{folderPath}/rskill_360low_d{deliveryIndex:00}_f{frame:00}.png";
+                frames[frame] = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (frames[frame] == null)
+                {
+                    Debug.LogError($"BerserkerAnimationBuilder: no Sprite found at '{path}'. " +
+                        "Run the R-skill individual-frame importer first.");
+                    return null;
+                }
+            }
+
+            return BuildClip(frames, clipName, fps, loop);
+        }
+
+        private static AnimationClip BuildClip(Sprite[] frames, string clipName, float fps, bool loop)
+        {
+            if (frames == null || frames.Length == 0)
             {
                 return null;
             }

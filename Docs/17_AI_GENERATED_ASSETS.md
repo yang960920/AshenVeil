@@ -140,8 +140,8 @@ Prompt Summary: standing idle with breathing and lateral weight shift, in place,
 Generated Date: 2026-07-11 (delivered and integrated)
 Edited By: Claude Code (composed 8x4/32 sheets, pixel-exact; NEW GUIDs for the Idle8 folder/sheets/clips - nothing referenced them before; Berserker_Locomotion.controller minimally edited: the existing Idle state's m_Motion swapped from the side-view clip to a new Idle8 SimpleDirectional2D blend tree over DirX/DirY - states, parameters and every transition untouched, so Attack/Death priority is preserved; PlayerAnimator now excludes the Idle state from flipX like Walk since the directional idle sprites face their heading; slicer menu 'Slice Berserker Idle 8-Dir' and builder Idle8 tree added so a rebuild reproduces this).
 Used In: player idle (Berserker) - Idle state of Berserker_Locomotion.controller; the DirX/DirY values latched by PlayerAnimator while moving carry into Idle, so stopping keeps the last facing. Walk (32f @ 24fps) / Attack / Death untouched this pass.
-Risk Notes: Steam AI content disclosure applies; tool/license record still pending. Adds ~268MB uncompressed texture memory on top of the walk sheets (total ~536MB for the two directional sets - a BC7/subsample pass is now worth scheduling before the demo build). 17fps vs the exact 16.84fps runs the loop ~0.9% fast - imperceptible. Side-view Attack/Death now stand out more against directional idle/walk (known, awaiting their own 8-dir sets).
-Approved for Demo: Pending owner Play Mode pass (and pending tool/license record).
+Risk Notes: Steam AI content disclosure applies; tool/license record still pending. Adds ~268MB uncompressed texture memory on top of the walk sheets (total ~536MB before the later BC7 pass). 17fps vs the exact 16.84fps runs the loop ~0.9% fast - imperceptible. The later Attack8/Death8 integrations removed the former side-view transition mismatch.
+Approved for Demo: Owner final Play Mode pass DONE 2026-07-12 (8-direction facing, Walk <-> Idle continuity and transitions to Attack/Death verified) - pending tool/license record only.
 ```
 
 ### Berserker 8-direction horizontal melee attack - 32 frames @ 13fps (2026-07-11)
@@ -186,6 +186,34 @@ Risk Notes: Steam AI content disclosure applies; tool/license record still pendi
 Approved for Demo: Owner Play Mode pass DONE 2026-07-11 - pending tool/license record only.
 ```
 
+### Berserker battlecry buff cast (E slot) - 8 dir x 32 frames @ 11fps (2026-07-11)
+
+```text
+Asset Name: Ashbound Berserker "Standing Taunt Battlecry", 8 directions x 32 frames, one-shot buff-cast animation. The delivery is labeled "W skill", but this project deliberately reserves W for WASD movement (SkillCaster comment) - the animation is wired to the EXISTING E-slot SelfBuff skill (Skill_BloodRoar: +10 attack power for 6s, 12s cooldown).
+File Path: Assets/_Project/Art/Characters/Buff8/Berserker_Buff8_{SE,S,SW,W,NW,N,NE,E}.png (8 sheets, 6144x3072, 8x4 grid of 768px cells, BC7) + Assets/_Project/Animation/Berserker/Berserker_Buff8_*.anim (8 one-shot clips, 32 keys @ 11fps, exact source rate 10.941176fps, 2.91s). Source masters in Documents/Codex/2026-07-11/ww/outputs/Unity_WSkill_Battlecry_8Dir_32Frames (owner-side, not in git; 256 individual 768x768 straight-alpha PNGs verified pixel-identical to the packed sheets).
+AI Tool: owner-run Blender retarget render (Mixamo "Standing Taunt Battlecry"); no motion blur/frame blending/ground shadow; zero clipped frames. Tool/prompt/seed record held by owner - TO FILL IN.
+Prompt Summary: buff-cast expression only - the buff duration is decoupled from the clip. Ground line 203px above the cell bottom -> pivot (0.5, 0.2643229166666667), PPU 256, no net root motion. Delivery buff-apply window f07-f09, primary f08, shout hold f08-f17. Direction order dir00..07 = SE,E,NE,N,NW,W,SW,S (verified on receipt).
+Generated Date: 2026-07-11 (delivered and integrated)
+Edited By: Claude Code (composed 8x4/32 sheets @768px, pixel-exact, BC7; NEW GUIDs. Controller ADDITIVE edit: BuffSkill trigger + BuffSkill state (Buff8 tree over DirX/DirY) + Idle/Walk->BuffSkill + BuffSkill->Idle exit 0.95; Any State->Death overrides. GAMEPLAY: SkillCaster's SelfBuff kind reworked from instant apply to a committed cast - clip plays toward the LAST facing (no aim redirect; DirX/DirY latched), the existing PlayerStats.AddTimedModifier buff lands exactly once at buffApplyTime (default f08 = 8/11s, Inspector-tunable; timer pattern, no AnimationEvents), buff values/duration keep coming from the SkillData asset (nothing hardcoded), movement/basic attacks/other commits locked for buffCastDuration (2.91s) via the new SkillCaster.IsBusy, re-entry blocked so the buff cannot double-apply, dying before f08 cancels the unlanded buff while a landed buff persists on the stat timer.)
+Used In: player E skill (Blood Roar) - BuffSkill state of Berserker_Locomotion.controller + SkillCaster/PlayerAttack/PlayerMovement/PlayerAnimator. Walk/Idle/Attack/Death/Q8 untouched this pass (hash-verified).
+Risk Notes: Steam AI content disclosure applies; tool/license record still pending. +~151MB BC7 (~604MB uncompressed avoided). Owner pace decision 2026-07-11: the BuffSkill state plays at 3x speed (m_Speed 3) so the visual cast finishes in ~0.97s with the buff landing at ~0.24s (f08); SkillCaster.buffApplyTime (8/33s) and buffCastDuration (30/33s, ~0.91s input lock) are authored against that speed - retune both together if the state speed changes. Re-cast stacking follows the existing AddTimedModifier policy (additive list), but the 12s cooldown > 6s duration makes overlap impossible in practice.
+Approved for Demo: Owner final Play Mode pass DONE 2026-07-12 (cast animation, buff timing, input recovery and direction lock verified) - pending tool/license record only.
+```
+
+### Berserker R skill - 360 Low radial melee, 8 dir x 32-frame clip @ 12fps / state 2x (2026-07-11, tuned 2026-07-12)
+
+```text
+Asset Name: Ashbound Berserker "Standing Melee Attack 360 Low" for the R skill (Execution Spin), 8 directions x 32 frames, one-shot radial melee animation.
+File Path: Assets/_Project/Art/Characters/RSkill360Low8/direction_XX_YYYdeg/rskill_360low_dXX_f00..f31.png (256 individual 768x768 straight-alpha PNG Sprites, BC7/CompressedHQ) + Assets/_Project/Animation/Berserker/Berserker_R_360Low_{SE,E,NE,N,NW,W,SW,S}.anim (8 one-shot clips, 32 keys @ 12fps; exact source correspondence 12.4fps, Unity-recommended rate 12fps). Source package: Documents/Codex/2026-07-11/ww/outputs/Unity_RSkill_360Low_8Dir_32Frames (metadata.json and README_KO.txt are the authority).
+AI Tool: owner-run Blender retarget render (Mixamo "Standing Melee Attack 360 Low.fbx", source frames 1-76 @ 30fps sampled to 32 frames; action MIXAMO_StandingMeleeAttack360Low_RSKILL). Tool/prompt/seed record of the base model generation held by owner - TO FILL IN.
+Prompt Summary: standing low 360-degree melee spin with no net root movement. Direction order is PACKAGE-SPECIFIC and preserved exactly: dir00=SE, dir01=E, dir02=NE, dir03=N, dir04=NW, dir05=W, dir06=SW, dir07=S. The full turn is contained inside each directional clip; the starting heading stays latched in gameplay. Canvas 768x768, PPU 256, ground line 172px above bottom, pivot (0.5, 0.22395833333333334), zero empty/clipped/edge-touching frames. Active contact f10-f18; single radial AoE authored at f14.
+Generated Date: 2026-07-11 (delivered and integrated)
+Edited By: Codex (copied all 256 PNGs byte-for-byte without crop/resize/reorder; imported as individual Single/FullRect Sprites with no mipmaps, Clamp, Bilinear, alpha transparency, NPOT scaling disabled and CompressedHQ. Created 8 stable .anim assets and added RSkill trigger/state + RSkill360Low8 SimpleDirectional2D tree to the existing controller asset. Existing controller/prefab/ExecutionSpin asset GUIDs preserved.)
+Used In: player R skill (Skill_ExecutionSpin, existing 8s cooldown / 2.2 radius / damage values). The clips remain authored at 12fps, while the RSkill Animator state plays at 2x (effective 24fps; owner pacing adjustment 2026-07-12). SkillKind.RadialMelee commits the player for 32/24s, applies the existing DamageCircle exactly once at f14 (14/24s), and uses the existing HashSet<Health> collider de-duplication. PlayerMovement/PlayerAttack gate through SkillCaster.IsBusy; PlayerAnimator triggers RSkill without changing DirX/DirY or Transform rotation; Any State -> Death remains the only interruption.
+Risk Notes: Steam AI content disclosure and generating-tool commercial-use record remain required. Adds ~58.9MiB of PNG source data plus 256 .meta files; Git LFS policy must be decided before staging. Individual BC7 imports add runtime texture memory and many asset files. Automated EditMode/PlayMode validation covers 256 import contracts, 8 clips, Animator transitions, f14 one-hit gameplay logic and Transform stability; the owner completed the final visual/timing pass after the 2x pace adjustment on 2026-07-12.
+Approved for Demo: Owner final Play Mode pass DONE 2026-07-12 (8 directions, 2x playback, f14 hit timing, input lock/recovery, axe motion and start/end position verified) - pending tool/license and Git LFS records only.
+```
+
 ### Berserker directional sets: BC7 compression pass (2026-07-11)
 
 ```text
@@ -196,6 +224,18 @@ Prompt Summary: uncompressed RGBA32 had grown to ~3.35GB across the five sets (w
 Generated Date: 2026-07-11
 Edited By: Claude Code (40 metas + CharacterSheetSlicer.SliceGrid gained a compression parameter - legacy menus keep Uncompressed, the five 8-dir menus pass CompressedHQ so re-slices preserve BC7).
 Used In: all Berserker animation sheets.
-Risk Notes: first Unity focus re-imports 40 large textures with BC7 encode - expect several minutes and Library growth. VERIFY IN PLAY MODE: axe edges and dark armor gradients for compression artifacts or any faint fringe; if a set shows artifacts, revert is per-sheet (textureCompression 2 -> 0) or per-set via the slicer parameter.
-Approved for Demo: Pending owner visual pass on the compressed sprites.
+Risk Notes: first Unity focus re-imports 40 large textures with BC7 encode - expect several minutes and Library growth. The owner completed the final compressed-sprite Play Mode pass on 2026-07-12 with no animation blocker reported. If a future target GPU shows artifacts, revert remains possible per sheet (textureCompression 2 -> 0) or per set via the slicer parameter.
+Approved for Demo: Owner final visual Play Mode pass DONE 2026-07-12 for Walk/Idle/Attack/Death and skill animation states - pending tool/license record only.
+```
+
+### Berserker player animation suite - final owner acceptance (2026-07-12)
+
+```text
+Status: GAMEPLAY / ANIMATION INTEGRATION COMPLETE.
+Owner Verification: Final Play Mode measurement completed 2026-07-12.
+Verified Core States: Walk, Idle, basic Attack, Death.
+Verified Skill States: QSkill (Ruin Leap), BuffSkill (Blood Roar, E slot), RSkill (Execution Spin, final 2x state playback).
+Verified Transitions: Walk <-> Idle; locomotion -> Attack/Q/Buff/R; one-shot recovery to locomotion; Any State -> Death priority; Death -> Idle on revive.
+Verified Runtime Behavior: 8-direction mapping and facing locks, hit/apply timing, committed input locks and recovery, no duplicate R hit, and no visible Transform/root-motion jump.
+Remaining Records Only: generating-tool/model commercial-use documentation, Steam AI disclosure alignment and Git LFS policy. These are administrative/repository tasks, not unfinished animation implementation.
 ```

@@ -37,7 +37,7 @@ namespace AshenVeil.Skills
         [Tooltip("Docs/06 damage formula multiplier: FinalDamage = Max(1, attackValue * multiplier - defense).")]
         [SerializeField] private float damageMultiplier = 1f;
 
-        [Tooltip("Circle radius for AoeCircle skills and the Dash landing hit.")]
+        [Tooltip("Circle radius for AoeCircle/RadialMelee skills and the Dash landing hit.")]
         [SerializeField] private float radius = 2f;
 
         [Tooltip("Travel distance in world units (Dash kind only).")]

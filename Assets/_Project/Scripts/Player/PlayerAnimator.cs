@@ -16,6 +16,8 @@ namespace AshenVeil.Player
     ///   the cursor via DirX/DirY so the sprite matches the locked hit-box direction),
     /// - "Dead" bool from Health (one-shot 8-direction death tree that falls toward the last
     ///   facing and holds the final frame; returns to Idle on revive),
+    /// - QSkill/BuffSkill/RSkill triggers from SkillCaster's committed-action events; R keeps the
+    ///   last facing while its delivered frames perform the full visual 360-degree rotation,
     /// - facing (flipX): inert while all four states are directional — kept only so a future
     ///   side-view state (or the legacy fallback clips) would mirror east/west again.
     /// Attach to: Player.prefab (same GameObject as Rigidbody2D, SpriteRenderer, Animator,
@@ -40,7 +42,7 @@ namespace AshenVeil.Player
         [Tooltip("Attack source; its OnAttacked event fires the Attack trigger. Defaults to the PlayerAttack here.")]
         [SerializeField] private PlayerAttack attack;
 
-        [Tooltip("Skill caster; its OnLeapStarted event fires the QSkill trigger aimed at the locked direction. Defaults to the SkillCaster here.")]
+        [Tooltip("Skill caster; its committed-skill events fire QSkill, BuffSkill and RSkill triggers. Defaults to the SkillCaster here.")]
         [SerializeField] private SkillCaster caster;
 
         [Tooltip("Health whose IsDead drives the Dead bool. Defaults to the Health here.")]
@@ -80,6 +82,10 @@ namespace AshenVeil.Player
         private static readonly int AttackSpeedHash = Animator.StringToHash("AttackSpeed");
         private static readonly int QSkillHash = Animator.StringToHash("QSkill");
         private static readonly int QSkillStateHash = Animator.StringToHash("QSkill");
+        private static readonly int BuffSkillHash = Animator.StringToHash("BuffSkill");
+        private static readonly int BuffSkillStateHash = Animator.StringToHash("BuffSkill");
+        private static readonly int RSkillHash = Animator.StringToHash("RSkill");
+        private static readonly int RSkillStateHash = Animator.StringToHash("RSkill");
         private static readonly int WalkStateHash = Animator.StringToHash("Walk");
         private static readonly int IdleStateHash = Animator.StringToHash("Idle");
         private static readonly int AttackStateHash = Animator.StringToHash("Attack");
@@ -108,6 +114,8 @@ namespace AshenVeil.Player
             if (caster != null)
             {
                 caster.OnLeapStarted += HandleLeapStarted;
+                caster.OnBuffCastStarted += HandleBuffCastStarted;
+                caster.OnRadialCastStarted += HandleRadialCastStarted;
             }
         }
 
@@ -120,6 +128,8 @@ namespace AshenVeil.Player
             if (caster != null)
             {
                 caster.OnLeapStarted -= HandleLeapStarted;
+                caster.OnBuffCastStarted -= HandleBuffCastStarted;
+                caster.OnRadialCastStarted -= HandleRadialCastStarted;
             }
         }
 
@@ -169,7 +179,7 @@ namespace AshenVeil.Player
             // persists into the Walk/Idle trees. Frozen during the committed melee swing and the
             // Q leap — both aimed at the cursor, and script order must not overwrite that.
             if (planned.magnitude > moveThreshold && (attack == null || !attack.IsAttacking)
-                && (caster == null || !caster.IsLeaping))
+                && (caster == null || !caster.IsBusy))
             {
                 Vector2 direction = planned.normalized;
                 animator.SetFloat(DirXHash, direction.x);
@@ -200,7 +210,8 @@ namespace AshenVeil.Player
                 int stateHash = animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
                 bool inDirectionalState = stateHash == WalkStateHash || stateHash == IdleStateHash
                     || stateHash == AttackStateHash || stateHash == DeathStateHash
-                    || stateHash == QSkillStateHash;
+                    || stateHash == QSkillStateHash || stateHash == BuffSkillStateHash
+                    || stateHash == RSkillStateHash;
                 spriteRenderer.flipX = !inDirectionalState && facingLeft;
             }
         }
@@ -223,6 +234,30 @@ namespace AshenVeil.Player
                 animator.SetFloat(DirXHash, direction.x);
                 animator.SetFloat(DirYHash, direction.y);
             }
+        }
+
+        private void HandleBuffCastStarted()
+        {
+            // Dead players do not shout; guard like the attack path. Unlike attack/leap the
+            // battlecry keeps the LAST facing - DirX/DirY stay latched, no aim redirect.
+            if (animator == null || (health != null && health.IsDead))
+            {
+                return;
+            }
+
+            animator.SetTrigger(BuffSkillHash);
+        }
+
+        private void HandleRadialCastStarted()
+        {
+            if (animator == null || (health != null && health.IsDead))
+            {
+                return;
+            }
+
+            // Execution Spin's delivered clip contains the full 360-degree turn. Keep the
+            // last locomotion heading latched; never rotate the GameObject or rewrite DirX/DirY.
+            animator.SetTrigger(RSkillHash);
         }
 
         private void HandleAttacked()
