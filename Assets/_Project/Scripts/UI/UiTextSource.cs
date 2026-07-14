@@ -109,11 +109,18 @@ namespace AshenVeil.UI
             { "ui.demoend.wishlist", "Wishlist on Steam" },
             { "ui.demoend.continue", "Keep Playing" },
 
-            // Town healer dialogue
+            // Town healer dialogue. The Emberkeeper is a dry, unshakable old wanderer; she calls
+            // the player "wanderer" (owner 2026-07-14). Greetings are rolled at random on open;
+            // the response lines answer the matching choice button.
             { "ui.healer.title", "The Emberkeeper" },
             { "ui.healer.heal", "Rest and Recover" },
             { "ui.healer.reset", "Reset the Dungeon" },
             { "ui.healer.close", "Leave" },
+            { "ui.healer.greeting.1", "Back from the ash, wanderer? Sit. The fire asks no questions." },
+            { "ui.healer.greeting.2", "You again, wanderer. Still in one piece - more or less." },
+            { "ui.healer.greeting.3", "The Veil stirs tonight, wanderer. Warm your hands while you can." },
+            { "ui.healer.response.heal", "There. The embers remember what whole feels like. Now go - the road will not shorten itself." },
+            { "ui.healer.response.reset", "So the deep breathes again. The dead below will not thank you for it, wanderer." },
 
             // Boss
             { "boss.veilwarden.name", "The Veilwarden" },

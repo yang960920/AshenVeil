@@ -159,6 +159,26 @@ MonoBehaviour:
     m_Key: ui.healer.close
     m_Metadata:
       m_Items: []
+  - m_Id: 11639023637245952
+    m_Key: ui.healer.greeting.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11639023674994688
+    m_Key: ui.healer.greeting.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11639023674994689
+    m_Key: ui.healer.greeting.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11639023674994690
+    m_Key: ui.healer.response.heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11639023674994691
+    m_Key: ui.healer.response.reset
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

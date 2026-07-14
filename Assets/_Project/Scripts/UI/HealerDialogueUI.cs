@@ -6,22 +6,32 @@ using AshenVeil.World;
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// Emberkeeper choice dialogue (owner decision 2026-07-03), replacing the old all-in-one
-    /// E-key rest with three explicit choices: Rest &amp; Recover (full heal + potion refill),
-    /// Reset the Dungeon (queues the one-shot DungeonResetRequest consumed on the next combat
-    /// entry), and Leave (close without changing anything - cleared rooms stay cleared).
-    /// Opened/closed by <see cref="TownHealer"/>; both action buttons also close the panel.
+    /// Emberkeeper conversation dialogue (owner decisions 2026-07-03 / 2026-07-14): a portrait,
+    /// a spoken line, and three choices. Opening shows one of the greeting lines (the player is
+    /// addressed as "wanderer"); Rest and Reset perform their action AND keep the panel open with
+    /// the Emberkeeper's tailored response, so the choice reads as conversation; Leave closes.
+    /// Rest = full heal + potion refill, Reset = queue the one-shot DungeonResetRequest consumed
+    /// on the next combat entry, Leave = nothing changes (cleared rooms stay cleared).
     /// All strings come from UiTextSource per the localization rule.
     /// Attach to: the HealerDialoguePanel object under HUD_Canvas in 01_Town
     /// (created by AshenVeil > Setup > Build Town Scene).
     /// </summary>
     public class HealerDialogueUI : MonoBehaviour
     {
+        // ui.healer.greeting.1 .. ui.healer.greeting.N - one is rolled per Open().
+        private const int GreetingCount = 3;
+
         [Tooltip("Dim panel toggled by Open/Close. Starts hidden.")]
         [SerializeField] private GameObject panelRoot;
 
-        [Tooltip("Dialogue title, filled from ui.healer.title.")]
+        [Tooltip("Dialogue title (the speaker's name), filled from ui.healer.title.")]
         [SerializeField] private TMP_Text titleText;
+
+        [Tooltip("Emberkeeper portrait shown beside the dialogue text. May stay empty until the art lands.")]
+        [SerializeField] private Image portraitImage;
+
+        [Tooltip("The Emberkeeper's spoken line: a greeting on open, then the chosen action's response.")]
+        [SerializeField] private TMP_Text bodyText;
 
         [Tooltip("Rest choice: full heal + potion refill via TownHealer.RestoreVitals.")]
         [SerializeField] private Button healButton;
@@ -69,6 +79,13 @@ namespace AshenVeil.UI
             {
                 panelRoot.SetActive(false);
             }
+
+            // No portrait art assigned (pre-delivery scenes): hide the empty frame instead of
+            // showing a blank box in a build.
+            if (portraitImage != null && portraitImage.sprite == null)
+            {
+                portraitImage.gameObject.SetActive(false);
+            }
         }
 
         private void OnDestroy()
@@ -100,13 +117,22 @@ namespace AshenVeil.UI
             }
         }
 
-        /// <summary>Opens the dialogue for the given healer; its choices call back into it.</summary>
+        /// <summary>Opens the dialogue for the given healer with a random greeting line.</summary>
         public void Open(TownHealer caller)
         {
             healer = caller;
+            Say($"ui.healer.greeting.{Random.Range(1, GreetingCount + 1)}");
             if (panelRoot != null)
             {
                 panelRoot.SetActive(true);
+            }
+        }
+
+        private void Say(string key)
+        {
+            if (bodyText != null)
+            {
+                bodyText.text = UiTextSource.Get(key);
             }
         }
 
@@ -120,13 +146,15 @@ namespace AshenVeil.UI
             healer = null;
         }
 
+        // Rest/Reset stay open with the Emberkeeper's response (owner 2026-07-14) so the choice
+        // reads as conversation; only Leave (or walking away) closes the panel.
         private void ChooseHeal()
         {
             if (healer != null)
             {
                 healer.RestoreVitals();
             }
-            Close();
+            Say("ui.healer.response.heal");
         }
 
         private void ChooseReset()
@@ -135,7 +163,7 @@ namespace AshenVeil.UI
             {
                 healer.RequestDungeonReset();
             }
-            Close();
+            Say("ui.healer.response.reset");
         }
     }
 }

@@ -138,11 +138,16 @@ namespace AshenVeil.EditorTools
             { "ui.demoend.wishlist", "Steam 찜 목록에 추가" },
             { "ui.demoend.continue", "계속 플레이" },
 
-            // Town healer dialogue
+            // Town healer dialogue (덤덤한 방랑자 노파 말투, 플레이어 호칭 "방랑자" - 오너 2026-07-14)
             { "ui.healer.title", "잿불지기" },
             { "ui.healer.heal", "휴식 (체력·물약 회복)" },
             { "ui.healer.reset", "던전 초기화" },
             { "ui.healer.close", "그대로 두기" },
+            { "ui.healer.greeting.1", "재를 헤치고 돌아왔는가, 방랑자여. 앉게. 모닥불은 아무것도 묻지 않는다네." },
+            { "ui.healer.greeting.2", "또 자네군, 방랑자. 그래도 사지는 붙어 있으니 다행이지... 대체로 말일세." },
+            { "ui.healer.greeting.3", "오늘 밤은 장막이 뒤척이는군, 방랑자여. 손이라도 녹이고 가게." },
+            { "ui.healer.response.heal", "됐네. 불씨가 온전했던 때를 기억해 줬어. 이제 가 보게 - 길은 저절로 짧아지지 않으니." },
+            { "ui.healer.response.reset", "저 깊은 곳이 다시 숨을 쉬는군. 아래 잠든 것들이 고마워하진 않을 걸세, 방랑자." },
 
             // Boss
             { "boss.veilwarden.name", "장막의 파수꾼" },
