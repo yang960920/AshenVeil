@@ -31,6 +31,7 @@ GameObject:
   - component: {fileID: 2323232323232323232}
   - component: {fileID: 878033397958400067}
   - component: {fileID: 6757338476651251522}
+  - component: {fileID: 7100000001}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -502,3 +503,41 @@ MonoBehaviour:
   locomotionReferenceMoveSpeed: 5
   locomotionPlaybackAtReferenceSpeed: 2
   maxLocomotionPlayback: 4
+--- !u!114 &7100000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b2f11f86e67458c8517f4da76ed0b1b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerFootsteps
+  animator: {fileID: 878033397958400067}
+  footstepClips:
+  - {fileID: 8300000, guid: 6057fa47c2ef4975ba868af112c3e82b, type: 3}
+  - {fileID: 8300000, guid: 64ce8365ddb54581a2f9ffc3466c20fb, type: 3}
+  - {fileID: 8300000, guid: 5774633bacb94e6cbe10051d50f825fe, type: 3}
+  - {fileID: 8300000, guid: 157164889efd47b0927ac3f111d7accb, type: 3}
+  - {fileID: 8300000, guid: ec42c76bccba48078eca9244d0af71c9, type: 3}
+  - {fileID: 8300000, guid: b295a867366a400aa3ae5b44388b388f, type: 3}
+  - {fileID: 8300000, guid: f30170ef5e014f53847052ca6c039b35, type: 3}
+  - {fileID: 8300000, guid: 914a33ba60fc4fb49358d30ac93865e7, type: 3}
+  - {fileID: 8300000, guid: bc839fb961534801912a1d140f60df1a, type: 3}
+  - {fileID: 8300000, guid: 910dcd763f1347fa8e6bd1dacf1df473, type: 3}
+  - {fileID: 8300000, guid: 59b6e652e0d5476fb47a489b817d4b5a, type: 3}
+  - {fileID: 8300000, guid: fce24d3d1fcf485d8a63e9afc526f474, type: 3}
+  - {fileID: 8300000, guid: 27d1e627de28438390660cb26da5fae7, type: 3}
+  - {fileID: 8300000, guid: 5c19020bbd734f11859925972fedb4fd, type: 3}
+  - {fileID: 8300000, guid: 2b6a7b5a0f4843799423cd608ab7147c, type: 3}
+  - {fileID: 8300000, guid: 02908433a7104880bb615a6612df8ec2, type: 3}
+  - {fileID: 8300000, guid: 04309fb1fc4e4893ba02062bd3103c90, type: 3}
+  - {fileID: 8300000, guid: ed09506e89964d8b8f0499928e39aec0, type: 3}
+  - {fileID: 8300000, guid: e551afa6d01c41998380f60a653543e3, type: 3}
+  contactPhases:
+  - 0.05
+  - 0.55
+  volume: 0.4
+  pitchJitter: 0.06
