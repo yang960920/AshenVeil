@@ -35,8 +35,15 @@ namespace AshenVeil.EditorTools
 
         private const string VideoPath = "Assets/_Project/Art/MainMenu/MainMenu_Background.mp4";
         private const string LogoPath = "Assets/_Project/Art/MainMenu/MainMenu_Logo.png";
+        private const string VignettePath = "Assets/_Project/Art/MainMenu/MainMenu_Vignette.png";
+        private const string LogoScrimPath = "Assets/_Project/Art/MainMenu/MainMenu_LogoScrim.png";
         private const string RenderTexturePath = "Assets/_Project/Art/MainMenu/MainMenu_VideoRT.renderTexture";
         private const string FontPath = "Assets/_Project/Art/Fonts/NotoSansKR-Regular SDF.asset";
+
+        // Video pulled back below full cover (owner 2026-07-17: the v2 cut crowded the logo).
+        // The revealed border is hidden by the black camera clear + the vignette overlay, so no
+        // hard margin line ever shows. 1 = exact cover; smaller = more zoom-out, thicker fade.
+        private const float VideoZoom = 0.92f;
 
         private const string StartSceneName = "01_Town";
         private const string CommunityUrl = "https://www.mongma-studio.com/";
@@ -65,10 +72,22 @@ namespace AshenVeil.EditorTools
                 Debug.LogError($"Main menu video not found or not imported yet: {VideoPath}. Let Unity finish importing, then re-run.");
                 return;
             }
-            Sprite logo = LoadLogoSprite();
+            Sprite logo = LoadUiSprite(LogoPath);
             if (logo == null)
             {
                 Debug.LogError($"Main menu logo not found or not imported yet: {LogoPath}. Let Unity finish importing, then re-run.");
+                return;
+            }
+            Sprite vignette = LoadUiSprite(VignettePath);
+            if (vignette == null)
+            {
+                Debug.LogError($"Vignette texture not found or not imported yet: {VignettePath}. Let Unity finish importing, then re-run.");
+                return;
+            }
+            Sprite logoScrim = LoadUiSprite(LogoScrimPath);
+            if (logoScrim == null)
+            {
+                Debug.LogError($"Logo scrim texture not found or not imported yet: {LogoScrimPath}. Let Unity finish importing, then re-run.");
                 return;
             }
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
@@ -91,7 +110,7 @@ namespace AshenVeil.EditorTools
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             BuildCameraAndVideo(clip, videoRt);
-            BuildUi(logo, font, videoRt);
+            BuildUi(logo, vignette, logoScrim, font, videoRt);
             EnsureEventSystem();
             SetBuildSettings();
 
@@ -101,9 +120,9 @@ namespace AshenVeil.EditorTools
                       "[0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts.");
         }
 
-        private static Sprite LoadLogoSprite()
+        private static Sprite LoadUiSprite(string path)
         {
-            var importer = AssetImporter.GetAtPath(LogoPath) as TextureImporter;
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null)
             {
                 return null;
@@ -119,9 +138,11 @@ namespace AshenVeil.EditorTools
                 importer.mipmapEnabled = false;
                 importer.alphaIsTransparency = true;
                 importer.maxTextureSize = 2048;
+                // Uncompressed: block compression bands smooth alpha gradients (the vignette).
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.SaveAndReimport();
             }
-            return AssetDatabase.LoadAssetAtPath<Sprite>(LogoPath);
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         private static RenderTexture EnsureRenderTexture(int width, int height)
@@ -173,7 +194,7 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        private static void BuildUi(Sprite logo, TMP_FontAsset font, RenderTexture videoRt)
+        private static void BuildUi(Sprite logo, Sprite vignette, Sprite logoScrim, TMP_FontAsset font, RenderTexture videoRt)
         {
             var canvasGo = new GameObject("MainMenu_Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = canvasGo.GetComponent<Canvas>();
@@ -184,6 +205,8 @@ namespace AshenVeil.EditorTools
             scaler.matchWidthOrHeight = 0.5f;
 
             BuildVideoImage(canvasGo.transform, videoRt);
+            BuildVignette(canvasGo.transform, vignette);
+            BuildLogoScrim(canvasGo.transform, logoScrim);
             BuildLogo(canvasGo.transform, logo);
 
             (Button startBtn, TMP_Text startLbl) = CreateMenuButton(canvasGo.transform, "Btn_Start", 3, font);
@@ -227,6 +250,50 @@ namespace AshenVeil.EditorTools
             var fitter = go.GetComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
             fitter.aspectRatio = videoRt.height > 0 ? (float)videoRt.width / videoRt.height : 16f / 9f;
+
+            // Pull back below full cover; the vignette hides the revealed border.
+            go.transform.localScale = new Vector3(VideoZoom, VideoZoom, 1f);
+        }
+
+        /// <summary>
+        /// Fullscreen radial dark fade over the video: blends the zoom-out border into black
+        /// (no hard margin line) and darkens the top so the logo stays readable over the video.
+        /// </summary>
+        private static void BuildVignette(Transform canvas, Sprite vignette)
+        {
+            var go = new GameObject("Vignette", typeof(Image));
+            go.transform.SetParent(canvas, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+
+            var image = go.GetComponent<Image>();
+            image.sprite = vignette;
+            image.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// Soft radial shadow patch behind the logo (owner pick 2026-07-17, "invisible
+        /// signboard"): keeps the logo readable over ANY background video without moving it
+        /// or adding plaque art. Centered on the logo's center, ~1.6x its footprint so the
+        /// fade finishes well clear of the lettering.
+        /// </summary>
+        private static void BuildLogoScrim(Transform canvas, Sprite logoScrim)
+        {
+            var go = new GameObject("LogoScrim", typeof(Image));
+            go.transform.SetParent(canvas, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f); // top center, like the logo
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            // Logo: top margin 80, height 267 => logo center sits 213.5 below the top edge.
+            rect.anchoredPosition = new Vector2(0f, -213f);
+            rect.sizeDelta = new Vector2(960f, 430f);
+
+            var image = go.GetComponent<Image>();
+            image.sprite = logoScrim;
+            image.raycastTarget = false;
         }
 
         private static void BuildLogo(Transform canvas, Sprite logo)

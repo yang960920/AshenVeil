@@ -358,8 +358,11 @@ Approved for Demo: pending owner Play Mode 실측 + base-model license record.
 ```text
 Asset Name: Main menu looping background video
 File Path: Assets/_Project/Art/MainMenu/MainMenu_Background.mp4
-AI Tool: Owner's generation pipeline (delivered as 메인메뉴.mp4, ~1.1MB).
-Generated Date: 2026-07-16
+AI Tool: Owner's generation pipeline (delivered as 메인메뉴.mp4, ~1.1MB, 3836x2160).
+      REPLACED 2026-07-17 by owner-delivered 메인메뉴_2.mp4 (~8MB, 1916x1080),
+      overwritten in place - same path/GUID, scene reference untouched; re-running
+      Build Main Menu Scene resizes the RenderTexture to the new dimensions.
+Generated Date: 2026-07-16 (v1), 2026-07-17 (v2)
 Edited By: Claude Code copied it into the project unmodified (English filename only).
       Plays via VideoPlayer -> RenderTexture -> RawImage (URP-safe), looping, audio
       routed through an AudioSource so the settings master volume applies.
