@@ -122,6 +122,8 @@ Purpose:
 - Loot, elites, boss encounter, demo-end flow, `MapResetService` (field regenerate), `Portal_To_Town`
 - Scheduled to grow ~10x as an editor-baked room grid with a corner boss room and in-map waypoints (Docs/12 2026-07-03)
 
+Both gameplay scenes carry an ESC pause menu under HUD_Canvas (`PauseMenuUI`, built by `AshenVeil > Setup > Build Pause Menu`, 2026-07-17): Main Menu (saves the run, plain LoadScene back to 00_MainMenu — deliberately not SceneFlow.GoToScene, which would raise EnteredViaPortal and skip the next character select) / Character Select (non-interactable scaffold) / Settings (the shared SettingsPanelUI overlay) / Quit Game (saves, then exits).
+
 The title/main-menu open item (Docs/02 Demo Structure steps 1–2) is covered by 00_MainMenu as of 2026-07-16.
 
 ## Core Prefabs (updated 2026-07-03 to shipped names)
