@@ -235,6 +235,18 @@ MonoBehaviour:
     m_Key: ui.settings.lang_zh_hant
     m_Metadata:
       m_Items: []
+  - m_Id: 12389429761945600
+    m_Key: ui.pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12389429795500032
+    m_Key: ui.pause.main_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12389429795500033
+    m_Key: ui.pause.character_select
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -143,6 +143,11 @@ namespace AshenVeil.EditorTools
             { "ui.settings.lang_zh_hans", "Chinese (Simplified)" },
             { "ui.settings.lang_zh_hant", "Chinese (Traditional)" },
 
+            // ESC pause menu
+            { "ui.pause.title", "일시정지" },
+            { "ui.pause.main_menu", "메인메뉴" },
+            { "ui.pause.character_select", "캐릭터 선택" },
+
             // Demo intro (class select)
             { "ui.intro.title", "그대의 길을 선택하라" },
             { "ui.intro.controls", "이동: WASD   조준: 마우스   공격: 좌클릭\n스킬: Q / E / R   인벤토리: I   스킬 트리: K\n아이템 버리기: 가방 슬롯에서 Shift + 우클릭" },

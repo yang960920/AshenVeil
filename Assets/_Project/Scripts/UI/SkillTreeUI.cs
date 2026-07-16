@@ -97,6 +97,18 @@ namespace AshenVeil.UI
             Refresh();
         }
 
+        /// <summary>True while the skill tree window is visible (PauseMenuUI's ESC close-first pass).</summary>
+        public bool IsOpen => windowRoot != null && windowRoot.activeSelf;
+
+        /// <summary>Closes the window (same as the K-key toggle-off).</summary>
+        public void Close()
+        {
+            if (windowRoot != null)
+            {
+                windowRoot.SetActive(false);
+            }
+        }
+
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;

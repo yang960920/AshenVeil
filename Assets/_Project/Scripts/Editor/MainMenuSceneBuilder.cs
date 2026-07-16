@@ -282,7 +282,8 @@ namespace AshenVeil.EditorTools
             return (button, label);
         }
 
-        private static GameObject BuildSettingsPanel(Transform canvas, TMP_FontAsset font)
+        /// <summary>Internal: PauseMenuBuilder builds the identical settings overlay in game scenes.</summary>
+        internal static GameObject BuildSettingsPanel(Transform canvas, TMP_FontAsset font)
         {
             // Full-screen dim that also blocks clicks on the menu behind it.
             var panelRect = CreateRect(canvas, "SettingsPanel", Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);

@@ -117,6 +117,11 @@ namespace AshenVeil.UI
             { "ui.settings.lang_zh_hans", "Chinese (Simplified)" },
             { "ui.settings.lang_zh_hant", "Chinese (Traditional)" },
 
+            // ESC pause menu (Settings/Quit reuse the ui.mainmenu.* keys above)
+            { "ui.pause.title", "Paused" },
+            { "ui.pause.main_menu", "Main Menu" },
+            { "ui.pause.character_select", "Character Select" },
+
             // Demo intro (class select)
             { "ui.intro.title", "Choose Your Path" },
             { "ui.intro.controls", "Move: WASD   Aim: Mouse   Attack: Left Click\nSkills: Q / E / R   Inventory: I   Skill Tree: K\nDrop item: Shift + Right Click on a bag slot" },

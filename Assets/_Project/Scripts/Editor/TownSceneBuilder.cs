@@ -53,8 +53,9 @@ namespace AshenVeil.EditorTools
 
         // Dialogue window style (owner 2026-07-14: contained window instead of floating text,
         // ash-brass frames): every framed element shares this border color over a near-black fill.
-        private static readonly Color FrameColor = new Color(0.42f, 0.32f, 0.2f, 1f);
-        private static readonly Color WindowFillColor = new Color(0.09f, 0.08f, 0.07f, 0.98f);
+        // Internal: PauseMenuBuilder reuses the dialogue window style for the ESC pause menu.
+        internal static readonly Color FrameColor = new Color(0.42f, 0.32f, 0.2f, 1f);
+        internal static readonly Color WindowFillColor = new Color(0.09f, 0.08f, 0.07f, 0.98f);
 
         // Scenery / one-off objects removed by name. Enemies, spawners and the boss are removed by
         // COMPONENT below (robust against any count or naming - e.g. hand-placed Enemy_* instances that
@@ -460,7 +461,7 @@ namespace AshenVeil.EditorTools
         /// fill child. Returns the fill; siblings added to the same parent after this call
         /// render on top of it.
         /// </summary>
-        private static Image CreateFramedBox(Transform parent, string name, Vector2 position,
+        internal static Image CreateFramedBox(Transform parent, string name, Vector2 position,
             Vector2 size, Color fillColor, float borderWidth)
         {
             var frame = new GameObject(name, typeof(RectTransform), typeof(Image));
@@ -485,7 +486,7 @@ namespace AshenVeil.EditorTools
         /// Dialogue-style button: FrameColor border, dark fill (the Button's tint target, so
         /// hover/press shade the fill while the frame stays put) and a centered label.
         /// </summary>
-        private static Button CreateFramedButton(Transform parent, string name, Vector2 position,
+        internal static Button CreateFramedButton(Transform parent, string name, Vector2 position,
             Vector2 size, Color fillColor, out TextMeshProUGUI label)
         {
             var frame = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));

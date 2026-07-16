@@ -87,16 +87,31 @@ namespace AshenVeil.UI
             }
         }
 
+        /// <summary>True while the bag/equipment window is visible (PauseMenuUI's ESC close-first pass).</summary>
+        public bool IsOpen => panelRoot != null && panelRoot.activeSelf;
+
+        /// <summary>Closes the window and hides any hovering tooltip (same path as the I-key toggle).</summary>
+        public void Close()
+        {
+            if (panelRoot != null)
+            {
+                panelRoot.SetActive(false);
+            }
+            ItemTooltipUI.Hide();
+        }
+
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.iKey.wasPressedThisFrame && panelRoot != null)
             {
-                bool show = !panelRoot.activeSelf;
-                panelRoot.SetActive(show);
-                if (!show)
+                if (panelRoot.activeSelf)
                 {
-                    ItemTooltipUI.Hide();
+                    Close();
+                }
+                else
+                {
+                    panelRoot.SetActive(true);
                 }
             }
         }
