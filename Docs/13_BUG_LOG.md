@@ -171,3 +171,29 @@ Suspected Cause: No dead-state gate on the autosave/capture path.
 Fixed By: commit f004764 (together with BUG-006) - Update skips autosaves while the player is dead (dirty persists, written right after revive); Capture writes the explicit -1 restore-full sentinel when dead so quit-saves stay consistent.
 Test Result: Pending owner Play Mode pass (die -> quit -> continue check).
 ```
+
+### BUG-010 — Dungeon camera bounds cover only the entry area; the player walks out of view
+
+```text
+Bug ID: BUG-010
+Date: 2026-07-17
+Build: post-main-menu slice (commit 1c0b265)
+Severity: P1
+Area: Camera / Dungeon
+Symptom: Deep in the 10x room grid the camera stops following and the player leaves the
+    screen entirely (owner screenshot 2026-07-17: player far outside the lit view).
+Reproduction Steps: Enter the dungeon, walk east/north past roughly x 68 / y 15.
+Expected: The camera follows across the whole baked map, still never showing the void
+    beyond the outer walls (the owner's 2026-07-15 view-lock decision).
+Actual: 02_Dungeon01 CameraFollow.worldBounds was Rect(-20, -15, 88, 30) = x -20..68 /
+    y -15..15 - the tutorial field plus the first grid rooms only, while the grid runs
+    x 28..173 / y -12..85.
+Suspected Cause: Bounds were hand-tuned while looking at the entry area; the grid's full
+    footprint (145x97 cells) was never folded in.
+Fixed By: scene YAML edit - worldBounds now Rect(-20, -15, 193, 100) = x -20..173 /
+    y -15..85, west/south edges kept as tuned, east/north extended to the grid's outer
+    walls. Note: a rebake via Build Dungeon Grid does not touch camera bounds, so the
+    value persists; if the grid footprint ever changes, update the rect with it.
+Test Result: Pending owner Play Mode pass (walk the far grid edges; check the outer-wall
+    edges still hide the void).
+```
