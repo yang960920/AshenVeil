@@ -322,13 +322,14 @@ namespace AshenVeil.EditorTools
             feet.offset = new Vector2(0f, -0.4f);
 
             // Delivered 96-frame idle set (owner 2026-07-15): swap the green box for the animated
-            // NPC. Feet-pivot art at scale 1 (512px cell / PPU 256 = 2 units tall), so both
-            // colliders are re-tuned in world units: trigger covers the body for the E range,
-            // the blocker only her feet (same quarter-view rule as the props).
+            // NPC. Feet-pivot art, 512px cell / PPU 256 = 2 units tall at scale 1; downscaled to
+            // 0.85 because her art fills its cell fuller than the hero's, reading oversized next
+            // to the player (owner 2026-07-16). Collider sizes below are local units, so the E
+            // trigger and feet blocker shrink with her (feet land near the player's 0.55 x 0.5).
             Sprite[] idle = LoadEmberWardenFrames();
             if (idle.Length >= 2)
             {
-                go.transform.localScale = Vector3.one;
+                go.transform.localScale = new Vector3(0.85f, 0.85f, 1f);
                 var sr = go.GetComponent<SpriteRenderer>();
                 sr.sprite = idle[0];
                 sr.color = Color.white;
