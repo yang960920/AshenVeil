@@ -1,6 +1,6 @@
 # 데모 아트 생성 요청 목록 — 타일 / 배치 오브젝트 / 몬스터 / 보스 (복붙용 프롬프트)
 
-작성일: 2026-07-06
+작성일: 2026-07-06 · 갱신: 2026-07-16 (납품 현황 정리 — §0.1)
 근거 규격: `ArtDelivery_RequiredAssets_SpriteSheet.md` §3.0 (페인티드 디아블로 룩 확정 규격, PPU 256), `Docs/12` 2026-06-20 아트 결정
 용도: 이 파일의 영어 프롬프트 블록을 이미지 생성기(GPT / ComfyUI)에 그대로 복붙해서 에셋을 뽑는다.
 
@@ -8,10 +8,34 @@
 
 - **맵 2개만**: 현재 10x 던전 그리드(`04_Test_Combat`) + 마을(`01_Town`). 추가 맵 없음.
 - **클래스 1개만**: Ashbound Berserker(광전사). 원소술사는 데모에서 제외.
-- 광전사 본체는 **오너가 3D 렌더링으로 별도 제작 중** — 현재 인게임 광전사 스프라이트는 확인용 임시본. 이 문서는 광전사 이미지를 요청하지 않고 §5의 **스케일 기준만** 제공한다.
+- 광전사 본체는 **오너가 3D 렌더링으로 별도 제작** — ~~현재 인게임 광전사 스프라이트는 확인용 임시본~~ (2026-07-12 갱신: 8방향 풀 세트 Idle/Walk/Attack/Death/Q/E/R 납품·실측 수용 완료, §6.1). 이 문서는 광전사 이미지를 요청하지 않고 §5의 **스케일 기준만** 제공한다.
 - 몬스터/보스는 **A-포즈(또는 중립 스탠드) 마스터 1장**씩 요청 → 오너의 AI/3D 애니메이션 생성 파이프라인 입력으로 사용.
 - 공식 스코프 문서(`Docs/02`, `Docs/12`, `CLAUDE.md` 클래스 스코프) 갱신은 오너 확정 후 별도 진행.
 - **벽 표현 A안 확정 (2026-07-06)**: 벽은 위에서 본 상판 평면 텍스처(§2.2 그대로). 디아블로식 벽 앞면(B안, RuleTile 유사 입체)은 §7 후순위로 보류 — 채택해도 상판 텍스처는 그대로 재사용된다.
+
+## 0.1 납품 현황 요약 (2026-07-16 정리)
+
+`Assets/_Project/Art` 실제 적용 상태 + `Docs/17_AI_GENERATED_ASSETS.md` 납품 기록 대조 결과.
+
+| 섹션 | 항목 | 필수/선택 | 상태 |
+|---|---|---|---|
+| §2.1 | 던전 바닥 | 필수 | **완료 2026-07-06** (16변형 `Tile_DungeonGround` 적용) |
+| §2.2 | 던전 벽 상판 | 필수 | **완료 2026-07-06** (16변형 `Tile_DungeonWall` 적용) |
+| §2.3 | 보스방 바닥 액센트 | 선택 | 미납품 |
+| §2.4 | 마을 바닥 | 필수 | **완료 2026-07-14** (`TownGround` 16변형) |
+| §2.5 | 마을 길/광장 액센트 | 선택 | **완료 2026-07-14** (`TownRoad` 16변형) |
+| §2.6 | 던전 벽 앞면 (B안 진짜 아트) | B안 유지 시 필수 | 임시 합성본 적용 중 — 진짜 아트 대기 |
+| §2.7 | 마을 벽 (방책 상판+앞면) | 필수 | **완료 2026-07-15** (`Tile_TownWall`) |
+| §3.1 | 던전 프롭 9종 | 혼합 | 전체 미납품 — 7번 웨이포인트 비석(필수) 포함 |
+| §3.2 | 마을 프롭 8종 | 혼합 | **7종 완료** — 2번 웨이스톤 포탈만 미납품 (상세: §3.2 표) |
+| §3.3-1 | 적 투사체 | 필수 | 미납품 |
+| §3.3-2 | 아이템 드랍 자루 | 선택 | 미납품 |
+| §3.4 | UI 프레임 2종 | 선택 | 미납품 (프로시저럴 프레임 유지 중) |
+| §4 | 몬스터 A-포즈 마스터 8종 | 필수 | 미납품 (색 틴트 임시 상태 유지) |
+| §5 | 보스 Veilwarden | 필수 | 미납품 |
+| §6.1 | 광전사 8방향 Walk 재렌더 | 필수 | **완료 2026-07-11** (풀 세트 2026-07-12 오너 최종 수용) |
+
+**남은 필수 아트**: 몬스터 8종(§4) · 보스(§5) · 적 투사체(§3.3-1) · 웨이스톤 포탈(§3.2-2) · 웨이포인트 비석(§3.1-7) · (B안 유지 시) 던전 벽 앞면(§2.6)
 
 ---
 
@@ -46,14 +70,14 @@ photo, photorealistic, 3d render look, text, watermark, signature, cropped body,
 
 현재 셀 크기 1월드유닛 = 256px(PPU 256). **1024×1024 심리스 텍스처**로 받으면 내가 256px 타일 4×4 = 16변형으로 슬라이스한다. 타일은 투명 배경이 아니라 **꽉 찬 텍스처**다.
 
-### 2.1 던전 바닥 (필수)
+### 2.1 던전 바닥 (필수 — 납품 완료 2026-07-06)
 
 ```text
 Seamless tileable dungeon floor texture, strict top-down view, dark fantasy painted game art style with gritty oil-paint texture. Ancient cracked stone flagstones covered in a thin layer of gray ash, scattered soot stains and faint ember flecks between the cracks, muted desaturated gray-brown palette with very subtle warm ember-orange accents, uniform ambient lighting, no directional shadows, no objects, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
 Avoid: photorealism, bright colors, visible seams, large unique landmarks that break tiling, text, watermark.
 ```
 
-### 2.2 던전 벽 (필수)
+### 2.2 던전 벽 (필수 — 납품 완료 2026-07-06)
 
 벽은 셀을 가득 채우는 블록으로 스탬프된다(위에서 본 벽 상판).
 
@@ -69,14 +93,14 @@ Seamless tileable dungeon floor texture, strict top-down view, dark fantasy pain
 Avoid: photorealism, bright colors, visible seams, readable symbols or letters, text, watermark.
 ```
 
-### 2.4 마을 바닥 (필수)
+### 2.4 마을 바닥 (필수 — 납품 완료 2026-07-14)
 
 ```text
 Seamless tileable ground texture for a small refugee camp town, strict top-down view, dark fantasy painted game art style. Packed dirt and sparse dry grass with scattered flat stones and light ash dusting, worn foot-path feel, muted earthy brown-gray palette with a hint of warm firelight tone, uniform ambient lighting, no directional shadows, no objects, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
 Avoid: photorealism, lush green grass, bright colors, visible seams, text, watermark.
 ```
 
-### 2.5 마을 길/광장 액센트 (선택)
+### 2.5 마을 길/광장 액센트 (선택 — 납품 완료 2026-07-14)
 
 ```text
 Seamless tileable cobblestone path texture, strict top-down view, dark fantasy painted game art style. Rough weathered cobblestones partly sunken into packed dirt, ash dust in the gaps, muted gray-brown palette, uniform ambient lighting, no directional shadows, no text. The texture must tile seamlessly on all four edges. Square format, 1024x1024.
@@ -187,16 +211,16 @@ Avoid: photorealism, green vegetation, bright colors, text, watermark.
 
 ### 3.2 마을 프롭
 
-| # | 프롭 | 용도 | 인게임 크기 목표 | 필수/선택 |
-|---|---|---|---|---|
-| 1 | 잿불지기(Emberkeeper) NPC | 힐러 NPC 본체 (현재 색깔 사각형) | 캐릭터 ~2유닛 (영웅급 512²) | **필수** |
-| 2 | 웨이스톤 포탈 | `Waystone_To_Dungeon01` 비주얼 | ~2유닛 높이 | 필수 |
-| 3 | 모닥불 | 마을 중앙 분위기 | ~1유닛 | 필수 |
-| 4 | 낡은 천막 | 피난 캠프 분위기 | ~2.5유닛 | 선택 |
-| 5 | 나무 울타리 조각 | 마을 경계 장식 | ~1유닛 단위 | 선택 |
-| 6 | 상자/나무통 세트 | 장식 | ~0.8유닛 | 선택 |
-| 7 | 랜턴 기둥 | 발광 포인트 | ~1.5유닛 높이 | 선택 |
-| 8 | 잿불지기 초상화 | 힐러 대화창 확장 대비 | 512² 세로 초상 | 선택 |
+| # | 프롭 | 용도 | 인게임 크기 목표 | 필수/선택 | 상태 |
+|---|---|---|---|---|---|
+| 1 | 잿불지기(Emberkeeper) NPC | 힐러 NPC 본체 | 캐릭터 ~2유닛 (영웅급 512²) | **필수** | **완료 2026-07-15** (96프레임 아이들 적용, 스케일 0.85 조정 2026-07-16) |
+| 2 | 웨이스톤 포탈 | `Waystone_To_Dungeon01` 비주얼 | ~2유닛 높이 | 필수 | 미납품 (파랑 박스 유지) |
+| 3 | 모닥불 | 마을 중앙 분위기 | ~1유닛 | 필수 | **완료 2026-07-14** (16프레임 애니메이션) |
+| 4 | 낡은 천막 | 피난 캠프 분위기 | ~2.5유닛 | 선택 | **완료 2026-07-14** |
+| 5 | 나무 울타리 조각 | 마을 경계 장식 | ~1유닛 단위 | 선택 | **완료 2026-07-14** |
+| 6 | 상자/나무통 세트 | 장식 | ~0.8유닛 | 선택 | **완료 2026-07-14** |
+| 7 | 랜턴 기둥 | 발광 포인트 | ~1.5유닛 높이 | 선택 | **완료 2026-07-14** |
+| 8 | 잿불지기 초상화 | 힐러 대화창 확장 대비 | 512² 세로 초상 | 선택 | **완료 2026-07-14** (대화창 적용) |
 
 ```text
 [3.2-1 잿불지기 NPC · A-포즈] Full body dark fantasy character concept, single character: an elderly ash-keeper healer, weathered kind face, long gray hooded robe streaked with soot, a bundle of dried herbs and a small ember lantern hanging from the belt (not held in hands), warm ember-orange glow from the lantern, gritty painted oil-paint texture, muted ashen palette with one warm accent. Front-facing A-pose: arms raised slightly away from the body at 45 degrees, legs shoulder-width apart, neutral expression, entire body visible head to feet, centered, flat solid neutral gray background, no ground shadow, no text. Square format, 1024x1024.
@@ -351,7 +375,9 @@ Avoid: photorealism, visible face, skeletal fantasy cliche, bright colors, drawn
 - 몬스터 체감 크기는 §4 표 참조 (예: Grave Brute는 영웅의 1.2배, 보스는 1.6배)
 - 애니메이션 세트(데모 필수): Idle / Walk / Attack / Death — 기존 `BerserkerAnimationBuilder` 파이프라인 그대로 재사용 가능(같은 그리드 규격으로 주면 재슬라이스만 하면 됨)
 
-### 6.1 광전사 8방향 Walk 재렌더 요청 스펙 (2026-07-11 오너 결정)
+### 6.1 광전사 8방향 Walk 재렌더 요청 스펙 (2026-07-11 오너 결정 — 납품·적용 완료)
+
+> **완료**: 32프레임 @24fps 재렌더가 2026-07-11 같은 날 납품·적용되었고, 2026-07-12 광전사 애니메이션 풀 세트(Idle/Walk/Attack/Death/Q/E/R)가 오너 최종 수용됨 (`Docs/17` 기록). 아래 스펙은 이력 보존용.
 
 2026-07-11 통합한 24프레임 납품본(`Unity_Walk_8Dir_24Frames`)의 Play Mode 실측 결과 두 가지 문제 확인 → **재렌더 결정**. 프레임 자체는 깨끗함(모션 블러/프레임 블렌딩/누끼 잔여물 없음 — 픽셀 분석으로 확인). 문제는 렌더 세팅 두 가지:
 
