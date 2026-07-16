@@ -179,6 +179,62 @@ MonoBehaviour:
     m_Key: ui.healer.response.reset
     m_Metadata:
       m_Items: []
+  - m_Id: 12382262430412800
+    m_Key: ui.mainmenu.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744448
+    m_Key: ui.mainmenu.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744449
+    m_Key: ui.mainmenu.community
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744450
+    m_Key: ui.mainmenu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744451
+    m_Key: ui.settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744452
+    m_Key: ui.settings.volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744453
+    m_Key: ui.settings.ui_scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744454
+    m_Key: ui.settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744455
+    m_Key: ui.settings.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938752
+    m_Key: ui.settings.lang_en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938753
+    m_Key: ui.settings.lang_ko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938754
+    m_Key: ui.settings.lang_ja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938755
+    m_Key: ui.settings.lang_zh_hans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938756
+    m_Key: ui.settings.lang_zh_hant
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

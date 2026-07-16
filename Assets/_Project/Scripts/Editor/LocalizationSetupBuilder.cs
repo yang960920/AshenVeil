@@ -127,6 +127,22 @@ namespace AshenVeil.EditorTools
             { "class.ember_arcanist.name", "원소술사" },
             { "class.ember_arcanist.desc", "잿불과 장막불을 다루는 원거리 시전자." },
 
+            // Main menu (00_MainMenu). Language names stay native in every locale (see UiTextSource).
+            { "ui.mainmenu.start", "게임 시작" },
+            { "ui.mainmenu.settings", "설정" },
+            { "ui.mainmenu.community", "커뮤니티" },
+            { "ui.mainmenu.quit", "게임 종료" },
+            { "ui.settings.title", "설정" },
+            { "ui.settings.volume", "전체 음량" },
+            { "ui.settings.ui_scale", "UI·글자 크기" },
+            { "ui.settings.language", "언어" },
+            { "ui.settings.close", "닫기" },
+            { "ui.settings.lang_en", "English" },
+            { "ui.settings.lang_ko", "한국어" },
+            { "ui.settings.lang_ja", "日本語" },
+            { "ui.settings.lang_zh_hans", "Chinese (Simplified)" },
+            { "ui.settings.lang_zh_hant", "Chinese (Traditional)" },
+
             // Demo intro (class select)
             { "ui.intro.title", "그대의 길을 선택하라" },
             { "ui.intro.controls", "이동: WASD   조준: 마우스   공격: 좌클릭\n스킬: Q / E / R   인벤토리: I   스킬 트리: K\n아이템 버리기: 가방 슬롯에서 Shift + 우클릭" },

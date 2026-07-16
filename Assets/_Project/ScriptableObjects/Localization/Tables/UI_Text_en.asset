@@ -196,6 +196,62 @@ MonoBehaviour:
       it, wanderer.
     m_Metadata:
       m_Items: []
+  - m_Id: 12382262430412800
+    m_Localized: Start Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744448
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744449
+    m_Localized: Community
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744450
+    m_Localized: Quit Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744451
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744452
+    m_Localized: Master Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744453
+    m_Localized: UI / Font Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744454
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262480744455
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938752
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938753
+    m_Localized: "\uD55C\uAD6D\uC5B4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938754
+    m_Localized: "\u65E5\u672C\u8A9E"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938755
+    m_Localized: Chinese (Simplified)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12382262484938756
+    m_Localized: Chinese (Traditional)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

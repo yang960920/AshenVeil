@@ -98,6 +98,25 @@ namespace AshenVeil.UI
             { "class.ember_arcanist.name", "Ember Arcanist" },
             { "class.ember_arcanist.desc", "A ranged caster wielding ember and veilfire." },
 
+            // Main menu (00_MainMenu). Language names stay in their native script by industry
+            // convention (a player who can't read the current language must still find their own).
+            // Exception: the two Chinese entries use English until the zh locales ship — NotoSansKR
+            // lacks Simplified-only glyphs (简 U+7B80 rendered as tofu, observed 2026-07-17).
+            { "ui.mainmenu.start", "Start Game" },
+            { "ui.mainmenu.settings", "Settings" },
+            { "ui.mainmenu.community", "Community" },
+            { "ui.mainmenu.quit", "Quit Game" },
+            { "ui.settings.title", "Settings" },
+            { "ui.settings.volume", "Master Volume" },
+            { "ui.settings.ui_scale", "UI / Font Size" },
+            { "ui.settings.language", "Language" },
+            { "ui.settings.close", "Close" },
+            { "ui.settings.lang_en", "English" },
+            { "ui.settings.lang_ko", "한국어" },
+            { "ui.settings.lang_ja", "日本語" },
+            { "ui.settings.lang_zh_hans", "Chinese (Simplified)" },
+            { "ui.settings.lang_zh_hant", "Chinese (Traditional)" },
+
             // Demo intro (class select)
             { "ui.intro.title", "Choose Your Path" },
             { "ui.intro.controls", "Move: WASD   Aim: Mouse   Attack: Left Click\nSkills: Q / E / R   Inventory: I   Skill Tree: K\nDrop item: Shift + Right Click on a bag slot" },
