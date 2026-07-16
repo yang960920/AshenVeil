@@ -18345,7 +18345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f4d2b58a3e4f7c0b1d6e4a2c8b3d50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.World.ScenePortal
-  targetSceneName: 04_Test_Combat
+  targetSceneName: 02_Dungeon01_RuinedOutskirts
   walkInActivate: 0
 --- !u!61 &1787684058
 BoxCollider2D:

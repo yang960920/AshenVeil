@@ -18,7 +18,7 @@ namespace AshenVeil.EditorTools
     /// One-click minimal Town start scene (Docs/12 2026-06-21).
     /// Menu: AshenVeil > Setup > Build Town Scene.
     ///
-    /// Builds 01_Town.unity by CLONING the proven 04_Test_Combat scene (so Camera + CameraFollow,
+    /// Builds 01_Town.unity by CLONING the proven 02_Dungeon01_RuinedOutskirts scene (so Camera + CameraFollow,
     /// Global Light 2D, EventSystem, HUD_Canvas with ClassSelectUI, Player, SaveManager, DungeonProgress
     /// and AudioManager all come over already wired), then STRIPPING the combat-only objects (tutorial/
     /// dungeon tilemaps, spawners, boss, dungeon gate, the return portal, the ambience zone trigger)
@@ -29,13 +29,13 @@ namespace AshenVeil.EditorTools
     ///
     /// Re-run safe: when 01_Town.unity already exists it asks for confirmation, then overwrites it
     /// with a fresh clone (manual Town edits are lost). Combat-side changes (the Portal_To_Town
-    /// return portal) are authored directly in 04_Test_Combat, not here.
+    /// return portal) are authored directly in 02_Dungeon01_RuinedOutskirts, not here.
     /// </summary>
     public static class TownSceneBuilder
     {
-        private const string CombatScenePath = "Assets/_Project/Scenes/04_Test_Combat.unity";
+        private const string CombatScenePath = "Assets/_Project/Scenes/02_Dungeon01_RuinedOutskirts.unity";
         private const string TownScenePath = "Assets/_Project/Scenes/01_Town.unity";
-        private const string CombatSceneName = "04_Test_Combat";
+        private const string CombatSceneName = "02_Dungeon01_RuinedOutskirts";
 
         private const string GroundTilePath = "Assets/_Project/Art/Tilesets/Tile_Ground.asset";
         private const string WallTilePath = "Assets/_Project/Art/Tilesets/Tile_Wall.asset";
@@ -145,7 +145,7 @@ namespace AshenVeil.EditorTools
 
             Debug.Log("AshenVeil Town scene built (01_Town): combat objects stripped, 33x23 town + Emberkeeper + " +
                       "Waystone + art blockout placeholders added, Town ambience set, Build Settings set to Town " +
-                      "first. Add the Portal_To_Town return portal to 04_Test_Combat if it is not there yet.");
+                      "first. Add the Portal_To_Town return portal to 02_Dungeon01_RuinedOutskirts if it is not there yet.");
         }
 
         private static void StripCombatObjects()
@@ -958,12 +958,20 @@ namespace AshenVeil.EditorTools
 
         private static void SetBuildSettings()
         {
-            EditorBuildSettings.scenes = new[]
+            // The main menu (00_MainMenu) stays first when it exists so rebuilding the town never
+            // knocks it out of Build Settings; before it is built, Town remains the start scene.
+            const string mainMenuPath = "Assets/_Project/Scenes/00_MainMenu.unity";
+            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
+            if (System.IO.File.Exists(mainMenuPath))
             {
-                new EditorBuildSettingsScene(TownScenePath, true),
-                new EditorBuildSettingsScene(CombatScenePath, true),
-            };
-            Debug.Log("Build Settings set: [0] 01_Town, [1] 04_Test_Combat.");
+                scenes.Add(new EditorBuildSettingsScene(mainMenuPath, true));
+            }
+            scenes.Add(new EditorBuildSettingsScene(TownScenePath, true));
+            scenes.Add(new EditorBuildSettingsScene(CombatScenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+            Debug.Log(scenes.Count == 3
+                ? "Build Settings set: [0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts."
+                : "Build Settings set: [0] 01_Town, [1] 02_Dungeon01_RuinedOutskirts (00_MainMenu not built yet).");
         }
     }
 }

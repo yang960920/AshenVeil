@@ -11,7 +11,7 @@ namespace AshenVeil.World
     /// swaps the bed to the dungeon track and walking back re-enters the safe track
     /// (owner request 2026-07-14: the entry space is the ONLY safe zone for the ambience).
     /// Attach to: a GameObject with a trigger Collider2D covering the safe space
-    /// (AmbienceZone_DungeonEntry in 04_Test_Combat).
+    /// (AmbienceZone_DungeonEntry in 02_Dungeon01_RuinedOutskirts).
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public class AmbienceZoneTrigger : MonoBehaviour

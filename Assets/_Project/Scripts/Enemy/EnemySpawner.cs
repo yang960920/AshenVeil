@@ -17,7 +17,7 @@ namespace AshenVeil.Enemy
     /// initialCount minus the recorded kills. The healer's explicit dungeon reset wipes the
     /// ledger (MapResetService), and <see cref="ResetField"/> wipes this spawner's entry before
     /// respawning the full population (mid-play regenerate).
-    /// Attach to: the "EnemySpawner_R#" GameObjects baked by DungeonGridBuilder (04_Test_Combat).
+    /// Attach to: the "EnemySpawner_R#" GameObjects baked by DungeonGridBuilder (02_Dungeon01_RuinedOutskirts).
     /// </summary>
     public class EnemySpawner : MonoBehaviour
     {

@@ -18,7 +18,7 @@ namespace AshenVeil.EditorTools
     /// Menu: AshenVeil > Setup > Build Gameplay HUD.
     /// Creates HUD_Canvas (health bar, character window with bag grid + equipment slots, tooltip),
     /// ensures an EventSystem, creates ItemSlot.prefab if missing, and wires every serialized
-    /// reference. Run it once in 04_Test_Combat (or any scene containing the Player instance),
+    /// reference. Run it once in 02_Dungeon01_RuinedOutskirts (or any scene containing the Player instance),
     /// then save the scene. Idempotent guard: aborts when HUD_Canvas already exists.
     /// </summary>
     public static class UiSetupBuilder
@@ -46,7 +46,7 @@ namespace AshenVeil.EditorTools
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player == null)
             {
-                Debug.LogError("No GameObject tagged 'Player' in the open scene. Open 04_Test_Combat (or a scene with the Player instance) and retry.");
+                Debug.LogError("No GameObject tagged 'Player' in the open scene. Open 02_Dungeon01_RuinedOutskirts (or a scene with the Player instance) and retry.");
                 return;
             }
 

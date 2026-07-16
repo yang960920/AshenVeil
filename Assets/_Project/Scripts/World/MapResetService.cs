@@ -18,7 +18,7 @@ namespace AshenVeil.World
     ///
     /// It NEVER touches DungeonProgress / clearedBossIds / DungeonGate, so re-killing a regenerated boss
     /// never re-locks progression (boss-clear and gate unlocks stay permanent in the save).
-    /// Attach to: a "MapResetService" GameObject in the combat scene (04_Test_Combat). Spawner/boss refs
+    /// Attach to: a "MapResetService" GameObject in the combat scene (02_Dungeon01_RuinedOutskirts). Spawner/boss refs
     /// are optional - when left empty they are resolved from the scene at runtime.
     /// </summary>
     public class MapResetService : MonoBehaviour

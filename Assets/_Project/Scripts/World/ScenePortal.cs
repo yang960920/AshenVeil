@@ -15,7 +15,7 @@ namespace AshenVeil.World
     [RequireComponent(typeof(Collider2D))]
     public class ScenePortal : MonoBehaviour
     {
-        [Tooltip("Scene file name to load (must be listed in Build Settings). e.g. 04_Test_Combat or 01_Town.")]
+        [Tooltip("Scene file name to load (must be listed in Build Settings). e.g. 02_Dungeon01_RuinedOutskirts or 01_Town.")]
         [SerializeField] private string targetSceneName = "";
 
         [Tooltip("When true the player travels on touch; when false they must press E while overlapping the trigger.")]

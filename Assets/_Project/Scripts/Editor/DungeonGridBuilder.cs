@@ -38,7 +38,7 @@ namespace AshenVeil.EditorTools
 
         // Town-return gateways dropped into the waypoint (safe) rooms so the player can bail to town
         // from deep in the dungeon (owner 2026-07-16). Box placeholders for now - positions are
-        // baked here and hand-mirrored in 04_Test_Combat so a re-bake reproduces them exactly.
+        // baked here and hand-mirrored in 02_Dungeon01_RuinedOutskirts so a re-bake reproduces them exactly.
         private const string TownSceneName = "01_Town";
 
         private const string ConfigFolder = "Assets/_Project/ScriptableObjects/World";
