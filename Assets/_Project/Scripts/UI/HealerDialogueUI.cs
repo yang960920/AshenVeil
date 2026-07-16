@@ -54,6 +54,11 @@ namespace AshenVeil.UI
         // The healer that opened the dialogue; the action buttons call back into it.
         private TownHealer healer;
 
+        // The localization key of the line currently on screen (greeting or response). Kept so a
+        // mid-conversation locale change re-translates the spoken line too, not just the static
+        // labels - otherwise the body would stay stuck in the locale it was first shown in.
+        private string currentBodyKey;
+
         /// <summary>True while the dialogue is on screen.</summary>
         public bool IsOpen => panelRoot != null && panelRoot.activeSelf;
 
@@ -115,6 +120,12 @@ namespace AshenVeil.UI
             {
                 closeLabel.text = UiTextSource.Get("ui.healer.close");
             }
+            // Re-translate the spoken line on a locale change so the Emberkeeper's words follow the
+            // language like the labels do (the body is otherwise only set imperatively in Say()).
+            if (bodyText != null && !string.IsNullOrEmpty(currentBodyKey))
+            {
+                bodyText.text = UiTextSource.Get(currentBodyKey);
+            }
         }
 
         /// <summary>Opens the dialogue for the given healer with a random greeting line.</summary>
@@ -130,6 +141,7 @@ namespace AshenVeil.UI
 
         private void Say(string key)
         {
+            currentBodyKey = key; // remembered so ApplyTexts() can re-translate it on a locale change
             if (bodyText != null)
             {
                 bodyText.text = UiTextSource.Get(key);
