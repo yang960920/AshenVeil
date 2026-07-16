@@ -324,3 +324,31 @@ Verification: frames 000/063/064/095 rect math matches the delivery manifest;
       continuous; ground line stable (442-443px, +-1px).
 Steam AI disclosure: yes, include in the AI-generated content notice.
 ```
+
+### Waystone gateway portal - static frame (2026-07-16)
+
+```text
+Asset Name: Ember gateway / waystone portal (ArtRequest section 3.2-2)
+File Path: Assets/_Project/Art/Town/Gateway.png
+AI Tool: Owner's image pipeline. Delivered gateway_sprite.png (1774x887 RGBA),
+      an 8x3 = 24-cell hand-arranged sheet of one stone arch portal with an
+      ember-orange swirl core; background already alpha-cut.
+Generated Date: 2026-07-16
+Edited By: Claude Code first tried an animated 24-frame loop but the cells were
+      INDEPENDENT generations (stone arch differs ~3-5px in scale/shape per
+      cell, not a rigid render sequence), so playback trembled. Owner decision:
+      STATIC single frame. Picked the cell with the fullest swirl (r1c4),
+      stone-base-centered into a 200x256 canvas, base pivot (0.5, 0.0156).
+      Imported Multiple with one sprite Gateway_00, PPU 90 (stone frame reads
+      ~2.6 units tall, ~1.9 wide - matches the old 1.8x2.6 portal box).
+Used In: 01_Town Waystone_To_Dungeon01 (town -> dungeon) and 04_Test_Combat
+      Portal_To_Town (dungeon safe zone -> town), both static SpriteRenderers.
+      The dungeon waypoint-room town-return gateways (Gateway_ToTown_R8/R10/R13)
+      are still BLUE-BOX placeholders by owner request (art applied after their
+      positions pass 실측).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. For future animation, a re-rendered TRUE frame sequence (fixed
+      camera/scale, only the portal energy moving) would be needed. CONFIRM the
+      base model permitted commercial use.
+Approved for Demo: pending owner Play Mode 실측 + base-model license record.
+```

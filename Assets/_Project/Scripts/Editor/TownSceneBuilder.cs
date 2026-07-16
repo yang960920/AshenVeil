@@ -520,6 +520,40 @@ namespace AshenVeil.EditorTools
             so.FindProperty("targetSceneName").stringValue = CombatSceneName;
             so.FindProperty("walkInActivate").boolValue = false;
             so.ApplyModifiedPropertiesWithoutUndo();
+
+            // Delivered gateway art (2026-07-16): swap the blue box for the stone portal sprite.
+            // Static (owner decision): the source sheet's 24 frames were independent generations
+            // (~3-5px stone wobble per frame), so an animated loop trembled - a single clean frame
+            // is used instead. Feet-pivot art at scale 1 (PPU 90 -> stone frame ~2.6 units tall),
+            // grounded on the box's bottom edge; the trigger stays the E-interaction range.
+            ApplyGatewayArt(go, boxHeight: 2.6f);
+        }
+
+        /// <summary>
+        /// Swaps a portal marker's blue box for the delivered gateway sprite when Gateway.png exists
+        /// (no-op otherwise, keeping the box fallback). Static single frame - the art pivots at the
+        /// base, so the object is grounded on the box's bottom edge and the trigger is re-tuned in
+        /// world units. Shared by the town waystone (and the same recipe mirrors to the dungeon
+        /// returns once their box positions pass 실측).
+        /// </summary>
+        private static void ApplyGatewayArt(GameObject go, float boxHeight)
+        {
+            Sprite gateway = LoadTownSprite("Gateway");
+            if (gateway == null)
+            {
+                return;
+            }
+            var sr = go.GetComponent<SpriteRenderer>();
+            var trigger = go.GetComponent<BoxCollider2D>();
+            go.transform.position -= new Vector3(0f, boxHeight * 0.5f, 0f);
+            go.transform.localScale = Vector3.one;
+            sr.sprite = gateway;
+            sr.color = Color.white;
+            if (trigger != null)
+            {
+                trigger.size = new Vector2(1.9f, 2.6f);
+                trigger.offset = new Vector2(0f, 1.3f);
+            }
         }
 
         /// <summary>
