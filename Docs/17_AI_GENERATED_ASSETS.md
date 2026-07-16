@@ -352,3 +352,36 @@ Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
       base model permitted commercial use.
 Approved for Demo: pending owner Play Mode 실측 + base-model license record.
 ```
+
+### Main menu background video (2026-07-16)
+
+```text
+Asset Name: Main menu looping background video
+File Path: Assets/_Project/Art/MainMenu/MainMenu_Background.mp4
+AI Tool: Owner's generation pipeline (delivered as 메인메뉴.mp4, ~1.1MB).
+Generated Date: 2026-07-16
+Edited By: Claude Code copied it into the project unmodified (English filename only).
+      Plays via VideoPlayer -> RenderTexture -> RawImage (URP-safe), looping, audio
+      routed through an AudioSource so the settings master volume applies.
+Used In: 00_MainMenu scene background (built by AshenVeil > Setup > Build Main Menu Scene).
+Risk Notes: Player-facing AI-generated content -> Steam AI content disclosure applies.
+      CONFIRM the generation tool permitted commercial use. Codec must be H.264 for
+      Windows playback; verify the import shows no transcode warnings.
+Approved for Demo: pending owner Play Mode 실측 + tool license record.
+```
+
+### Main menu logo (2026-07-16)
+
+```text
+Asset Name: AshenVeil main menu logo (carved dark-metal lettering, ember cracks)
+File Path: Assets/_Project/Art/MainMenu/MainMenu_Logo.png
+AI Tool: Owner's image pipeline (delivered as 메인메뉴_로고.png, 1881x836 RGBA,
+      transparent background).
+Generated Date: 2026-07-16
+Edited By: Claude Code copied it into the project unmodified (English filename only).
+      Imported as a UI sprite; shown 800x356 top-center with an 80px top margin.
+Used In: 00_MainMenu scene header (Diablo-2-style centered logo).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies.
+      CONFIRM the generation tool permitted commercial use.
+Approved for Demo: pending owner Play Mode 실측 + tool license record.
+```

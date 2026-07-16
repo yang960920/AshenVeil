@@ -211,7 +211,7 @@ Avoid: photorealism, readable symbols, gore, bright colors, text, watermark.
 Avoid: photorealism, green vegetation, bright colors, text, watermark.
 ```
 
-### 3.2 마을 프롭
+### 3.2 마을 프롭 (작업 완료)
 
 | # | 프롭 | 용도 | 인게임 크기 목표 | 필수/선택 | 상태 |
 |---|---|---|---|---|---|

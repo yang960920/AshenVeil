@@ -55,8 +55,9 @@ Assets/_Project/
     Systems/        (scene-local system prefabs: AudioManager, ProjectilePool, DamageTextPool)
     Managers/       (reserved, currently empty)
   Scenes/
-    01_Town.unity          (Build Index 0 — demo start scene)
-    04_Test_Combat.unity   (Build Index 1 — demo combat scene)
+    00_MainMenu.unity                    (Build Index 0 — main menu: video background, logo, start/settings/community/quit)
+    01_Town.unity                        (Build Index 1 — town hub scene)
+    02_Dungeon01_RuinedOutskirts.unity   (Build Index 2 — demo combat scene, Map 1)
   Scripts/
     Core/
     Camera/         (CameraFollow, CameraShake)
@@ -90,11 +91,21 @@ Assets/_Project/
     PlayMode/
 ```
 
-## Scene Plan (updated 2026-07-03)
+## Scene Plan (updated 2026-07-16)
 
-The original five-scene plan (00_Boot / 01_MainMenu / 02_DemoIntro / 03_Dungeon_Demo / 04_Test_Combat) was superseded by the 2026-06-12 same-scene decision and the 2026-06-21 Town-start decision (Docs/12). The demo ships two self-contained scenes: there is no boot scene and no DontDestroyOnLoad carrier — `SceneFlow.GoToScene` saves the run and the destination scene restores it from the save file.
+The original five-scene plan (00_Boot / 01_MainMenu / 02_DemoIntro / 03_Dungeon_Demo / 04_Test_Combat) was superseded by the 2026-06-12 same-scene decision and the 2026-06-21 Town-start decision (Docs/12). The demo ships three self-contained scenes: there is no boot scene and no DontDestroyOnLoad carrier — `SceneFlow.GoToScene` saves the run and the destination scene restores it from the save file.
 
-### 01_Town (Build Index 0)
+### 00_MainMenu (Build Index 0)
+
+Purpose:
+
+- Launch screen (owner request 2026-07-16, built by `AshenVeil > Setup > Build Main Menu Scene`)
+- Looping fullscreen background video (VideoPlayer → RenderTexture → RawImage; Camera Far Plane mode does not render under URP), AshenVeil logo top-center
+- Bottom-right button stack: Start Game / Settings / Community / Quit Game (`MainMenuUI`)
+- Settings overlay (`SettingsPanelUI` + static `GameSettings`): master volume (AudioListener), UI/font scale (CanvasScaler rescale on every scene load), language (en/ko selectable; ja/zh grayed out until translated) — persisted in PlayerPrefs
+- Start Game loads 01_Town with a plain LoadScene, so `SceneFlow.EnteredViaPortal` stays false and the town's ClassSelectUI shows the character-select screen
+
+### 01_Town (Build Index 1)
 
 Purpose:
 
@@ -102,16 +113,16 @@ Purpose:
 - Safe hub: `Emberkeeper` healer (heal, potion refill, dungeon field-regenerate request)
 - `Waystone_To_Dungeon01` portal into the combat scene
 
-### 04_Test_Combat (Build Index 1)
+### 02_Dungeon01_RuinedOutskirts (Build Index 2)
 
 Purpose:
 
-- The actual demo combat scene (originally an internal test scene, promoted by the Docs/12 2026-06-12/21 decisions)
+- The actual demo combat scene — Map 1 "The Ashen Veil (Ruined Outskirts)" per the content matrix (originally the internal test scene `04_Test_Combat`, promoted by the Docs/12 2026-06-12/21 decisions and renamed 2026-07-16)
 - Tutorial field + dungeon arena + walled boss room, connected by corridors; built by the `AshenVeil > Setup` editor menus
 - Loot, elites, boss encounter, demo-end flow, `MapResetService` (field regenerate), `Portal_To_Town`
 - Scheduled to grow ~10x as an editor-baked room grid with a corner boss room and in-map waypoints (Docs/12 2026-07-03)
 
-A title/main-menu screen is still an open item for the polish phase (Docs/02 Demo Structure steps 1–2).
+The title/main-menu open item (Docs/02 Demo Structure steps 1–2) is covered by 00_MainMenu as of 2026-07-16.
 
 ## Core Prefabs (updated 2026-07-03 to shipped names)
 
