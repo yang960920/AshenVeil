@@ -9,6 +9,8 @@ namespace AshenVeil.Enemy
     /// <summary>
     /// Simple chaser enemy: moves toward the player and lands melee hits while the player is
     /// within Melee Range (proximity-based, NOT collision-callback-based - see TryMeleeAttack).
+    /// The chase blends separation steering from nearby packmates (plus a sideways slide when
+    /// progress stalls), so crowds fan out and squeeze around blockers instead of queueing.
     /// Detection needs line of sight; after losing aggro (player far, or leashed too far from
     /// its spawn point) the enemy walks back home, so rooms keep their packs and the safe entry
     /// area never accumulates dragged-out enemies.
@@ -36,6 +38,13 @@ namespace AshenVeil.Enemy
 
         [Tooltip("Distance from this enemy's pivot to the player within which melee hits land. Overwritten by the definition when one is applied.")]
         [SerializeField] private float meleeRange = 1.5f;
+
+        [Header("Crowd Steering")]
+        [Tooltip("Neighbor-scan radius for separation steering while chasing. Nearby enemies push this one sideways so packs fan out around blockers instead of queueing behind them (owner report 2026-07-19). 0 = legacy straight-line chase.")]
+        [SerializeField] private float separationRadius = 0.9f;
+
+        [Tooltip("How strongly neighbors push this enemy sideways while chasing (roughly 0..1.5). Higher = looser packs that flow around blockers more eagerly.")]
+        [SerializeField] private float separationWeight = 0.7f;
 
         [Header("Detection")]
         [Tooltip("Distance at which an idle enemy notices the player and switches to combat. 0 = no gate: chase immediately (legacy / tight rooms). Overwritten by the definition when one is applied.")]
@@ -91,6 +100,24 @@ namespace AshenVeil.Enemy
         private bool cachedLineOfSight;
         private int nextLosCheckFrame;
 
+        /// <summary>Physics steps between neighbor scans for separation (staggered per instance,
+        /// same discipline as the line-of-sight throttle): a ~60ms-stale push is invisible, and
+        /// the overlap scan is the new dominant cost with hundreds of live enemies.</summary>
+        private const int SeparationCheckIntervalSteps = 3;
+
+        /// <summary>Seconds of stalled chase progress before the sideways slide kicks in.</summary>
+        private const float BlockedSlideDelay = 0.25f;
+
+        /// <summary>Strength of the sideways slide added while blocked, relative to the seek direction.</summary>
+        private const float BlockedSlideWeight = 0.9f;
+
+        private readonly Collider2D[] separationBuffer = new Collider2D[8];
+        private Vector2 cachedSeparation;
+        private int separationStep;
+        private int separationStagger;
+        private Vector2 lastCombatPosition;
+        private float blockedTimer;
+
         /// <summary>Current chase target (the player), or null before resolution.</summary>
         public Transform Target => target;
 
@@ -139,6 +166,7 @@ namespace AshenVeil.Enemy
             // Stagger the per-instance raycast cadence so a packed room does not fire all its
             // line-of-sight checks on the same frame (instance ids are effectively arbitrary).
             nextLosCheckFrame = Mathf.Abs(GetInstanceID()) % LosCheckIntervalFrames;
+            separationStagger = Mathf.Abs(GetInstanceID()) % SeparationCheckIntervalSteps;
         }
 
         private void OnEnable()
@@ -514,18 +542,110 @@ namespace AshenVeil.Enemy
             }
 
             Vector2 toTarget = (Vector2)target.position - (Vector2)transform.position;
+            float distanceToTarget = toTarget.magnitude;
 
             // Ranged variants hold position once inside their preferred distance.
-            if (keepDistance > 0f && toTarget.magnitude <= keepDistance)
+            if (keepDistance > 0f && distanceToTarget <= keepDistance)
             {
                 body.linearVelocity = Vector2.zero;
                 return;
             }
 
             float effectiveSpeed = Time.time < speedBoostUntil ? moveSpeed * speedBoostMultiplier : moveSpeed;
+            UpdateSeparation();
 
-            // Move toward the player. The colliders themselves stop the enemy on contact.
-            body.linearVelocity = toTarget.normalized * effectiveSpeed;
+            // Within melee reach: stop driving into the player and hold the ring (separation
+            // only, half speed) so attackers stand at reach and swing instead of shoving the
+            // pile. 0.9 factor = hysteresis against oscillating on the reach boundary. The
+            // exploder (contactDamage 0) is excluded - it must keep pressing in to detonate.
+            if (contactDamage > 0f && keepDistance <= 0f && distanceToTarget <= meleeRange * 0.9f)
+            {
+                body.linearVelocity = cachedSeparation * (effectiveSpeed * 0.5f);
+                blockedTimer = 0f;
+                lastCombatPosition = body.position;
+                return;
+            }
+
+            // Blocked when chase progress stalls (typically another enemy's body in the way):
+            // after a short delay, slide sideways around the blocker toward the separation side
+            // (owner report 2026-07-19: blocked enemies stood still until the front one died).
+            float step = effectiveSpeed * Time.fixedDeltaTime;
+            if (Vector2.Distance(body.position, lastCombatPosition) < step * 0.25f)
+            {
+                blockedTimer += Time.fixedDeltaTime;
+            }
+            else
+            {
+                blockedTimer = 0f;
+            }
+            lastCombatPosition = body.position;
+
+            Vector2 seek = toTarget / Mathf.Max(0.001f, distanceToTarget);
+            Vector2 steer = seek + cachedSeparation * separationWeight;
+            if (blockedTimer >= BlockedSlideDelay)
+            {
+                Vector2 perpendicular = new Vector2(-seek.y, seek.x);
+                float side = Vector2.Dot(perpendicular, cachedSeparation);
+                if (Mathf.Abs(side) < 0.01f)
+                {
+                    // No crowd hint (e.g. wedged head-on): pick a stable per-instance side.
+                    side = (Mathf.Abs(GetInstanceID()) & 1) == 0 ? 1f : -1f;
+                }
+                steer += perpendicular * (Mathf.Sign(side) * BlockedSlideWeight);
+            }
+
+            if (steer.sqrMagnitude < 0.0001f)
+            {
+                steer = seek;
+            }
+            body.linearVelocity = steer.normalized * effectiveSpeed;
+        }
+
+        /// <summary>
+        /// Neighbor push used by the combat chase: enemies within Separation Radius shove this
+        /// one away/sideways with a linear falloff, so packs fan out and flow around blockers
+        /// instead of queueing dead behind them. Throttled and staggered like the line-of-sight
+        /// raycast; the cached push is reused between scans.
+        /// </summary>
+        private void UpdateSeparation()
+        {
+            separationStep++;
+            if ((separationStep + separationStagger) % SeparationCheckIntervalSteps != 0)
+            {
+                return;
+            }
+
+            cachedSeparation = Vector2.zero;
+            if (separationRadius <= 0f)
+            {
+                return;
+            }
+
+            // Packmates share this enemy's own layer (same convention as EnemyAura).
+            ContactFilter2D filter = new ContactFilter2D();
+            filter.SetLayerMask(1 << gameObject.layer);
+            filter.useTriggers = false;
+
+            int count = Physics2D.OverlapCircle(body.position, separationRadius, filter, separationBuffer);
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D other = separationBuffer[i];
+                if (other == null || other.attachedRigidbody == body)
+                {
+                    continue;
+                }
+
+                Vector2 away = body.position - (Vector2)other.transform.position;
+                float distance = away.magnitude;
+                if (distance < 0.01f)
+                {
+                    // Perfectly stacked (spawn overlap): pick a stable per-instance side.
+                    away = (Mathf.Abs(GetInstanceID()) & 1) == 0 ? Vector2.right : Vector2.left;
+                    distance = 0.01f;
+                }
+                cachedSeparation += (away / distance) * (1f - Mathf.Clamp01(distance / separationRadius));
+            }
+            cachedSeparation = Vector2.ClampMagnitude(cachedSeparation, 1.5f);
         }
 
         private void HandleDeath()
