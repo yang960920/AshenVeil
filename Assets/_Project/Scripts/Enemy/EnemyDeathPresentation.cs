@@ -140,7 +140,8 @@ namespace AshenVeil.Enemy
             EnemyAura aura = GetComponent<EnemyAura>();
             if (aura != null) aura.enabled = false;
 
-            bool hasDeathAnim = animator != null && animator.runtimeAnimatorController != null;
+            bool hasDeathAnim = animator != null && animator.runtimeAnimatorController != null
+                && HasDeadParameter();
             if (hasDeathAnim)
             {
                 // Fall facing the player: the latched walk direction can be sideways drift from
@@ -216,6 +217,22 @@ namespace AshenVeil.Enemy
             {
                 Destroy(gameObject);
             }
+        }
+
+        /// <summary>True when the assigned controller actually exposes the 'Dead' bool. Variants
+        /// whose art has locomotion but no death set yet (e.g. RotHound Run-only) must take the
+        /// fall-over fallback instead of freezing upright on a locomotion frame - and setting a
+        /// missing parameter would spam console warnings besides. Allocates once, at death.</summary>
+        private bool HasDeadParameter()
+        {
+            foreach (AnimatorControllerParameter parameter in animator.parameters)
+            {
+                if (parameter.nameHash == DeadHash)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>Starts the final alpha fade (normal linger expiry, or forced early when the

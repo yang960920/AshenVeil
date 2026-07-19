@@ -335,6 +335,41 @@ Steam AI disclosure: yes, include in the AI-generated content notice.
 Git LFS: stored under the Assets/_Project/Art PNG rule.
 ```
 
+### RotHound run set - first quadruped enemy art (2026-07-19)
+
+```text
+Tool: same owner pipeline as the HollowThrall sets (GPT source image ->
+      Tripo Studio image-to-model, paid Pro -> Blender 8-direction
+      render -> GPT sheet composition; owner confirmation 2026-07-19).
+Delivered: 8 PNGs under Assets/_Project/Art/Enemies/RotHound/Run/
+      (4096x2048 each, 8x4 grid of 512px cells, 32 frames per sheet).
+      Run only - idle and death sets pending.
+Integrated As: re-sliced to the project sprite convention (uniform
+      512x512 cells, PPU 256, feet pivot 0.5/0.224609375, BC7
+      CompressedHQ Default platform, internal IDs 81000000000000+frame)
+      and wired as RotHound_Locomotion: Run8 blend tree (32f @ 24fps,
+      looping) as the Walk state, plus interim 1-frame Idle8 clips cut
+      from run frame 0 (a stable standing stance) until a real idle
+      sheet arrives - swapping later touches only the 8 idle clips.
+Direction Note: this delivery is NOT mirrored - all 8 sheets face their
+      file-name direction (verified frame-by-frame 2026-07-19), unlike
+      the HollowThrall series. Clips map directions DIRECTLY. Every
+      drop must keep being verified visually; the orientation is not
+      stable across deliveries.
+Size Decision (owner request 2026-07-19: max height about 2/3 of the
+      player): measured screen heights at scale 1 - player idle ~305px,
+      hound S 307 / E 330-333 / N 396 (max). Target 2/3 x 305 = ~203px
+      -> EnemyData_RotHound.scale set to 0.5 (203/396 = 0.513, rounded
+      down so every direction stays under the cap). Uniform scale, no
+      art distortion; tune the single scale field in Play Mode if
+      needed. meleeRange set to 1.1 for the smaller body.
+Commercial-Use Status: Tripo Terms of User Agreement - Paid Users;
+      per-job mapping Pending in
+      Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: stored under the Assets/_Project/Art PNG rule.
+```
+
 ### HollowThrall death set - 8-direction collapse for the corpse-linger flow (2026-07-19)
 
 ```text
