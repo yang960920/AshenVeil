@@ -335,6 +335,29 @@ Steam AI disclosure: yes, include in the AI-generated content notice.
 Git LFS: stored under the Assets/_Project/Art PNG rule.
 ```
 
+### RotHound idle set - replaces the interim 1-frame stance (2026-07-19)
+
+```text
+Tool: same owner pipeline (GPT source image -> Tripo Studio
+      image-to-model, paid Pro -> Blender 8-direction render -> GPT
+      sheet composition; owner confirmation 2026-07-19).
+Delivered: 8 PNGs under Assets/_Project/Art/Enemies/RotHound/Idle/
+      (4096x2048 each, 8x4 grid of 512px cells, 32 frames per sheet).
+Integrated As: re-sliced to the project sprite convention (uniform 512
+      cells, PPU 256, feet pivot, BC7, internal IDs
+      81000000000000+frame). The 8 interim 1-frame RotHound_Idle8_*
+      clips were REWRITTEN IN PLACE as full 32-frame 17fps loops
+      (project idle rhythm) - same clip files and guids, so
+      RotHound_Locomotion needed no change.
+Direction Note: DIRECT mapping, not mirrored (verified frame-by-frame
+      2026-07-19, consistent with the Run set from the same batch).
+Commercial-Use Status: Tripo Terms of User Agreement - Paid Users;
+      per-job mapping Pending in
+      Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: stored under the Assets/_Project/Art PNG rule.
+```
+
 ### RotHound run set - first quadruped enemy art (2026-07-19)
 
 ```text
