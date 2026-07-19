@@ -19,9 +19,12 @@ namespace AshenVeil.EditorTools
     ///
     /// The video renders through a RenderTexture into a RawImage stretched behind the UI —
     /// VideoPlayer's Camera Far Plane mode does not render under URP (this project uses the URP
-    /// 2D renderer), so the RenderTexture path is the reliable one. An AspectRatioFitter in
-    /// Envelope Parent mode crops instead of stretching on non-16:9 displays. Video audio routes
-    /// through an AudioSource so the settings master volume (AudioListener.volume) applies to it.
+    /// 2D renderer), so the RenderTexture path is the reliable one. TWO player/texture/image
+    /// sets alternate through MainMenuVideoCrossLooper so the loop seam crossfades instead of
+    /// hard-cutting (owner report 2026-07-19: the clip's last frame does not match its first).
+    /// An AspectRatioFitter in Envelope Parent mode crops instead of stretching on non-16:9
+    /// displays. Video audio routes through AudioSources so the settings master volume
+    /// (AudioListener.volume) applies to it.
     ///
     /// Re-run safe: when 00_MainMenu.unity already exists it asks for confirmation, then
     /// overwrites it. Also (re)writes Build Settings to
@@ -38,6 +41,7 @@ namespace AshenVeil.EditorTools
         private const string VignettePath = "Assets/_Project/Art/MainMenu/MainMenu_Vignette.png";
         private const string LogoScrimPath = "Assets/_Project/Art/MainMenu/MainMenu_LogoScrim.png";
         private const string RenderTexturePath = "Assets/_Project/Art/MainMenu/MainMenu_VideoRT.renderTexture";
+        private const string RenderTexturePathB = "Assets/_Project/Art/MainMenu/MainMenu_VideoRT_B.renderTexture";
         private const string FontPath = "Assets/_Project/Art/Fonts/NotoSansKR-Regular SDF.asset";
 
         // Video pulled back below full cover (owner 2026-07-17: the v2 cut crowded the logo).
@@ -105,17 +109,20 @@ namespace AshenVeil.EditorTools
                 return;
             }
 
-            RenderTexture videoRt = EnsureRenderTexture((int)clip.width, (int)clip.height);
+            RenderTexture videoRt = EnsureRenderTexture(RenderTexturePath, "MainMenu_VideoRT", (int)clip.width, (int)clip.height);
+            RenderTexture videoRtB = EnsureRenderTexture(RenderTexturePathB, "MainMenu_VideoRT_B", (int)clip.width, (int)clip.height);
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            BuildCameraAndVideo(clip, videoRt);
-            BuildUi(logo, vignette, logoScrim, font, videoRt);
+            (VideoPlayer playerA, AudioSource audioA, VideoPlayer playerB, AudioSource audioB, GameObject videoRoot) =
+                BuildCameraAndVideo(clip, videoRt, videoRtB);
+            (RawImage imageA, RawImage imageB) = BuildUi(logo, vignette, logoScrim, font, videoRt, videoRtB);
+            WireCrossLooper(videoRoot, playerA, playerB, imageA, imageB, audioA, audioB);
             EnsureEventSystem();
             SetBuildSettings();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            Debug.Log("AshenVeil main menu scene built (00_MainMenu): looping background video, logo header, " +
+            Debug.Log("AshenVeil main menu scene built (00_MainMenu): crossfade-looping background video, logo header, " +
                       "Start/Settings/Community/Quit stack, settings overlay. Build Settings set to " +
                       "[0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts.");
         }
@@ -145,23 +152,24 @@ namespace AshenVeil.EditorTools
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
-        private static RenderTexture EnsureRenderTexture(int width, int height)
+        private static RenderTexture EnsureRenderTexture(string path, string assetName, int width, int height)
         {
-            var rt = AssetDatabase.LoadAssetAtPath<RenderTexture>(RenderTexturePath);
+            var rt = AssetDatabase.LoadAssetAtPath<RenderTexture>(path);
             if (rt != null && (rt.width != width || rt.height != height))
             {
-                AssetDatabase.DeleteAsset(RenderTexturePath);
+                AssetDatabase.DeleteAsset(path);
                 rt = null;
             }
             if (rt == null)
             {
-                rt = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32) { name = "MainMenu_VideoRT" };
-                AssetDatabase.CreateAsset(rt, RenderTexturePath);
+                rt = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32) { name = assetName };
+                AssetDatabase.CreateAsset(rt, path);
             }
             return rt;
         }
 
-        private static void BuildCameraAndVideo(VideoClip clip, RenderTexture videoRt)
+        private static (VideoPlayer, AudioSource, VideoPlayer, AudioSource, GameObject) BuildCameraAndVideo(
+            VideoClip clip, RenderTexture videoRt, RenderTexture videoRtB)
         {
             var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             camGo.tag = "MainCamera";
@@ -171,17 +179,29 @@ namespace AshenVeil.EditorTools
             cam.backgroundColor = Color.black;
             cam.cullingMask = 0; // nothing in the world to draw; the menu is video + overlay UI
 
-            var videoGo = new GameObject("VideoBackground", typeof(VideoPlayer), typeof(AudioSource));
-            VideoPlayer player = videoGo.GetComponent<VideoPlayer>();
-            var audio = videoGo.GetComponent<AudioSource>();
+            var videoRoot = new GameObject("VideoBackground");
+            (VideoPlayer playerA, AudioSource audioA) = CreateVideoPlayer(videoRoot.transform, "VideoPlayer_A", clip, videoRt);
+            (VideoPlayer playerB, AudioSource audioB) = CreateVideoPlayer(videoRoot.transform, "VideoPlayer_B", clip, videoRtB);
+            return (playerA, audioA, playerB, audioB, videoRoot);
+        }
+
+        private static (VideoPlayer, AudioSource) CreateVideoPlayer(Transform parent, string name, VideoClip clip,
+            RenderTexture target)
+        {
+            var go = new GameObject(name, typeof(VideoPlayer), typeof(AudioSource));
+            go.transform.SetParent(parent, false);
+            VideoPlayer player = go.GetComponent<VideoPlayer>();
+            var audio = go.GetComponent<AudioSource>();
             audio.playOnAwake = false; // the VideoPlayer drives this source
 
             player.clip = clip;
-            player.playOnAwake = true;
-            player.isLooping = true;
+            // MainMenuVideoCrossLooper starts, alternates and retires the pair; a self-looping
+            // or auto-playing player would fight the crossfade handoff.
+            player.playOnAwake = false;
+            player.isLooping = false;
             player.waitForFirstFrame = true;
             player.renderMode = VideoRenderMode.RenderTexture;
-            player.targetTexture = videoRt;
+            player.targetTexture = target;
             if (clip.audioTrackCount > 0)
             {
                 player.audioOutputMode = VideoAudioOutputMode.AudioSource;
@@ -192,9 +212,25 @@ namespace AshenVeil.EditorTools
             {
                 player.audioOutputMode = VideoAudioOutputMode.None;
             }
+            return (player, audio);
         }
 
-        private static void BuildUi(Sprite logo, Sprite vignette, Sprite logoScrim, TMP_FontAsset font, RenderTexture videoRt)
+        private static void WireCrossLooper(GameObject videoRoot, VideoPlayer playerA, VideoPlayer playerB,
+            RawImage imageA, RawImage imageB, AudioSource audioA, AudioSource audioB)
+        {
+            var looper = videoRoot.AddComponent<MainMenuVideoCrossLooper>();
+            var so = new SerializedObject(looper);
+            so.FindProperty("playerA").objectReferenceValue = playerA;
+            so.FindProperty("playerB").objectReferenceValue = playerB;
+            so.FindProperty("imageA").objectReferenceValue = imageA;
+            so.FindProperty("imageB").objectReferenceValue = imageB;
+            so.FindProperty("audioA").objectReferenceValue = audioA;
+            so.FindProperty("audioB").objectReferenceValue = audioB;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static (RawImage, RawImage) BuildUi(Sprite logo, Sprite vignette, Sprite logoScrim, TMP_FontAsset font,
+            RenderTexture videoRt, RenderTexture videoRtB)
         {
             var canvasGo = new GameObject("MainMenu_Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = canvasGo.GetComponent<Canvas>();
@@ -204,7 +240,7 @@ namespace AshenVeil.EditorTools
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            BuildVideoImage(canvasGo.transform, videoRt);
+            (RawImage imageA, RawImage imageB) = BuildVideoImages(canvasGo.transform, videoRt, videoRtB);
             BuildVignette(canvasGo.transform, vignette);
             BuildLogoScrim(canvasGo.transform, logoScrim);
             BuildLogo(canvasGo.transform, logo);
@@ -232,12 +268,30 @@ namespace AshenVeil.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
 
             settingsPanel.SetActive(false);
+            return (imageA, imageB);
         }
 
-        private static void BuildVideoImage(Transform canvas, RenderTexture videoRt)
+        private static (RawImage, RawImage) BuildVideoImages(Transform canvas, RenderTexture rtA, RenderTexture rtB)
         {
-            var go = new GameObject("Video_Background", typeof(RawImage), typeof(AspectRatioFitter));
-            go.transform.SetParent(canvas, false);
+            // Dedicated bottom layer so the crossfader can reorder its two images freely
+            // without ever climbing above the vignette/logo/buttons.
+            var layerGo = new GameObject("VideoLayer", typeof(RectTransform));
+            layerGo.transform.SetParent(canvas, false);
+            var layerRect = (RectTransform)layerGo.transform;
+            layerRect.anchorMin = Vector2.zero;
+            layerRect.anchorMax = Vector2.one;
+            layerRect.offsetMin = Vector2.zero;
+            layerRect.offsetMax = Vector2.zero;
+
+            RawImage imageA = CreateVideoImage(layerRect, rtA, "Video_A", 1f);
+            RawImage imageB = CreateVideoImage(layerRect, rtB, "Video_B", 0f);
+            return (imageA, imageB);
+        }
+
+        private static RawImage CreateVideoImage(Transform parent, RenderTexture videoRt, string name, float alpha)
+        {
+            var go = new GameObject(name, typeof(RawImage), typeof(AspectRatioFitter));
+            go.transform.SetParent(parent, false);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
@@ -246,6 +300,7 @@ namespace AshenVeil.EditorTools
             var raw = go.GetComponent<RawImage>();
             raw.texture = videoRt;
             raw.raycastTarget = false;
+            raw.color = new Color(1f, 1f, 1f, alpha);
 
             var fitter = go.GetComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
@@ -253,6 +308,7 @@ namespace AshenVeil.EditorTools
 
             // Pull back below full cover; the vignette hides the revealed border.
             go.transform.localScale = new Vector3(VideoZoom, VideoZoom, 1f);
+            return raw;
         }
 
         /// <summary>
