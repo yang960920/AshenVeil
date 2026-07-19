@@ -119,9 +119,12 @@ namespace AshenVeil.EditorTools
             (RawImage imageA, RawImage imageB) = BuildUi(logo, vignette, logoScrim, font, videoRt, videoRtB);
             WireCrossLooper(videoRoot, playerA, playerB, imageA, imageB, audioA, audioB);
             EnsureEventSystem();
-            SetBuildSettings();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
+            // AFTER SaveScene on purpose: while the new scene was still unsaved it occupied
+            // ScenePath, so a build-settings entry made before saving resolved to a zero scene
+            // GUID (2026-07-19 audit finding: startup scene registered as 00000000...).
+            SetBuildSettings();
             Debug.Log("AshenVeil main menu scene built (00_MainMenu): crossfade-looping background video, logo header, " +
                       "Start/Settings/Community/Quit stack, settings overlay. Build Settings set to " +
                       "[0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts.");
@@ -576,11 +579,14 @@ namespace AshenVeil.EditorTools
 
         private static void SetBuildSettings()
         {
+            // GUID-based entries: the path constructor silently stores a zero GUID whenever the
+            // path cannot be resolved to a saved asset, which is exactly how the startup scene
+            // ended up registered as 00000000... (2026-07-19 audit finding).
             EditorBuildSettings.scenes = new[]
             {
-                new EditorBuildSettingsScene(ScenePath, true),
-                new EditorBuildSettingsScene(TownScenePath, true),
-                new EditorBuildSettingsScene(CombatScenePath, true),
+                new EditorBuildSettingsScene(new GUID(AssetDatabase.AssetPathToGUID(ScenePath)), true),
+                new EditorBuildSettingsScene(new GUID(AssetDatabase.AssetPathToGUID(TownScenePath)), true),
+                new EditorBuildSettingsScene(new GUID(AssetDatabase.AssetPathToGUID(CombatScenePath)), true),
             };
         }
     }
