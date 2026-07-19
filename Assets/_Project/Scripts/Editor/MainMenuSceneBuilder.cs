@@ -23,8 +23,9 @@ namespace AshenVeil.EditorTools
     /// sets alternate through MainMenuVideoCrossLooper so the loop seam crossfades instead of
     /// hard-cutting (owner report 2026-07-19: the clip's last frame does not match its first).
     /// An AspectRatioFitter in Envelope Parent mode crops instead of stretching on non-16:9
-    /// displays. Video audio routes through AudioSources so the settings master volume
-    /// (AudioListener.volume) applies to it.
+    /// displays. The clip's embedded audio is MUTED: a dedicated MenuBgm AudioSource loops the
+    /// menu theme independently of the video's crossfade cycle (owner request 2026-07-19), and
+    /// the settings master volume (AudioListener.volume) covers it like every other source.
     ///
     /// Re-run safe: when 00_MainMenu.unity already exists it asks for confirmation, then
     /// overwrites it. Also (re)writes Build Settings to
@@ -43,6 +44,7 @@ namespace AshenVeil.EditorTools
         private const string RenderTexturePath = "Assets/_Project/Art/MainMenu/MainMenu_VideoRT.renderTexture";
         private const string RenderTexturePathB = "Assets/_Project/Art/MainMenu/MainMenu_VideoRT_B.renderTexture";
         private const string FontPath = "Assets/_Project/Art/Fonts/NotoSansKR-Regular SDF.asset";
+        private const string BgmPath = "Assets/_Project/Audio/BGM/MainMenu_Theme_Loop.wav";
 
         // Video pulled back below full cover (owner 2026-07-17: the v2 cut crowded the logo).
         // The revealed border is hidden by the black camera clear + the vignette overlay, so no
@@ -100,6 +102,12 @@ namespace AshenVeil.EditorTools
                 Debug.LogError($"Font asset not found: {FontPath}.");
                 return;
             }
+            var bgm = AssetDatabase.LoadAssetAtPath<AudioClip>(BgmPath);
+            if (bgm == null)
+            {
+                // Soft: the menu still works silent; the theme lands when the clip imports.
+                Debug.LogWarning($"Menu BGM not found or not imported yet: {BgmPath}. Building without music - re-run after import.");
+            }
 
             if (System.IO.File.Exists(ScenePath) &&
                 !EditorUtility.DisplayDialog("Build Main Menu Scene",
@@ -114,10 +122,10 @@ namespace AshenVeil.EditorTools
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            (VideoPlayer playerA, AudioSource audioA, VideoPlayer playerB, AudioSource audioB, GameObject videoRoot) =
-                BuildCameraAndVideo(clip, videoRt, videoRtB);
+            (VideoPlayer playerA, VideoPlayer playerB, GameObject videoRoot) =
+                BuildCameraAndVideo(clip, videoRt, videoRtB, bgm);
             (RawImage imageA, RawImage imageB) = BuildUi(logo, vignette, logoScrim, font, videoRt, videoRtB);
-            WireCrossLooper(videoRoot, playerA, playerB, imageA, imageB, audioA, audioB);
+            WireCrossLooper(videoRoot, playerA, playerB, imageA, imageB);
             EnsureEventSystem();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -171,8 +179,8 @@ namespace AshenVeil.EditorTools
             return rt;
         }
 
-        private static (VideoPlayer, AudioSource, VideoPlayer, AudioSource, GameObject) BuildCameraAndVideo(
-            VideoClip clip, RenderTexture videoRt, RenderTexture videoRtB)
+        private static (VideoPlayer, VideoPlayer, GameObject) BuildCameraAndVideo(
+            VideoClip clip, RenderTexture videoRt, RenderTexture videoRtB, AudioClip bgm)
         {
             var camGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
             camGo.tag = "MainCamera";
@@ -183,19 +191,31 @@ namespace AshenVeil.EditorTools
             cam.cullingMask = 0; // nothing in the world to draw; the menu is video + overlay UI
 
             var videoRoot = new GameObject("VideoBackground");
-            (VideoPlayer playerA, AudioSource audioA) = CreateVideoPlayer(videoRoot.transform, "VideoPlayer_A", clip, videoRt);
-            (VideoPlayer playerB, AudioSource audioB) = CreateVideoPlayer(videoRoot.transform, "VideoPlayer_B", clip, videoRtB);
-            return (playerA, audioA, playerB, audioB, videoRoot);
+            VideoPlayer playerA = CreateVideoPlayer(videoRoot.transform, "VideoPlayer_A", clip, videoRt);
+            VideoPlayer playerB = CreateVideoPlayer(videoRoot.transform, "VideoPlayer_B", clip, videoRtB);
+
+            // Dedicated menu theme, looping on its own clock - deliberately independent of the
+            // video pair's crossfade cycle (owner request 2026-07-19). AudioListener.volume
+            // (settings master volume) covers it like every other source.
+            if (bgm != null)
+            {
+                var bgmGo = new GameObject("MenuBgm", typeof(AudioSource));
+                var bgmSource = bgmGo.GetComponent<AudioSource>();
+                bgmSource.clip = bgm;
+                bgmSource.loop = true;
+                bgmSource.playOnAwake = true;
+                bgmSource.spatialBlend = 0f; // flat 2D music
+            }
+
+            return (playerA, playerB, videoRoot);
         }
 
-        private static (VideoPlayer, AudioSource) CreateVideoPlayer(Transform parent, string name, VideoClip clip,
+        private static VideoPlayer CreateVideoPlayer(Transform parent, string name, VideoClip clip,
             RenderTexture target)
         {
-            var go = new GameObject(name, typeof(VideoPlayer), typeof(AudioSource));
+            var go = new GameObject(name, typeof(VideoPlayer));
             go.transform.SetParent(parent, false);
             VideoPlayer player = go.GetComponent<VideoPlayer>();
-            var audio = go.GetComponent<AudioSource>();
-            audio.playOnAwake = false; // the VideoPlayer drives this source
 
             player.clip = clip;
             // MainMenuVideoCrossLooper starts, alternates and retires the pair; a self-looping
@@ -205,21 +225,14 @@ namespace AshenVeil.EditorTools
             player.waitForFirstFrame = true;
             player.renderMode = VideoRenderMode.RenderTexture;
             player.targetTexture = target;
-            if (clip.audioTrackCount > 0)
-            {
-                player.audioOutputMode = VideoAudioOutputMode.AudioSource;
-                player.EnableAudioTrack(0, true);
-                player.SetTargetAudioSource(0, audio);
-            }
-            else
-            {
-                player.audioOutputMode = VideoAudioOutputMode.None;
-            }
-            return (player, audio);
+            // The clip's embedded audio stays muted: the dedicated MenuBgm source is the menu's
+            // music, and double audio would also cut at every crossfade handoff.
+            player.audioOutputMode = VideoAudioOutputMode.None;
+            return player;
         }
 
         private static void WireCrossLooper(GameObject videoRoot, VideoPlayer playerA, VideoPlayer playerB,
-            RawImage imageA, RawImage imageB, AudioSource audioA, AudioSource audioB)
+            RawImage imageA, RawImage imageB)
         {
             var looper = videoRoot.AddComponent<MainMenuVideoCrossLooper>();
             var so = new SerializedObject(looper);
@@ -227,8 +240,8 @@ namespace AshenVeil.EditorTools
             so.FindProperty("playerB").objectReferenceValue = playerB;
             so.FindProperty("imageA").objectReferenceValue = imageA;
             so.FindProperty("imageB").objectReferenceValue = imageB;
-            so.FindProperty("audioA").objectReferenceValue = audioA;
-            so.FindProperty("audioB").objectReferenceValue = audioB;
+            // audioA/audioB stay null: video audio is muted and the looper's audio crossfade
+            // code is null-safe - the BGM loops independently on the MenuBgm source.
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
