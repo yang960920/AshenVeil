@@ -228,6 +228,12 @@ namespace AshenVeil.Enemy
             }
             transform.localScale = new Vector3(data.Scale, data.Scale, 1f);
 
+            EnemyAnimator enemyAnimator = GetComponent<EnemyAnimator>();
+            if (enemyAnimator != null)
+            {
+                enemyAnimator.Configure(data);
+            }
+
             EnemyRangedAttack ranged = GetComponent<EnemyRangedAttack>();
             if (ranged != null)
             {

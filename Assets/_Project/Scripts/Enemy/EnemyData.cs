@@ -50,6 +50,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Uniform transform scale for this variant.")]
         [SerializeField] private float scale = 1f;
 
+        [Tooltip("Animator controller driving this variant's sprite animation (Idle8/Walk8 blend trees reading Speed/DirX/DirY/LocomotionPlayback, applied by EnemyAnimator). Null = static placeholder sprite using tint/scale only.")]
+        [SerializeField] private RuntimeAnimatorController animatorController;
+
         [Header("Ranged (0 damage = melee only)")]
         [Tooltip("Preferred distance: the enemy stops approaching once within this range. 0 = melee chaser.")]
         [SerializeField] private float keepDistance = 0f;
@@ -105,6 +108,7 @@ namespace AshenVeil.Enemy
         public float DeaggroRadius => deaggroRadius;
         public Color Tint => tint;
         public float Scale => scale;
+        public RuntimeAnimatorController AnimatorController => animatorController;
         public float KeepDistance => keepDistance;
         public float FireRange => fireRange;
         public float ProjectileDamage => projectileDamage;

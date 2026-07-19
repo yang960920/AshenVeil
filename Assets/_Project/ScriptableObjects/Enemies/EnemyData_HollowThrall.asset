@@ -21,8 +21,9 @@ MonoBehaviour:
   xpReward: 10
   detectionRadius: 9
   deaggroRadius: 12
-  tint: {r: 1, g: 0, b: 0, a: 1}
+  tint: {r: 1, g: 1, b: 1, a: 1}
   scale: 1
+  animatorController: {fileID: 9100000, guid: 57233e8d6a204a9896fa2455e70160e1, type: 2}
   keepDistance: 0
   fireRange: 0
   projectileDamage: 0

@@ -1,0 +1,111 @@
+using UnityEngine;
+
+namespace AshenVeil.Enemy
+{
+    /// <summary>
+    /// Drives an enemy's Animator from its Rigidbody2D velocity: Speed switches Idle &lt;-&gt; Walk,
+    /// DirX/DirY feed the 8-direction blend trees (written only while moving, so the last facing
+    /// persists into Idle), and LocomotionPlayback scales the Walk cycle with the actual move
+    /// speed so aura speed boosts also speed up the stride. Unlike PlayerAnimator there is no
+    /// separate input intent to read - enemies move only through EnemyController's velocity
+    /// writes, so velocity IS intent here.
+    /// The controller asset comes from EnemyData.AnimatorController via Configure (called by
+    /// EnemyController.ApplyDefinition); variants without one (placeholder tint art) keep a null
+    /// controller and this component disables itself.
+    /// Attach to: Enemy_Base.prefab (same GameObject as Rigidbody2D, SpriteRenderer, Animator
+    /// and EnemyController).
+    /// </summary>
+    [RequireComponent(typeof(Animator))]
+    public class EnemyAnimator : MonoBehaviour
+    {
+        [Tooltip("Animator driven by this component. Defaults to the Animator on this GameObject.")]
+        [SerializeField] private Animator animator;
+
+        [Tooltip("Velocity source. Defaults to the Rigidbody2D on this GameObject.")]
+        [SerializeField] private Rigidbody2D body;
+
+        [Tooltip("Velocity magnitude below this counts as standing still (stays Idle, keeps the last facing). World units/sec.")]
+        [SerializeField] private float moveThreshold = 0.1f;
+
+        [Tooltip("Walk playback multiplier lower clamp - a near-frozen walk cycle looks worse than a slow one.")]
+        [SerializeField] private float minLocomotionPlayback = 0.5f;
+
+        [Tooltip("Walk playback multiplier upper clamp so speed auras can never spin the legs absurdly fast.")]
+        [SerializeField] private float maxLocomotionPlayback = 3f;
+
+        private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        private static readonly int DirXHash = Animator.StringToHash("DirX");
+        private static readonly int DirYHash = Animator.StringToHash("DirY");
+        private static readonly int LocomotionPlaybackHash = Animator.StringToHash("LocomotionPlayback");
+
+        // Definition move speed the Walk cycle plays at 1x; playback scales around it.
+        private float baseMoveSpeed = 2.5f;
+
+        private void Awake()
+        {
+            ResolveReferences();
+            // Variants without animation data (placeholder art) never animate: Configure is the
+            // only path that turns this component on.
+            if (animator == null || animator.runtimeAnimatorController == null)
+            {
+                enabled = false;
+            }
+        }
+
+        private void ResolveReferences()
+        {
+            if (animator == null) animator = GetComponent<Animator>();
+            if (body == null) body = GetComponent<Rigidbody2D>();
+        }
+
+        /// <summary>
+        /// Applies roster data: assigns the variant's animator controller and captures its move
+        /// speed as the Walk playback reference. Null data or a variant without a controller
+        /// keeps the static placeholder sprite (component stays disabled).
+        /// Called by EnemyController.ApplyDefinition (spawner or scene-placed Start).
+        /// </summary>
+        public void Configure(EnemyData data)
+        {
+            ResolveReferences();
+            if (animator == null || data == null || data.AnimatorController == null)
+            {
+                if (animator != null)
+                {
+                    animator.runtimeAnimatorController = null;
+                }
+                enabled = false;
+                return;
+            }
+
+            animator.runtimeAnimatorController = data.AnimatorController;
+            baseMoveSpeed = Mathf.Max(0.1f, data.MoveSpeed);
+            enabled = true;
+        }
+
+        private void Update()
+        {
+            if (animator == null || body == null)
+            {
+                return;
+            }
+
+            Vector2 velocity = body.linearVelocity;
+            float speed = velocity.magnitude;
+            animator.SetFloat(SpeedHash, speed);
+
+            if (speed > moveThreshold)
+            {
+                Vector2 direction = velocity / speed;
+                animator.SetFloat(DirXHash, direction.x);
+                animator.SetFloat(DirYHash, direction.y);
+                animator.SetFloat(LocomotionPlaybackHash,
+                    Mathf.Clamp(speed / baseMoveSpeed, minLocomotionPlayback, maxLocomotionPlayback));
+            }
+            else
+            {
+                // Parked at 1 while stationary so Walk never re-enters at a stale rate.
+                animator.SetFloat(LocomotionPlaybackHash, 1f);
+            }
+        }
+    }
+}
