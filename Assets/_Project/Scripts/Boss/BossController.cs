@@ -358,6 +358,8 @@ namespace AshenVeil.Boss
 
             float finalDamage = DamageCalculator.Calculate(amount, 1f, targetHealth.Defense);
             targetHealth.TakeDamage(finalDamage);
+            // Player-received hits show numbers (owner 2026-07-19; Settings toggle later).
+            DamageTextPool.Spawn(targetHealth.transform.position, finalDamage);
         }
 
         private void HandleDeath()

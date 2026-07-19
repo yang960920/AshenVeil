@@ -197,3 +197,41 @@ Fixed By: scene YAML edit - worldBounds now Rect(-20, -15, 193, 100) = x -20..17
 Test Result: Pending owner Play Mode pass (walk the far grid edges; check the outer-wall
     edges still hide the void).
 ```
+
+### BUG-011 — Only one enemy in a surrounding pack attacks; melee hits show no damage number
+
+```text
+Bug ID: BUG-011
+Date: 2026-07-19
+Build: post-HollowThrall-attack slice (commit e959861)
+Severity: P1
+Area: Enemy / Combat
+Symptom: With three HollowThralls visually pressed against the player (top and both
+    sides), only ONE dealt damage and played its swing; killing it made the next single
+    enemy start attacking, and so on (owner report 2026-07-19). Melee hits on the player
+    also never showed damage numbers, while projectile hits did.
+Reproduction Steps: Aggro 3+ thralls in one room, let them surround the player, hold still.
+Expected: Every enemy whose body visually reaches the player attacks on its own cooldown,
+    and every hit on the player shows a damage number.
+Actual: Contact damage ran off OnCollisionEnter/Stay2D. After the feet-pivot art landed,
+    the visual body (~1.13 units tall ABOVE the pivot) no longer matches the 1x1 collider
+    CENTERED on the pivot, so visually-touching enemies often had no real collider
+    contact with the player - only the one enemy with actual collider contact received
+    collision callbacks at all. Separately, only Projectile ever called
+    DamageTextPool.Spawn; enemy melee, pulse (Burning Warden), death explosion
+    (Ember Crawler) and boss patterns applied damage with no number.
+Suspected Cause: Collision-callback-gated melee combined with the collider/visual
+    mismatch introduced by the feet-pivot art; DamageTextPool.Spawn missing outside the
+    projectile path.
+Fixed By: EnemyController melee is proximity-based now: TryMeleeAttack (Update) lands the
+    hit when the player is within the new meleeRange (EnemyData field, default 1.5;
+    damage formula, cooldown and the attack-swing event unchanged; combat-gated so idle
+    or wall-separated enemies never hit; timeScale-0 guarded). The
+    OnCollisionEnter/Stay2D contact path was removed - colliders still block movement
+    physically. DamageTextPool.Spawn added to enemy melee, EnemyPulse,
+    EnemyDeathExplosion and BossController.DamagePlayer (owner 2026-07-19: all damage
+    numbers visible for now; a Settings toggle separating dealt/received numbers is a
+    planned later feature).
+Test Result: Pending owner Play Mode pass (surround with 3+ thralls: all front-ring
+    enemies swing and stack damage; numbers appear for melee/pulse/explosion/boss hits).
+```

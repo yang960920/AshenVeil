@@ -33,6 +33,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Seconds between contact hits.")]
         [SerializeField] private float attackCooldown = 1f;
 
+        [Tooltip("Distance from this enemy's pivot to the player within which melee hits land. Sized to cover the visual touch ring around the player regardless of collider fit (BUG-011); second-row enemies stay out of reach. NOT scaled by Scale - tune per variant.")]
+        [SerializeField] private float meleeRange = 1.5f;
+
         [Tooltip("XP granted to the player on death.")]
         [SerializeField] private int xpReward = 10;
 
@@ -103,6 +106,7 @@ namespace AshenVeil.Enemy
         public float MoveSpeed => moveSpeed;
         public float ContactDamage => contactDamage;
         public float AttackCooldown => attackCooldown;
+        public float MeleeRange => meleeRange;
         public int XpReward => xpReward;
         public float DetectionRadius => detectionRadius;
         public float DeaggroRadius => deaggroRadius;
@@ -131,6 +135,7 @@ namespace AshenVeil.Enemy
             moveSpeed = Mathf.Max(0f, moveSpeed);
             contactDamage = Mathf.Max(0f, contactDamage);
             attackCooldown = Mathf.Max(0.1f, attackCooldown);
+            meleeRange = Mathf.Max(0.1f, meleeRange);
             xpReward = Mathf.Max(0, xpReward);
             detectionRadius = Mathf.Max(0f, detectionRadius);
             deaggroRadius = Mathf.Max(0f, deaggroRadius);

@@ -2,16 +2,18 @@ using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Core;
 using AshenVeil.Progression;
+using AshenVeil.UI;
 
 namespace AshenVeil.Enemy
 {
     /// <summary>
-    /// Simple chaser enemy: moves toward the player and deals contact damage while touching it.
+    /// Simple chaser enemy: moves toward the player and lands melee hits while the player is
+    /// within Melee Range (proximity-based, NOT collision-callback-based - see TryMeleeAttack).
     /// Detection needs line of sight; after losing aggro (player far, or leashed too far from
     /// its spawn point) the enemy walks back home, so rooms keep their packs and the safe entry
     /// area never accumulates dragged-out enemies.
     /// Attach to: Enemy_HollowThrall.prefab (requires Rigidbody2D and Health on the same GameObject).
-    /// Contact damage relies on non-trigger Collider2D components on both the enemy and the player.
+    /// The non-trigger Collider2D still blocks movement physically, but no longer gates damage.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(Health))]
@@ -31,6 +33,9 @@ namespace AshenVeil.Enemy
 
         [Tooltip("Seconds between contact hits while touching the player. Overwritten by the definition when one is applied.")]
         [SerializeField] private float attackCooldown = 1f;
+
+        [Tooltip("Distance from this enemy's pivot to the player within which melee hits land. Overwritten by the definition when one is applied.")]
+        [SerializeField] private float meleeRange = 1.5f;
 
         [Header("Detection")]
         [Tooltip("Distance at which an idle enemy notices the player and switches to combat. 0 = no gate: chase immediately (legacy / tight rooms). Overwritten by the definition when one is applied.")]
@@ -209,6 +214,7 @@ namespace AshenVeil.Enemy
             moveSpeed = data.MoveSpeed;
             contactDamage = data.ContactDamage;
             attackCooldown = data.AttackCooldown;
+            meleeRange = data.MeleeRange;
             keepDistance = data.KeepDistance;
             detectionRadius = data.DetectionRadius;
             deaggroRadius = data.DeaggroRadius;
@@ -293,6 +299,48 @@ namespace AshenVeil.Enemy
             }
 
             UpdateAggroState();
+            TryMeleeAttack();
+        }
+
+        /// <summary>
+        /// Proximity melee: damages the player, on the attack cooldown, while the player is
+        /// within Melee Range of this enemy's pivot. Replaces the OnCollisionEnter/Stay2D
+        /// contact path (owner report 2026-07-19, BUG-011): after the feet-pivot art landed,
+        /// the visual body no longer matches the 1x1 collider around the pivot, so enemies
+        /// that LOOKED pressed against the player often had no collider contact - in a
+        /// surrounding pack only the one enemy with real collider contact ever attacked.
+        /// A distance check covers the whole visual touch ring and lets every front-ring enemy
+        /// swing, while second-row enemies stay out of reach. Combat-gated: idle enemies stay
+        /// harmless (they aggro via detection radius + line of sight long before melee range,
+        /// and a wall-separated adjacent enemy never aggros, so it never hits through walls).
+        /// </summary>
+        private void TryMeleeAttack()
+        {
+            if (Time.timeScale == 0f || contactDamage <= 0f || attackTimer > 0f
+                || ownHealth.IsDead || aggroState != AggroState.Combat
+                || target == null || targetHealth == null || targetHealth.IsDead)
+            {
+                return;
+            }
+
+            Vector2 toPlayer = (Vector2)target.position - (Vector2)transform.position;
+            if (toPlayer.sqrMagnitude > meleeRange * meleeRange)
+            {
+                return;
+            }
+
+            // Route through the shared damage formula so player Defense (from equipment) mitigates melee hits.
+            float finalDamage = DamageCalculator.Calculate(contactDamage, 1f, targetHealth.Defense);
+            targetHealth.TakeDamage(finalDamage);
+            // Player-received hits show numbers too (owner 2026-07-19: everything visible for
+            // now; a Settings toggle separating dealt/received numbers is a planned feature).
+            DamageTextPool.Spawn(target.position, finalDamage);
+            attackTimer = attackCooldown;
+
+            if (toPlayer.sqrMagnitude > 0.0001f)
+            {
+                OnContactAttack?.Invoke(toPlayer.normalized);
+            }
         }
 
         /// <summary>
@@ -478,43 +526,6 @@ namespace AshenVeil.Enemy
 
             // Move toward the player. The colliders themselves stop the enemy on contact.
             body.linearVelocity = toTarget.normalized * effectiveSpeed;
-        }
-
-        private void OnCollisionEnter2D(Collision2D collision)
-        {
-            TryContactDamage(collision.collider);
-        }
-
-        private void OnCollisionStay2D(Collision2D collision)
-        {
-            TryContactDamage(collision.collider);
-        }
-
-        /// <summary>Damages the player, on a cooldown, while the enemy collider is touching the player.</summary>
-        private void TryContactDamage(Collider2D other)
-        {
-            if (ownHealth.IsDead || targetHealth == null || targetHealth.IsDead || attackTimer > 0f)
-            {
-                return;
-            }
-
-            Health hitHealth = other.GetComponentInParent<Health>();
-            if (hitHealth == targetHealth)
-            {
-                // Route through the shared damage formula so player Defense (from equipment) mitigates contact hits.
-                float finalDamage = DamageCalculator.Calculate(contactDamage, 1f, targetHealth.Defense);
-                targetHealth.TakeDamage(finalDamage);
-                attackTimer = attackCooldown;
-
-                if (target != null)
-                {
-                    Vector2 toPlayer = (Vector2)target.position - (Vector2)transform.position;
-                    if (toPlayer.sqrMagnitude > 0.0001f)
-                    {
-                        OnContactAttack?.Invoke(toPlayer.normalized);
-                    }
-                }
-            }
         }
 
         private void HandleDeath()

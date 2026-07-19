@@ -1,5 +1,6 @@
 using UnityEngine;
 using AshenVeil.Combat;
+using AshenVeil.UI;
 
 namespace AshenVeil.Enemy
 {
@@ -76,6 +77,8 @@ namespace AshenVeil.Enemy
             {
                 float finalDamage = DamageCalculator.Calculate(damage, 1f, target.Defense);
                 target.TakeDamage(finalDamage);
+                // Player-received hits show numbers (owner 2026-07-19; Settings toggle later).
+                DamageTextPool.Spawn(target.transform.position, finalDamage);
             }
         }
     }

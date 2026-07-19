@@ -18,6 +18,7 @@ MonoBehaviour:
   moveSpeed: 2.5
   contactDamage: 8
   attackCooldown: 1
+  meleeRange: 1.5
   xpReward: 10
   detectionRadius: 9
   deaggroRadius: 12
