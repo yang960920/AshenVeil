@@ -49,6 +49,12 @@ namespace AshenVeil.Enemy
         // owner report 2026-07-19: RotHound glided at 1x - half-scale legs need faster cycling).
         private float basePlayback = 1f;
 
+        // Whether the assigned controller exposes the Attack trigger. Cached once in Configure:
+        // firing SetTrigger on a missing parameter logs an editor warning PER HIT, and
+        // locomotion-only variants (controller arrives before the attack set) simply skip the
+        // swing until their Attack state lands.
+        private bool hasAttackParameter;
+
         private void Awake()
         {
             ResolveReferences();
@@ -91,7 +97,7 @@ namespace AshenVeil.Enemy
         /// (velocity is near zero in that case and the latched facing could be stale).</summary>
         private void HandleContactAttack(Vector2 direction)
         {
-            if (animator == null || animator.runtimeAnimatorController == null)
+            if (animator == null || animator.runtimeAnimatorController == null || !hasAttackParameter)
             {
                 return;
             }
@@ -123,6 +129,15 @@ namespace AshenVeil.Enemy
             animator.runtimeAnimatorController = data.AnimatorController;
             baseMoveSpeed = Mathf.Max(0.1f, data.MoveSpeed);
             basePlayback = Mathf.Max(0.1f, data.LocomotionPlaybackMultiplier);
+            hasAttackParameter = false;
+            foreach (AnimatorControllerParameter parameter in animator.parameters)
+            {
+                if (parameter.nameHash == AttackHash)
+                {
+                    hasAttackParameter = true;
+                    break;
+                }
+            }
             enabled = true;
         }
 

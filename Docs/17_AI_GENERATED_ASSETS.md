@@ -357,6 +357,30 @@ Steam AI disclosure: yes, include in the AI-generated content notice
 Git LFS: stored via the audio LFS rules (*.wav).
 ```
 
+### RotHound attack set - 8-direction bite (2026-07-19)
+
+```text
+Tool: same owner pipeline (GPT source image -> Tripo Studio
+      image-to-model, paid Pro -> Blender 8-direction render -> GPT
+      sheet composition; owner confirmation 2026-07-19).
+Delivered: 8 PNGs under Assets/_Project/Art/Enemies/RotHound/Attack/
+      (4096x2048 each, 8x4 grid of 512px cells, 32 frames per sheet;
+      content hash-verified distinct from the idle set).
+Integrated As: re-sliced to the project sprite convention and wired as
+      the Attack state of RotHound_Locomotion: one-shot 40fps clips
+      (exactly 0.8s = RotHound's attackCooldown, so a bite completes
+      just as the next hit can land), triggered by
+      EnemyController.OnContactAttack on landed melee hits. Death set
+      still pending (gray fall-over fallback remains).
+Direction Note: DIRECT mapping, not mirrored (verified frame-by-frame
+      2026-07-19, consistent with the whole RotHound batch).
+Commercial-Use Status: Tripo Terms of User Agreement - Paid Users;
+      per-job mapping Pending in
+      Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: stored under the Assets/_Project/Art PNG rule.
+```
+
 ### RotHound idle set - replaces the interim 1-frame stance (2026-07-19)
 
 ```text
