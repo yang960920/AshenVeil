@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 3000000000000000014}
   - component: {fileID: 3000000000000000015}
   - component: {fileID: 3000000000000000016}
+  - component: {fileID: 3000000000000000017}
   m_Layer: 8
   m_Name: Enemy_Base
   m_TagString: Untagged
@@ -337,3 +338,24 @@ MonoBehaviour:
   moveThreshold: 0.1
   minLocomotionPlayback: 0.5
   maxLocomotionPlayback: 3
+--- !u!114 &3000000000000000017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3000000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee06b4b1ee14f8a92a209b076916b07, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyDeathPresentation
+  health: {fileID: 3000000000000000006}
+  spriteRenderer: {fileID: 3000000000000000003}
+  animator: {fileID: 3000000000000000015}
+  body: {fileID: 3000000000000000004}
+  controller: {fileID: 3000000000000000007}
+  deathAnimSeconds: 1.34
+  lingerSeconds: 4
+  fadeSeconds: 0.8
+  fallbackTint: {r: 0.45, g: 0.45, b: 0.45, a: 1}

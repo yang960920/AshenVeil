@@ -335,6 +335,42 @@ Steam AI disclosure: yes, include in the AI-generated content notice.
 Git LFS: stored under the Assets/_Project/Art PNG rule.
 ```
 
+### HollowThrall death set - 8-direction collapse for the corpse-linger flow (2026-07-19)
+
+```text
+Tool: same owner pipeline as the other HollowThrall sets (GPT source
+      image -> Tripo Studio image-to-model, paid Pro -> Blender
+      8-direction render -> GPT sheet composition; owner confirmation
+      2026-07-19).
+Delivered: 8 PNGs under Assets/_Project/Art/Enemies/HollowThrall/Death/
+      (4096x2048 each, 8x4 grid of 512px cells, 32 frames per sheet;
+      an earlier single-direction Death_S drop was superseded by this
+      full set). The final frames leave the body lying displaced in the
+      fall direction - baked into the cells, so uniform slicing
+      reproduces the corpse placement exactly.
+Integrated As: re-sliced to the project sprite convention (uniform
+      512x512 cells, PPU 256, feet pivot 0.5/0.224609375, BC7
+      CompressedHQ Default platform, internal IDs 81000000000000+frame)
+      and wired as the Death state of HollowThrall_Locomotion: one-shot
+      24fps clips (1.33s collapse, snappier than the player's 12fps
+      drama on purpose - mobs die in numbers), Any State -> Death on
+      the Dead bool, no exit transitions so the last frame holds as the
+      corpse for EnemyDeathPresentation's linger/fade flow.
+Direction Note: same E/W mirror as every previous delivery in this
+      series (verified frame-by-frame 2026-07-19; N/S correct, E/W and
+      both diagonal pairs swapped). Clips map gameplay direction to the
+      mirrored source sheet.
+Size Check: frame-0 bounding boxes differ from Idle only by pose (the
+      death starts mid-crumple, height ~202px vs idle stand ~322px at
+      comparable width); the 512-grid framing matches, so the shared
+      import convention keeps the in-game scale identical.
+Commercial-Use Status: Tripo Terms of User Agreement - Paid Users;
+      per-job mapping Pending in
+      Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: stored under the Assets/_Project/Art PNG rule.
+```
+
 ### Town art set - tiles, props, healer portrait (2026-07-14)
 
 ```text

@@ -744,7 +744,12 @@ namespace AshenVeil.Enemy
         private void HandleDeath()
         {
             AudioManager.Play(AudioCue.EnemyDeath);
-            Destroy(gameObject);
+            // The corpse flow (death anim + linger + fade) owns destruction when present;
+            // prefabs without it (legacy Enemy_HollowThrall) keep the instant despawn.
+            if (GetComponent<EnemyDeathPresentation>() == null)
+            {
+                Destroy(gameObject);
+            }
         }
     }
 }
