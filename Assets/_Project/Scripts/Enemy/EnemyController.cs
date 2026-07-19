@@ -569,8 +569,9 @@ namespace AshenVeil.Enemy
             // Blocked when chase progress stalls (typically another enemy's body in the way):
             // after a short delay, slide sideways around the blocker toward the separation side
             // (owner report 2026-07-19: blocked enemies stood still until the front one died).
-            float step = effectiveSpeed * Time.fixedDeltaTime;
-            if (Vector2.Distance(body.position, lastCombatPosition) < step * 0.25f)
+            // Named chaseStep: the Returning branch above declares its own 'step' local.
+            float chaseStep = effectiveSpeed * Time.fixedDeltaTime;
+            if (Vector2.Distance(body.position, lastCombatPosition) < chaseStep * 0.25f)
             {
                 blockedTimer += Time.fixedDeltaTime;
             }
