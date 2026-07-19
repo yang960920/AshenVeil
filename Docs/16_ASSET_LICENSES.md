@@ -138,3 +138,26 @@ Notes: Four supplied screenshots show plan Pro, expiry 2026-08-06, a +3000
        they contributed to the shipped game. Evidence, transcript and SHA-256
        hashes: Docs/Compliance/AI/Tripo/EVIDENCE_INDEX.md.
 ```
+
+### Google Gemini music generation - main menu theme
+
+```text
+Asset Name: Main menu background music (30.85s loop)
+File Path: Assets/_Project/Audio/BGM/MainMenu_Theme_Loop.wav (48kHz stereo
+           PCM, converted offline from the owner-delivered m4a; the raw
+           m4a itself is NOT in the repo)
+Source: Google Gemini music generation service (owner account)
+Author: Project owner using Gemini's music creation feature
+License: Google Gemini paid-tier terms (owner attestation 2026-07-19:
+         generated under a PAID subscription)
+Commercial Use Allowed: Per Google's paid-tier generative AI terms; owner
+         attests paid-plan generation. Capturing the applicable terms
+         text into the compliance evidence pack is pending (same
+         follow-up pattern as the Tripo records).
+Modification Allowed: Yes (format conversion, looping, in-game mixing)
+Attribution Required: None identified; retain internal provenance
+Used In: 00_MainMenu background music (independent loop; the menu
+         video's embedded audio is muted)
+Date Added: 2026-07-19
+Notes: Steam AI content disclosure applies (AI-generated music).
+```

@@ -335,6 +335,28 @@ Steam AI disclosure: yes, include in the AI-generated content notice.
 Git LFS: stored under the Assets/_Project/Art PNG rule.
 ```
 
+### Main menu theme - AI-generated BGM via Google Gemini (2026-07-19)
+
+```text
+Tool: Google Gemini music generation service, PAID subscription (owner
+      confirmation 2026-07-19).
+Delivered: 메인메뉴.m4a (AAC 48kHz stereo, 30.85s), kept outside the
+      repo; converted offline (ffmpeg) to
+      Assets/_Project/Audio/BGM/MainMenu_Theme_Loop.wav (PCM 48kHz,
+      Vorbis-streamed at build like the other BGM).
+Integrated As: MenuBgm AudioSource in 00_MainMenu, looping on its own
+      clock - deliberately independent of the background video's
+      crossfade cycle (owner request); the video clip's embedded audio
+      is muted so nothing double-plays or cuts at handoffs. Settings
+      master volume covers it via AudioListener.volume.
+Commercial-Use Status: owner attests paid-plan generation; capturing
+      the applicable Google terms into the compliance evidence pack is
+      pending (alongside the Tripo records).
+Steam AI disclosure: yes, include in the AI-generated content notice
+      (music).
+Git LFS: stored via the audio LFS rules (*.wav).
+```
+
 ### RotHound idle set - replaces the interim 1-frame stance (2026-07-19)
 
 ```text
