@@ -42,8 +42,12 @@ namespace AshenVeil.Enemy
         private static readonly int LocomotionPlaybackHash = Animator.StringToHash("LocomotionPlayback");
         private static readonly int AttackHash = Animator.StringToHash("Attack");
 
-        // Definition move speed the Walk cycle plays at 1x; playback scales around it.
+        // Definition move speed the Walk cycle's speed-ratio scales around.
         private float baseMoveSpeed = 2.5f;
+
+        // Per-variant stride multiplier applied on top of the speed ratio (foot-slide fix,
+        // owner report 2026-07-19: RotHound glided at 1x - half-scale legs need faster cycling).
+        private float basePlayback = 1f;
 
         private void Awake()
         {
@@ -118,6 +122,7 @@ namespace AshenVeil.Enemy
 
             animator.runtimeAnimatorController = data.AnimatorController;
             baseMoveSpeed = Mathf.Max(0.1f, data.MoveSpeed);
+            basePlayback = Mathf.Max(0.1f, data.LocomotionPlaybackMultiplier);
             enabled = true;
         }
 
@@ -137,13 +142,16 @@ namespace AshenVeil.Enemy
                 Vector2 direction = velocity / speed;
                 animator.SetFloat(DirXHash, direction.x);
                 animator.SetFloat(DirYHash, direction.y);
+                // Speed ratio (clamped) x per-variant stride multiplier: aura boosts still
+                // speed the cycle, and small fast creatures cycle above the authored rate.
                 animator.SetFloat(LocomotionPlaybackHash,
-                    Mathf.Clamp(speed / baseMoveSpeed, minLocomotionPlayback, maxLocomotionPlayback));
+                    basePlayback * Mathf.Clamp(speed / baseMoveSpeed, minLocomotionPlayback, maxLocomotionPlayback));
             }
             else
             {
-                // Parked at 1 while stationary so Walk never re-enters at a stale rate.
-                animator.SetFloat(LocomotionPlaybackHash, 1f);
+                // Parked at the variant's base rate while stationary so Walk never re-enters
+                // at a stale ratio.
+                animator.SetFloat(LocomotionPlaybackHash, basePlayback);
             }
         }
     }

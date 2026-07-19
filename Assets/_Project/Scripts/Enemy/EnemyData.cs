@@ -56,6 +56,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Animator controller driving this variant's sprite animation (Idle8/Walk8 blend trees reading Speed/DirX/DirY/LocomotionPlayback, applied by EnemyAnimator). Null = static placeholder sprite using tint/scale only.")]
         [SerializeField] private RuntimeAnimatorController animatorController;
 
+        [Tooltip("Walk-cycle playback multiplier at this variant's own Move Speed (1 = the authored 24fps cycle). Foot-slide mitigation per creature, mirroring the player's stride fix: small fast creatures need faster cycling per world unit (RotHound ~3), human-sized shamblers are fine at 1.")]
+        [SerializeField] private float locomotionPlaybackMultiplier = 1f;
+
         [Header("Ranged (0 damage = melee only)")]
         [Tooltip("Preferred distance: the enemy stops approaching once within this range. 0 = melee chaser.")]
         [SerializeField] private float keepDistance = 0f;
@@ -113,6 +116,7 @@ namespace AshenVeil.Enemy
         public Color Tint => tint;
         public float Scale => scale;
         public RuntimeAnimatorController AnimatorController => animatorController;
+        public float LocomotionPlaybackMultiplier => locomotionPlaybackMultiplier;
         public float KeepDistance => keepDistance;
         public float FireRange => fireRange;
         public float ProjectileDamage => projectileDamage;
@@ -136,6 +140,7 @@ namespace AshenVeil.Enemy
             contactDamage = Mathf.Max(0f, contactDamage);
             attackCooldown = Mathf.Max(0.1f, attackCooldown);
             meleeRange = Mathf.Max(0.1f, meleeRange);
+            locomotionPlaybackMultiplier = Mathf.Max(0.1f, locomotionPlaybackMultiplier);
             xpReward = Mathf.Max(0, xpReward);
             detectionRadius = Mathf.Max(0f, detectionRadius);
             deaggroRadius = Mathf.Max(0f, deaggroRadius);

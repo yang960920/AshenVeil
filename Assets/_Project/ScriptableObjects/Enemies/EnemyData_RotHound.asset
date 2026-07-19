@@ -25,6 +25,7 @@ MonoBehaviour:
   tint: {r: 1, g: 1, b: 1, a: 1}
   scale: 0.5
   animatorController: {fileID: 9100000, guid: db7996b9bccc4f6ebe6e1e7f823ed0be, type: 2}
+  locomotionPlaybackMultiplier: 3
   keepDistance: 0
   fireRange: 0
   projectileDamage: 0
