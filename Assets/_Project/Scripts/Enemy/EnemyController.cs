@@ -96,6 +96,11 @@ namespace AshenVeil.Enemy
         /// components (ranged, pulse) gate their attacks on this so idle enemies never harm the player.</summary>
         public bool IsInCombat => aggroState == AggroState.Combat;
 
+        /// <summary>Raised when a contact hit actually lands on the player, with the normalized
+        /// direction from this enemy to the player. EnemyAnimator plays the attack swing off
+        /// this - presentation only; damage timing and cooldown are unchanged.</summary>
+        public event System.Action<Vector2> OnContactAttack;
+
         /// <summary>Forces this enemy straight into combat (e.g. boss-summoned adds that should be
         /// hostile the instant they appear, regardless of detection radius). Also exempts it from
         /// the home leash - an add must never abandon the boss fight to walk back to its summon
@@ -500,6 +505,15 @@ namespace AshenVeil.Enemy
                 float finalDamage = DamageCalculator.Calculate(contactDamage, 1f, targetHealth.Defense);
                 targetHealth.TakeDamage(finalDamage);
                 attackTimer = attackCooldown;
+
+                if (target != null)
+                {
+                    Vector2 toPlayer = (Vector2)target.position - (Vector2)transform.position;
+                    if (toPlayer.sqrMagnitude > 0.0001f)
+                    {
+                        OnContactAttack?.Invoke(toPlayer.normalized);
+                    }
+                }
             }
         }
 

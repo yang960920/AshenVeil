@@ -304,6 +304,37 @@ Git LFS: all PNGs stored as Git LFS objects under the 2026-07-19
       Assets/_Project/Art PNG rule.
 ```
 
+### HollowThrall attack set - 8-direction contact swing (2026-07-19)
+
+```text
+Tool: same owner pipeline as the HollowThrall idle/walk sets (GPT source
+      image -> Tripo Studio image-to-model, paid Pro -> Blender
+      8-direction render -> GPT sheet composition; owner confirmation
+      2026-07-19).
+Delivered: 8 PNGs under Assets/_Project/Art/Enemies/HollowThrall/Attack/
+      (4096x2048 each, 8x4 grid of 512px cells, 32 frames per sheet).
+Integrated As: re-sliced to the project sprite convention (uniform
+      512x512 cells, PPU 256, feet pivot 0.5/0.224609375, BC7
+      CompressedHQ Default platform, internal IDs 81000000000000+frame)
+      and wired as the Attack state of HollowThrall_Locomotion: one-shot
+      32fps clips (exactly 1.0s, matching the default contact cooldown),
+      triggered by EnemyController.OnContactAttack when a contact hit
+      actually lands - presentation only, damage timing unchanged.
+Direction Note: same E/W mirror as the idle/walk delivery (verified
+      frame-by-frame 2026-07-19; N/S correct, E/W and both diagonal
+      pairs swapped). Clips map gameplay direction to the mirrored
+      source sheet.
+Size Check (owner request): render framing matches the idle/walk sets;
+      bounding-box differences are pose-driven (attack crouch ~264px
+      vs idle stand ~322px, in line with walk ~258px), so the shared
+      import convention keeps the in-game scale identical.
+Commercial-Use Status: Tripo Terms of User Agreement - Paid Users;
+      per-job mapping Pending in
+      Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: stored under the Assets/_Project/Art PNG rule.
+```
+
 ### Town art set - tiles, props, healer portrait (2026-07-14)
 
 ```text

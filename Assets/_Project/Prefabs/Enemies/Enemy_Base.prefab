@@ -333,6 +333,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyAnimator
   animator: {fileID: 3000000000000000015}
   body: {fileID: 3000000000000000004}
+  controller: {fileID: 3000000000000000007}
   moveThreshold: 0.1
   minLocomotionPlayback: 0.5
   maxLocomotionPlayback: 3

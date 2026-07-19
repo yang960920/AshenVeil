@@ -24,6 +24,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Velocity source. Defaults to the Rigidbody2D on this GameObject.")]
         [SerializeField] private Rigidbody2D body;
 
+        [Tooltip("Controller whose OnContactAttack event fires the attack swing. Defaults to the EnemyController on this GameObject.")]
+        [SerializeField] private EnemyController controller;
+
         [Tooltip("Velocity magnitude below this counts as standing still (stays Idle, keeps the last facing). World units/sec.")]
         [SerializeField] private float moveThreshold = 0.1f;
 
@@ -37,6 +40,7 @@ namespace AshenVeil.Enemy
         private static readonly int DirXHash = Animator.StringToHash("DirX");
         private static readonly int DirYHash = Animator.StringToHash("DirY");
         private static readonly int LocomotionPlaybackHash = Animator.StringToHash("LocomotionPlayback");
+        private static readonly int AttackHash = Animator.StringToHash("Attack");
 
         // Definition move speed the Walk cycle plays at 1x; playback scales around it.
         private float baseMoveSpeed = 2.5f;
@@ -56,6 +60,41 @@ namespace AshenVeil.Enemy
         {
             if (animator == null) animator = GetComponent<Animator>();
             if (body == null) body = GetComponent<Rigidbody2D>();
+            if (controller == null) controller = GetComponent<EnemyController>();
+        }
+
+        // Subscribed only while enabled, i.e. only for variants with a real controller asset -
+        // placeholder-tint enemies never subscribe and never trigger swings.
+        private void OnEnable()
+        {
+            ResolveReferences();
+            if (controller != null)
+            {
+                controller.OnContactAttack += HandleContactAttack;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (controller != null)
+            {
+                controller.OnContactAttack -= HandleContactAttack;
+            }
+        }
+
+        /// <summary>Plays the one-shot attack swing aimed at the player: the landed contact hit
+        /// supplies the direction, so the swing faces the player even while pressed against them
+        /// (velocity is near zero in that case and the latched facing could be stale).</summary>
+        private void HandleContactAttack(Vector2 direction)
+        {
+            if (animator == null || animator.runtimeAnimatorController == null)
+            {
+                return;
+            }
+
+            animator.SetFloat(DirXHash, direction.x);
+            animator.SetFloat(DirYHash, direction.y);
+            animator.SetTrigger(AttackHash);
         }
 
         /// <summary>
