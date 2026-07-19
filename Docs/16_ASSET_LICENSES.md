@@ -107,3 +107,34 @@ Notes: The 21.26s stereo 24kHz mp3 was sliced into 19 mono 16-bit wav
        via an offline decode script; the raw mp3 itself is NOT in the repo.
        Source recorded 2026-07-15 - release blocker cleared.
 ```
+
+### Tripo Studio Pro - AI-generated 3D source models
+
+```text
+Asset Name: Tripo Studio AI-generated 3D source models
+File Path: Source 3D models and Blender working files are held by the owner
+           outside this Unity repository. Derived game assets include the
+           Berserker directional sprite sets, EmberWarden idle sheets, and
+           the HollowThrall enemy directional sprite sets (Idle8/Walk8);
+           exact per-job mapping is pending.
+Source: Tripo Studio (owner account)
+Author: Project owner using owner-supplied GPT image inputs and Tripo Studio
+License: Tripo Terms of User Agreement - Paid Users; Pro plan commercial use
+Commercial Use Allowed: Yes for outputs generated under the paid Pro plan
+Modification Allowed: Yes (including Blender editing, retargeting, rendering,
+                      sprite-sheet composition and inclusion in the game)
+Attribution Required: No paid-output attribution requirement identified;
+                      retain internal provenance and comply with current terms
+Used In: AI-to-3D-to-Blender character pipeline. Exact Tripo job -> Blender
+         source -> Unity final asset mapping is tracked in
+         Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Date Added: Evidence added 2026-07-19; observed Tripo work 2026-07-06..2026-07-18
+Notes: Four supplied screenshots show plan Pro, expiry 2026-08-06, a +3000
+       credit event at 2026-07-06 19:57:32, and completed generation/
+       retopology/rigging work through 2026-07-18. The owner states payment
+       preceded production use. Two displayed operations precede the +3000
+       event (19:52:38 generation; 19:54:44 retopology), so those jobs must be
+       mapped as unused tests or supported by subscription-start evidence if
+       they contributed to the shipped game. Evidence, transcript and SHA-256
+       hashes: Docs/Compliance/AI/Tripo/EVIDENCE_INDEX.md.
+```

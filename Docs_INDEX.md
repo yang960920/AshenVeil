@@ -28,3 +28,5 @@
 - `Docs/15_PROMPT_LOG.md`
 - `Docs/16_ASSET_LICENSES.md`
 - `Docs/17_AI_GENERATED_ASSETS.md`
+- `Docs/Compliance/AI/README.md`
+- `Docs/Compliance/AI/Tripo/README.md`

@@ -240,6 +240,70 @@ Verified Runtime Behavior: 8-direction mapping and facing locks, hit/apply timin
 Remaining Records Only: generating-tool/model commercial-use documentation, Steam AI disclosure alignment and Git LFS policy. These are administrative/repository tasks, not unfinished animation implementation.
 ```
 
+### Tripo paid-plan provenance evidence (2026-07-19)
+
+```text
+Provider / Plan: Tripo Studio Pro (owner account).
+Owner Attestation: The owner confirms Tripo was paid for before production use.
+Evidence: Docs/Compliance/AI/Tripo/Evidence/ contains the supplied Pro membership
+          screen and all four usage-history pages. Original PNGs are indexed and
+          SHA-256 hashed in Docs/Compliance/AI/Tripo/EVIDENCE_INDEX.md.
+Verified Facts: Pro shown; expiry 2026-08-06; +3000 credit event at
+                2026-07-06 19:57:32; completed image-to-model, retopology and
+                rigging operations shown through 2026-07-18.
+Commercial-Use Status: Supported for paid-plan generations under the current
+                       Tripo Paid Users terms. This clears the former generic
+                       "generating tool commercial-use license unknown" risk
+                       for jobs verified as paid-plan generations.
+Open Mapping Work: Each shipped Tripo base model still needs a gallery/detail
+                   capture connecting its generation timestamp or Job ID to
+                   the GPT input, Blender source and Unity final asset. See
+                   Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Timing Note: One image-to-model operation at 2026-07-06 19:52:38 and one
+             retopology operation at 19:54:44 appear before the +3000 event.
+             Do not treat those two specific jobs as cleared solely from this
+             ledger; identify them as unused tests or attach evidence showing
+             paid coverage if they contributed to a shipped asset.
+Audit Risk: Medium until per-asset mapping is complete; target Low after the
+            Required Completion Condition in the Tripo evidence README passes.
+```
+
+### HollowThrall enemy - first real monster art, idle/walk 8-direction sets (2026-07-19)
+
+```text
+Tool: Owner pipeline for 3D-required characters (owner confirmation
+      2026-07-19): GPT source image -> Tripo Studio image-to-model (paid
+      Pro plan; see the Tripo provenance evidence section above) ->
+      Blender 8-direction render -> GPT-assisted sheet composition.
+      Owner rule recorded the same day: deliveries that are plain image
+      sheets are GPT-only; monsters, characters and projectiles that
+      need 3D go through the GPT -> Tripo -> Blender pipeline.
+Delivered: 17 PNGs under Assets/_Project/Art/Enemies/HollowThrall/ -
+      Idle8/ and Walk8/ (8 direction sheets each, 4096x2048, 8x4 grid of
+      512px cells, 32 frames per sheet) plus Idle/HollowThrall_Idle_S.png
+      (byte-identical duplicate of the Idle8 south sheet, kept as
+      delivered).
+Integrated As: re-sliced to the project sprite convention (uniform
+      512x512 cells, PPU 256, feet pivot 0.5/0.224609375, BC7
+      CompressedHQ on the Default platform, deterministic internal IDs)
+      and wired to Enemy_Base.prefab through EnemyData_HollowThrall:
+      HollowThrall_Locomotion.controller + EnemyAnimator drive Idle8/
+      Walk8 blend trees from movement velocity.
+Direction Note: the delivery's east/west axis is MIRRORED against its
+      file names (verified frame-by-frame on 2026-07-19): *_E sheets
+      face west and vice versa, including both diagonals; N and S are
+      correct. The animation clips map gameplay direction to the
+      mirrored source sheet, so in-game facing is correct. Every future
+      drop must be re-verified visually before wiring.
+Commercial-Use Status: covered by the Tripo Terms of User Agreement -
+      Paid Users for paid-plan generations (evidence section above).
+      Per-job mapping (generation timestamp / Job ID -> this asset) is
+      still Pending in Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: all PNGs stored as Git LFS objects under the 2026-07-19
+      Assets/_Project/Art PNG rule.
+```
+
 ### Town art set - tiles, props, healer portrait (2026-07-14)
 
 ```text
