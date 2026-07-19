@@ -9,8 +9,9 @@ namespace AshenVeil.Enemy
     /// <summary>
     /// Simple chaser enemy: moves toward the player and lands melee hits while the player is
     /// within Melee Range (proximity-based, NOT collision-callback-based - see TryMeleeAttack).
-    /// The chase blends separation steering from nearby packmates (plus a sideways slide when
-    /// progress stalls), so crowds fan out and squeeze around blockers instead of queueing.
+    /// The chase blends separation steering from nearby packmates with whisker-based flanking:
+    /// a packmate on the direct lane (or a no-closing wedge) triggers a latched sideways detour
+    /// toward the freer side, so crowds squeeze around blockers instead of queueing behind them.
     /// Detection needs line of sight; after losing aggro (player far, or leashed too far from
     /// its spawn point) the enemy walks back home, so rooms keep their packs and the safe entry
     /// area never accumulates dragged-out enemies.
@@ -105,18 +106,37 @@ namespace AshenVeil.Enemy
         /// the overlap scan is the new dominant cost with hundreds of live enemies.</summary>
         private const int SeparationCheckIntervalSteps = 3;
 
-        /// <summary>Seconds of stalled chase progress before the sideways slide kicks in.</summary>
-        private const float BlockedSlideDelay = 0.25f;
+        /// <summary>How far ahead (along the seek direction) the front whisker checks for a
+        /// packmate body occupying the direct lane to the player.</summary>
+        private const float FrontProbeDistance = 0.8f;
 
-        /// <summary>Strength of the sideways slide added while blocked, relative to the seek direction.</summary>
-        private const float BlockedSlideWeight = 0.9f;
+        /// <summary>Radius of the front whisker probe (roughly half a packmate body).</summary>
+        private const float FrontProbeRadius = 0.35f;
+
+        /// <summary>Minimum seconds a flank detour is held once started. Latching prevents the
+        /// first design's flicker: the detour's own sideways motion must not cancel the detour.</summary>
+        private const float FlankMinDuration = 0.6f;
+
+        /// <summary>Lateral strength of the flank detour relative to the seek direction.</summary>
+        private const float FlankWeight = 1.1f;
+
+        /// <summary>Closing on the player by at least this much counts as real chase progress.</summary>
+        private const float ProgressEpsilon = 0.05f;
+
+        /// <summary>Seconds without closing on the player (while packmates are nearby) before a
+        /// flank starts even when the whisker sees no direct blocker (diagonal wedges).</summary>
+        private const float NoProgressFlankDelay = 0.3f;
 
         private readonly Collider2D[] separationBuffer = new Collider2D[8];
         private Vector2 cachedSeparation;
+        private bool cachedFrontBlocked;
+        private int cachedNeighborCount;
         private int separationStep;
         private int separationStagger;
-        private Vector2 lastCombatPosition;
-        private float blockedTimer;
+        private float flankUntil;
+        private float flankSide = 1f;
+        private float bestDistanceToTarget = float.MaxValue;
+        private float noProgressTimer;
 
         /// <summary>Current chase target (the player), or null before resolution.</summary>
         public Transform Target => target;
@@ -151,6 +171,9 @@ namespace AshenVeil.Enemy
             aggroState = AggroState.Idle;
             deaggroTimer = 0f;
             leashExempt = false;
+            flankUntil = 0f;
+            noProgressTimer = 0f;
+            bestDistanceToTarget = float.MaxValue;
             if (body != null)
             {
                 body.linearVelocity = Vector2.zero;
@@ -552,7 +575,8 @@ namespace AshenVeil.Enemy
             }
 
             float effectiveSpeed = Time.time < speedBoostUntil ? moveSpeed * speedBoostMultiplier : moveSpeed;
-            UpdateSeparation();
+            Vector2 seek = toTarget / Mathf.Max(0.001f, distanceToTarget);
+            UpdateSeparation(seek);
 
             // Within melee reach: stop driving into the player and hold the ring (separation
             // only, half speed) so attackers stand at reach and swing instead of shoving the
@@ -561,38 +585,18 @@ namespace AshenVeil.Enemy
             if (contactDamage > 0f && keepDistance <= 0f && distanceToTarget <= meleeRange * 0.9f)
             {
                 body.linearVelocity = cachedSeparation * (effectiveSpeed * 0.5f);
-                blockedTimer = 0f;
-                lastCombatPosition = body.position;
+                bestDistanceToTarget = distanceToTarget;
+                noProgressTimer = 0f;
                 return;
             }
 
-            // Blocked when chase progress stalls (typically another enemy's body in the way):
-            // after a short delay, slide sideways around the blocker toward the separation side
-            // (owner report 2026-07-19: blocked enemies stood still until the front one died).
-            // Named chaseStep: the Returning branch above declares its own 'step' local.
-            float chaseStep = effectiveSpeed * Time.fixedDeltaTime;
-            if (Vector2.Distance(body.position, lastCombatPosition) < chaseStep * 0.25f)
-            {
-                blockedTimer += Time.fixedDeltaTime;
-            }
-            else
-            {
-                blockedTimer = 0f;
-            }
-            lastCombatPosition = body.position;
+            UpdateFlank(seek, distanceToTarget);
 
-            Vector2 seek = toTarget / Mathf.Max(0.001f, distanceToTarget);
             Vector2 steer = seek + cachedSeparation * separationWeight;
-            if (blockedTimer >= BlockedSlideDelay)
+            if (Time.time < flankUntil)
             {
                 Vector2 perpendicular = new Vector2(-seek.y, seek.x);
-                float side = Vector2.Dot(perpendicular, cachedSeparation);
-                if (Mathf.Abs(side) < 0.01f)
-                {
-                    // No crowd hint (e.g. wedged head-on): pick a stable per-instance side.
-                    side = (Mathf.Abs(GetInstanceID()) & 1) == 0 ? 1f : -1f;
-                }
-                steer += perpendicular * (Mathf.Sign(side) * BlockedSlideWeight);
+                steer += perpendicular * (flankSide * FlankWeight);
             }
 
             if (steer.sqrMagnitude < 0.0001f)
@@ -603,12 +607,93 @@ namespace AshenVeil.Enemy
         }
 
         /// <summary>
-        /// Neighbor push used by the combat chase: enemies within Separation Radius shove this
-        /// one away/sideways with a linear falloff, so packs fan out and flow around blockers
-        /// instead of queueing dead behind them. Throttled and staggered like the line-of-sight
-        /// raycast; the cached push is reused between scans.
+        /// Flank decision (owner pass 2026-07-19: the first stall-based slide reacted too slowly
+        /// and flickered off the moment it moved). Progress is measured as CLOSING ON THE PLAYER
+        /// - a queue creeping forward without closing counts as blocked. A packmate on the front
+        /// whisker triggers a flank immediately; the no-progress timeout catches diagonal wedges
+        /// the whisker misses, but only while packmates are nearby, so an open-field chase after
+        /// a fleeing player never zigzags. Once started the detour is latched for
+        /// FlankMinDuration so its own sideways motion cannot cancel it; on expiry it re-arms
+        /// only if this enemy is still not closing.
         /// </summary>
-        private void UpdateSeparation()
+        private void UpdateFlank(Vector2 seek, float distanceToTarget)
+        {
+            if (distanceToTarget < bestDistanceToTarget - ProgressEpsilon)
+            {
+                bestDistanceToTarget = distanceToTarget;
+                noProgressTimer = 0f;
+            }
+            else
+            {
+                if (distanceToTarget > bestDistanceToTarget + 1.5f)
+                {
+                    // The player broke away (kiting, teleport): rebase so stale bests never
+                    // brand a normal open-field chase as "not closing".
+                    bestDistanceToTarget = distanceToTarget;
+                }
+                noProgressTimer += Time.fixedDeltaTime;
+            }
+
+            if (Time.time < flankUntil)
+            {
+                return;
+            }
+
+            bool wedged = cachedNeighborCount > 0 && noProgressTimer >= NoProgressFlankDelay;
+            if (!cachedFrontBlocked && !wedged)
+            {
+                return;
+            }
+
+            flankSide = PickFreerSide(seek);
+            flankUntil = Time.time + FlankMinDuration;
+            noProgressTimer = 0f;
+        }
+
+        /// <summary>Samples packmate crowding on both sides of the seek direction and returns
+        /// the freer side (+1 = left perpendicular, -1 = right; stable per-instance side on a
+        /// tie). Runs only when a flank (re)starts, so the two extra scans stay rare.</summary>
+        private float PickFreerSide(Vector2 seek)
+        {
+            ContactFilter2D filter = new ContactFilter2D();
+            filter.SetLayerMask(1 << gameObject.layer);
+            filter.useTriggers = false;
+
+            Vector2 perpendicular = new Vector2(-seek.y, seek.x);
+            Vector2 basePoint = body.position + seek * (FrontProbeDistance * 0.7f);
+            int left = CountOthers(basePoint + perpendicular * 0.7f, 0.45f, filter);
+            int right = CountOthers(basePoint - perpendicular * 0.7f, 0.45f, filter);
+            if (left == right)
+            {
+                return (Mathf.Abs(GetInstanceID()) & 1) == 0 ? 1f : -1f;
+            }
+            return left < right ? 1f : -1f;
+        }
+
+        /// <summary>Number of packmate colliders (excluding this enemy) overlapping the circle.
+        /// Reuses the separation buffer; callers must consume results before the next scan.</summary>
+        private int CountOthers(Vector2 point, float radius, ContactFilter2D filter)
+        {
+            int hits = Physics2D.OverlapCircle(point, radius, filter, separationBuffer);
+            int others = 0;
+            for (int i = 0; i < hits; i++)
+            {
+                if (separationBuffer[i] != null && separationBuffer[i].attachedRigidbody != body)
+                {
+                    others++;
+                }
+            }
+            return others;
+        }
+
+        /// <summary>
+        /// Neighbor push used by the combat chase: enemies within Separation Radius shove this
+        /// one away/sideways with a linear falloff, so spread packs fan out. Also caches the
+        /// neighbor count and the front-whisker result (a packmate body on the direct lane to
+        /// the player) for the flank logic. Throttled and staggered like the line-of-sight
+        /// raycast; cached results are reused between scans (worst-case staleness ~60ms).
+        /// </summary>
+        private void UpdateSeparation(Vector2 seek)
         {
             separationStep++;
             if ((separationStep + separationStagger) % SeparationCheckIntervalSteps != 0)
@@ -617,6 +702,8 @@ namespace AshenVeil.Enemy
             }
 
             cachedSeparation = Vector2.zero;
+            cachedNeighborCount = 0;
+            cachedFrontBlocked = false;
             if (separationRadius <= 0f)
             {
                 return;
@@ -636,6 +723,7 @@ namespace AshenVeil.Enemy
                     continue;
                 }
 
+                cachedNeighborCount++;
                 Vector2 away = body.position - (Vector2)other.transform.position;
                 float distance = away.magnitude;
                 if (distance < 0.01f)
@@ -647,6 +735,10 @@ namespace AshenVeil.Enemy
                 cachedSeparation += (away / distance) * (1f - Mathf.Clamp01(distance / separationRadius));
             }
             cachedSeparation = Vector2.ClampMagnitude(cachedSeparation, 1.5f);
+
+            // Front whisker (reuses the buffer - separation results are already consumed).
+            cachedFrontBlocked = CountOthers(body.position + seek * FrontProbeDistance,
+                FrontProbeRadius, filter) > 0;
         }
 
         private void HandleDeath()
