@@ -357,6 +357,32 @@ Steam AI disclosure: yes, include in the AI-generated content notice
 Git LFS: stored via the audio LFS rules (*.wav).
 ```
 
+### RotHound death set - 8-direction collapse for the corpse-linger flow (2026-07-19)
+
+```text
+Tool: same owner pipeline (GPT source image -> Tripo Studio
+      image-to-model, paid Pro -> Blender 8-direction render -> GPT
+      sheet composition; owner confirmation 2026-07-19).
+Delivered: 8 PNGs under Assets/_Project/Art/Enemies/RotHound/Death/
+      (4096x2048 each, 8x4 grid of 512px cells, 32 frames per sheet;
+      hash-verified distinct from the attack set). Final frames leave
+      the hound lying on its side in direction-appropriate poses.
+Integrated As: re-sliced to the project sprite convention and wired as
+      the Death state of RotHound_Locomotion (one-shot 24fps clips =
+      1.33s collapse, the HollowThrall death rhythm; Any State -> Dead
+      bool, no exit transitions so the last frame holds as the corpse).
+      EnemyDeathPresentation's gray fall-over fallback automatically
+      yields to the real animation now that the controller exposes
+      'Dead' - no code change.
+Direction Note: DIRECT mapping, not mirrored (verified frame-by-frame
+      2026-07-19, consistent with the whole RotHound batch).
+Commercial-Use Status: Tripo Terms of User Agreement - Paid Users;
+      per-job mapping Pending in
+      Docs/Compliance/AI/Tripo/AssetJobs/README.md.
+Steam AI disclosure: yes, include in the AI-generated content notice.
+Git LFS: stored under the Assets/_Project/Art PNG rule.
+```
+
 ### RotHound attack set - 8-direction bite (2026-07-19)
 
 ```text
