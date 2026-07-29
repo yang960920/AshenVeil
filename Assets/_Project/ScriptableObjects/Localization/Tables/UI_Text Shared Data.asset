@@ -275,6 +275,162 @@ MonoBehaviour:
     m_Key: ui.waypoint.dungeon01.far_depths
     m_Metadata:
       m_Items: []
+  - m_Id: 16996827633954816
+    m_Key: ui.character_roster.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703552
+    m_Key: ui.character_roster.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703553
+    m_Key: ui.character_roster.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703554
+    m_Key: ui.character_roster.create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703555
+    m_Key: ui.character_roster.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703556
+    m_Key: ui.character_roster.import
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703557
+    m_Key: ui.character_roster.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703558
+    m_Key: ui.character_roster.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703559
+    m_Key: ui.character_roster.last_location
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703560
+    m_Key: ui.character_roster.corrupt_save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703561
+    m_Key: ui.character_roster.delete_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703562
+    m_Key: ui.character_roster.import_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703563
+    m_Key: ui.character_roster.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703564
+    m_Key: ui.character_roster.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703565
+    m_Key: ui.character_roster.location.dungeon01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703566
+    m_Key: ui.character_roster.location.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703567
+    m_Key: ui.character_roster.error.roster_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703568
+    m_Key: ui.character_roster.error.invalid_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703569
+    m_Key: ui.character_roster.error.invalid_class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703570
+    m_Key: ui.character_roster.error.unknown_character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703571
+    m_Key: ui.character_roster.error.save_data_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703572
+    m_Key: ui.character_roster.error.duplicate_import
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703573
+    m_Key: ui.character_roster.error.nothing_to_import
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703574
+    m_Key: ui.character_roster.error.io_error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703575
+    m_Key: ui.character_roster.error.activate_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948288819200
+    m_Key: ui.character_create.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956544
+    m_Key: ui.character_create.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956545
+    m_Key: ui.character_create.select_class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956546
+    m_Key: ui.character_create.create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956547
+    m_Key: ui.character_create.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956548
+    m_Key: ui.character_create.previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956549
+    m_Key: ui.character_create.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956550
+    m_Key: ui.character_create.preview_unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956551
+    m_Key: ui.character_create.error.roster_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956552
+    m_Key: ui.character_create.error.invalid_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956553
+    m_Key: ui.character_create.error.invalid_class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956554
+    m_Key: ui.character_create.error.io_error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956555
+    m_Key: ui.character_create.error.transition_failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956556
+    m_Key: ui.character_create.error.unknown
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

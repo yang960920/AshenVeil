@@ -292,6 +292,162 @@ MonoBehaviour:
     m_Localized: Ruined Outskirts - Far Depths
     m_Metadata:
       m_Items: []
+  - m_Id: 16996827633954816
+    m_Localized: Characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703552
+    m_Localized: Start Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703553
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703554
+    m_Localized: Create Character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703555
+    m_Localized: Delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703556
+    m_Localized: Import Existing Save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703557
+    m_Localized: Create Character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703558
+    m_Localized: 'Level '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703559
+    m_Localized: 'Last location: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703560
+    m_Localized: Save data damaged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703561
+    m_Localized: Delete this character? This cannot be undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703562
+    m_Localized: Name the imported character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703563
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703564
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703565
+    m_Localized: Ruined Outskirts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703566
+    m_Localized: Not yet explored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703567
+    m_Localized: All character slots are full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703568
+    m_Localized: Enter a character name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703569
+    m_Localized: This class cannot be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703570
+    m_Localized: Character not found.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703571
+    m_Localized: The save data is damaged.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703572
+    m_Localized: This save was already imported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703573
+    m_Localized: No save to import.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703574
+    m_Localized: Could not write the save file.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16996827671703575
+    m_Localized: Could not start with this character.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948288819200
+    m_Localized: Create Character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956544
+    m_Localized: Character Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956545
+    m_Localized: Select Class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956546
+    m_Localized: Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956547
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956548
+    m_Localized: <
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956549
+    m_Localized: '>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956550
+    m_Localized: Class preview coming soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956551
+    m_Localized: All character slots are full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956552
+    m_Localized: Enter a character name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956553
+    m_Localized: This class cannot be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956554
+    m_Localized: Could not write the save file.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956555
+    m_Localized: Could not return to the character list. Press Create to retry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17042948334956556
+    m_Localized: Character creation failed.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

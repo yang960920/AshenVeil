@@ -156,6 +156,51 @@ namespace AshenVeil.UI
             { "ui.waypoint.dungeon01.depths", "Ruined Outskirts - Depths" },
             { "ui.waypoint.dungeon01.far_depths", "Ruined Outskirts - Far Depths" },
 
+            // Character roster screen (2026-07-29; the create screen is a later slice)
+            { "ui.character_roster.title", "Characters" },
+            { "ui.character_roster.play", "Start Game" },
+            { "ui.character_roster.back", "Back" },
+            { "ui.character_roster.create", "Create Character" },
+            { "ui.character_roster.delete", "Delete" },
+            { "ui.character_roster.import", "Import Existing Save" },
+            { "ui.character_roster.empty_slot", "Create Character" },
+            { "ui.character_roster.level", "Level " },
+            { "ui.character_roster.last_location", "Last location: " },
+            { "ui.character_roster.corrupt_save", "Save data damaged" },
+            { "ui.character_roster.delete_confirm", "Delete this character? This cannot be undone." },
+            { "ui.character_roster.import_name", "Name the imported character" },
+            { "ui.character_roster.confirm", "Confirm" },
+            { "ui.character_roster.cancel", "Cancel" },
+            { "ui.character_roster.location.dungeon01", "Ruined Outskirts" },
+            { "ui.character_roster.location.unknown", "Not yet explored" },
+            { "ui.character_roster.error.roster_full", "All character slots are full." },
+            { "ui.character_roster.error.invalid_name", "Enter a character name." },
+            { "ui.character_roster.error.invalid_class", "This class cannot be used." },
+            { "ui.character_roster.error.unknown_character", "Character not found." },
+            { "ui.character_roster.error.save_data_invalid", "The save data is damaged." },
+            { "ui.character_roster.error.duplicate_import", "This save was already imported." },
+            { "ui.character_roster.error.nothing_to_import", "No save to import." },
+            { "ui.character_roster.error.io_error", "Could not write the save file." },
+            { "ui.character_roster.error.activate_failed", "Could not start with this character." },
+
+            // Character creation screen (2026-07-29, slice 3). The arrow labels are plain
+            // ASCII glyphs on purpose (NotoSansKR SDF has no ◀/▶ glyphs) but stay localized
+            // keys so a later font/locale can restyle them.
+            { "ui.character_create.title", "Create Character" },
+            { "ui.character_create.name", "Character Name" },
+            { "ui.character_create.select_class", "Select Class" },
+            { "ui.character_create.create", "Create" },
+            { "ui.character_create.back", "Back" },
+            { "ui.character_create.previous", "<" },
+            { "ui.character_create.next", ">" },
+            { "ui.character_create.preview_unavailable", "Class preview coming soon" },
+            { "ui.character_create.error.roster_full", "All character slots are full." },
+            { "ui.character_create.error.invalid_name", "Enter a character name." },
+            { "ui.character_create.error.invalid_class", "This class cannot be used." },
+            { "ui.character_create.error.io_error", "Could not write the save file." },
+            { "ui.character_create.error.transition_failed", "Could not return to the character list. Press Create to retry." },
+            { "ui.character_create.error.unknown", "Character creation failed." },
+
             // Boss
             { "boss.veilwarden.name", "The Veilwarden" },
 
