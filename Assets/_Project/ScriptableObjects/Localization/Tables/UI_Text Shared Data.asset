@@ -247,6 +247,34 @@ MonoBehaviour:
     m_Key: ui.pause.character_select
     m_Metadata:
       m_Items: []
+  - m_Id: 16970904478035968
+    m_Key: ui.waypoint.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590400
+    m_Key: ui.waypoint.town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590401
+    m_Key: ui.waypoint.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590402
+    m_Key: ui.waypoint.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590403
+    m_Key: ui.waypoint.dungeon01.entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590404
+    m_Key: ui.waypoint.dungeon01.depths
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590405
+    m_Key: ui.waypoint.dungeon01.far_depths
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

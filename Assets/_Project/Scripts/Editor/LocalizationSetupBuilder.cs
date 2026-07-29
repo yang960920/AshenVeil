@@ -170,6 +170,15 @@ namespace AshenVeil.EditorTools
             { "ui.healer.response.heal", "됐네. 불씨가 온전했던 때를 기억해 줬어. 이제 가 보게 - 길은 저절로 짧아지지 않으니." },
             { "ui.healer.response.reset", "저 깊은 곳이 다시 숨을 쉬는군. 아래 잠든 것들이 고마워하진 않을 걸세, 방랑자." },
 
+            // 웨이포인트 빠른 이동 (2026-07-29). 던전 표기는 오너 지정: 잿빛 폐허 외곽 + 깊이 접미사
+            { "ui.waypoint.title", "웨이포인트" },
+            { "ui.waypoint.town", "마을" },
+            { "ui.waypoint.locked", "미발견" },
+            { "ui.waypoint.close", "닫기" },
+            { "ui.waypoint.dungeon01.entrance", "잿빛 폐허 외곽 - 입구" },
+            { "ui.waypoint.dungeon01.depths", "잿빛 폐허 외곽 - 깊숙한 곳" },
+            { "ui.waypoint.dungeon01.far_depths", "잿빛 폐허 외곽 - 더 깊숙한 곳" },
+
             // Boss
             { "boss.veilwarden.name", "장막의 파수꾼" },
 

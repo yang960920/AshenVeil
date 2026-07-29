@@ -260,6 +260,33 @@ namespace AshenVeil.World
     /// </summary>
     public static class GridLayoutModel
     {
+        /// <summary>
+        /// The layout's waypoint (safe) rooms ordered shallow -> deep by the door-graph BFS depth
+        /// (<see cref="DungeonRoom.distanceFromEntry"/>), ties broken by room index so the order is
+        /// deterministic. This is the naming contract for the fast-travel waypoints (owner 2026-07-29):
+        /// position [0] = the dungeon's Entrance waypoint, [1] = Depths, [2] = Far Depths - decided by
+        /// actual depth, never by room number or world X.
+        /// </summary>
+        public static List<DungeonRoom> WaypointRoomsByDepth(DungeonLayout layout)
+        {
+            var result = new List<DungeonRoom>();
+            if (layout == null)
+            {
+                return result;
+            }
+            foreach (DungeonRoom room in layout.rooms)
+            {
+                if (room.hasWaypoint)
+                {
+                    result.Add(room);
+                }
+            }
+            result.Sort((a, b) => a.distanceFromEntry != b.distanceFromEntry
+                ? a.distanceFromEntry.CompareTo(b.distanceFromEntry)
+                : a.index.CompareTo(b.index));
+            return result;
+        }
+
         public static DungeonLayout Generate(DungeonLayoutSettings rawSettings)
         {
             DungeonLayoutSettings s = rawSettings.Clamped();

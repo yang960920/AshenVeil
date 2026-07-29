@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using AshenVeil.Enemy;
+using AshenVeil.UI;
 using AshenVeil.World;
 
 namespace AshenVeil.EditorTools
@@ -22,7 +23,8 @@ namespace AshenVeil.EditorTools
     /// DungeonGate_Demo01 in the boss exit opening, one EnemySpawner per non-waypoint normal room
     /// with a DEPTH-TIERED one-shot population (10/12/14 per room, light rosters near the entry,
     /// elite-heavy toward the boss; no over-time respawn - the town rest refills the field;
-    /// waypoint rooms stay safe rooms), a town-return gateway placeholder in each waypoint room,
+    /// waypoint rooms stay safe rooms), a fast-travel waypoint node in each waypoint room
+    /// (depth-ordered names via Build Waypoint System's shared assets, owner 2026-07-29),
     /// and Boss_Veilwarden moved to the boss room center.
     /// The full layout Signature is logged for grep-verification of the bake.
     /// Idempotent guard: aborts when DungeonGridField exists. Requires Build Tutorial Field first.
@@ -36,10 +38,10 @@ namespace AshenVeil.EditorTools
         private const string BossName = "Boss_Veilwarden";
         private const string GateBossId = "veilwarden";
 
-        // Town-return gateways dropped into the waypoint (safe) rooms so the player can bail to town
-        // from deep in the dungeon (owner 2026-07-16). Box placeholders for now - positions are
-        // baked here and hand-mirrored in 02_Dungeon01_RuinedOutskirts so a re-bake reproduces them exactly.
-        private const string TownSceneName = "01_Town";
+        // Fast-travel waypoint nodes in the waypoint (safe) rooms (owner 2026-07-29): the former
+        // Gateway_ToTown ScenePortal placeholders became WaypointInteractable nodes - E opens the
+        // destination list instead of travelling directly. A re-bake reproduces them exactly
+        // (same depth-ordered WaypointData assignment as Build Waypoint System).
 
         private const string ConfigFolder = "Assets/_Project/ScriptableObjects/World";
         private const string ConfigPath = ConfigFolder + "/DungeonLayout_Demo01.asset";
@@ -449,47 +451,31 @@ namespace AshenVeil.EditorTools
             Debug.Log($"Created {created} depth-tiered room spawners (waypoint rooms are safe rooms).");
         }
 
-        /// <summary>One town-return gateway per waypoint (safe) room, parented under the grid root
-        /// (so TownSceneBuilder's strip list removes them with the field, and a re-bake recreates
-        /// them). Box placeholders (blue square, 1.8x2.6 footprint) at each room's waypoint cell -
-        /// the 3x3 pillar-free clearance around it guarantees the box fits. E-press to travel to
-        /// town, matching the town-side waystone.</summary>
+        /// <summary>One fast-travel waypoint node per waypoint (safe) room, parented under the grid
+        /// root so a re-bake recreates them. Depth-ordered naming contract (owner 2026-07-29):
+        /// shallowest safe room = Entrance, middle = Depths, deepest = Far Depths - by
+        /// GridLayoutModel.WaypointRoomsByDepth, never by room number or world X. These are
+        /// WaypointInteractable nodes (E opens the destination list), NOT ScenePortals; the
+        /// dungeon-entrance direct portals are built elsewhere and stay untouched.</summary>
         private static void CreateWaypointPortals(DungeonLayout layout, Transform root, int offsetX, int offsetY)
         {
-            string squarePath = AssetDatabase.GUIDToAssetPath(MapSetupBuilder.SquareSpriteGuid);
-            Sprite square = string.IsNullOrEmpty(squarePath) ? null : AssetDatabase.LoadAssetAtPath<Sprite>(squarePath);
-            Material spriteMat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
-
-            int created = 0;
-            foreach (DungeonRoom room in layout.rooms)
+            WaypointData[] byDepth = WaypointSetupBuilder.EnsureDungeonWaypointAssetsOrdered();
+            System.Collections.Generic.List<DungeonRoom> rooms = GridLayoutModel.WaypointRoomsByDepth(layout);
+            if (byDepth == null || rooms.Count != byDepth.Length)
             {
-                if (!room.hasWaypoint)
-                {
-                    continue;
-                }
-                var go = new GameObject($"Gateway_ToTown_R{room.index}");
-                go.transform.SetParent(root, false);
-                go.transform.position = new Vector3(offsetX + room.waypointX + 0.5f, offsetY + room.waypointY + 0.5f, 0f);
-                go.transform.localScale = new Vector3(1.8f, 2.6f, 1f); // box placeholder footprint
-
-                var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = square;
-                sr.sharedMaterial = spriteMat;
-                sr.color = new Color(0.3f, 0.45f, 0.85f, 0.95f);
-                sr.sortingOrder = 0;
-
-                var box = go.AddComponent<BoxCollider2D>();
-                box.isTrigger = true;
-                box.size = Vector2.one; // world 1.8x2.6 via the transform scale, matching the town waystone box
-
-                var portal = go.AddComponent<ScenePortal>();
-                var so = new SerializedObject(portal);
-                so.FindProperty("targetSceneName").stringValue = TownSceneName;
-                so.FindProperty("walkInActivate").boolValue = false;
-                so.ApplyModifiedPropertiesWithoutUndo();
-                created++;
+                Debug.LogError($"Waypoint room/asset mismatch (rooms {rooms.Count}); no waypoint nodes created.");
+                return;
             }
-            Debug.Log($"Created {created} town-return gateway placeholders in waypoint (safe) rooms.");
+
+            var ui = Object.FindFirstObjectByType<WaypointSelectUI>(FindObjectsInactive.Include);
+            for (int i = 0; i < rooms.Count; i++)
+            {
+                DungeonRoom room = rooms[i];
+                var position = new Vector3(offsetX + room.waypointX + 0.5f, offsetY + room.waypointY + 0.5f, 0f);
+                WaypointSetupBuilder.CreateWaypointNode($"Waypoint_Dungeon01_R{room.index}", position,
+                    root, default, byDepth[i], ui);
+            }
+            Debug.Log($"Created {rooms.Count} fast-travel waypoint nodes in waypoint (safe) rooms (depth-ordered names).");
         }
 
         private static DensityTier TierForDepth(int depth)

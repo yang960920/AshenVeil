@@ -264,6 +264,34 @@ MonoBehaviour:
     m_Localized: Character Select
     m_Metadata:
       m_Items: []
+  - m_Id: 16970904478035968
+    m_Localized: Waypoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590400
+    m_Localized: Town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590401
+    m_Localized: Undiscovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590402
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590403
+    m_Localized: Ruined Outskirts - Entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590404
+    m_Localized: Ruined Outskirts - Depths
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16970904511590405
+    m_Localized: Ruined Outskirts - Far Depths
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

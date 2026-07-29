@@ -56,20 +56,43 @@ namespace AshenVeil.Cameras
                 ? Vector3.SmoothDamp(current, desired, ref velocity, smoothTime)
                 : desired;
 
-            // Clamp AFTER smoothing (and before shake, so a shake can still nudge past the edge
-            // for a frame - imperceptible, and it keeps the shake honest). The clamp works on the
-            // camera CENTER: view half-extents inset the bounds; a bounds axis smaller than the
-            // view centers the camera on that axis instead.
+            smoothed = ClampToBounds(smoothed);
+
+            lastShakeOffset = (Vector3)CameraShake.Offset;
+            transform.position = smoothed + lastShakeOffset;
+        }
+
+        /// <summary>
+        /// Instantly centers the camera on a world position (bounds-clamped) and kills the smooth
+        /// velocity - used by waypoint fast travel so the follow never pans across the whole map
+        /// after a teleport. Safe to call before Start has run (resolves the Camera itself).
+        /// </summary>
+        public void SnapTo(Vector2 worldPosition)
+        {
+            if (cam == null)
+            {
+                cam = GetComponent<Camera>();
+            }
+            velocity = Vector3.zero;
+            lastShakeOffset = Vector3.zero;
+            var snapped = new Vector3(worldPosition.x, worldPosition.y, transform.position.z);
+            transform.position = ClampToBounds(snapped);
+        }
+
+        // Clamp AFTER smoothing (and before shake, so a shake can still nudge past the edge
+        // for a frame - imperceptible, and it keeps the shake honest). The clamp works on the
+        // camera CENTER: view half-extents inset the bounds; a bounds axis smaller than the
+        // view centers the camera on that axis instead.
+        private Vector3 ClampToBounds(Vector3 position)
+        {
             if (worldBounds.width > 0f && worldBounds.height > 0f && cam != null && cam.orthographic)
             {
                 float halfH = cam.orthographicSize;
                 float halfW = halfH * cam.aspect;
-                smoothed.x = ClampAxis(smoothed.x, worldBounds.xMin + halfW, worldBounds.xMax - halfW);
-                smoothed.y = ClampAxis(smoothed.y, worldBounds.yMin + halfH, worldBounds.yMax - halfH);
+                position.x = ClampAxis(position.x, worldBounds.xMin + halfW, worldBounds.xMax - halfW);
+                position.y = ClampAxis(position.y, worldBounds.yMin + halfH, worldBounds.yMax - halfH);
             }
-
-            lastShakeOffset = (Vector3)CameraShake.Offset;
-            transform.position = smoothed + lastShakeOffset;
+            return position;
         }
 
         /// <summary>Clamp that degrades to the midpoint when the view is wider than the bounds.</summary>

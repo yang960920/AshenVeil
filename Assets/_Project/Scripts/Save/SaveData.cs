@@ -43,6 +43,15 @@ namespace AshenVeil.Save
         public List<string> clearedBossIds = new List<string>();
 
         /// <summary>
+        /// WaypointData.WaypointId of every fast-travel waypoint the run has discovered (owner
+        /// request 2026-07-29). Additive and back-compatible exactly like clearedBossIds: absent
+        /// from older files -> JsonUtility leaves this empty list -> only default-unlocked
+        /// waypoints (the town) are usable, so the format version stays 1 and old saves keep
+        /// loading. Default unlocks are never stored here.
+        /// </summary>
+        public List<string> unlockedWaypointIds = new List<string>();
+
+        /// <summary>
         /// Current health at snapshot time, so HP persists across scene changes / continues instead of
         /// free-healing on every transition (the town healer is the intended restore). -1 = unsaved
         /// (pre-feature/old files) -> restored to full for back-compatibility.

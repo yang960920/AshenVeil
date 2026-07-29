@@ -146,6 +146,16 @@ namespace AshenVeil.UI
             { "ui.healer.response.heal", "There. The embers remember what whole feels like. Now go - the road will not shorten itself." },
             { "ui.healer.response.reset", "So the deep breathes again. The dead below will not thank you for it, wanderer." },
 
+            // Waypoint fast travel (2026-07-29). Dungeon waypoint names = the map's display name
+            // ("Ruined Outskirts", Map 1 per the content matrix) + a depth suffix, shallow -> deep.
+            { "ui.waypoint.title", "Waypoint" },
+            { "ui.waypoint.town", "Town" },
+            { "ui.waypoint.locked", "Undiscovered" },
+            { "ui.waypoint.close", "Close" },
+            { "ui.waypoint.dungeon01.entrance", "Ruined Outskirts - Entrance" },
+            { "ui.waypoint.dungeon01.depths", "Ruined Outskirts - Depths" },
+            { "ui.waypoint.dungeon01.far_depths", "Ruined Outskirts - Far Depths" },
+
             // Boss
             { "boss.veilwarden.name", "The Veilwarden" },
 

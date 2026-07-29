@@ -112,6 +112,8 @@ namespace AshenVeil.Save
             // Also catch progression changes from non-boss-death paths (future debug unlocks, QA
             // tools, NPC/event triggers). MarkDirty still no-ops until a run is active.
             DungeonProgress.OnChanged += MarkDirty;
+            // Waypoint discoveries autosave the same way (static progress store, owner 2026-07-29).
+            WaypointProgress.OnChanged += MarkDirty;
 
             initialized = true;
         }
@@ -126,6 +128,7 @@ namespace AshenVeil.Save
             if (flask != null) flask.OnChargesChanged -= MarkDirty;
             BossController.OnBossDefeated -= MarkDirty;
             DungeonProgress.OnChanged -= MarkDirty;
+            WaypointProgress.OnChanged -= MarkDirty;
         }
 
         private void Update()
@@ -170,6 +173,7 @@ namespace AshenVeil.Save
             {
                 dungeonProgress.ResetAll();
             }
+            WaypointProgress.ResetAll(); // a fresh run starts with only the default (town) waypoint
             SaveNow();
         }
 
@@ -312,6 +316,8 @@ namespace AshenVeil.Save
                 data.clearedBossIds.AddRange(dungeonProgress.ClearedBossIds);
             }
 
+            data.unlockedWaypointIds.AddRange(WaypointProgress.DiscoveredIds);
+
             // Persist live HP and potion charges so scene changes don't free-heal the player.
             // A dead player writes the -1 "restore full" sentinel instead of the transient 0:
             // quitting mid-death-countdown then continues at full HP, exactly like the respawn
@@ -383,6 +389,9 @@ namespace AshenVeil.Save
             {
                 dungeonProgress.LoadClearedBosses(data.clearedBossIds);
             }
+
+            // Null-tolerant: pre-feature saves restore to the defaults-only waypoint state.
+            WaypointProgress.LoadDiscovered(data.unlockedWaypointIds);
 
             // Restore live HP and potion charges so travelling between scenes preserves them (the town
             // healer is the intended way to recover). Sentinel < 0 means an old/pre-feature save with no

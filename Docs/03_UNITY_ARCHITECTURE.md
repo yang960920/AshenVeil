@@ -58,6 +58,7 @@ Assets/_Project/
     00_MainMenu.unity                    (Build Index 0 — main menu: video background, logo, start/settings/community/quit)
     01_Town.unity                        (Build Index 1 — town hub scene)
     02_Dungeon01_RuinedOutskirts.unity   (Build Index 2 — demo combat scene, Map 1)
+    99_Loading.unity                     (Build Index 3 — dedicated loading scene: async destination load + progress bar)
   Scripts/
     Core/
     Camera/         (CameraFollow, CameraShake)
@@ -91,9 +92,9 @@ Assets/_Project/
     PlayMode/
 ```
 
-## Scene Plan (updated 2026-07-16)
+## Scene Plan (updated 2026-07-29)
 
-The original five-scene plan (00_Boot / 01_MainMenu / 02_DemoIntro / 03_Dungeon_Demo / 04_Test_Combat) was superseded by the 2026-06-12 same-scene decision and the 2026-06-21 Town-start decision (Docs/12). The demo ships three self-contained scenes: there is no boot scene and no DontDestroyOnLoad carrier — `SceneFlow.GoToScene` saves the run and the destination scene restores it from the save file.
+The original five-scene plan (00_Boot / 01_MainMenu / 02_DemoIntro / 03_Dungeon_Demo / 04_Test_Combat) was superseded by the 2026-06-12 same-scene decision and the 2026-06-21 Town-start decision (Docs/12). The demo ships three self-contained gameplay scenes plus a lightweight dedicated loading scene: there is no boot scene and no DontDestroyOnLoad carrier — `SceneFlow.GoToScene` saves the run, rides `99_Loading` (async load + progress bar), and the destination scene restores from the save file.
 
 ### 00_MainMenu (Build Index 0)
 
@@ -103,7 +104,7 @@ Purpose:
 - Looping fullscreen background video (VideoPlayer → RenderTexture → RawImage; Camera Far Plane mode does not render under URP), AshenVeil logo top-center
 - Bottom-right button stack: Start Game / Settings / Community / Quit Game (`MainMenuUI`)
 - Settings overlay (`SettingsPanelUI` + static `GameSettings`): master volume (AudioListener), UI/font scale (CanvasScaler rescale on every scene load), language (en/ko selectable; ja/zh grayed out until translated) — persisted in PlayerPrefs
-- Start Game loads 01_Town with a plain LoadScene, so `SceneFlow.EnteredViaPortal` stays false and the town's ClassSelectUI shows the character-select screen
+- Start Game travels to 01_Town through the loading screen (`LoadingTransition.BeginTransition` → 99_Loading), deliberately NOT `SceneFlow.GoToScene`, so `SceneFlow.EnteredViaPortal` stays false and the town's ClassSelectUI shows the character-select screen
 
 ### 01_Town (Build Index 1)
 
@@ -111,7 +112,8 @@ Purpose:
 
 - Demo start scene; the class-select/continue overlay (`ClassSelectUI`) doubles as the demo intro
 - Safe hub: `Emberkeeper` healer (heal, potion refill, dungeon field-regenerate request)
-- `Waystone_To_Dungeon01` portal into the combat scene
+- `Waystone_To_Dungeon01` portal into the combat scene (direct progression portal — kept as-is; future dungeons get their own entrance portals)
+- `Town_Waypoint` fast-travel node + `WaypointSelectPanel` (2026-07-29): E opens the destination list of discovered dungeon waypoints; a separate system from the direct portal, built by `AshenVeil > Setup > Build Waypoint System`
 
 ### 02_Dungeon01_RuinedOutskirts (Build Index 2)
 
@@ -121,6 +123,15 @@ Purpose:
 - Tutorial field + dungeon arena + walled boss room, connected by corridors; built by the `AshenVeil > Setup` editor menus
 - Loot, elites, boss encounter, demo-end flow, `MapResetService` (field regenerate), `Portal_To_Town`
 - Scheduled to grow ~10x as an editor-baked room grid with a corner boss room and in-map waypoints (Docs/12 2026-07-03)
+- Three safe-room fast-travel nodes `Waypoint_Dungeon01_R8/R10/R13` (2026-07-29, replacing the Gateway_ToTown ScenePortal placeholders): named by actual entry depth — Entrance / Depths / Far Depths — unlocked on first arrival, listed in the shared `WaypointSelectPanel`; same-dungeon travel teleports without a scene reload
+
+### 99_Loading (Build Index 3)
+
+Purpose (added 2026-07-29, built by `AshenVeil > Setup > Build Loading Screen` / `LoadingSetupBuilder`):
+
+- Dedicated transition scene between every scene change that goes through `LoadingTransition.BeginTransition` — the main menu Start Game and every `SceneFlow.GoToScene` portal/gateway ride it; the class-select confirm instead reuses the same `LoadingScreen` prefab as a short in-scene overlay (no scene change happens there)
+- Contents: black camera, `Loading_Canvas` (Screen Space - Overlay, Scale With Screen Size 1920x1080), a `LoadingScreen.prefab` instance (fullscreen owner-provided background kept at source aspect via Envelope Parent + handle-less ember progress bar, CanvasGroup input shield), and `LoadingFlow` (`LoadingSceneController`: `LoadSceneAsync` with `allowSceneActivation=false`, progress normalized /0.9, bar rate-limited by a serialized minimum display time on unscaled time, 100% shown a full frame before activation)
+- Contracts: `LoadingTransition` (static, reset on Play start) is the single transition guard — duplicate clicks/E presses cannot double-load; `SceneFlow.EnteredViaPortal` is never consumed here (only the destination's ClassSelectUI reads it); invalid destinations fail with an error and no leaked flag/guard; playing 99_Loading directly falls back to 00_MainMenu
 
 Both gameplay scenes carry an ESC pause menu under HUD_Canvas (`PauseMenuUI`, built by `AshenVeil > Setup > Build Pause Menu`, 2026-07-17): Main Menu (saves the run, plain LoadScene back to 00_MainMenu — deliberately not SceneFlow.GoToScene, which would raise EnteredViaPortal and skip the next character select) / Character Select (non-interactable scaffold) / Settings (the shared SettingsPanelUI overlay) / Quit Game (saves, then exits).
 
@@ -153,6 +164,8 @@ Manager-style objects that exist today:
 - `AudioManager` (Scripts/Core/, Systems/AudioManager.prefab) — scene-local, duplicate self-destroys
 - `SaveSystem` (Scripts/Save/SaveSystem.cs) — attached to the `SaveManager` scene GameObject
 - `SceneFlow` (static class, Scripts/World/SceneFlow.cs) — scene transitions; fills the planned SceneLoader role
+- `LoadingTransition` (static class, Scripts/World/LoadingTransition.cs) — pending loading-screen destination + global transition guard, reset on Play start; consumed by `LoadingSceneController` in 99_Loading
+- `WaypointProgress` / `WaypointTravel` (static classes, Scripts/World/) — waypoint fast-travel discovery set (saved via SaveData.unlockedWaypointIds) and the one-shot cross-scene arrival request (2026-07-29); reset on Play start like the other world statics
 - `DungeonProgress` (Scripts/World/) — permanent boss-clear store, one per scene, restored from the save on load
 - `MapResetService` (Scripts/World/) — combat-scene volatile field-regenerate service
 - Pools: `ProjectilePool`, `DamageTextPool` (scene-local static-instance pools)
