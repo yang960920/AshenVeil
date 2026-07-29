@@ -4251,7 +4251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79435471401ada340bcf14c5a7d6c7a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.UI.MainMenuUI
-  startSceneName: 01_Town
+  startSceneName: 00_CharacterRoster
   communityUrl: https://www.mongma-studio.com/
   startButton: {fileID: 629665757}
   startLabel: {fileID: 1796822584}

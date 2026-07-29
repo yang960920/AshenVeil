@@ -51,7 +51,9 @@ namespace AshenVeil.EditorTools
         // hard margin line ever shows. 1 = exact cover; smaller = more zoom-out, thicker fade.
         private const float VideoZoom = 0.92f;
 
-        private const string StartSceneName = "01_Town";
+        // Start Game destination since slice 3 (2026-07-29): the character roster screen.
+        // The roster's Play confirmation is what continues into Town.
+        private const string StartSceneName = "00_CharacterRoster";
         private const string CommunityUrl = "https://www.mongma-studio.com/";
 
         // Menu button stack (reference resolution 1920x1080): bottom-right, top-to-bottom order.
