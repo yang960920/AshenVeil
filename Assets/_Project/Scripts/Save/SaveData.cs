@@ -20,6 +20,20 @@ namespace AshenVeil.Save
         /// <summary>PlayerClassData.ClassNameKey of the chosen class.</summary>
         public string classKey = "";
 
+        /// <summary>
+        /// Owning character id in the multi-character store (additive 2026-07-29, version
+        /// stays 1 like the other additive fields). Empty on the legacy single save and on
+        /// pre-feature files; used by CharacterRoster to rebuild a lost index.
+        /// </summary>
+        public string characterId = "";
+
+        /// <summary>
+        /// Display-name duplicate of the character index entry (additive 2026-07-29): the
+        /// index stays the authority, this copy only makes index recovery lossless. Empty on
+        /// legacy/pre-feature files.
+        /// </summary>
+        public string characterName = "";
+
         public int level = 1;
         public int xpIntoLevel;
         public int skillPoints;

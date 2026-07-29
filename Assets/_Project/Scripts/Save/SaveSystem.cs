@@ -13,11 +13,20 @@ using AshenVeil.World;
 namespace AshenVeil.Save
 {
     /// <summary>
-    /// Single-slot progression save (Docs/12, 2026-06-12): chosen class, level/XP/points,
-    /// purchased skill nodes, bag, and worn items as JSON in Application.persistentDataPath.
-    /// Autosaves (debounced) on inventory/equipment/skill-tree/progression changes, on the
-    /// boss kill, and on quit - but only after a run has started (class picked or save
-    /// continued), so the class select screen never overwrites a save by itself.
+    /// Progression save (Docs/12, 2026-06-12): chosen class, level/XP/points, purchased skill
+    /// nodes, bag, and worn items as JSON in Application.persistentDataPath. Autosaves
+    /// (debounced) on inventory/equipment/skill-tree/progression changes, on the boss kill,
+    /// and on quit - but only after a run has started (class picked or save continued), so
+    /// the class select screen never overwrites a save by itself.
+    ///
+    /// Multi-character foundation (owner request 2026-07-29): while ActiveCharacter holds a
+    /// valid character id, every read/write targets that character's own file through
+    /// CharacterRoster (and the character-index last-played metadata is kept fresh); while
+    /// no character is active - the entire current QA flow - the legacy single
+    /// ashenveil_save.json path behaves exactly as before. An active id that cannot be
+    /// resolved FAILS SAFE: nothing is read or written, so a bad id can never overwrite the
+    /// legacy save or another character's file. Writes are atomic with a .bak of the previous
+    /// content (AtomicJsonFile) on every path.
     /// Attach to: the SaveManager GameObject (created by AshenVeil > Setup > Build Save System).
     /// </summary>
     public class SaveSystem : MonoBehaviour
@@ -50,7 +59,41 @@ namespace AshenVeil.Save
         private bool initialized;
         private float lastWriteTime = float.NegativeInfinity;
 
-        private static string SaveFilePath => Path.Combine(Application.persistentDataPath, FileName);
+        // Lazily created so the legacy-only flow (no active character) never touches the
+        // character store at all. Tests inject a temp-rooted roster via reflection.
+        private CharacterRoster roster;
+
+        private CharacterRoster Roster
+        {
+            get
+            {
+                if (roster == null)
+                {
+                    roster = CharacterRoster.CreateDefault(registry);
+                }
+                return roster;
+            }
+        }
+
+        /// <summary>
+        /// The file this session saves to / loads from: the active character's own file, or
+        /// the legacy single save while no character is active. Null when an active id cannot
+        /// be resolved - callers fail safe (no read, no write) instead of falling back onto
+        /// the legacy file or any other character's file.
+        /// </summary>
+        private string ResolveSaveFilePath()
+        {
+            if (ActiveCharacter.HasActive)
+            {
+                string path = Roster.GetCharacterSavePath(ActiveCharacter.CurrentId);
+                if (path == null)
+                {
+                    Debug.LogError($"Active character id '{ActiveCharacter.CurrentId}' cannot be resolved; saving and loading stay disabled to protect the other save files.", this);
+                }
+                return path;
+            }
+            return Path.Combine(Application.persistentDataPath, FileName);
+        }
 
         private void Start()
         {
@@ -155,10 +198,11 @@ namespace AshenVeil.Save
             }
         }
 
-        /// <summary>True when a save file exists on disk.</summary>
+        /// <summary>True when this session's save file exists on disk (character or legacy scope).</summary>
         public bool HasSave()
         {
-            return File.Exists(SaveFilePath);
+            string path = ResolveSaveFilePath();
+            return path != null && File.Exists(path);
         }
 
         /// <summary>
@@ -206,12 +250,13 @@ namespace AshenVeil.Save
             return true;
         }
 
-        /// <summary>Deletes the save file (e.g. for QA). No-op when none exists.</summary>
+        /// <summary>Deletes this session's save file (e.g. for QA). No-op when none exists or the path cannot be resolved.</summary>
         public void DeleteSave()
         {
-            if (HasSave())
+            string path = ResolveSaveFilePath();
+            if (path != null && File.Exists(path))
             {
-                File.Delete(SaveFilePath);
+                File.Delete(path);
             }
         }
 
@@ -232,39 +277,91 @@ namespace AshenVeil.Save
                 return;
             }
 
-            try
+            string path = ResolveSaveFilePath();
+            if (path == null)
             {
-                File.WriteAllText(SaveFilePath, JsonUtility.ToJson(Capture(), prettyPrint: true));
+                return; // unresolved active character: fail safe, never touch another file
+            }
+
+            SaveData data = Capture();
+            string activeCharacterId = null;
+            if (ActiveCharacter.HasActive)
+            {
+                // Stamp ownership for index recovery and keep the list metadata fresh.
+                activeCharacterId = ActiveCharacter.CurrentId;
+                data.characterId = activeCharacterId;
+                if (Roster.TryGetEntry(activeCharacterId, out CharacterIndexEntry entry))
+                {
+                    data.characterName = entry.displayName;
+                }
+            }
+
+            if (AtomicJsonFile.Write(path, JsonUtility.ToJson(data, prettyPrint: true)))
+            {
+                // The index must never claim newer progress than the character file actually
+                // contains. Update its display metadata only after the authoritative save
+                // write succeeds.
+                if (activeCharacterId != null)
+                {
+                    CharacterRosterResult metadataResult = Roster.UpdateLastPlayed(
+                        activeCharacterId,
+                        data.level,
+                        UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+                    if (metadataResult != CharacterRosterResult.Success)
+                    {
+                        Debug.LogWarning(
+                            $"Character save succeeded, but roster metadata update failed ({metadataResult}). " +
+                            "The character file remains authoritative; a later successful save will retry the metadata update.",
+                            this);
+                    }
+                }
                 dirty = false;
                 lastWriteTime = Time.unscaledTime;
             }
-            catch (Exception exception)
+            else
             {
-                // A failed write must never break gameplay; report and retry on the next change.
-                Debug.LogError($"SaveSystem failed to write {SaveFilePath}: {exception.Message}", this);
+                // A failed write must never break gameplay (and the atomic path guarantees the
+                // previous good file survives it); report and retry on the next change.
+                Debug.LogError($"SaveSystem failed to write {path}.", this);
             }
         }
 
         private SaveData ReadFile()
         {
-            if (!HasSave())
+            string path = ResolveSaveFilePath();
+            if (path == null)
             {
-                return null;
+                return null; // unresolved active character: fail safe
             }
 
+            // Content-validated fallback: a main file that opens but fails parsing or the
+            // version check falls back to the .bak (the previous good write) before giving up.
+            string json = AtomicJsonFile.ReadValidatedWithBackupFallback(
+                path, candidate => ParseCurrentVersion(candidate) != null, out bool fromBackup);
+            if (json == null)
+            {
+                if (File.Exists(path))
+                {
+                    Debug.LogWarning($"Save file at {path} is unreadable or has an unsupported version (backup included); ignoring it.", this);
+                }
+                return null;
+            }
+            if (fromBackup)
+            {
+                Debug.LogWarning($"Save file at {path} was unreadable or invalid; continued from its .bak backup copy.", this);
+            }
+            return ParseCurrentVersion(json);
+        }
+
+        private static SaveData ParseCurrentVersion(string json)
+        {
             try
             {
-                var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SaveFilePath));
-                if (data == null || data.version != SaveData.CurrentVersion)
-                {
-                    Debug.LogWarning($"Save file at {SaveFilePath} has an unsupported version; ignoring it.", this);
-                    return null;
-                }
-                return data;
+                var data = JsonUtility.FromJson<SaveData>(json);
+                return data != null && data.version == SaveData.CurrentVersion ? data : null;
             }
-            catch (Exception exception)
+            catch (Exception)
             {
-                Debug.LogWarning($"SaveSystem failed to read {SaveFilePath}: {exception.Message}", this);
                 return null;
             }
         }
