@@ -1,15 +1,15 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using AshenVeil.World;
 
 namespace AshenVeil.UI
 {
     /// <summary>
     /// Main menu (00_MainMenu, Build Index 0): Start Game / Settings / Community / Quit Game.
-    /// Start loads the town scene with a plain LoadScene, so SceneFlow.EnteredViaPortal stays
-    /// false and the town's ClassSelectUI shows the class-select (character select) screen —
-    /// the "Start -> pick character -> Town" flow needs no new systems. Settings toggles the
+    /// Start travels to the town scene through the loading screen (LoadingTransition /
+    /// 99_Loading) WITHOUT raising SceneFlow.EnteredViaPortal, so the town's ClassSelectUI
+    /// still shows the class-select (character select) screen on arrival. Settings toggles the
     /// SettingsPanelUI overlay; Community opens the studio site in the default browser; Quit
     /// exits the application (stops Play Mode in the editor).
     /// All strings come from UiTextSource per the localization isolation rule.
@@ -111,9 +111,15 @@ namespace AshenVeil.UI
                 Debug.LogError("MainMenuUI has no start scene name; cannot start the game.", this);
                 return;
             }
+            if (LoadingTransition.IsTransitioning)
+            {
+                return; // double click while the loading screen is already on its way
+            }
             // Defensive: the menu never pauses, but a stray 0 timescale must not carry into Town.
             Time.timeScale = 1f;
-            SceneManager.LoadScene(startSceneName);
+            // Deliberately NOT SceneFlow.GoToScene: a menu start is not portal travel, so
+            // EnteredViaPortal stays false and the class-select screen shows on arrival.
+            LoadingTransition.BeginTransition(startSceneName);
         }
 
         private void OpenSettings()

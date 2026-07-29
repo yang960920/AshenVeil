@@ -959,20 +959,11 @@ namespace AshenVeil.EditorTools
 
         private static void SetBuildSettings()
         {
-            // The main menu (00_MainMenu) stays first when it exists so rebuilding the town never
-            // knocks it out of Build Settings; before it is built, Town remains the start scene.
-            const string mainMenuPath = "Assets/_Project/Scenes/00_MainMenu.unity";
-            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
-            if (System.IO.File.Exists(mainMenuPath))
-            {
-                scenes.Add(new EditorBuildSettingsScene(mainMenuPath, true));
-            }
-            scenes.Add(new EditorBuildSettingsScene(TownScenePath, true));
-            scenes.Add(new EditorBuildSettingsScene(CombatScenePath, true));
-            EditorBuildSettings.scenes = scenes.ToArray();
-            Debug.Log(scenes.Count == 3
-                ? "Build Settings set: [0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts."
-                : "Build Settings set: [0] 01_Town, [1] 02_Dungeon01_RuinedOutskirts (00_MainMenu not built yet).");
+            // Shared canonical list (LoadingSetupBuilder): [0] 00_MainMenu, [1] 01_Town,
+            // [2] 02_Dungeon01_RuinedOutskirts, [3] 99_Loading - scenes that do not exist yet
+            // are skipped, so rebuilding the town can neither knock the menu/loading scenes out
+            // of Build Settings nor shift the fixed indices.
+            LoadingSetupBuilder.ApplyBuildSettings();
         }
     }
 }

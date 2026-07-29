@@ -161,3 +161,29 @@ Used In: 00_MainMenu background music (independent loop; the menu
 Date Added: 2026-07-19
 Notes: Steam AI content disclosure applies (AI-generated music).
 ```
+
+### Kling AI video generation - project videos
+
+```text
+Asset Name: AI-generated video source (currently: main menu background video)
+File Path: Assets/_Project/Art/MainMenu/MainMenu_Background.mp4 (v1 2026-07-16,
+           replaced in place by v2 2026-07-17; the only video asset in the
+           project at the time of this record)
+Source: Kling AI video generation service (owner account)
+Author: Project owner using Kling AI
+License: Kling AI paid-tier terms (owner attestation 2026-07-29: project
+         videos are produced with Kling AI under an ACTIVE PAID subscription)
+Commercial Use Allowed: Per Kling AI's paid-tier terms; owner attests
+         paid-subscription generation. Capturing the applicable terms text,
+         plan level and generation records into the compliance evidence pack
+         is pending (same follow-up pattern as the Tripo/Gemini records).
+Modification Allowed: Yes (transcode, crop, RenderTexture playback, crossfade
+         looping in-engine)
+Attribution Required: None identified; retain internal provenance
+Used In: 00_MainMenu looping background video (VideoPlayer -> RenderTexture ->
+         RawImage crossfade pair)
+Date Added: 2026-07-29 (attestation; asset itself delivered 2026-07-16/17)
+Notes: Steam AI content disclosure applies (AI-generated video). Future video
+       deliveries fall under this record unless the owner states a different
+       tool; per-delivery entries stay in Docs/17.
+```

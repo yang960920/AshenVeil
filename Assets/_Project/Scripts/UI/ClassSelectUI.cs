@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,7 +14,9 @@ namespace AshenVeil.UI
     /// PlayerController.SetClass and unpauses. Also shows the controls reference.
     /// When the scene was entered through an in-game portal (SceneFlow.EnteredViaPortal, Docs/12
     /// 2026-06-21) it auto-restores the run from the save and skips the screen, so travelling between
-    /// Town and Combat never re-prompts for a class or blocks progress.
+    /// Town and Combat never re-prompts for a class or blocks progress. Portal arrivals already went
+    /// through the dedicated 99_Loading scene, so the auto-restore path deliberately shows NO second
+    /// loading overlay; only a pick/Continue on this screen plays the short unscaled-time overlay.
     /// All strings come from UiTextSource per the localization isolation rule.
     /// Attach to: the ClassSelectPanel object under HUD_Canvas
     /// (created by AshenVeil > Setup > Build Demo Flow UI).
@@ -59,9 +62,19 @@ namespace AshenVeil.UI
         [Tooltip("Continue button label, filled from ui.intro.continue.")]
         [SerializeField] private TMP_Text continueLabel;
 
+        [Tooltip("Loading overlay shown briefly after a class pick / Continue (unscaled time). Wired by AshenVeil > Setup > Build Loading Screen; optional - when missing the game starts immediately with a console warning.")]
+        [SerializeField] private LoadingScreenView loadingOverlay;
+
+        [Tooltip("Seconds (unscaled) the start-game overlay takes to fill its bar 0 -> 100%. Keep short; this is presentation, not real loading.")]
+        [SerializeField] private float startOverlaySeconds = 0.65f;
+
         // Set when the scene was entered via a portal; the restore is deferred to the first Update
         // so it runs after every Start (notably PlayerController.Start, which rebuilds the skill tree).
         private bool pendingPortalRestore;
+
+        // Latched by the first successful pick/continue; blocks every further button press so
+        // SetClass/BeginNewRun/ContinueRun can never run twice for one start.
+        private bool startInProgress;
 
         private void Start()
         {
@@ -162,6 +175,14 @@ namespace AshenVeil.UI
 
         private void Select(PlayerClassData classData)
         {
+            if (startInProgress)
+            {
+                return; // a start is already underway; ignore further clicks
+            }
+            startInProgress = true;
+            SetChoiceButtonsInteractable(false);
+
+            // Original order preserved: apply the class, then begin the new run - exactly once.
             if (player != null && classData != null)
             {
                 player.SetClass(classData);
@@ -173,25 +194,90 @@ namespace AshenVeil.UI
                 saveSystem.BeginNewRun();
             }
 
-            Time.timeScale = 1f;
-            if (panelRoot != null)
-            {
-                panelRoot.SetActive(false);
-            }
+            FinishStart();
         }
 
         /// <summary>Continue button: restores the save and unpauses. Stays on this screen when loading fails.</summary>
         private void ContinueSaved()
         {
+            if (startInProgress)
+            {
+                return;
+            }
+
+            // Restore FIRST: when it fails the screen stays fully interactive - never a
+            // loading overlay stuck over a run that did not start.
             if (saveSystem == null || !saveSystem.ContinueRun())
             {
                 return;
             }
 
-            Time.timeScale = 1f;
+            startInProgress = true;
+            SetChoiceButtonsInteractable(false);
+            FinishStart();
+        }
+
+        /// <summary>
+        /// Plays the short start-game loading overlay, then closes the screen and unpauses.
+        /// Falls back to an immediate start when no overlay is wired, so a missing reference
+        /// can never soft-lock the game on the class-select screen.
+        /// </summary>
+        private void FinishStart()
+        {
+            if (loadingOverlay == null)
+            {
+                Debug.LogWarning("ClassSelectUI has no loading overlay wired; starting without the transition.", this);
+                CloseAndUnpause();
+                return;
+            }
+            StartCoroutine(StartGameOverlay());
+        }
+
+        // Runs on unscaled time: the game is still paused (timeScale 0) under this overlay.
+        private IEnumerator StartGameOverlay()
+        {
+            loadingOverlay.Show();
+            loadingOverlay.SetProgress(0f);
+
+            float duration = Mathf.Max(0.1f, startOverlaySeconds);
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                loadingOverlay.SetProgress(elapsed / duration);
+                yield return null;
+            }
+
+            // The full bar must be visible for at least one rendered frame before anything closes.
+            loadingOverlay.SetProgress(1f);
+            yield return null;
+
+            loadingOverlay.Hide();
+            CloseAndUnpause();
+        }
+
+        private void CloseAndUnpause()
+        {
             if (panelRoot != null)
             {
                 panelRoot.SetActive(false);
+            }
+            Time.timeScale = 1f;
+        }
+
+        private void SetChoiceButtonsInteractable(bool interactable)
+        {
+            if (berserkerButton != null)
+            {
+                berserkerButton.interactable = interactable;
+            }
+            if (arcanistButton != null)
+            {
+                arcanistButton.interactable = interactable;
+            }
+            if (continueButton != null)
+            {
+                continueButton.interactable = interactable;
             }
         }
     }

@@ -28,8 +28,8 @@ namespace AshenVeil.EditorTools
     /// the settings master volume (AudioListener.volume) covers it like every other source.
     ///
     /// Re-run safe: when 00_MainMenu.unity already exists it asks for confirmation, then
-    /// overwrites it. Also (re)writes Build Settings to
-    /// [0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts.
+    /// overwrites it. Also (re)writes Build Settings through the shared canonical list to
+    /// [0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts, [3] 99_Loading.
     /// </summary>
     public static class MainMenuSceneBuilder
     {
@@ -134,8 +134,8 @@ namespace AshenVeil.EditorTools
             // GUID (2026-07-19 audit finding: startup scene registered as 00000000...).
             SetBuildSettings();
             Debug.Log("AshenVeil main menu scene built (00_MainMenu): crossfade-looping background video, logo header, " +
-                      "Start/Settings/Community/Quit stack, settings overlay. Build Settings set to " +
-                      "[0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts.");
+                      "Start/Settings/Community/Quit stack, settings overlay. Build Settings rewritten " +
+                      "(see the Build Settings log line above for the exact scene list).");
         }
 
         private static Sprite LoadUiSprite(string path)
@@ -592,15 +592,11 @@ namespace AshenVeil.EditorTools
 
         private static void SetBuildSettings()
         {
-            // GUID-based entries: the path constructor silently stores a zero GUID whenever the
-            // path cannot be resolved to a saved asset, which is exactly how the startup scene
-            // ended up registered as 00000000... (2026-07-19 audit finding).
-            EditorBuildSettings.scenes = new[]
-            {
-                new EditorBuildSettingsScene(new GUID(AssetDatabase.AssetPathToGUID(ScenePath)), true),
-                new EditorBuildSettingsScene(new GUID(AssetDatabase.AssetPathToGUID(TownScenePath)), true),
-                new EditorBuildSettingsScene(new GUID(AssetDatabase.AssetPathToGUID(CombatScenePath)), true),
-            };
+            // Shared canonical list (LoadingSetupBuilder): [0] 00_MainMenu, [1] 01_Town,
+            // [2] 02_Dungeon01_RuinedOutskirts, [3] 99_Loading. GUID-based entries, missing
+            // scenes skipped - so rebuilding the menu never drops 99_Loading and never writes
+            // a zero-GUID entry (2026-07-19 audit finding).
+            LoadingSetupBuilder.ApplyBuildSettings();
         }
     }
 }

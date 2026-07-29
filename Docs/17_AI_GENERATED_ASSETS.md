@@ -240,6 +240,29 @@ Verified Runtime Behavior: 8-direction mapping and facing locks, hit/apply timin
 Remaining Records Only: generating-tool/model commercial-use documentation, Steam AI disclosure alignment and Git LFS policy. These are administrative/repository tasks, not unfinished animation implementation.
 ```
 
+### Berserker sprite-sheet AI source clarification (owner confirmation 2026-07-29)
+
+```text
+Owner Attestation: The AI-generation source of the Ashbound Berserker sprite
+                   sheets is GPT.
+Authoritative Recording Rule:
+  - Record GPT as the AI-generation source for the Berserker sprite sheets.
+  - Do not substitute Blender, Mixamo or ComfyUI for GPT in the generating-tool
+    field. If evidence confirms their use, record them separately as retargeting,
+    animation, rendering, composition or post-processing stages.
+  - Do not add Tripo to a Berserker asset record unless an asset-specific Job ID
+    or source-to-final mapping proves that it contributed to that asset.
+Evidence Status: Source family confirmed by the owner. Exact GPT product/service,
+                 model/version, plan, generation date, prompt, seed/workflow and
+                 commercial-use terms still require evidence and remain open.
+Scope: This clarification applies to the nine Berserker sprite-sheet records
+       marked TO FILL IN above. It does not by itself clear those records.
+Steam Survey Rule: Disclose the GPT-generated source and separately describe any
+                   verified downstream processing for assets included in the
+                   submitted build. Keep superseded and non-shipping assets
+                   distinguished from current release assets.
+```
+
 ### Tripo paid-plan provenance evidence (2026-07-19)
 
 ```text
@@ -619,7 +642,10 @@ Approved for Demo: pending owner Play Mode 실측 + base-model license record.
 ```text
 Asset Name: Main menu looping background video
 File Path: Assets/_Project/Art/MainMenu/MainMenu_Background.mp4
-AI Tool: Owner's generation pipeline (delivered as 메인메뉴.mp4, ~1.1MB, 3836x2160).
+AI Tool: Kling AI video generation, owner's PAID subscription (owner
+      confirmation 2026-07-29: project videos are produced with Kling AI under
+      an active subscription; applies to both the v1 and v2 deliveries below).
+      Delivered as 메인메뉴.mp4 (~1.1MB, 3836x2160).
       REPLACED 2026-07-17 by owner-delivered 메인메뉴_2.mp4 (~8MB, 1916x1080),
       overwritten in place - same path/GUID, scene reference untouched; re-running
       Build Main Menu Scene resizes the RenderTexture to the new dimensions.
@@ -629,9 +655,12 @@ Edited By: Claude Code copied it into the project unmodified (English filename o
       routed through an AudioSource so the settings master volume applies.
 Used In: 00_MainMenu scene background (built by AshenVeil > Setup > Build Main Menu Scene).
 Risk Notes: Player-facing AI-generated content -> Steam AI content disclosure applies.
-      CONFIRM the generation tool permitted commercial use. Codec must be H.264 for
+      Kling AI paid-subscription source attested by the owner 2026-07-29;
+      capturing the applicable Kling AI paid-tier terms and the plan/generation
+      records into the compliance evidence pack is pending (same follow-up
+      pattern as the Tripo/Gemini records; see Docs/16). Codec must be H.264 for
       Windows playback; verify the import shows no transcode warnings.
-Approved for Demo: pending owner Play Mode 실측 + tool license record.
+Approved for Demo: pending owner Play Mode 실측 + Kling AI terms/plan evidence capture.
 ```
 
 ### Main menu logo (2026-07-16)
@@ -648,4 +677,35 @@ Used In: 00_MainMenu scene header (Diablo-2-style centered logo).
 Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure applies.
       CONFIRM the generation tool permitted commercial use.
 Approved for Demo: pending owner Play Mode 실측 + tool license record.
+```
+
+### Loading screen background - owner-provided image (2026-07-29)
+
+```text
+Asset Name: Loading screen fullscreen background
+File Path: Assets/_Project/Art/UI/Loading/Loading_Background.png (byte-identical
+      copy of the owner-provided Downloads/loading_Scean.png, 1672x941 RGBA;
+      the original file was left in place untouched, English filename only).
+AI Tool: GPT image generation (owner confirmation 2026-07-29) - consistent with
+      the project rule that plain image deliveries are GPT-only (Docs/17
+      2026-07-19 pipeline rule). Exact GPT product/service, model/version,
+      plan, prompt and commercial-use terms still require evidence and remain
+      open, same as the Berserker sprite-sheet records.
+Generated Date: unknown (delivered 2026-07-29).
+Edited By: Claude Code copied it into the project unmodified. Imported as a UI
+      sprite (Single, Full Rect, no mipmaps, Clamp, Bilinear, max 2048,
+      Uncompressed like the other fullscreen menu art). Shown through an
+      AspectRatioFitter in Envelope Parent mode, so every display aspect
+      center-crops instead of stretching the art.
+Used In: Prefabs/UI/LoadingScreen.prefab - the 99_Loading scene transition
+      screen and the short start-game overlay in 01_Town /
+      02_Dungeon01_RuinedOutskirts (built by AshenVeil > Setup > Build Loading
+      Screen).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. CONFIRM the GPT product's commercial-use terms and record the
+      prompt/generation evidence (same open item as the Berserker sheets).
+Git LFS: stored under the Assets/_Project/Art PNG rule (verified with
+      git check-attr: filter/diff/merge = lfs).
+Approved for Demo: Pending owner Play Mode pass. GPT source confirmed by the
+      owner 2026-07-29; product/plan/prompt/terms evidence still open.
 ```
