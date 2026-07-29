@@ -129,8 +129,10 @@ namespace AshenVeil.EditorTools
 
         /// <summary>
         /// Canonical Build Settings list, shared by every scene builder so re-running any of
-        /// them can never drop 99_Loading or reorder the first three scenes:
-        /// [0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts, [3] 99_Loading.
+        /// them can never drop a scene or reorder the fixed indices:
+        /// [0] 00_MainMenu, [1] 01_Town, [2] 02_Dungeon01_RuinedOutskirts, [3] 99_Loading,
+        /// [4] 00_CharacterRoster, [5] 00_CharacterCreate (each new scene appended LAST -
+        /// 2026-07-29 - so the existing indices never shift).
         /// Scenes whose asset does not exist yet are skipped (never a zero-GUID entry).
         /// </summary>
         internal static void ApplyBuildSettings()
@@ -140,6 +142,8 @@ namespace AshenVeil.EditorTools
             AddSceneIfPresent(scenes, TownScenePath);
             AddSceneIfPresent(scenes, CombatScenePath);
             AddSceneIfPresent(scenes, LoadingScenePath);
+            AddSceneIfPresent(scenes, CharacterRosterSceneBuilder.ScenePath);
+            AddSceneIfPresent(scenes, CharacterCreateSceneBuilder.ScenePath);
             EditorBuildSettings.scenes = scenes.ToArray();
 
             var names = new List<string>();

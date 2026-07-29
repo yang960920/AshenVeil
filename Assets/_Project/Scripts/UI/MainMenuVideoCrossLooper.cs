@@ -161,6 +161,20 @@ namespace AshenVeil.UI
             fading = false;
         }
 
+        // Scene changes / disabling must never leave a decoder running in the background
+        // (also required by the character roster scene, which reuses this component).
+        private void OnDisable()
+        {
+            if (playerA != null)
+            {
+                playerA.Stop();
+            }
+            if (playerB != null)
+            {
+                playerB.Stop();
+            }
+        }
+
         private static void SetAlpha(RawImage image, float alpha)
         {
             if (image == null)

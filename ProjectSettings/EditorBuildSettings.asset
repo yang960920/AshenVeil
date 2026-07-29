@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/99_Loading.unity
     guid: b75e0e24041631948a6acafe98b4ca58
+  - enabled: 1
+    path: Assets/_Project/Scenes/00_CharacterRoster.unity
+    guid: 109446c2ad05421488ac361390592e9f
+  - enabled: 1
+    path: Assets/_Project/Scenes/00_CharacterCreate.unity
+    guid: a736c6e8be7bb0e469f5c9edb40da157
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: a9abad5df4de13b4f84ea3cab20210c4, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

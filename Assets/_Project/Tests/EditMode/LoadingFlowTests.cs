@@ -11,8 +11,8 @@ namespace AshenVeil.Tests.EditMode
     /// validation never leaks the transition guard or a pending target, SceneFlow.GoToScene
     /// keeps its existing empty-name contract and never leaks EnteredViaPortal on an invalid
     /// destination, the progress math is normalized/terminating, and Build Settings hold the
-    /// four scenes in their fixed order with valid GUIDs. Actual scene loading and the visual
-    /// overlay are Play-Mode concerns left to the manual checklist.
+    /// six project scenes in their fixed order with valid GUIDs. Actual scene loading and the
+    /// visual overlay are Play-Mode concerns left to the manual checklist.
     /// </summary>
     public class LoadingFlowTests
     {
@@ -156,19 +156,24 @@ namespace AshenVeil.Tests.EditMode
         // ---- Build Settings ----
 
         [Test]
-        public void BuildSettings_HoldFourScenesInFixedOrder_WithValidGuids()
+        public void BuildSettings_HoldScenesInFixedOrder_WithValidGuids()
         {
+            // The first four indices are a fixed contract; 00_CharacterRoster and
+            // 00_CharacterCreate (both 2026-07-29) may only ever be APPENDED after them,
+            // in that order - existing indices never shift.
             string[] expected =
             {
                 "Assets/_Project/Scenes/00_MainMenu.unity",
                 "Assets/_Project/Scenes/01_Town.unity",
                 "Assets/_Project/Scenes/02_Dungeon01_RuinedOutskirts.unity",
                 "Assets/_Project/Scenes/99_Loading.unity",
+                "Assets/_Project/Scenes/00_CharacterRoster.unity",
+                "Assets/_Project/Scenes/00_CharacterCreate.unity",
             };
 
             EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
             Assert.AreEqual(expected.Length, scenes.Length,
-                "Build Settings must hold exactly the four project scenes.");
+                "Build Settings must hold exactly the six project scenes (indices 0-5).");
             for (int i = 0; i < expected.Length; i++)
             {
                 Assert.AreEqual(expected[i], scenes[i].path, $"Build Index {i} must stay fixed.");

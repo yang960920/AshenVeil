@@ -45,6 +45,12 @@ namespace AshenVeil.EditorTools
         private const string TownArtFolder = "Assets/_Project/Art/Town";
         private const string TownTileFolder = "Assets/_Project/Art/Tilesets/Town";
 
+        // WallFaceTile's private serialized collider field, pinned to Grid wherever the town wall
+        // tile is written (LoadOrCreateTownWallTile / RepairTownWallCollision) so the walls can
+        // never silently regress to render-only. See BUG-012.
+        private const string WallColliderTypeProperty = "colliderType";
+        private const string TownWallTilePath = TownTileFolder + "/Tile_TownWall.asset";
+
         // Deterministic variant picks: rebuilding the town always stamps the same pattern.
         private const int TileVariantSeed = 20260714;
 
@@ -265,6 +271,11 @@ namespace AshenVeil.EditorTools
                     }
                 }
             }
+
+            // The colliders above were attached BEFORE any tile existed, so the composite has never
+            // seen the 108 wall cells. Without this bake the scene serializes an empty
+            // CompositeCollider2D and the finished walls render but never collide (BUG-012).
+            BakeWallCollision(walls, "Build Town Scene");
         }
 
         /// <summary>
@@ -745,7 +756,7 @@ namespace AshenVeil.EditorTools
                 AssetDatabase.CreateFolder("Assets/_Project/Art/Tilesets", "Town");
             }
 
-            string path = $"{TownTileFolder}/Tile_TownWall.asset";
+            string path = TownWallTilePath;
             WallFaceTile tile = AssetDatabase.LoadAssetAtPath<WallFaceTile>(path);
             if (tile == null)
             {
@@ -772,10 +783,208 @@ namespace AshenVeil.EditorTools
             {
                 faceList.GetArrayElementAtIndex(i).objectReferenceValue = faces[i];
             }
+            // WallFaceTile.GetTileData copies this value straight into tileData.colliderType, so a
+            // None here produces walls that render but never collide. Pin it explicitly instead of
+            // trusting the field initializer to survive future asset edits (BUG-012).
+            so.FindProperty(WallColliderTypeProperty).enumValueIndex = (int)Tile.ColliderType.Grid;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(tile);
             AssetDatabase.SaveAssets();
             return tile;
+        }
+
+        /// <summary>
+        /// Repairs the wall collision of the ALREADY BUILT 01_Town scene in place - the targeted
+        /// alternative to re-running Build Town Scene, which would overwrite the healer, portal, UI
+        /// and every hand placement. Pins the wall tile's collider type, then rebakes and verifies
+        /// the physics geometry. Edit Mode only; the scene is left dirty for a manual save.
+        /// Menu: AshenVeil > Setup > Repair Town Wall Collision.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Repair Town Wall Collision")]
+        public static void RepairTownWallCollision()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Repair Town Wall Collision must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            Scene active = SceneManager.GetActiveScene();
+            if (active.path != TownScenePath)
+            {
+                Debug.LogError($"Open {TownScenePath} and make it the active scene before running " +
+                    $"Repair Town Wall Collision (active scene is '{active.path}').");
+                return;
+            }
+
+            GameObject field = GameObject.Find("TownField");
+            Transform wallsTransform = field != null ? field.transform.Find("Walls") : null;
+            Tilemap walls = wallsTransform != null ? wallsTransform.GetComponent<Tilemap>() : null;
+            if (walls == null)
+            {
+                Debug.LogError("TownField/Walls (with a Tilemap) was not found in the open Town scene.");
+                return;
+            }
+
+            PinTownWallColliderType();
+
+            if (!BakeWallCollision(walls, "Repair Town Wall Collision"))
+            {
+                return;
+            }
+
+            EditorSceneManager.MarkSceneDirty(active);
+            Debug.Log("Town wall collision repaired. Save the scene (Ctrl+S) to keep it - the baked " +
+                "CompositeCollider2D paths only survive a domain reload once the scene is written.");
+        }
+
+        /// <summary>
+        /// Forces the existing Tile_TownWall asset back to a Grid collider without touching its
+        /// sprites, so the repair path does not depend on the source textures still being present.
+        /// Silently skips when the asset has not been created yet.
+        /// </summary>
+        private static void PinTownWallColliderType()
+        {
+            var tile = AssetDatabase.LoadAssetAtPath<WallFaceTile>(TownWallTilePath);
+            if (tile == null)
+            {
+                return;
+            }
+
+            var so = new SerializedObject(tile);
+            SerializedProperty colliderType = so.FindProperty(WallColliderTypeProperty);
+            if (colliderType.enumValueIndex == (int)Tile.ColliderType.Grid)
+            {
+                return;
+            }
+
+            colliderType.enumValueIndex = (int)Tile.ColliderType.Grid;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(tile);
+            AssetDatabase.SaveAssets();
+            Debug.Log("Tile_TownWall colliderType was not Grid; pinned it back to Grid.");
+        }
+
+        /// <summary>
+        /// Rebuilds the wall tilemap's physics geometry, escalating through progressively harder
+        /// rebuild paths until baked composite paths exist. The owner's first repair run
+        /// (2026-07-29) proved the gentle chain alone can leave everything at zero even with
+        /// healthy Grid tile data, so each stage attacks a different suspect and the logs carry
+        /// enough numbers to pinpoint the failing side (tile data vs collider vs composite).
+        /// Edit-time only - nothing here runs per frame.
+        /// </summary>
+        private static bool BakeWallCollision(Tilemap walls, string context)
+        {
+            var tilemapCollider = walls.GetComponent<TilemapCollider2D>();
+            var composite = walls.GetComponent<CompositeCollider2D>();
+            var body = walls.GetComponent<Rigidbody2D>();
+            if (tilemapCollider == null || composite == null || body == null)
+            {
+                Debug.LogError($"{context}: TownField/Walls is missing TilemapCollider2D, " +
+                    "CompositeCollider2D or Rigidbody2D - cannot bake wall collision.", walls);
+                return false;
+            }
+
+            // Ground truth before touching anything: how many cells the TILEMAP itself reports as
+            // collider-bearing. gridCells matching the tile count proves the tile data is healthy
+            // and any remaining failure lives in the collider/composite chain, not the tiles.
+            int tileCells = 0, gridCells = 0;
+            foreach (Vector3Int cell in walls.cellBounds.allPositionsWithin)
+            {
+                if (walls.GetTile(cell) == null)
+                {
+                    continue;
+                }
+                tileCells++;
+                if (walls.GetColliderType(cell) == Tile.ColliderType.Grid)
+                {
+                    gridCells++;
+                }
+            }
+            Debug.Log($"{context}: diagnostics - cellBounds={walls.cellBounds}, tiles={tileCells}, " +
+                $"gridColliderCells={gridCells}, colliderEnabled={tilemapCollider.enabled}, " +
+                $"compositeEnabled={composite.enabled}, bodySimulated={body.simulated}, " +
+                $"hasTilemapChanges={tilemapCollider.hasTilemapChanges}", walls);
+
+            // Stage 1 - the documented refresh chain.
+            string stage = "stage 1 (refresh chain)";
+            walls.RefreshAllTiles();
+            tilemapCollider.ProcessTilemapChanges();
+            composite.GenerateGeometry();
+
+            // Stage 2 - enabled-toggle full rebuild. ProcessTilemapChanges only consumes QUEUED
+            // changes; a collider deserialized as "up to date, zero shapes" can have an empty queue,
+            // and RefreshAllTiles does not necessarily requeue cells it considers unchanged.
+            // Toggling the collider discards its state and rebuilds every shape from the tilemap.
+            if (!HasBakedPaths(composite))
+            {
+                stage = "stage 2 (collider enabled-toggle)";
+                tilemapCollider.enabled = false;
+                tilemapCollider.enabled = true;
+                tilemapCollider.ProcessTilemapChanges();
+                composite.GenerateGeometry();
+            }
+
+            // Stage 3 - composite bisect. Detach the collider from the composite so it must build
+            // STANDALONE shapes: shapeCount here is the decisive diagnostic (0 = the collider side
+            // is broken, >0 = the tilemap collider is fine and only the merge is failing), then
+            // re-merge and regenerate.
+            int standaloneShapes = -1;
+            if (!HasBakedPaths(composite))
+            {
+                stage = "stage 3 (composite bisect)";
+                tilemapCollider.compositeOperation = Collider2D.CompositeOperation.None;
+                tilemapCollider.ProcessTilemapChanges();
+                standaloneShapes = tilemapCollider.shapeCount;
+                tilemapCollider.compositeOperation = Collider2D.CompositeOperation.Merge;
+                tilemapCollider.ProcessTilemapChanges();
+                composite.GenerateGeometry();
+            }
+
+            // Stage 4 - rebuild the CompositeCollider2D in place. Its serialized "zero paths,
+            // nothing pending" state is the last suspect; a fresh component gets the same defaults
+            // the dungeon uses (Outlines geometry, Synchronous generation) and forces a full bake.
+            if (!HasBakedPaths(composite))
+            {
+                stage = "stage 4 (composite component rebuild)";
+                Object.DestroyImmediate(composite);
+                composite = walls.gameObject.AddComponent<CompositeCollider2D>();
+                tilemapCollider.ProcessTilemapChanges();
+                composite.GenerateGeometry();
+            }
+
+            EditorUtility.SetDirty(walls);
+            EditorUtility.SetDirty(tilemapCollider);
+            EditorUtility.SetDirty(composite);
+
+            // shapeCount/attachedColliderCount are informational: a collider merged into a
+            // composite legitimately reports 0 shapes, and edit-mode physics can attach lazily.
+            // The serialized composite paths are what actually blocks the player.
+            string measured = $"shapeCount={tilemapCollider.shapeCount}, " +
+                $"bounds.size={tilemapCollider.bounds.size}, pathCount={composite.pathCount}, " +
+                $"pointCount={composite.pointCount}, attachedColliderCount={body.attachedColliderCount}, " +
+                $"standaloneShapeCount={(standaloneShapes < 0 ? "skipped" : standaloneShapes.ToString())}";
+
+            if (!HasBakedPaths(composite))
+            {
+                Debug.LogError($"{context}: wall collision is still empty after all rebuild stages " +
+                    $"({measured}). Interpretation: gridColliderCells={gridCells} - 0 means the tile " +
+                    "data itself reports no collider; matching the tile count with " +
+                    "standaloneShapeCount 0 means TilemapCollider2D cannot build shapes; matching " +
+                    "with standaloneShapeCount > 0 means only the composite merge is failing.", walls);
+                return false;
+            }
+
+            Debug.Log($"{context}: wall collision baked at {stage} ({measured}).", walls);
+            return true;
+        }
+
+        /// <summary>Pass condition for the bake: real serialized composite paths. The attached
+        /// collider count is deliberately NOT gated on - edit-mode physics may report attachment
+        /// lazily, and the baked paths are what the scene persists and the player collides with.</summary>
+        private static bool HasBakedPaths(CompositeCollider2D composite)
+        {
+            return composite != null && composite.pathCount > 0 && composite.pointCount > 0;
         }
 
         /// <summary>
