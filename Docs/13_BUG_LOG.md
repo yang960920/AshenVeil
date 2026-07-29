@@ -235,3 +235,88 @@ Fixed By: EnemyController melee is proximity-based now: TryMeleeAttack (Update) 
 Test Result: Pending owner Play Mode pass (surround with 3+ thralls: all front-ring
     enemies swing and stack damage; numbers appear for melee/pulse/explosion/boss hits).
 ```
+
+### BUG-012 — Town outer walls are visible but the player walks through them
+
+```text
+Bug ID: BUG-012
+Date: 2026-07-29
+Build: main @ 6f12e5d (art: replace berserker q-skill sheets with v9 motion)
+Severity: P1
+Area: World / Town
+Symptom: In 01_Town the TownField/Walls palisade renders correctly, but the player passes
+    through the north, south, east and west walls in every direction (owner report).
+Reproduction Steps: Open 01_Town, enter as Berserker, walk into any outer wall.
+Expected: The outer walls block movement, exactly like the dungeon walls.
+Actual: Owner measurement, identical in Edit Mode and Play Mode:
+    TilemapCollider2D.shapeCount = 0, TilemapCollider2D.bounds.size = (0,0,0),
+    CompositeCollider2D.pathCount = 0, CompositeCollider2D.pointCount = 0,
+    Rigidbody2D.attachedColliderCount = 0.
+Suspected Cause: NOT the tile data. Scene YAML verification showed the 108 wall cells are
+    serialized with m_AllTileFlags 2147483651 (0x80000003 = ColliderType.Grid +
+    LockColor|LockTransform), matching the dungeon walls exactly, and Tile_TownWall.asset
+    already carries colliderType 2 (Grid). The Grid cell size, the Obstacle layer 9, the
+    static Rigidbody2D and the TilemapCollider2D composite operation (Merge) are all
+    identical to the dungeon field. The difference is the BAKED GEOMETRY: the dungeon
+    walls serialize real path data under CompositeCollider2D.m_ColliderPaths, while
+    01_Town serializes `m_ColliderPaths: []` and `m_CompositePaths.m_Paths: []`.
+    CompositeCollider2D persists its generated paths in the scene, so a field saved before
+    the geometry was ever generated loads back empty and nothing re-triggers generation.
+    Root cause: TownSceneBuilder.BuildTownRoom attaches TilemapCollider2D +
+    Rigidbody2D + CompositeCollider2D BEFORE placing any tile, then never calls
+    RefreshAllTiles / ProcessTilemapChanges / GenerateGeometry and never verifies the
+    result. The dungeon field only works because later editor sessions happened to
+    regenerate and re-save it. Secondary risk: LoadOrCreateTownWallTile rewrote sprites and
+    grid sizes but never pinned colliderType, so the asset could silently drift to None.
+Fixed By: TownSceneBuilder.cs only (no scene rebuild - re-running Build Town Scene would
+    overwrite the healer, waystone, UI and hand placements).
+    1. LoadOrCreateTownWallTile now pins the WallFaceTile `colliderType` serialized field to
+       Tile.ColliderType.Grid via SerializedObject on every create/update.
+    2. New BakeWallCollision helper runs walls.RefreshAllTiles() ->
+       TilemapCollider2D.ProcessTilemapChanges() -> CompositeCollider2D.GenerateGeometry(),
+       marks the three components dirty, then VERIFIES and logs shapeCount, bounds.size,
+       pathCount, pointCount and attachedColliderCount, erroring out when the geometry is
+       still empty. BuildTownRoom calls it after tile placement so a fresh bake can never
+       ship empty collision again.
+    3. New menu AshenVeil > Setup > Repair Town Wall Collision repairs the EXISTING
+       01_Town scene in place: Edit Mode only, refuses to run unless 01_Town is the active
+       scene, re-pins the tile collider type, rebakes, verifies, marks the scene dirty.
+    All three APIs verified present and parameterless in Unity 6000.3.5f2 XML docs
+    (Tilemap.RefreshAllTiles, TilemapCollider2D.ProcessTilemapChanges,
+    CompositeCollider2D.GenerateGeometry). Nothing runs per frame - Editor-only.
+    Note: shapeCount is logged but NOT used as a pass condition; a TilemapCollider2D merged
+    into a composite legitimately reports 0 because the composite owns the simulated shapes.
+    The pass condition is pathCount > 0 && pointCount > 0 (attachedColliderCount is logged
+    only - edit-mode physics can attach lazily).
+    4. Follow-up 2026-07-29: the owner's first Repair run still measured all zeros even
+       though the pin step confirmed the in-memory tile asset was already Grid - so the
+       tile data is healthy and the refresh chain alone cannot revive this collider.
+       BakeWallCollision now escalates through four stages, logging which one succeeds:
+       (1) RefreshAllTiles -> ProcessTilemapChanges -> GenerateGeometry;
+       (2) TilemapCollider2D enabled-toggle (discards the collider's deserialized
+           "up to date, zero shapes" state and forces a full shape rebuild);
+       (3) composite bisect - compositeOperation None to measure the collider's
+           STANDALONE shapeCount (the decisive number: 0 = collider side broken,
+           >0 = only the merge failing), then re-merge and regenerate;
+       (4) DestroyImmediate + re-add of the CompositeCollider2D (fresh defaults match
+           the dungeon: Outlines/Synchronous), then a final bake.
+       Diagnostics before staging log cellBounds, tile count, per-cell GetColliderType
+       (gridColliderCells), component enabled states and hasTilemapChanges.
+Test Result: Pending owner Editor + Play Mode pass. Required: open 01_Town, run
+    AshenVeil > Setup > Repair Town Wall Collision, confirm the Console reports non-zero
+    pathCount/pointCount/attachedColliderCount, Ctrl+S, reopen Unity and confirm the values
+    persist; then Berserker walks into N/S/E/W walls and all four corners diagonally, plus
+    Q leap / dash into a wall, with no pass-through; healer, prop footprints and the
+    02_Dungeon01_RuinedOutskirts walls unchanged.
+```
+
+### Recurrence prevention — tilemap collision
+
+Any editor builder that stamps a collider-bearing tilemap must, after placing the tiles,
+call `RefreshAllTiles()` -> `ProcessTilemapChanges()` -> `GenerateGeometry()` and then assert
+the resulting `pathCount` / `pointCount` / `attachedColliderCount` are non-zero. Component
+setup and correct tile data are NOT sufficient evidence of collision: `CompositeCollider2D`
+serializes its baked paths into the scene, so an unverified bake ships walls that render but
+never collide. `MapSetupBuilder.BuildTutorialField` and `DungeonGridBuilder` still lack this
+bake+verify step and rely on incidental editor regeneration - fold `BakeWallCollision` (or an
+equivalent) into them the next time either field is rebaked.

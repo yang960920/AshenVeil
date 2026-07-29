@@ -214,3 +214,99 @@ Alternatives considered: temporary placeholder markers in those rooms (deferred 
 Impact: documentation only; no code or scene change. When slice 4 is built, stamp the waypoint objects at the recorded local cells — R8 w(54,30), R10 w(102,30), R13 w(30,54) — matching the GridLayoutModelTests golden signature.
 
 Owner: Project owner (2026-07-03), documented by Claude Code.
+
+### 2026-07-29 — Ember Arcanist는 8월 31일 등록 범위에서 제외하고 10월 5일 심사 제출 전까지 완성
+
+Decision: 두 번째 데모 클래스 `Ember Arcanist`(한국어 공식 표시명 `원소술사`, 오너가 대화에서 지칭한 “소서리스”)는 2026-08-31 Steam Next Fest 등록 마감 시점의 필수 완료 항목으로 보지 않는다. 8월 31일까지의 등록·기술 빌드 테스트는 현재 완성도가 높은 `Ashbound Berserker` 중심으로 진행할 수 있다. 단, `Ember Arcanist`는 2026-10-05 “모든 필수 항목 심사 제출” 전까지 고유 아트, Animator, 전투 연출, 사운드, 로컬라이제이션, 저장/불러오기와 전체 Play Mode 검증을 완료해야 하며, 두 클래스를 약속하는 최종 심사 빌드와 Steam 원고에는 완성된 상태만 반영한다.
+
+Reason: 오너가 2026-07-29 명시적으로 두 번째 클래스의 작업 일정을 8월 31일 이후로 배치하고 10월 5일까지 완성하겠다고 결정했다. 8월 31일은 Next Fest 등록 마감이고 10월 5일은 최종 심사 제출 마감이므로, 서로 다른 마일스톤을 하나의 콘텐츠 완료 마감처럼 취급하면 잘못된 차단 보고와 우선순위 오류가 반복된다.
+
+Guardrails:
+
+- 이후 모든 보고서는 `8/31 등록`, `9/21 Press Preview 심사 제출 권장일`, `10/05 최종 심사 제출 마감`을 별도 항목으로 구분한다.
+- `Ember Arcanist` 미완성은 8월 31일 등록의 차단 사유로 보고하지 않는다.
+- `Ember Arcanist` 미완성은 두 클래스를 포함하는 10월 5일 최종 심사 제출의 차단 사유로 보고한다.
+- 8월 31일 이전 Steam 페이지 초안에서 두 클래스를 언급할 경우 “최종 데모에서 제공 예정”이라는 내부 계획과 실제 심사 빌드가 반드시 일치해야 한다. 완성되지 않은 플레이 화면을 스크린샷이나 트레일러처럼 제시하지 않는다.
+- 영문 플레이어 노출 명칭은 `Ember Arcanist`, 한국어 공식 표시명은 `원소술사`를 유지한다. 영문 `Sorceress`는 내부 영감 용어일 뿐 Steam 원고와 게임 UI에 사용하지 않는다.
+- Steam 기술 빌드 가능 여부와 콘텐츠 심사 준비 완료 여부를 별도 상태로 보고한다.
+
+Impact: 8월 31일까지는 Steam 등록, 페이지 원고/영상 계획, Windows/SteamPipe 설치 경로 검증, AI 증빙 정리, Berserker 중심 빌드 안정화에 집중한다. `Ember Arcanist` 제작은 10월 5일 직전이 아니라 QA와 재심사 여유를 확보할 수 있도록 가능한 한 9월 21일~28일 사이 내부 완료를 목표로 한다. 상세 추적 문서는 `Docs/20_STEAM_NEXT_FEST_SUBMISSION_CHECKLIST_2026-07-29.md`이다.
+
+Owner: Project owner (마감 및 범위 결정), 감사·기록·체크리스트 작성 by Codex.
+
+### 2026-07-29 — Berserker Sprite Sheet의 AI 생성 원천은 GPT
+
+Decision: 오너는 `Ashbound Berserker` Sprite Sheet의 AI 생성 원천이 GPT라고 확인했다. 이후 AI 자산 원장과 Steam Content Survey에서 Berserker Sprite Sheet의 생성 원천을 Blender 또는 Mixamo로만 기록하지 않는다. Blender, Mixamo, ComfyUI 등이 실제로 사용됐다면 리타게팅(retargeting), 렌더(render), 합성·후처리(post-processing) 단계로 분리해 기록한다.
+
+Reason: 기존 `Docs/17_AI_GENERATED_ASSETS.md`의 일부 Berserker 항목은 최종 애니메이션 제작 과정의 Blender/Mixamo 정보를 먼저 적고, 기반 AI 생성 도구를 `TO FILL IN`으로 남겨 두었다. 이 상태를 그대로 읽으면 Blender/Mixamo가 AI 원천 생성 도구인 것처럼 오해할 수 있으므로 오너의 확인 내용을 명시적인 기준으로 고정한다.
+
+Guardrails:
+
+- 확인된 사실은 `Berserker Sprite Sheet AI source = GPT`이다.
+- 정확한 GPT 제품/서비스명, 모델·버전, 생성 계정 요금제, 생성일, 프롬프트, Seed/Workflow와 당시 상업 이용 약관은 증빙을 연결하기 전까지 미완료로 둔다.
+- Blender/Mixamo/ComfyUI 사용 여부와 역할은 각 자산별 실제 증빙에 따라 별도 기록하며 추정하지 않는다.
+- Tripo 사용은 자산별 Job ID 또는 원본-최종본 매핑이 확인된 경우에만 Berserker 기록에 추가한다.
+- `Current`, `Superseded`, `Not Shipped` 상태를 구분해 Steam 설문에는 실제 제출 빌드에 포함된 자산만 정확히 반영한다.
+
+Impact: `Docs/17_AI_GENERATED_ASSETS.md`의 Berserker Sprite Sheet 9개 `TO FILL IN` 기록은 GPT 원천 확인을 공통 전제로 보완한다. 다만 오너 진술만으로 제품·모델·날짜·프롬프트·상업 이용 증빙까지 완료된 것으로 처리하지 않는다. 상세 추적은 `Docs/20_STEAM_NEXT_FEST_SUBMISSION_CHECKLIST_2026-07-29.md`를 따른다.
+
+Owner: Project owner (생성 원천 확인), 기록 by Codex.
+
+### 2026-07-29 — 다중 캐릭터 저장 기반 구조 채택 (1차: 저장 계층만)
+
+Decision: 캐릭터 생성/목록 시스템의 1차 기반으로 캐릭터별 분리 저장 구조를 채택한다. `Application.persistentDataPath/AshenVeil/character_index.json`(목록 메타데이터) + `AshenVeil/characters/character_<32-hex-id>.json`(캐릭터별 SaveData) 구조이며, 기존 단일 저장 `ashenveil_save.json`은 이번 단계에서 삭제·이동하지 않고 그대로 보존한다. 캐릭터 선택 씬/UI, 배경 영상, 애니메이션, Main Menu 흐름 변경은 후속 단계다.
+
+Reason: 현재 SaveSystem은 단일 파일을 덮어쓰는 구조라 캐릭터를 여러 개 만들 수 없다. UI보다 저장 안전성이 먼저다 — 파일 손상, 경로 탐색, 캐릭터 간 덮어쓰기를 저장 계층에서 원천 차단한 뒤 UI를 올린다.
+
+Guardrails:
+
+- 데모 캐릭터 최대 3개, 승인 클래스는 `class.ashbound_berserker.name` / `class.ember_arcanist.name` 2종뿐이며 SaveRegistry 등록 기준으로 검증한다.
+- 파일명은 내부 생성 32자 hex id로만 만들고 사용자 입력 이름은 절대 파일명에 쓰지 않는다. 외부 전달 id는 전부 재검증한다(경로 탐색 차단).
+- 모든 쓰기는 임시 파일 → 교체 방식이며 직전 정상본을 `.bak`으로 보존한다. 인덱스가 손상돼도 캐릭터 파일은 삭제하지 않고 파일 스캔으로 목록을 복구한다.
+- 활성 캐릭터가 없으면 기존 단일 저장 흐름이 완전히 동일하게 유지된다(현재 QA 흐름 불변). 해석 불가능한 활성 id는 어떤 파일도 읽고 쓰지 않는 안전 실패다.
+- 레거시 가져오기는 복사 방식이며 원본을 절대 삭제하지 않고, 내용 SHA-256 서명으로 동일 원본의 중복 가져오기를 막는다. 자동 마이그레이션 팝업은 만들지 않는다.
+- SaveData는 additive 필드(characterId/characterName)만 추가하고 버전 1을 유지한다. 기존 버전 1 저장은 계속 읽힌다.
+
+Impact: 후속 캐릭터 목록 UI는 CharacterRoster의 공개 API(목록/생성/선택/삭제/이름 변경/슬롯 확인/유효성/가져오기 후보/가져오기/마지막 플레이 갱신)만 사용하면 된다. EditMode 테스트 20종이 계약을 고정한다(총 199 EditMode / 2 PlayMode 녹색, 2026-07-29).
+
+Owner: Project owner (범위·순서 결정), 구현 by Claude Code.
+
+### 2026-07-29 — 캐릭터 목록 화면을 별도 2차 슬라이스로 구축하되 Main Menu 연결은 보류
+
+Decision: `00_CharacterRoster`를 Build Index 4의 별도 씬으로 추가하고, 최대 3개 캐릭터 목록·선택·삭제 확인·레거시 저장 가져오기·선택 캐릭터 플레이를 구현한다. 슬롯 클릭은 선택만 수행하며 `ActiveCharacter` 활성화는 Play 확인 직전에 저장 유효성을 다시 검증한 뒤에만 허용한다. 빈 슬롯/Create는 후속 생성 화면이 구독할 `CreateRequested` 이벤트만 발생시키며 가짜 생성 UI를 만들지 않는다. Main Menu의 Start Game 경로는 생성 화면이 완성될 때까지 기존 `ClassSelectUI` 흐름을 유지한다.
+
+Reason: 저장 기반은 완성됐지만 생성 화면이 없는 상태에서 목록 씬을 즉시 기본 진입점으로 바꾸면 신규 플레이어가 진행할 수 없다. 목록·저장 안전성·영상/UI 배치를 먼저 독립 검증하고, 생성/캐릭터 프리뷰 애니메이션을 다음 슬라이스에서 연결해야 회귀 범위를 제한할 수 있다.
+
+Guardrails:
+
+- 데모 슬롯은 정확히 3개이며 승인된 두 클래스 범위를 확장하지 않는다.
+- 손상 캐릭터는 목록에서 숨기지 않고 삭제할 수 있게 표시하되 Play는 금지한다.
+- 목록 진입과 잘못된 Play 시도는 이전 `ActiveCharacter` 세션을 해제한다. 정상 Play만 세션을 유지해 Town으로 이동한다.
+- 캐릭터 파일 저장 성공 전에 인덱스의 최근 플레이 메타데이터를 먼저 갱신하지 않는다.
+- 배경 영상은 두 플레이어 1초 교차 페이드로 반복하며 16:10 실측과 16:9 기준 앵커에서 늘어짐/검은 프레임이 없어야 한다.
+- 소유자 제공 원본 영상은 Downloads에 보존하고, 프로젝트 사본만 Windows 호환 Constrained Baseline H.264 / 24fps CFR / BT.709로 정규화한다.
+
+Impact: `CharacterRosterUI`, `CharacterRosterSceneBuilder`, `00_CharacterRoster`, 캐릭터 목록 로컬라이제이션 키, 영상/RenderTexture/LFS 규칙이 추가됐다. 저장 계층은 내용 검증형 `.bak` 복구와 삭제·이름 변경·가져오기·메타데이터 갱신의 트랜잭션 실패 롤백을 강화했다. 생성 화면, 캐릭터 중앙 프리뷰, Idle/선택 1회 애니메이션, Main Menu 연결은 후속 작업이다.
+
+Owner: Project owner (2차 목록 화면 범위 및 자료 제공), 1차 구현 by Claude Code, 중단 지점 검토·보강·실측 by Codex.
+
+### 2026-07-29 — 캐릭터 생성 화면(3차 슬라이스) 완성과 동시에 Main Menu 진입점을 캐릭터 목록으로 전환
+
+Decision: `00_CharacterCreate`를 Build Index 5의 별도 씬으로 추가하고(기존 인덱스 0~4 불변, 마지막에만 추가), 이름 입력 + 데이터 기반 클래스 캐러셀(승인된 2클래스만 등록된 `CharacterCreateCatalog.asset`) + 전용 PreviewCamera/투명 RenderTexture 프리뷰로 캐릭터 생성을 구현한다. 생성 성공 시 `CharacterRosterNavigation.PendingSelectionId`(32자 hex 검증, Play 시작 시 초기화, 정확히 1회 소비)로 신규 id를 목록 씬에 전달해 자동 선택만 수행하고, `ActiveCharacter` 활성화는 여전히 목록의 Play 확인에서만 일어난다. 생성 화면이 완성된 이 시점에서만 Main Menu Start Game의 목적지를 `01_Town`에서 `00_CharacterRoster`로 전환한다(99_Loading 경유, `SceneFlow.EnteredViaPortal`은 켜지 않음).
+
+Reason: 목록 화면(2차)의 보류 조건이 "생성 화면 완성"이었다. 신규 플레이어가 빈 로스터에서 캐릭터를 만들 수 있게 된 지금에서야 목록을 기본 진입점으로 바꿔도 진행 불가 상태가 생기지 않는다. 클래스 목록을 코드 분기 대신 ScriptableObject 데이터로 두면 데모 범위(2클래스)가 자산으로 고정되고, 이후 클래스 추가가 승인 절차를 거치는 데이터 변경으로 남는다.
+
+Guardrails:
+
+- 생성은 `CharacterRoster.CreateCharacter()`만 사용하며 UI는 저장 형식/경로를 만지지 않는다. 이름 검증도 로스터 결과 코드를 그대로 사용한다.
+- 생성 확인은 화면 방문당 정확히 1회만 실행된다(생성 성공 후 create-lock: 더블 클릭·전환 실패 재시도는 씬 전환만 반복, 중복 캐릭터 생성 불가).
+- 화면 진입 시 `ActiveCharacter`를 해제하고, 생성 성공/자동 선택 어느 쪽도 활성화를 수행하지 않는다.
+- Ember Arcanist는 프리뷰 아트가 없으므로 다른 클래스 아트를 빌리지 않고 로컬라이즈된 "미리보기 준비 중" 임시 표시를 쓴다. 아트 도착 시 카탈로그의 previewAnimator 한 칸만 채우면 된다.
+- 프리뷰 인스턴스/렌더러 목록은 초기화 시 1회 생성 후 캐시하며, 밝기 변경은 SpriteRenderer.color만 사용한다(Renderer.material 접근 금지). 선택 연출(BuffSkill 배틀크라이)은 트리거 1회 재생 후 컨트롤러의 exit-time 전환으로 Idle 복귀, 트리거가 없으면 오류 없이 Idle 유지.
+- 카메라 출력 RenderTexture는 URP 렌더 그래프 요구대로 24-bit 깊이 버퍼를 갖는다(영상용 RT는 깊이 0 유지).
+- 기존 `ClassSelectUI`는 삭제하지 않는다(포탈 자동 복원·레거시 저장·QA 폴백 담당).
+- 배경 영상은 목록 화면과 동일 규격으로 프로젝트 사본만 정규화(Constrained Baseline H.264 / yuv420p / CFR 24 / BT.709 / fast-start / 무음)하고 원본은 Downloads에 보존, SHA-256 쌍을 Docs/17에 기록한다.
+
+Impact: `CharacterCreateUI`/`CharacterCreatePreview`/`CharacterCreateClassCatalog`/`CharacterRosterNavigation`/`CharacterCreateSceneBuilder`/`00_CharacterCreate`/`CharacterCreateCatalog.asset`/RenderTexture 3종/`ui.character_create.*` 키(en/ko)가 추가됐고, `CharacterRosterUI`(Create→씬 이동+자동 선택), `MainMenuUI`+`00_MainMenu`(Start Game 목적지), `MainMenuSceneBuilder`, `LoadingSetupBuilder`(정식 Build Settings 6씬), Build Settings 계약 테스트가 갱신됐다. EditMode 241/241, PlayMode 2/2 통과. 자동 스모크 실측(AshenVeil > QA > Run Character Flow Smoke Test)은 전체 흐름 12개 항목 통과, 배경 영상 재생 항목은 프리뷰 RT 깊이 버퍼 수정 후 재실측 필요(에디터 포커스 점유로 보류).
+
+Owner: Project owner (3차 생성 화면 범위 및 영상 제공), 구현 by Claude Code.

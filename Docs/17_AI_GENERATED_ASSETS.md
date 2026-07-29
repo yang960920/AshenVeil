@@ -709,3 +709,87 @@ Git LFS: stored under the Assets/_Project/Art PNG rule (verified with
 Approved for Demo: Pending owner Play Mode pass. GPT source confirmed by the
       owner 2026-07-29; product/plan/prompt/terms evidence still open.
 ```
+
+### Character roster background video - owner-provided (2026-07-29)
+
+```text
+Asset Name: Character roster screen looping background video
+File Path: Assets/_Project/Art/UI/Video/CharacterRoster_Background.mp4
+      (derived project copy of the owner-provided Downloads/캐릭터 목록.mp4;
+      the original file remains untouched. Source SHA-256:
+      D40A00747E57E93E8AD5BA488007872E3B1A36BBBE3365B0632831392F9CDD5F.
+      Final project SHA-256:
+      F2A29516ED4BC21499807246FE9B911DE74E71B11AE0668DED5E59BCD3CFD75E.
+      English filename only).
+AI Tool: Pending owner confirmation. The video was provided by the owner with
+      no provenance record for THIS asset; per the owner's instruction its
+      generation method and tool are NOT presumed here. Note: a general
+      owner attestation exists that project videos are produced with Kling AI
+      under a paid subscription (Docs/16, 2026-07-29) - apply it to this
+      asset only after the owner explicitly confirms.
+Generated Date: unknown (delivered 2026-07-29).
+Edited By: Claude Code copied the delivery into the project. Codex then
+      normalized only the project copy with FFmpeg/libx264 after Unity's
+      Windows decoder reported non-baseline timestamps and unknown color
+      primaries: 1916x1080 Constrained Baseline H.264 level 4.0, yuv420p
+      BT.709, constant 24fps, 10.04s, silent, 3,517,636 bytes, fast-start MP4.
+      Plays via the shared MainMenuVideoCrossLooper crossfade pair
+      (2 VideoPlayers, 2 RenderTextures, 2 RawImages, non-looping, ~1s alpha
+      dissolve at the seam) in 00_CharacterRoster; no audio output.
+Used In: 00_CharacterRoster scene background
+      (built by AshenVeil > Setup > Build Character Roster Scene).
+Risk Notes: Treated as potentially AI-generated until confirmed -> keep in
+      the Steam AI content disclosure scope for now. Record the tool's
+      commercial-use terms once the owner confirms provenance. Final Windows
+      Play Mode pass produced zero timestamp/color/VideoPlayer errors and
+      remained visible through 3+ crossfade loops; the source and derived
+      hashes above must stay paired in the evidence pack.
+Git LFS: stored under the new Assets/_Project/Art/UI/Video/*.mp4 rule
+      (verified with git check-attr: filter/diff/merge = lfs).
+Approved for Demo: Technical Play Mode pass complete 2026-07-29; provenance
+      confirmation and applicable commercial-use evidence still pending.
+```
+
+### Character creation background video - owner-provided (2026-07-29)
+
+```text
+Asset Name: Character creation screen looping background video
+File Path: Assets/_Project/Art/UI/Video/CharacterCreate_Background.mp4
+      (derived project copy of the owner-provided Downloads/캐릭터선택창.mp4;
+      the original file remains untouched. Source SHA-256:
+      EED162F123E7A430F4AD9333C7A2B10F6404C9122D683381CE2EFC24F5F4ADAE.
+      Final project SHA-256:
+      30F8C6151DDF795772007750C862829274BEB57A7144151C599D93E3EFF039B3.
+      English project filename only).
+AI Tool: Pending owner confirmation for THIS asset. A general owner
+      attestation exists that project videos are produced with Kling AI under
+      a paid subscription (2026-07-29) - apply it to this asset only after
+      the owner explicitly confirms.
+Generated Date: unknown (delivered 2026-07-29).
+Edited By: Claude Code normalized only the project copy with FFmpeg/libx264
+      (imageio-ffmpeg 7.1 binary) because the source was H.264 Main profile
+      with unspecified color metadata (the Windows Media Foundation warning
+      profile): 1916x1080 kept, Constrained Baseline H.264 level 4.0,
+      yuv420p, constant 24fps, frame-stamped BT.709 (tv range) via setparams,
+      fast-start MP4, audio stripped by spec, 15.04s, 5,046,546 bytes.
+      Unity VideoClipImporter transcoding deliberately NOT used (Unity
+      6000.3.5f2 Play-entry hang issue). Plays via the shared
+      MainMenuVideoCrossLooper crossfade pair (2 non-looping VideoPlayers ->
+      CharacterCreate_VideoRT/_B -> RawImages, ~1s dissolve) in
+      00_CharacterCreate; no audio output.
+Used In: 00_CharacterCreate scene background
+      (built by AshenVeil > Setup > Build Character Create Scene).
+Risk Notes: Treated as potentially AI-generated until confirmed -> keep in
+      the Steam AI content disclosure scope for now; record the tool's
+      commercial-use terms once the owner confirms provenance. Unity import
+      produced zero timestamp/color warnings for this normalized copy (the
+      remaining WMF warnings in the console come from the old
+      MainMenu_Background.mp4, not this file). The in-scene 3+ loop
+      Play Mode check is still pending one QA smoke-test re-run after the
+      preview RenderTexture depth fix; the source and derived hashes above
+      must stay paired in the evidence pack.
+Git LFS: stored under the Assets/_Project/Art/UI/Video/*.mp4 rule
+      (verified with git check-attr: filter/diff/merge = lfs).
+Approved for Demo: Pending the video-loop Play Mode re-check and provenance
+      confirmation.
+```
