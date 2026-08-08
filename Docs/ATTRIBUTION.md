@@ -67,6 +67,34 @@ Date Added: 2026-06-12
 Notes: Voluntary credit; OFL 1.1 does not require attribution in the demo.
 ```
 
+### Cinzel
+
+```text
+Asset Name: Cinzel Regular + Bold
+Author: Natanael Gama (The Cinzel Project Authors)
+Source: https://github.com/NDISCOVER/Cinzel
+License: SIL Open Font License 1.1
+Attribution Required: No
+Credit Line: Font "Cinzel" licensed under the SIL Open Font License 1.1.
+Used In: Unified UI titles, window headers and button labels (Latin).
+Date Added: 2026-08-08
+Notes: Voluntary credit; OFL 1.1 does not require attribution in the demo.
+```
+
+### Noto Serif KR
+
+```text
+Asset Name: Noto Serif KR SemiBold
+Author: Google / Adobe (Noto CJK project)
+Source: https://github.com/notofonts/noto-cjk
+License: SIL Open Font License 1.1
+Attribution Required: No
+Credit Line: Font "Noto Serif KR" licensed under the SIL Open Font License 1.1.
+Used In: Korean serif fallback for Cinzel title/button typography.
+Date Added: 2026-08-08
+Notes: Voluntary credit; OFL 1.1 does not require attribution in the demo.
+```
+
 ## Tool Acknowledgements
 
 Optional, public-facing acknowledgements for tools used in production.

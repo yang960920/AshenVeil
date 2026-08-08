@@ -59,6 +59,52 @@ Notes: Added for the Phase 4 localization foundation after Korean rendered as
        and Chinese will need their own Noto subset fonts in a later pass.
 ```
 
+### Cinzel Regular / Bold
+
+```text
+Asset Name: Cinzel Regular + Bold (Latin display serif, static instances)
+File Path: Assets/_Project/Art/Fonts/Cinzel-Regular.ttf,
+           Assets/_Project/Art/Fonts/Cinzel-Bold.ttf
+Source: https://github.com/NDISCOVER/Cinzel (fonts/ttf/, upstream of the
+        Google Fonts 'Cinzel' family)
+Author: Natanael Gama (The Cinzel Project Authors)
+License: SIL Open Font License 1.1 (license text archived at
+         Docs/Compliance/Fonts/Cinzel-OFL.txt)
+Commercial Use Allowed: Yes
+Modification Allowed: Yes (under SIL OFL 1.1 terms)
+Attribution Required: No
+Used In: Unified UI design system (2026-08-08 Claude Design import): titles,
+         window headers and button labels. Latin glyphs only - CJK falls back
+         to Noto Serif KR (titles) / Noto Sans KR (body).
+Date Added: 2026-08-08
+Notes: Static Regular/Bold instances chosen over the variable font because
+       TMP loads a variable font only at its default instance. The design's
+       600-weight roles use Bold via the TMP font weight table.
+```
+
+### Noto Serif KR SemiBold
+
+```text
+Asset Name: Noto Serif KR SemiBold (Korean subset OTF)
+File Path: Assets/_Project/Art/Fonts/NotoSerifKR-SemiBold.otf
+Source: https://github.com/notofonts/noto-cjk
+        (Serif/SubsetOTF/KR/NotoSerifKR-SemiBold.otf)
+Author: Google / Adobe (Noto CJK project)
+License: SIL Open Font License 1.1 (license texts archived at
+         Docs/Compliance/Fonts/NotoSerifKR-NotoCJK-LICENSE.txt and
+         Docs/Compliance/Fonts/NotoSerifKR-GoogleFonts-OFL.txt)
+Commercial Use Allowed: Yes
+Modification Allowed: Yes (under SIL OFL 1.1 terms)
+Attribution Required: No
+Used In: Korean fallback for the Cinzel title/button typography in the
+         unified UI design system, so Korean titles keep a serif look that
+         visually matches the English display font (owner request 2026-08-08).
+Date Added: 2026-08-08
+Notes: Same source repository and subset convention as the existing
+       NotoSansKR-Regular.otf body font. SemiBold instance matches the
+       design's 600-weight title roles.
+```
+
 ### Caves and Dungeons (Sonus Novum)
 
 ```text
