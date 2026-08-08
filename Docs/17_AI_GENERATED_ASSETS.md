@@ -807,9 +807,11 @@ File Path: Assets/_Project/Art/Environment/Waypoint_Closed.png and
       Open SHA-256:
       177081D4A589A196FD1627038B071EBBEBA8C14AD35AB96453D135BD14CF8D26.
       English project filenames only).
-AI Tool: Pending owner confirmation for THIS asset pair. The standing owner
-      attestation (2026-07-29) is that plain sheets/images are GPT-only -
-      apply it here only after the owner explicitly confirms.
+AI Tool: GPT image generation - owner confirmed for THIS asset pair
+      2026-08-08, consistent with the standing plain-images-are-GPT-only
+      attestation (2026-07-29). Exact product/plan/prompt/terms evidence
+      remains open, same as the loading screen background and Berserker
+      sheet records.
 Generated Date: unknown (delivered 2026-08-08).
 Edited By: Claude Code copied the files unmodified (hash-verified) and
       imported them as single sprites: 1024x1024 RGBA with real alpha
@@ -821,9 +823,9 @@ Used In: All four waypoint nodes (01_Town Town_Waypoint,
       blockout. Town bakes the lit plate (default-unlocked); dungeon nodes
       bake dormant and the new WaypointVisual component swaps to the lit
       plate on first discovery (state persists via unlockedWaypointIds).
-Risk Notes: Player-facing likely-AI-generated art -> keep in the Steam AI
-      content disclosure scope. Owner must confirm the generating tool and
-      its commercial-use terms (expected GPT per the standing attestation).
-Approved for Demo: pending owner Play Mode 실측 (plate size/sorting) and the
-      provenance confirmation above.
+Risk Notes: Player-facing AI-generated art -> stays in the Steam AI content
+      disclosure scope. GPT commercial-use terms evidence still to be
+      captured (shared follow-up with the other GPT image entries).
+Approved for Demo: owner Play Mode 실측 PASSED 2026-08-08, committed/pushed
+      as 9f50541; GPT terms evidence capture is the only open follow-up.
 ```
