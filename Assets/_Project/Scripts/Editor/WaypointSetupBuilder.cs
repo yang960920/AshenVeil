@@ -55,9 +55,22 @@ namespace AshenVeil.EditorTools
 
         // Waypoint look: teal/cyan crystal placeholder - deliberately NOT the portal's ember
         // gateway art or its blue box, so the two systems read differently at a glance.
+        // Superseded by the delivered plate art below whenever both files exist (auto-upgrade,
+        // TownSceneBuilder pattern); the teal box remains the fallback so a re-run never
+        // regresses a scene to empty sprites.
         private static readonly Color NodeColor = new Color(0.25f, 0.85f, 0.8f, 0.95f);
         private static readonly Vector3 NodeVisualScale = new Vector3(1.1f, 1.7f, 1f);
         private static readonly Vector2 NodeTriggerSize = new Vector2(1.6f, 1.6f);
+
+        // Delivered plate art (owner 2026-08-08): a flat rune plate on the floor. Closed = dormant
+        // stone, Open = lit blue runes. The import PPU sets the world size; the builder bakes the
+        // state matching the waypoint's default unlock and WaypointVisual swaps it live at runtime.
+        private const string ClosedArtPath = "Assets/_Project/Art/Environment/Waypoint_Closed.png";
+        private const string OpenArtPath = "Assets/_Project/Art/Environment/Waypoint_Open.png";
+
+        // Floor decal: above the ground/road/walls tilemaps and the boss gate (-10/-9/-5/-4),
+        // below every prop and the player at 0, so the player always walks OVER the plate.
+        private const int PlateSortingOrder = -3;
 
         // ArrivalPoint sits south of the node: outside the 1.6-tall trigger (bottom edge -0.8)
         // but inside the layout's guaranteed pillar-free ring around the waypoint cell, so an
@@ -332,7 +345,82 @@ namespace AshenVeil.EditorTools
             so.FindProperty("arrivalPoint").objectReferenceValue = arrivalGo.transform;
             so.FindProperty("selectUi").objectReferenceValue = ui; // null ok - runtime scene search covers re-bakes
             so.ApplyModifiedPropertiesWithoutUndo();
+
+            ApplyPlateArt(go, data);
             return go;
+        }
+
+        /// <summary>
+        /// Upgrades a node's Visual child from the teal blockout to the delivered plate art and
+        /// wires the WaypointVisual state swapper (owner request 2026-08-08: the town plate is
+        /// always lit, dungeon plates start dormant and stay lit once discovered). No-op while
+        /// either art file is missing. Returns true when something changed.
+        /// </summary>
+        private static bool ApplyPlateArt(GameObject node, WaypointData data)
+        {
+            var closed = AssetDatabase.LoadAssetAtPath<Sprite>(ClosedArtPath);
+            var open = AssetDatabase.LoadAssetAtPath<Sprite>(OpenArtPath);
+            if (closed == null || open == null)
+            {
+                return false;
+            }
+
+            Transform visual = node.transform.Find("Visual");
+            SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+            if (sr == null)
+            {
+                Debug.LogError($"'{node.name}' has no Visual child with a SpriteRenderer; delete it and re-run Build Waypoint System.");
+                return false;
+            }
+
+            bool changed = false;
+
+            // Baked state = the pre-discovery look (town lit, dungeon dormant); WaypointVisual
+            // re-applies the live state on scene load, so the bake only has to look right in
+            // the editor and on a fresh run's first frame.
+            Sprite baked = data != null && data.DefaultUnlocked ? open : closed;
+            if (sr.sprite != baked)
+            {
+                sr.sprite = baked;
+                changed = true;
+            }
+            if (sr.color != Color.white)
+            {
+                sr.color = Color.white;
+                changed = true;
+            }
+            if (sr.sortingOrder != PlateSortingOrder)
+            {
+                sr.sortingOrder = PlateSortingOrder;
+                changed = true;
+            }
+            if (visual.localScale != Vector3.one)
+            {
+                visual.localScale = Vector3.one; // the import PPU sets the world size (art convention)
+                changed = true;
+            }
+
+            var swap = node.GetComponent<WaypointVisual>();
+            if (swap == null)
+            {
+                swap = node.AddComponent<WaypointVisual>();
+                changed = true;
+            }
+            var so = new SerializedObject(swap);
+            SerializedProperty rendererProp = so.FindProperty("plateRenderer");
+            SerializedProperty closedProp = so.FindProperty("closedSprite");
+            SerializedProperty openProp = so.FindProperty("openSprite");
+            if (rendererProp.objectReferenceValue != sr
+                || closedProp.objectReferenceValue != closed
+                || openProp.objectReferenceValue != open)
+            {
+                rendererProp.objectReferenceValue = sr;
+                closedProp.objectReferenceValue = closed;
+                openProp.objectReferenceValue = open;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                changed = true;
+            }
+            return changed;
         }
 
         /// <summary>Re-asserts an existing node's data/arrival/UI wiring. Returns true when something changed.</summary>
@@ -376,6 +464,7 @@ namespace AshenVeil.EditorTools
             {
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
+            changed |= ApplyPlateArt(node, data);
             return changed;
         }
 

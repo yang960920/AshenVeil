@@ -793,3 +793,37 @@ Git LFS: stored under the Assets/_Project/Art/UI/Video/*.mp4 rule
 Approved for Demo: Pending the video-loop Play Mode re-check and provenance
       confirmation.
 ```
+
+### Waypoint plate art - closed/open states (2026-08-08)
+
+```text
+Asset Name: Waypoint fast-travel floor plate, dormant + lit pair
+File Path: Assets/_Project/Art/Environment/Waypoint_Closed.png and
+      Assets/_Project/Art/Environment/Waypoint_Open.png
+      (byte-identical project copies of the owner-provided
+      Downloads/potal_close.png / potal_open.png; the originals remain
+      untouched. Closed SHA-256:
+      766A8F6CEB80143F7DF408093A4A7D37565F166D874784C912FACE7C8FB63899.
+      Open SHA-256:
+      177081D4A589A196FD1627038B071EBBEBA8C14AD35AB96453D135BD14CF8D26.
+      English project filenames only).
+AI Tool: Pending owner confirmation for THIS asset pair. The standing owner
+      attestation (2026-07-29) is that plain sheets/images are GPT-only -
+      apply it here only after the owner explicitly confirms.
+Generated Date: unknown (delivered 2026-08-08).
+Edited By: Claude Code copied the files unmodified (hash-verified) and
+      imported them as single sprites: 1024x1024 RGBA with real alpha
+      (corners/edges alpha 0 verified), PPU 320, center pivot, no mipmaps -
+      the visible stone plate reads ~3.1 world units wide. No pixel edits.
+Used In: All four waypoint nodes (01_Town Town_Waypoint,
+      02_Dungeon01 Waypoint_Dungeon01_R8/R10/R13), baked by
+      AshenVeil > Setup > Build Waypoint System, replacing the teal-box
+      blockout. Town bakes the lit plate (default-unlocked); dungeon nodes
+      bake dormant and the new WaypointVisual component swaps to the lit
+      plate on first discovery (state persists via unlockedWaypointIds).
+Risk Notes: Player-facing likely-AI-generated art -> keep in the Steam AI
+      content disclosure scope. Owner must confirm the generating tool and
+      its commercial-use terms (expected GPT per the standing attestation).
+Approved for Demo: pending owner Play Mode 실측 (plate size/sorting) and the
+      provenance confirmation above.
+```
