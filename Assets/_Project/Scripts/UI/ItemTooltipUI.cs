@@ -86,6 +86,30 @@ namespace AshenVeil.UI
             instance.content.SetActive(false);
         }
 
+        /// <summary>
+        /// Generic hover card sharing the item tooltip's frame and follow/clamp behavior - used
+        /// by the skill tree node hover (design system 2026-08-08). Both texts must already be
+        /// localized by the caller.
+        /// </summary>
+        public static void ShowText(string title, Color titleColor, string body)
+        {
+            if (instance == null || instance.content == null || string.IsNullOrEmpty(title))
+            {
+                return;
+            }
+            instance.content.SetActive(true);
+            instance.FollowMouse();
+            if (instance.nameText != null)
+            {
+                instance.nameText.text = title;
+                instance.nameText.color = titleColor;
+            }
+            if (instance.bodyText != null)
+            {
+                instance.bodyText.text = body ?? string.Empty;
+            }
+        }
+
         private void Render(ItemData item, ItemData equipped)
         {
             if (content == null)
@@ -98,7 +122,12 @@ namespace AshenVeil.UI
 
             if (nameText != null)
             {
-                nameText.text = UiTextSource.Get(item.DisplayNameKey);
+                // Rarity tag rides the name line (design: name + marker/rarity tag). The marker
+                // glyph keeps rarity readable without color; Common has no marker or tag suffix.
+                string marker = RarityColors.GetMarker(item.Rarity);
+                string rarityName = UiTextSource.Get(RarityNameKey(item.Rarity));
+                string tag = string.IsNullOrEmpty(marker) ? rarityName : $"{marker} {rarityName}";
+                nameText.text = $"{UiTextSource.Get(item.DisplayNameKey)}  <size=60%>{tag}</size>";
                 nameText.color = RarityColors.Get(item.Rarity);
             }
 
@@ -108,6 +137,21 @@ namespace AshenVeil.UI
             }
         }
 
+        private static string RarityNameKey(ItemRarity rarity)
+        {
+            switch (rarity)
+            {
+                case ItemRarity.Magic: return "ui.rarity.magic";
+                case ItemRarity.Rare: return "ui.rarity.rare";
+                case ItemRarity.Relic: return "ui.rarity.relic";
+                default: return "ui.rarity.common";
+            }
+        }
+
+        /// <summary>
+        /// Follows the cursor and flips to the opposite side of it when the content would leave
+        /// the screen (design: tooltip flips at screen edge instead of clipping).
+        /// </summary>
         private void FollowMouse()
         {
             Mouse mouse = Mouse.current;
@@ -115,7 +159,27 @@ namespace AshenVeil.UI
             {
                 return;
             }
-            rect.position = mouse.position.ReadValue() + cursorOffset;
+
+            Vector2 position = mouse.position.ReadValue() + cursorOffset;
+
+            var contentRect = content != null ? content.transform as RectTransform : null;
+            if (contentRect != null)
+            {
+                // lossyScale carries the CanvasScaler factor, turning the 280x200 layout box
+                // into actual screen pixels.
+                float width = contentRect.rect.width * contentRect.lossyScale.x;
+                float height = contentRect.rect.height * contentRect.lossyScale.y;
+                if (position.x + width > Screen.width)
+                {
+                    position.x = mouse.position.ReadValue().x - cursorOffset.x - width;
+                }
+                if (position.y - height < 0f)
+                {
+                    position.y = mouse.position.ReadValue().y - cursorOffset.y + height;
+                }
+            }
+
+            rect.position = position;
         }
 
         private static string BuildBody(ItemData item, ItemData equipped)
@@ -129,10 +193,44 @@ namespace AshenVeil.UI
                 sb.AppendLine();
                 sb.AppendLine(UiTextSource.Get("ui.tooltip.equipped_heading"));
                 sb.AppendLine(UiTextSource.Get(equipped.DisplayNameKey));
-                AppendModifiers(sb, equipped);
+                AppendComparison(sb, item, equipped);
             }
 
             return sb.ToString().TrimEnd();
+        }
+
+        /// <summary>
+        /// Stat deltas versus the equipped item (design: ▲/▼ + sign + color, never color alone).
+        /// A stat missing on one side counts as 0 there, so gaining or losing a whole stat still
+        /// produces a row.
+        /// </summary>
+        private static void AppendComparison(StringBuilder sb, ItemData hovered, ItemData equipped)
+        {
+            var deltas = new System.Collections.Generic.Dictionary<Combat.StatType, float>();
+            var hoveredMods = hovered.StatModifiers;
+            for (int i = 0; i < hoveredMods.Count; i++)
+            {
+                deltas.TryGetValue(hoveredMods[i].StatType, out float current);
+                deltas[hoveredMods[i].StatType] = current + hoveredMods[i].Value;
+            }
+            var equippedMods = equipped.StatModifiers;
+            for (int i = 0; i < equippedMods.Count; i++)
+            {
+                deltas.TryGetValue(equippedMods[i].StatType, out float current);
+                deltas[equippedMods[i].StatType] = current - equippedMods[i].Value;
+            }
+
+            foreach (var pair in deltas)
+            {
+                if (Mathf.Approximately(pair.Value, 0f))
+                {
+                    continue;
+                }
+                bool gain = pair.Value > 0f;
+                string arrow = gain ? "▲ +" : "▼ -";
+                string hex = gain ? "7FA36B" : "B25E52";
+                sb.AppendLine($"<color=#{hex}>{arrow}{Mathf.Abs(pair.Value):0.#} {UiTextSource.GetStatName(pair.Key)}</color>");
+            }
         }
 
         private static void AppendModifiers(StringBuilder sb, ItemData item)

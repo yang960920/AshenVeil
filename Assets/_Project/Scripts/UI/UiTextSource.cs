@@ -85,11 +85,22 @@ namespace AshenVeil.UI
             { "ui.equipment.title", "Equipment" },
             { "ui.tooltip.equipped_heading", "Currently equipped:" },
 
+            // Item rarity names (tooltip rarity tag - paired with the marker glyph, design 2026-08-08)
+            { "ui.rarity.common", "Common" },
+            { "ui.rarity.magic", "Magic" },
+            { "ui.rarity.rare", "Rare" },
+            { "ui.rarity.relic", "Relic" },
+
             // Skill tree screen / HUD
             { "ui.skilltree.title", "Skill Tree" },
             { "ui.skilltree.points_prefix", "Skill Points: " },
             { "ui.skilltree.unlock", "Unlock" },
             { "ui.skilltree.owned", "Owned" },
+            { "ui.skilltree.cost_prefix", "Cost: " },
+            { "ui.skilltree.state.owned", "Purchased" },
+            { "ui.skilltree.state.available", "Available - click to learn" },
+            { "ui.skilltree.state.insufficient", "Not enough skill points" },
+            { "ui.skilltree.state.locked", "Locked - unlock the skill first" },
             { "ui.hud.level_prefix", "Lv. " },
 
             // Classes

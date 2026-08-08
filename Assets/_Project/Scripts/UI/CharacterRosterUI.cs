@@ -130,8 +130,8 @@ namespace AshenVeil.UI
         [Tooltip("Scene the Create button / empty slots open (plain non-portal loading transition). Slice 3, 2026-07-29.")]
         [SerializeField] private string createSceneName = "00_CharacterCreate";
 
-        private static readonly Color SlotFrameNormal = new Color(0.42f, 0.32f, 0.2f, 1f);   // ash-brass
-        private static readonly Color SlotFrameSelected = new Color(0.92f, 0.55f, 0.18f, 1f); // ember
+        private static readonly Color SlotFrameNormal = UiTheme.FrameLine;      // oxidized frame line
+        private static readonly Color SlotFrameSelected = UiTheme.EmberGold;    // ember selection
 
         /// <summary>Raised by the Create button / empty slots. The (later) creation screen subscribes here.</summary>
         public event Action CreateRequested;

@@ -44,6 +44,9 @@ namespace AshenVeil.EditorTools
         // AI-drafted Korean translations of the UiTextSource English source (Docs/10: AI-assisted
         // translation may draft, but must be reviewed by a human before being advertised).
         // Editor-only: these strings ship via the Korean string tables, never via this assembly.
+        /// <summary>Korean draft strings for other builders (FontSetupBuilder pre-bakes their glyphs).</summary>
+        internal static IReadOnlyDictionary<string, string> KoreanDraftEntries => KoreanDraft;
+
         private static readonly Dictionary<string, string> KoreanDraft = new Dictionary<string, string>
         {
             // Items
@@ -113,11 +116,22 @@ namespace AshenVeil.EditorTools
             { "ui.equipment.title", "장비" },
             { "ui.tooltip.equipped_heading", "현재 장착 중:" },
 
+            // Item rarity names (tooltip rarity tag, design 2026-08-08)
+            { "ui.rarity.common", "일반" },
+            { "ui.rarity.magic", "마법" },
+            { "ui.rarity.rare", "희귀" },
+            { "ui.rarity.relic", "유물" },
+
             // Skill tree screen / HUD
             { "ui.skilltree.title", "스킬 트리" },
             { "ui.skilltree.points_prefix", "스킬 포인트: " },
             { "ui.skilltree.unlock", "해금" },
             { "ui.skilltree.owned", "습득함" },
+            { "ui.skilltree.cost_prefix", "비용: " },
+            { "ui.skilltree.state.owned", "습득 완료" },
+            { "ui.skilltree.state.available", "습득 가능 - 클릭하여 배우기" },
+            { "ui.skilltree.state.insufficient", "스킬 포인트가 부족합니다" },
+            { "ui.skilltree.state.locked", "잠김 - 먼저 스킬을 해금하세요" },
             { "ui.hud.level_prefix", "Lv. " },
 
             // Classes (Korean display names fixed by the owner 2026-06-29 per Docs/12: standard

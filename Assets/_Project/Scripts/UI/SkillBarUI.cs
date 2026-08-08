@@ -68,12 +68,12 @@ namespace AshenVeil.UI
             bool unlocked = skillTree != null && skillTree.IsUnlocked(skill);
             if (!unlocked)
             {
-                return $"{SlotKeys[index]}  <color=#777777>{name}</color>";
+                return $"{SlotKeys[index]}  <color=#6E665C>{name}</color>";
             }
 
             float cooldown = caster.GetCooldownRemaining(skill);
             return cooldown > 0f
-                ? $"{SlotKeys[index]}  {name} <color=#bbaa44>{cooldown:0.0}s</color>"
+                ? $"{SlotKeys[index]}  {name} <color=#E0A04B>{cooldown:0.0}s</color>"
                 : $"{SlotKeys[index]}  {name}";
         }
     }

@@ -431,6 +431,42 @@ MonoBehaviour:
     m_Key: ui.character_create.error.unknown
     m_Metadata:
       m_Items: []
+  - m_Id: 20495460627001344
+    m_Key: ui.rarity.common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138688
+    m_Key: ui.rarity.magic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138689
+    m_Key: ui.rarity.rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138690
+    m_Key: ui.rarity.relic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138691
+    m_Key: ui.skilltree.cost_prefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138692
+    m_Key: ui.skilltree.state.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138693
+    m_Key: ui.skilltree.state.available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138694
+    m_Key: ui.skilltree.state.insufficient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138695
+    m_Key: ui.skilltree.state.locked
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

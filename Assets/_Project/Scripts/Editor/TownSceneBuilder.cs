@@ -57,11 +57,14 @@ namespace AshenVeil.EditorTools
         // Road band from the plaza to the waystone (cells, inclusive).
         private const int RoadMinX = -4, RoadMaxX = 11, RoadMinY = -1, RoadMaxY = 0;
 
-        // Dialogue window style (owner 2026-07-14: contained window instead of floating text,
-        // ash-brass frames): every framed element shares this border color over a near-black fill.
+        // Dialogue window style (owner 2026-07-14: contained window instead of floating text).
         // Internal: PauseMenuBuilder reuses the dialogue window style for the ESC pause menu.
-        internal static readonly Color FrameColor = new Color(0.42f, 0.32f, 0.2f, 1f);
-        internal static readonly Color WindowFillColor = new Color(0.09f, 0.08f, 0.07f, 0.98f);
+        // 2026-08-08: values now come from the unified design system tokens (UiTheme) - oxidized
+        // frame line over the raised panel fill.
+        internal static readonly Color FrameColor = AshenVeil.UI.UiTheme.FrameLine;
+        internal static readonly Color WindowFillColor = new Color(
+            AshenVeil.UI.UiTheme.Panel1.r, AshenVeil.UI.UiTheme.Panel1.g, AshenVeil.UI.UiTheme.Panel1.b,
+            AshenVeil.UI.UiTheme.WindowFillAlpha);
 
         // Scenery / one-off objects removed by name. Enemies, spawners and the boss are removed by
         // COMPONENT below (robust against any count or naming - e.g. hand-placed Enemy_* instances that
@@ -516,8 +519,19 @@ namespace AshenVeil.EditorTools
             fill.color = fillColor;
             fill.raycastTarget = false;
 
+            // Design system (2026-08-08): the FRAME is the state graphic - the shared ColorBlock
+            // darkens it at rest and lets it glow at hover - and every button carries the ember
+            // focus ring second-signal. Apply UI Theme re-classifies variants by name afterwards.
             var button = frame.GetComponent<Button>();
-            button.targetGraphic = fill;
+            button.targetGraphic = frame.GetComponent<Image>();
+            button.colors = AshenVeil.UI.UiTheme.FrameButtonColors();
+
+            var focusRing = frame.AddComponent<Outline>();
+            focusRing.effectColor = AshenVeil.UI.UiTheme.FocusRing;
+            focusRing.effectDistance = new Vector2(AshenVeil.UI.UiTheme.FocusOutlineSize, -AshenVeil.UI.UiTheme.FocusOutlineSize);
+            focusRing.useGraphicAlpha = false;
+            focusRing.enabled = false;
+            frame.AddComponent<AshenVeil.UI.UiButtonFocusOutline>();
 
             label = UiSetupBuilder.CreateText(frame.transform, "Label", 20f, TextAlignmentOptions.Midline);
             UiSetupBuilder.StretchFull((RectTransform)label.transform);

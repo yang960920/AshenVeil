@@ -566,11 +566,15 @@ namespace AshenVeil.EditorTools
             go.transform.SetParent(parent, false);
             PlaceCentered((RectTransform)go.transform, anchoredPosition, size);
 
+            // Design system (2026-08-08): flat button authored at hover brightness; the flat
+            // ColorBlock darkens it at rest. Apply UI Theme re-classifies the variant by name.
             var image = go.GetComponent<Image>();
-            image.color = new Color(0.24f, 0.22f, 0.3f, 1f);
+            Color fill = AshenVeil.UI.UiTheme.FillOf(AshenVeil.UI.UiTheme.ButtonVariant.Secondary);
+            image.color = new Color(fill.r * 1.25f, fill.g * 1.25f, fill.b * 1.25f, 1f);
 
             var button = go.GetComponent<Button>();
             button.targetGraphic = image;
+            button.colors = AshenVeil.UI.UiTheme.FlatButtonColors();
 
             label = CreateText(go.transform, "Label", 20f, TextAlignmentOptions.Midline);
             StretchFull((RectTransform)label.transform);
@@ -1071,7 +1075,8 @@ namespace AshenVeil.EditorTools
             text.text = string.Empty;
             text.fontSize = fontSize;
             text.alignment = alignment;
-            text.color = Color.white;
+            // Design system (2026-08-08): primary ash text instead of pure white.
+            text.color = AshenVeil.UI.UiTheme.TextPrimary;
             text.raycastTarget = false;
             return text;
         }

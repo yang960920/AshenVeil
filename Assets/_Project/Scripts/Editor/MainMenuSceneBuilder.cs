@@ -62,8 +62,13 @@ namespace AshenVeil.EditorTools
         private const float MenuRightMargin = 80f;
         private const float MenuBottomMargin = 80f;
 
-        private static readonly Color ButtonBackColor = new Color(0.55f, 0.50f, 0.47f, 0.85f);
-        private static readonly Color LabelColor = new Color(0.88f, 0.85f, 0.80f, 1f);
+        // Design system tokens (2026-08-08): flat secondary button authored at hover brightness
+        // (the flat ColorBlock darkens it at rest) and the secondary label tone.
+        private static readonly Color ButtonBackColor = new Color(
+            AshenVeil.UI.UiTheme.SecondaryFill.r * 1.25f,
+            AshenVeil.UI.UiTheme.SecondaryFill.g * 1.25f,
+            AshenVeil.UI.UiTheme.SecondaryFill.b * 1.25f, 1f);
+        private static readonly Color LabelColor = AshenVeil.UI.UiTheme.SecondaryLabel;
 
         [MenuItem("AshenVeil/Setup/Build Main Menu Scene")]
         public static void BuildMainMenuScene()
@@ -404,14 +409,16 @@ namespace AshenVeil.EditorTools
 
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
-            ColorBlock colors = button.colors;
-            colors.normalColor = new Color(0.20f, 0.18f, 0.18f, 1f);
-            colors.highlightedColor = new Color(0.55f, 0.42f, 0.28f, 1f);
-            colors.pressedColor = new Color(0.38f, 0.28f, 0.18f, 1f);
-            colors.selectedColor = colors.highlightedColor;
-            colors.disabledColor = new Color(0.16f, 0.15f, 0.15f, 0.6f);
-            colors.fadeDuration = 0.08f;
-            button.colors = colors;
+            // Shared flat state block + ember focus ring second-signal (design system 2026-08-08).
+            button.colors = AshenVeil.UI.UiTheme.FlatButtonColors();
+
+            var focusRing = rect.gameObject.AddComponent<Outline>();
+            focusRing.effectColor = AshenVeil.UI.UiTheme.FocusRing;
+            focusRing.effectDistance = new Vector2(
+                AshenVeil.UI.UiTheme.FocusOutlineSize, -AshenVeil.UI.UiTheme.FocusOutlineSize);
+            focusRing.useGraphicAlpha = false;
+            focusRing.enabled = false;
+            rect.gameObject.AddComponent<AshenVeil.UI.UiButtonFocusOutline>();
 
             TMP_Text label = CreateText(rect, "Label", Vector2.zero, rect.sizeDelta, font,
                 fontSize, TextAlignmentOptions.Center, LabelColor);

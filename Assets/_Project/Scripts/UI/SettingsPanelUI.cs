@@ -69,8 +69,8 @@ namespace AshenVeil.UI
         [SerializeField] private TMP_Text closeLabel;
 
         // Label tint for the currently selected language vs the other selectable ones.
-        private static readonly Color SelectedLangColor = new Color(0.95f, 0.65f, 0.25f, 1f);
-        private static readonly Color NormalLangColor = new Color(0.88f, 0.85f, 0.80f, 1f);
+        private static readonly Color SelectedLangColor = UiTheme.EmberGold;
+        private static readonly Color NormalLangColor = UiTheme.TextPrimary;
 
         private void Start()
         {

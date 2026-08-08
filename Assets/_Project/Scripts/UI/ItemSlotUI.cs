@@ -15,7 +15,7 @@ namespace AshenVeil.UI
     /// </summary>
     public class ItemSlotUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
-        [Tooltip("Slot background image. Tinted with the item's rarity color, or the empty color when vacant.")]
+        [Tooltip("Slot background image. Stays the dark well fill; rarity is shown by the border outline (design system 2026-08-08), not by tinting the whole slot.")]
         [SerializeField] private Image background;
 
         [Tooltip("Icon image shown when the item has icon art. Hidden for items without an icon (early dev assets).")]
@@ -24,10 +24,14 @@ namespace AshenVeil.UI
         [Tooltip("Optional small label (used for equipment slot names). May be left empty for bag slots.")]
         [SerializeField] private TMP_Text label;
 
-        [Tooltip("Background tint for an empty slot.")]
-        [SerializeField] private Color emptyColor = new Color(0.2f, 0.2f, 0.2f, 0.8f);
+        [Tooltip("Background fill for the slot (design well fill). Kept for both empty and filled slots.")]
+        [SerializeField] private Color emptyColor = new Color32(0x14, 0x12, 0x10, 0xFF);
+
+        [Tooltip("Border outline on the background. Colored by rarity (or the soft frame line when empty) and brightened on hover. Auto-found on the background when left empty (wired by Apply UI Theme).")]
+        [SerializeField] private Outline rarityOutline;
 
         private ItemData item;
+        private bool hovered;
         private Action<ItemSlotUI> onRightClick;
         private Action<ItemSlotUI> onShiftRightClick;
         private Action<ItemSlotUI> onHoverEnter;
@@ -56,13 +60,42 @@ namespace AshenVeil.UI
 
             if (background != null)
             {
-                background.color = item != null ? RarityColors.Get(item.Rarity) : emptyColor;
+                background.color = emptyColor;
             }
 
             if (icon != null)
             {
                 icon.sprite = item != null ? item.Icon : null;
                 icon.enabled = item != null && item.Icon != null;
+            }
+
+            RefreshBorder();
+        }
+
+        /// <summary>
+        /// Rarity border (design rule: border color + marker, never whole-slot tint). Hover
+        /// brightens the border to the rarity's text color so the pointed slot always reads.
+        /// </summary>
+        private void RefreshBorder()
+        {
+            if (rarityOutline == null)
+            {
+                rarityOutline = background != null ? background.GetComponent<Outline>() : GetComponent<Outline>();
+                if (rarityOutline == null)
+                {
+                    return;
+                }
+            }
+
+            if (item != null)
+            {
+                rarityOutline.effectColor = hovered ? RarityColors.Get(item.Rarity) : RarityColors.GetBorder(item.Rarity);
+            }
+            else
+            {
+                rarityOutline.effectColor = hovered
+                    ? (Color)new Color32(0x6E, 0x66, 0x5C, 0xFF)
+                    : (Color)new Color32(0x37, 0x30, 0x2A, 0xFF);
             }
         }
 
@@ -77,11 +110,15 @@ namespace AshenVeil.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            hovered = true;
+            RefreshBorder();
             onHoverEnter?.Invoke(this);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            hovered = false;
+            RefreshBorder();
             onHoverExit?.Invoke(this);
         }
 

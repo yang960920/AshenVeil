@@ -448,6 +448,42 @@ MonoBehaviour:
     m_Localized: Character creation failed.
     m_Metadata:
       m_Items: []
+  - m_Id: 20495460627001344
+    m_Localized: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138688
+    m_Localized: Magic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138689
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138690
+    m_Localized: Relic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138691
+    m_Localized: 'Cost: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138692
+    m_Localized: Purchased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138693
+    m_Localized: Available - click to learn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138694
+    m_Localized: Not enough skill points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20495460673138695
+    m_Localized: Locked - unlock the skill first
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
