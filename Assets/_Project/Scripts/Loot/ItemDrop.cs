@@ -15,8 +15,11 @@ namespace AshenVeil.Loot
         [Tooltip("Item this drop represents. Usually assigned at runtime by LootDropper, but can be pre-assigned for scene-placed drops used in tests.")]
         [SerializeField] private ItemData item;
 
-        [Tooltip("Sprite tinted with the item's rarity color so drops read from a distance (Docs/07). Falls back to GetComponent when empty; optional.")]
+        [Tooltip("The drop's art sprite (the unified loot pouch, owner 2026-08-10). Shown at its natural color; rarity is signalled by rarityGlow instead. Falls back to GetComponent when empty; optional.")]
         [SerializeField] private SpriteRenderer spriteRenderer;
+
+        [Tooltip("Soft glow sprite under the pouch, tinted with the item's rarity color so the ground still hints rarity while the item itself stays a mystery until pickup. When empty (legacy prefab), the art sprite is tinted directly as before.")]
+        [SerializeField] private SpriteRenderer rarityGlow;
 
         // Runtime-only consumption flag. Intentionally NOT serialized so the value never survives
         // domain reload, scene reload, or prefab editing - matches the approach used in Health.
@@ -65,8 +68,19 @@ namespace AshenVeil.Loot
 
         private void ApplyRarityTint()
         {
-            if (spriteRenderer != null && item != null)
+            if (item == null)
             {
+                return;
+            }
+            if (rarityGlow != null)
+            {
+                // Unified-art mode: the pouch keeps its natural color, the glow carries the
+                // rarity read (owner decision 2026-08-10, option B).
+                rarityGlow.color = RarityColors.Get(item.Rarity);
+            }
+            else if (spriteRenderer != null)
+            {
+                // Legacy fallback: tint the art directly (pre-unified prefabs, test scenes).
                 spriteRenderer.color = RarityColors.Get(item.Rarity);
             }
         }

@@ -991,3 +991,38 @@ Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
       applies. GPT commercial-use terms evidence = shared follow-up.
 Approved for Demo: pending owner Play Mode 실측 of the restored props.
 ```
+
+### Unified loot-drop pouch (2026-08-10)
+
+```text
+Asset Name: Unified loot-drop pouch (all ground drops)
+File Path: Assets/_Project/Art/Items/ItemDrop_Pouch.png
+      (processed copy of the owner-provided Downloads/dropItem.png;
+      original untouched. Source SHA-256:
+      2A6C226B1FDB1988911DB7CB7CAD13105A203EE78800DEFF99B9236C3DBB668F.
+      Project copy SHA-256:
+      7C94E9DE11E1A9F56DE53FBCCB2AB0FFC8EBB426EB5DEF826834AA913AA92A55.)
+AI Tool: GPT image generation per the standing plain-images-are-GPT-only
+      attestation (owner 2026-07-29); terms evidence = shared GPT
+      follow-up.
+Generated Date: unknown (delivered 2026-08-10).
+Edited By: Claude Code. The delivered 1254x1254 render was fully OPAQUE
+      (flat ~#202121 backdrop), so the project copy had its background
+      removed by an edge flood-fill key (background color from corner
+      average; alpha ramp over RGB distance 10..48; fill can only reach
+      pixels connected to the border, so enclosed dark pouch pixels are
+      untouched). Result: corners/backdrop alpha 0, pouch opaque body
+      651x901px with soft feathered edges - verified numerically. No
+      other pixel edits. PPU 480 -> ~0.75 world units tall under the
+      prefab's 0.4 scale. Companion file ItemDrop_RarityGlow.png is
+      PROCEDURAL (code-generated 256px radial gradient, not AI).
+Used In: ItemDrop.prefab (the single shared prefab for every runtime
+      ground drop) via AshenVeil > Setup > Apply Item Drop Art. The
+      pouch shows untinted; the new RarityGlow child under it carries
+      the rarity color (ItemDrop.ApplyRarityTint), so drops stay
+      visually identical until picked up (owner option-B decision).
+Risk Notes: Player-facing AI-generated art -> Steam AI content
+      disclosure applies. GPT commercial-use terms evidence = shared
+      follow-up.
+Approved for Demo: pending owner Play Mode 실측 of drop kills.
+```
