@@ -949,5 +949,11 @@ Used In: 02_Dungeon01_RuinedOutskirts TutorialField + corridor via
       pillars.
 Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
       applies. GPT commercial-use terms evidence = shared follow-up.
-Approved for Demo: pending owner Play Mode 실측 of the v2 bake.
+      Pillar prop UPDATE 2026-08-10: after the owner's Play Mode pass, the
+      sprite's ember-glow crack read as an identical bright red mark on
+      all five pillars; the bake now covers pillar footprints with the
+      wall-top texture instead, and DungeonEntrance_Pillar.png stays in
+      the project UNUSED (kept for a possible crack-free regeneration).
+Approved for Demo: wall-top/bedrock/corridor 실측 PASSED 2026-08-10;
+      pillar wall-top patch re-check pending.
 ```
