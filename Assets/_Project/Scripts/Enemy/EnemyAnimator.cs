@@ -27,6 +27,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Controller whose OnContactAttack event fires the attack swing. Defaults to the EnemyController on this GameObject.")]
         [SerializeField] private EnemyController controller;
 
+        [Tooltip("Optional ranged attack whose OnProjectileFired event plays the same swing on every volley (Ash Caster). Defaults to the EnemyRangedAttack on this GameObject; melee-only variants simply have none.")]
+        [SerializeField] private EnemyRangedAttack rangedAttack;
+
         [Tooltip("Velocity magnitude below this counts as standing still (stays Idle, keeps the last facing). World units/sec.")]
         [SerializeField] private float moveThreshold = 0.1f;
 
@@ -71,16 +74,22 @@ namespace AshenVeil.Enemy
             if (animator == null) animator = GetComponent<Animator>();
             if (body == null) body = GetComponent<Rigidbody2D>();
             if (controller == null) controller = GetComponent<EnemyController>();
+            if (rangedAttack == null) rangedAttack = GetComponent<EnemyRangedAttack>();
         }
 
         // Subscribed only while enabled, i.e. only for variants with a real controller asset -
-        // placeholder-tint enemies never subscribe and never trigger swings.
+        // placeholder-tint enemies never subscribe and never trigger swings. rangedAttack is
+        // optional: melee-only variants have none and skip the volley hook entirely.
         private void OnEnable()
         {
             ResolveReferences();
             if (controller != null)
             {
                 controller.OnContactAttack += HandleContactAttack;
+            }
+            if (rangedAttack != null)
+            {
+                rangedAttack.OnProjectileFired += HandleProjectileFired;
             }
         }
 
@@ -90,12 +99,31 @@ namespace AshenVeil.Enemy
             {
                 controller.OnContactAttack -= HandleContactAttack;
             }
+            if (rangedAttack != null)
+            {
+                rangedAttack.OnProjectileFired -= HandleProjectileFired;
+            }
         }
 
         /// <summary>Plays the one-shot attack swing aimed at the player: the landed contact hit
         /// supplies the direction, so the swing faces the player even while pressed against them
         /// (velocity is near zero in that case and the latched facing could be stale).</summary>
         private void HandleContactAttack(Vector2 direction)
+        {
+            PlayAttackSwing(direction);
+        }
+
+        /// <summary>Plays the same swing when a ranged volley actually leaves the caster
+        /// (EnemyRangedAttack.OnProjectileFired) - presentation only, the projectile has
+        /// already spawned on its own schedule.</summary>
+        private void HandleProjectileFired(Vector2 direction)
+        {
+            PlayAttackSwing(direction);
+        }
+
+        // Shared contact/ranged path: faces the attack direction and fires the trigger. Skips
+        // silently on controllers without an Attack parameter (locomotion-only variants).
+        private void PlayAttackSwing(Vector2 direction)
         {
             if (animator == null || animator.runtimeAnimatorController == null || !hasAttackParameter)
             {
@@ -132,7 +160,8 @@ namespace AshenVeil.Enemy
             hasAttackParameter = false;
             foreach (AnimatorControllerParameter parameter in animator.parameters)
             {
-                if (parameter.nameHash == AttackHash)
+                if (parameter.nameHash == AttackHash
+                    && parameter.type == AnimatorControllerParameterType.Trigger)
                 {
                     hasAttackParameter = true;
                     break;

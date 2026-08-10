@@ -31,6 +31,7 @@ MonoBehaviour:
   projectileDamage: 16
   projectileSpeed: 5
   projectileCooldown: 3.2
+  rangedAttackMoveLockDuration: 2.2
   projectileSprite: {fileID: 21300000, guid: 5c28091e703dc4142a1ff4229e064ac9, type: 3}
   explosionDamage: 0
   explosionRadius: 0

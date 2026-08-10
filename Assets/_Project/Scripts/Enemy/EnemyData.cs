@@ -75,6 +75,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Seconds between shots.")]
         [SerializeField] private float projectileCooldown = 2.5f;
 
+        [Tooltip("Seconds movement stays locked after a projectile is fired so authored attack motion cannot slide. 0 keeps legacy movement. Tune to the attack clip length per ranged variant.")]
+        [SerializeField] private float rangedAttackMoveLockDuration = 0f;
+
         [Tooltip("Optional variant-exclusive projectile art (owner 2026-08-10: the AshCaster fireball). The sprite must face +X; the pooled projectile shows it untinted and rotated to the flight direction. Null = the shared default projectile visual (orange square), used by every other shooter.")]
         [SerializeField] private Sprite projectileSprite;
 
@@ -125,6 +128,7 @@ namespace AshenVeil.Enemy
         public float ProjectileDamage => projectileDamage;
         public float ProjectileSpeed => projectileSpeed;
         public float ProjectileCooldown => projectileCooldown;
+        public float RangedAttackMoveLockDuration => rangedAttackMoveLockDuration;
         public Sprite ProjectileSprite => projectileSprite;
         public float ExplosionDamage => explosionDamage;
         public float ExplosionRadius => explosionRadius;
@@ -158,6 +162,7 @@ namespace AshenVeil.Enemy
             projectileDamage = Mathf.Max(0f, projectileDamage);
             projectileSpeed = Mathf.Max(0.1f, projectileSpeed);
             projectileCooldown = Mathf.Max(0.2f, projectileCooldown);
+            rangedAttackMoveLockDuration = Mathf.Max(0f, rangedAttackMoveLockDuration);
             explosionDamage = Mathf.Max(0f, explosionDamage);
             explosionRadius = Mathf.Max(0f, explosionRadius);
             auraRadius = Mathf.Max(0f, auraRadius);

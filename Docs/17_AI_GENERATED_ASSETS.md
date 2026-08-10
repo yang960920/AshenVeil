@@ -1062,12 +1062,72 @@ Used In: EnemyData_AshCaster (existing variant - NO new enemy type) via
       right; no HollowThrall E/W mirror), params Speed/DirX/DirY/
       LocomotionPlayback (EnemyAnimator contract), default facing S.
       Tint reset to white; all gameplay values and scale 1.05 untouched.
-      Walk/Attack art pending - moving AshCasters play Idle for now
-      (explicit temporary state).
+      Attack is integrated in the separate entry below. Walk/Death art and an
+      independent magic VFX are Approved Deferred by owner decision 2026-08-10,
+      scheduled after 2026-08-31; moving AshCasters play Idle until that work
+      resumes. Audits must track this as planned scope, not a current defect or
+      Steam-registration blocker (Docs/12 decision log).
 Risk Notes: Player-facing AI-generated art -> Steam AI content
       disclosure applies. Tripo/GPT license evidence = Pending follow-up.
-Approved for Demo: EditMode tests 4/4 passed (slice/clip/controller/
-      data contracts); owner Play Mode 실측 pending.
+Approved for Demo: EditMode art/controller suite 8/8 passed after the Attack
+      movement-lock follow-up; automated and live Play Mode Attack checks passed.
+      Owner final visual Play Mode sign-off DONE 2026-08-10.
+```
+
+### AshCaster Attack art - Necromancer 8-direction set (2026-08-10)
+
+```text
+Asset Name: AshCaster 8-direction Attack sprite sheets (Necromancer render)
+File Path: Assets/_Project/Art/Enemies/AshCaster/Attack/
+      AshCaster_Attack8_{S,SE,E,NE,N,NW,W,SW}.png
+      (byte-identical, SHA-256-verified copies of the owner-provided
+      ExportedBuilds/Necromancer/Attack_8Direction/
+      Necromancer_Attack_{dir}.png, renamed to the project convention. ZIP,
+      metadata JSON, Blender files, preview GIFs and render frames were not
+      imported.)
+AI Tool: GPT source image -> Tripo image-to-model -> Blender rig
+      retarget/render -> Standing 1H Magic Attack 02.fbx -> 8-direction
+      transparent Attack sheets. Exact product/plan/license/terms evidence:
+      Pending (do not guess).
+Generated Date: Pending (delivered 2026-08-10).
+Edited By: Claude Code copied the eight PNGs without pixel edits (all source /
+      destination hashes matched), then reused CharacterSheetSlicer.SliceGrid.
+      Each RGBA sheet is 4096x2048, an 8x4 row-major grid with 32 frames at
+      512x512 per cell, PPU 256, Bilinear/Clamp/no mipmaps/
+      alpha-is-transparency, max size 4096 and CompressedHQ. Every frame uses
+      the shared Blender-origin pivot (0.5, 0.248639205), never bottom-center or
+      an alpha-bounds pivot. Sprites are AshCaster_Attack8_{dir}_{00..31}.
+Used In: AshCaster_Locomotion.controller (existing GUID retained): 8 one-shot
+      AnimationClips at 14.5454545 fps, Loop Time off, 32 keys with no duplicated
+      end frame; Attack state uses a SimpleDirectional2D DirX/DirY tree with
+      DIRECT direction mapping (E right, W left), entered immediately from Idle
+      by the Attack trigger and returned to Idle at exit time 1.0 with zero
+      transition duration. Existing Idle sprites/clips and EnemyData controller
+      reference remain in place. EnemyRangedAttack.OnProjectileFired is raised
+      once immediately after SpawnSpread for a valid volley with its normalized
+      direction; EnemyAnimator optionally subscribes while enabled, writes
+      DirX/DirY and fires the existing Attack presentation path. Owner follow-up:
+      EnemyData_AshCaster now sets a 2.2s rangedAttackMoveLockDuration matching
+      the authored source motion; EnemyController stops the Rigidbody2D immediately
+      after a valid volley and suppresses chase movement only until that duration
+      ends. Damage, speed, range, 3.2s projectile cooldown, projectile count and
+      spawn timing remain unchanged. Existing AshCaster_Projectile remains the
+      only shot visual. Magic VFX is not included and none was added.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT/Tripo/source-animation license evidence remains Pending.
+      Walk, Death and standalone magic VFX are intentionally absent under the
+      owner-approved schedule: Approved Deferred, production after 2026-08-31.
+      Movement therefore continues to show Idle. This is planned scope, not a
+      current defect/regression or Steam-registration blocker; do not synthesize
+      interim art or reopen it during an audit without a new owner instruction.
+Approved for Demo: EditMode AshCaster art/controller suite 8/8 passed; PlayMode
+      ranged-event/movement-lock test 1/1 passed (out of range 0 events, valid
+      volley 1 event / 1 projectile, normalized direction, immediate zero velocity,
+      lock persistence and duration-based release, cooldown blocks duplication). Live
+      Enemy_Base + EnemyData_AshCaster + ProjectilePool probe passed: Attack N
+      on first volley, Idle recovery, second Attack after 3.197s, one live
+      projectile per volley, stable transform, no Animator parameter warning or
+      NullReferenceException. Owner final visual Play Mode sign-off DONE 2026-08-10.
 ```
 
 ### AshCaster exclusive projectile - stone fireball (2026-08-10)
@@ -1103,6 +1163,7 @@ Used In: EnemyData_AshCaster.projectileSprite via AshenVeil > Sprites >
       guarded by the ProjectileArt_IsExclusiveToAshCaster EditMode test.
 Risk Notes: Player-facing AI-generated art -> Steam AI content
       disclosure applies. GPT terms evidence = shared follow-up.
-Approved for Demo: EditMode tests 5/5 passed; owner Play Mode 실측 of
-      AshCaster volleys pending.
+Approved for Demo: EditMode exclusivity test passed; automated and live
+      AshCaster volley Play Mode checks passed. Owner final visual Play Mode
+      sign-off DONE 2026-08-10.
 ```

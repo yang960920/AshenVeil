@@ -63,6 +63,7 @@ namespace AshenVeil.Enemy
         private float keepDistance;
         private float speedBoostUntil;
         private float speedBoostMultiplier = 1f;
+        private float rangedAttackMoveLockUntil;
         private bool definitionApplied;
 
         private enum AggroState { Idle, Combat, Returning }
@@ -147,6 +148,10 @@ namespace AshenVeil.Enemy
         /// <summary>True once this enemy has detected the player and entered combat. Behavior
         /// components (ranged, pulse) gate their attacks on this so idle enemies never harm the player.</summary>
         public bool IsInCombat => aggroState == AggroState.Combat;
+
+        /// <summary>True while a ranged attack's authored motion owns movement. Exposed read-only
+        /// for behavior verification; only BeginRangedAttackMovementLock can extend the lock.</summary>
+        public bool IsRangedAttackMovementLocked => Time.time < rangedAttackMoveLockUntil;
 
         /// <summary>Raised when a contact hit actually lands on the player, with the normalized
         /// direction from this enemy to the player. EnemyAnimator plays the attack swing off
@@ -269,6 +274,7 @@ namespace AshenVeil.Enemy
             keepDistance = data.KeepDistance;
             detectionRadius = data.DetectionRadius;
             deaggroRadius = data.DeaggroRadius;
+            rangedAttackMoveLockUntil = 0f;
 
             if (ownHealth == null)
             {
@@ -326,6 +332,25 @@ namespace AshenVeil.Enemy
         {
             speedBoostMultiplier = Mathf.Max(1f, multiplier);
             speedBoostUntil = Time.time + Mathf.Max(0f, duration);
+        }
+
+        /// <summary>
+        /// Stops this enemy immediately and holds it still for the ranged attack's authored
+        /// motion. Repeated calls can only extend the current lock. Projectile timing, cooldown,
+        /// damage and facing remain owned by EnemyRangedAttack/EnemyAnimator.
+        /// </summary>
+        public void BeginRangedAttackMovementLock(float duration)
+        {
+            if (duration <= 0f)
+            {
+                return;
+            }
+
+            rangedAttackMoveLockUntil = Mathf.Max(rangedAttackMoveLockUntil, Time.time + duration);
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
+            }
         }
 
         /// <summary>
@@ -506,6 +531,15 @@ namespace AshenVeil.Enemy
         private void FixedUpdate()
         {
             if (ownHealth.IsDead)
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            // A projectile volley starts the authored attack motion in Update. Hold the body
+            // still until that motion's data-driven duration ends, even if the target moves or
+            // aggro flips to Returning in the meantime, so the sprite never attacks while sliding.
+            if (IsRangedAttackMovementLocked)
             {
                 body.linearVelocity = Vector2.zero;
                 return;

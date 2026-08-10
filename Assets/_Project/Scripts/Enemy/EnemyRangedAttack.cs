@@ -21,10 +21,19 @@ namespace AshenVeil.Enemy
         private float cooldown;
         private float fireRange;
         private float cooldownTimer;
+        private float moveLockDuration;
 
         // Optional variant-exclusive projectile art (EnemyData.ProjectileSprite); null keeps the
         // shared pool visual, so only variants with their own art (Ash Caster) look different.
         private Sprite projectileSprite;
+
+        /// <summary>
+        /// Raised once per volley, right after the projectile spawn call, with the normalized
+        /// fire direction. Presentation-only hook (EnemyAnimator plays the Attack swing from
+        /// it); it never fires while out of range, cooling down, targetless or dead, and
+        /// subscribing changes no gameplay timing.
+        /// </summary>
+        public event System.Action<Vector2> OnProjectileFired;
 
         private void Awake()
         {
@@ -40,6 +49,7 @@ namespace AshenVeil.Enemy
             speed = data.ProjectileSpeed;
             cooldown = data.ProjectileCooldown;
             fireRange = data.FireRange;
+            moveLockDuration = data.RangedAttackMoveLockDuration;
             projectileSprite = data.ProjectileSprite;
             enabled = damage > 0f && fireRange > 0f;
         }
@@ -67,6 +77,8 @@ namespace AshenVeil.Enemy
             ProjectilePool.SpawnSpread(transform.position, toTarget, 1, 0f,
                 damage, 1f, speed, fireRange + 2f, targetMask, projectileSprite);
             cooldownTimer = cooldown;
+            controller.BeginRangedAttackMovementLock(moveLockDuration);
+            OnProjectileFired?.Invoke(toTarget.normalized);
         }
     }
 }

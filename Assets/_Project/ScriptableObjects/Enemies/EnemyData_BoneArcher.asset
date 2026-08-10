@@ -28,6 +28,7 @@ MonoBehaviour:
   projectileDamage: 10
   projectileSpeed: 8
   projectileCooldown: 2.2
+  rangedAttackMoveLockDuration: 2.2
   explosionDamage: 0
   explosionRadius: 0
   auraRadius: 0

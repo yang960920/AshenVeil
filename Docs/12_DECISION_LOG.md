@@ -310,3 +310,21 @@ Guardrails:
 Impact: `CharacterCreateUI`/`CharacterCreatePreview`/`CharacterCreateClassCatalog`/`CharacterRosterNavigation`/`CharacterCreateSceneBuilder`/`00_CharacterCreate`/`CharacterCreateCatalog.asset`/RenderTexture 3종/`ui.character_create.*` 키(en/ko)가 추가됐고, `CharacterRosterUI`(Create→씬 이동+자동 선택), `MainMenuUI`+`00_MainMenu`(Start Game 목적지), `MainMenuSceneBuilder`, `LoadingSetupBuilder`(정식 Build Settings 6씬), Build Settings 계약 테스트가 갱신됐다. EditMode 241/241, PlayMode 2/2 통과. 자동 스모크 실측(AshenVeil > QA > Run Character Flow Smoke Test)은 전체 흐름 12개 항목 통과, 배경 영상 재생 항목은 프리뷰 RT 깊이 버퍼 수정 후 재실측 필요(에디터 포커스 점유로 보류).
 
 Owner: Project owner (3차 생성 화면 범위 및 영상 제공), 구현 by Claude Code.
+
+### 2026-08-10 — 잿빛술사(AshCaster) 잔여 아트는 8월 31일 이후 제작
+
+Decision: 잿빛술사(`AshCaster`)의 현재 승인 범위인 8방향 Idle, 8방향 Attack, 전용 투사체, 실제 원거리 발사 연동, 공격 중 이동 잠금은 구현과 오너 Play Mode 실측을 완료했다. 아직 없는 Walk, Death, 독립 마법 VFX는 오너가 2026-08-31 이후 제작하기로 결정한 **승인된 보류(Approved Deferred)** 항목이다.
+
+Reason: 완료된 전투 표현과 이후 제작할 잔여 아트를 한 개의 “최종 아트” 체크 항목으로 묶으면, 자동 전수조사나 후속 AI가 8월 31일 이전에 Walk/Death/VFX 부재를 현재 결함 또는 Steam 등록 차단 사유로 반복 보고하게 된다. 제작 일정과 결함 상태를 분리해 실제 우선순위를 보존한다.
+
+Guardrails:
+
+- 2026-08-31 이전 조사에서 AshCaster Walk/Death/독립 마법 VFX 부재를 버그, 회귀, 현재 릴리스 차단 사유로 판정하지 않는다. 상태는 `Approved Deferred — scheduled after 2026-08-31`로 보고한다.
+- 이미 완료된 Idle/Attack/전용 투사체/발사 이벤트/2.2초 이동 잠금은 다시 만들거나 임시 Walk·Death로 복제하지 않는다.
+- 이동 중 Idle이 재생되는 현재 임시 표현은 승인된 상태다. Walk 아트가 도착할 때만 기존 GUID와 Controller 연결을 보존하며 Walk 상태를 추가한다.
+- Death는 현재 공용 `EnemyDeathPresentation` 폴백을 유지하고, 독립 마법 VFX가 없더라도 기존 `AshCaster_Projectile` 발사와 피해 판정은 변경하지 않는다.
+- 2026-08-31 이후에도 자산이 자동으로 결함 상태가 되는 것은 아니다. 오너가 새 제작 작업을 시작하거나 다음 빌드 동결 일정을 정했을 때 별도 작업으로 재개한다.
+
+Impact: `Docs/20_STEAM_NEXT_FEST_SUBMISSION_CHECKLIST_2026-07-29.md`에서 완료된 AshCaster 범위와 승인된 잔여 범위를 분리한다. 향후 AI 전수조사는 이 결정 로그를 우선 적용하며, 잔여 아트는 일정 추적 항목으로만 보고한다.
+
+Owner: Project owner (제작 일정·결함 분류 결정), 기록 by Codex.
