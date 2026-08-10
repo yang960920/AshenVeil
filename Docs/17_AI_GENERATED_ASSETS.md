@@ -1026,3 +1026,46 @@ Risk Notes: Player-facing AI-generated art -> Steam AI content
       follow-up.
 Approved for Demo: pending owner Play Mode 실측 of drop kills.
 ```
+
+### AshCaster final Idle art - Necromancer 8-direction set (2026-08-10)
+
+```text
+Asset Name: AshCaster 8-direction Idle sprite sheets (Necromancer render)
+File Path: Assets/_Project/Art/Enemies/AshCaster/Idle/AshCaster_Idle8_{S,SE,E,
+      NE,N,NW,W,SW}.png
+      (byte-identical copies of the owner-provided ExportedBuilds/
+      Necromancer/Idle_8Direction/Necromancer_Idle_{dir}.png, renamed to
+      the project's {Enemy}_Idle8_{dir} convention; hash-verified per
+      file at copy time. The delivery ZIP, metadata JSON and Blender
+      working files were NOT imported.)
+AI Tool: GPT source image -> Tripo image-to-model -> Blender rig
+      retarget/render -> 8-direction transparent sprite sheets (the
+      project's standing 3D-character pipeline, Docs/12 Tripo decision).
+      Blender retarget used "Standing Idle 02.fbx". Exact product/plan/
+      license/terms evidence: Pending (do not guess; shared follow-up
+      with the other Tripo-pipeline records).
+Generated Date: Pending (delivered 2026-08-10).
+Edited By: Claude Code copied the sheets unmodified (hash-verified), no
+      pixel edits. Each sheet 4096x2048 RGBA, 8x4 grid of 512px cells,
+      32 frames per direction, row-major. Sliced via the new
+      AshenVeil > Sprites > Slice AshCaster Idle 8-Dir menu: PPU 256,
+      Bilinear/Clamp/no mipmaps/alpha-is-transparency, max size 4096,
+      CompressedHQ (the HollowThrall/RotHound sheet contract), shared
+      custom pivot (0.5, 0.237308277) = the Blender world origin
+      projected into the cell (NOT bottom-center) so facing swaps never
+      hop. Sprites named AshCaster_Idle8_{dir}_{00..31}, stable GUIDs.
+Used In: EnemyData_AshCaster (existing variant - NO new enemy type) via
+      the new AshCaster_Locomotion.controller: 8 looping clips at
+      6.153846 fps (157 source frames / 30 fps sampled to 32 without a
+      duplicated end frame), single Idle state on a SimpleDirectional2D
+      DirX/DirY tree with DIRECT direction mapping (E faces screen
+      right; no HollowThrall E/W mirror), params Speed/DirX/DirY/
+      LocomotionPlayback (EnemyAnimator contract), default facing S.
+      Tint reset to white; all gameplay values and scale 1.05 untouched.
+      Walk/Attack art pending - moving AshCasters play Idle for now
+      (explicit temporary state).
+Risk Notes: Player-facing AI-generated art -> Steam AI content
+      disclosure applies. Tripo/GPT license evidence = Pending follow-up.
+Approved for Demo: EditMode tests 4/4 passed (slice/clip/controller/
+      data contracts); owner Play Mode 실측 pending.
+```
