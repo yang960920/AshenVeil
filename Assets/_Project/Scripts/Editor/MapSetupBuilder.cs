@@ -32,7 +32,8 @@ namespace AshenVeil.EditorTools
 
         // 2x2 pillar bottom-left corners. All at least 10 units from the EnemySpawner position
         // in 02_Dungeon01_RuinedOutskirts (-2.9, -1.8) so spawned enemies cannot appear inside a pillar.
-        private static readonly Vector2Int[] PillarCorners =
+        // Internal so DungeonEntranceArtBuilder can dress the same pillars with the delivered art.
+        internal static readonly Vector2Int[] PillarCorners =
         {
             new Vector2Int(8, 6),
             new Vector2Int(12, -5),

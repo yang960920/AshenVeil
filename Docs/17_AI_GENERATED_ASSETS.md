@@ -860,3 +860,94 @@ Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
 Approved for Demo: owner Play Mode 실측 PASSED 2026-08-10.
 ```
 
+### Dungeon entrance safe-zone art set (2026-08-10)
+
+```text
+Asset Name: Dungeon entrance safe-zone art (floor tile, wall front face,
+      ancient magic circle)
+File Path: Assets/_Project/Art/Environment/DungeonEntrance_Floor.png
+      Assets/_Project/Art/Environment/DungeonEntrance_WallFront.png
+      Assets/_Project/Art/Environment/DungeonEntrance_MagicCircle.png
+      (byte-identical project copies of the owner-provided
+      Downloads/던전입구/던전 입구 타일.png / 던전 입구 벽 앞면.png /
+      고대 마법진.png; originals untouched. Floor SHA-256:
+      FC1A00DB6AE5E3E73D9FC0DDD9C853701E77AD41A46F9C1CD49F16D8C3586BC5.
+      WallFront SHA-256:
+      394D319822F77502F3B41862E65DAFF311F583C64BF1712B2E7B8DA29031A768.
+      MagicCircle SHA-256:
+      FA30269205AD9AE13BC145FA5E31552D9CBD263E66AAFEF9285A1748C64588C5.
+      English project filenames only.)
+AI Tool: GPT image generation per the standing plain-images-are-GPT-only
+      attestation (owner 2026-07-29); per-delivery owner confirmation for
+      THIS set still to be captured, same as the exact
+      product/plan/prompt/terms evidence (shared GPT follow-up).
+Generated Date: unknown (source files dated 2026-07-29, delivered
+      2026-08-10).
+Edited By: Claude Code copied the files unmodified (hash-verified), no
+      pixel edits. Floor 1254x1254 opaque, PPU 209 (6-unit seamless
+      repeat). WallFront 1774x887 opaque, PPU 443.5 (2-unit wall height,
+      4-unit repeat). MagicCircle 1024x1024 RGBA with real alpha (corner
+      alpha 0 verified), PPU 256 (4-unit decal). All imported as single
+      FullRect sprites (tiled draw mode contract), no mipmaps,
+      Uncompressed (floor/wall dimensions are not 4px-aligned, so block
+      compression cannot apply; gold linework keeps clean edges).
+Used In: 02_Dungeon01_RuinedOutskirts TutorialField (the enemy-free
+      arrival safe zone) via AshenVeil > Setup > Apply Dungeon Entrance
+      Art: floor overlay under the whole arena, front-face strips on the
+      north/south border walls, magic circle under the portal-arrival
+      player spawn (0,0).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT commercial-use terms evidence = shared follow-up. The
+      4th file of THIS delivery (던전 입구 벽 상판.png, 1672x941) was a
+      perspective gothic-hall SCENE, not a top-down wall-top texture; it
+      was never copied into the project. The owner regenerated it same
+      day - see the second entrance delivery entry below.
+Approved for Demo: owner Play Mode 실측 PASSED 2026-08-10.
+```
+
+### Dungeon entrance art, second delivery: wall top, bedrock, pillar (2026-08-10)
+
+```text
+Asset Name: Dungeon entrance wall-top texture, bedrock void-fill texture,
+      two-piece pillar prop
+File Path: Assets/_Project/Art/Environment/DungeonEntrance_WallTop.png
+      Assets/_Project/Art/Environment/DungeonEntrance_Bedrock.png
+      Assets/_Project/Art/Environment/DungeonEntrance_Pillar.png
+      (byte-identical project copies of the owner-provided
+      Downloads/던전입구/던전 입구 벽 상판.png (regenerated file, replaces
+      the same-named perspective-scene file from the first delivery) /
+      암반채움.png / 기둥.png; originals untouched. WallTop SHA-256:
+      19F3451745CDB83286A00923800A244B22D071DAC67A102E70F201CCCD537E6E.
+      Bedrock SHA-256:
+      861960A9FC7FD117CCB3994BC78A6BA331CEB75B0E133FA06AC1405C1C6B9A54.
+      Pillar SHA-256:
+      E524D0904E8902191C159F56EF33DD0675B964DADC3D7A65B84B55382DB567AB.
+      English project filenames only.)
+AI Tool: GPT image generation from English prompts written by Claude Code
+      2026-08-10 (orthographic top-down / seamless tileable / no-scene
+      constraints, after the first wall-top generation came back as a
+      perspective hall scene). Per the standing plain-images-are-GPT-only
+      attestation (owner 2026-07-29); exact product/plan/prompt/terms
+      evidence remains the shared GPT follow-up.
+Generated Date: 2026-08-10 (file timestamps 11:01-11:07).
+Edited By: Claude Code copied the files unmodified (hash-verified), no
+      pixel edits. WallTop 1254x1254 opaque seamless, PPU 209 (6-unit
+      repeat, matches the floor scale). Bedrock 1254x1254 opaque seamless
+      near-black rock, PPU 125.4 (10-unit repeat). Pillar 1024x1536 RGBA
+      with real alpha (corner alpha 0 verified; opaque body measured
+      x 84..940 / y 204..1332 image coords, 856px wide), PPU 428 so the
+      visible body spans exactly the 2-unit pillar footprint; imported
+      as TWO sprites split at the 1060px footprint-top line (Pillar_Base
+      / Pillar_Cap, stable GUIDs) for correct over/under player sorting.
+      WallTop/Bedrock Uncompressed (1254 not 4px-aligned); Pillar
+      CompressedHQ (BC7, clean straight alpha).
+Used In: 02_Dungeon01_RuinedOutskirts TutorialField + corridor via
+      AshenVeil > Setup > Apply Dungeon Entrance Art: bedrock underlay
+      fills all out-of-bounds space (the owner-reported black-void fix),
+      wall tops on the west/east border columns, entrance floor + wall
+      faces through the corridor, pillar props on the five blockout
+      pillars.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT commercial-use terms evidence = shared follow-up.
+Approved for Demo: pending owner Play Mode 실측 of the v2 bake.
+```
