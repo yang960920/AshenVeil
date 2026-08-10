@@ -20,16 +20,17 @@ namespace AshenVeil.EditorTools
         private const string GlowPath = "Assets/_Project/Art/Items/ItemDrop_RarityGlow.png";
         private const string GlowChildName = "RarityGlow";
 
-        // The pouch's opaque body is 901px tall (measured, Docs/17); PPU 480 maps it to 1.877
-        // import units, which the prefab's 0.4 root scale turns into a ~0.75-unit drop beside
-        // the 2-unit hero. The 256px radial glow at PPU 102 becomes ~1.0 unit wide after the
-        // same scale; the child's 0.6 y-scale flattens it into a ground ellipse.
-        private const float PouchPpu = 480f;
-        private const float GlowPpu = 102f;
+        // The pouch's opaque body is 901px tall (measured, Docs/17); PPU 1440 maps it to 0.626
+        // import units, which the prefab's 0.4 root scale turns into a ~0.25-unit drop - one
+        // third of the first bake's 0.75 units (owner 실측 feedback 2026-08-10: the 0.75 pouch
+        // read as character-sized). The 256px radial glow at PPU 306 becomes ~0.33 units wide
+        // after the same scale; the child's 0.6 y-scale flattens it into a ground ellipse.
+        private const float PouchPpu = 1440f;
+        private const float GlowPpu = 306f;
 
-        // Local space of the 0.4-scaled root: 0.75 local = 0.3 world units below the pouch
-        // center, which lands the glow ellipse at the pouch's base.
-        private static readonly Vector3 GlowLocalPosition = new Vector3(0f, -0.75f, 0f);
+        // Local space of the 0.4-scaled root: 0.25 local = 0.1 world units below the pouch
+        // center, which lands the glow ellipse at the shrunken pouch's base.
+        private static readonly Vector3 GlowLocalPosition = new Vector3(0f, -0.25f, 0f);
         private static readonly Vector3 GlowLocalScale = new Vector3(1f, 0.6f, 1f);
 
         [MenuItem("AshenVeil/Setup/Apply Item Drop Art")]
@@ -96,7 +97,7 @@ namespace AshenVeil.EditorTools
 
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
                 Debug.Log("Item drop art applied to ItemDrop.prefab: unified loot pouch at natural "
-                    + "color (~0.75 units tall in world) + RarityGlow child (rarity-tinted ground "
+                    + "color (~0.25 units tall in world) + RarityGlow child (rarity-tinted ground "
                     + "ellipse, order " + (artRenderer.sortingOrder - 1) + "). Runtime drops pick "
                     + "this up automatically; no scene changes.");
             }
