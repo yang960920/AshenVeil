@@ -18,6 +18,9 @@ namespace AshenVeil.Combat
         [Tooltip("Layers that stop the projectile without taking damage (walls, pillars). Should include the Obstacle layer.")]
         [SerializeField] private LayerMask blockerLayers;
 
+        [Tooltip("Visual driven by the optional per-shooter sprite override. Defaults to the SpriteRenderer on this GameObject; the prefab's own sprite/tint are captured in Awake as the shared default look.")]
+        [SerializeField] private SpriteRenderer spriteRenderer;
+
         private Rigidbody2D body;
         private ProjectilePool owner;
         private Vector2 direction;
@@ -29,9 +32,32 @@ namespace AshenVeil.Combat
         private LayerMask targetLayers;
         private bool live;
 
+        // The prefab-authored shared look, restored whenever a pooled instance is reused by a
+        // shooter without a sprite override (player skills, Bone Archer).
+        private Sprite defaultSprite;
+        private Color defaultColor;
+        private Sprite visualOverride;
+
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+            if (spriteRenderer != null)
+            {
+                defaultSprite = spriteRenderer.sprite;
+                defaultColor = spriteRenderer.color;
+            }
+        }
+
+        /// <summary>Per-shot visual override (variant-exclusive art, e.g. the AshCaster fireball).
+        /// The pool calls this before every Launch so a reused instance can never keep a previous
+        /// shooter's look; null restores the prefab's shared default.</summary>
+        public void SetVisualOverride(Sprite overrideSprite)
+        {
+            visualOverride = overrideSprite;
         }
 
         /// <summary>Activates the projectile from the pool with its full flight and damage payload.</summary>
@@ -47,6 +73,26 @@ namespace AshenVeil.Combat
             damageMultiplier = newDamageMultiplier;
             targetLayers = newTargetLayers;
             live = true;
+
+            if (spriteRenderer != null)
+            {
+                if (visualOverride != null)
+                {
+                    // Override art is authored facing +X and shows untinted, rotated to the
+                    // flight direction (the pivot sits on the fireball head = the hit point).
+                    spriteRenderer.sprite = visualOverride;
+                    spriteRenderer.color = Color.white;
+                    transform.rotation = Quaternion.Euler(0f, 0f,
+                        Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+                }
+                else
+                {
+                    // Shared default look: the round tinted blob never rotated (legacy behavior).
+                    spriteRenderer.sprite = defaultSprite;
+                    spriteRenderer.color = defaultColor;
+                    transform.rotation = Quaternion.identity;
+                }
+            }
 
             transform.position = origin;
             body.position = origin;

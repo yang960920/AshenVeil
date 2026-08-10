@@ -1069,3 +1069,40 @@ Risk Notes: Player-facing AI-generated art -> Steam AI content
 Approved for Demo: EditMode tests 4/4 passed (slice/clip/controller/
       data contracts); owner Play Mode 실측 pending.
 ```
+
+### AshCaster exclusive projectile - stone fireball (2026-08-10)
+
+```text
+Asset Name: AshCaster-exclusive projectile art (stone fireball / WizardMS)
+File Path: Assets/_Project/Art/Enemies/AshCaster/Projectile/
+      AshCaster_Projectile.png
+      (processed copy of the owner-provided Downloads/Enermy/네크로맨서/
+      WizardMS.png; original untouched. Source SHA-256:
+      FE007CABE79956D1AC681947B6ACD0036006742C633F1E2AC4BD07CFEF02B7C7.
+      Project copy SHA-256:
+      2E1AE4A761B0C8C8A7CD04769FFFC2C1FBCDEC313B89C7DA5BF1D32B7E0425FC.)
+AI Tool: GPT image generation per the standing plain-images-are-GPT-only
+      attestation (owner 2026-07-29); terms evidence = shared follow-up.
+Generated Date: Pending (delivered 2026-08-10).
+Edited By: Claude Code. The delivered 1254x1254 render was fully OPAQUE
+      (flat ~#121211 backdrop), so the project copy had its background
+      removed by the same edge flood-fill key as the loot pouch (corner-
+      average bg, alpha ramp over RGB distance 8..40; the debris trail
+      survives as semi-transparent particles - verified on a test
+      composite). No other pixel edits. Imported as a single sprite,
+      PPU 225, CUSTOM pivot (0.602073, 0.505582) = the fireball head's
+      center, so the pooled projectile's collider and flight rotation
+      anchor on the head while the trail sweeps behind; art flies +X.
+Used In: EnemyData_AshCaster.projectileSprite via AshenVeil > Sprites >
+      Apply AshCaster Projectile Art. New optional per-variant override
+      path: EnemyData.projectileSprite -> EnemyRangedAttack ->
+      ProjectilePool.SpawnSpread(visualOverride) -> Projectile shows it
+      untinted and rotated to the flight direction; the override is
+      re-applied per shot so pooled reuse restores the shared orange
+      default for every other shooter (player skills, Bone Archer) -
+      guarded by the ProjectileArt_IsExclusiveToAshCaster EditMode test.
+Risk Notes: Player-facing AI-generated art -> Steam AI content
+      disclosure applies. GPT terms evidence = shared follow-up.
+Approved for Demo: EditMode tests 5/5 passed; owner Play Mode 실측 of
+      AshCaster volleys pending.
+```

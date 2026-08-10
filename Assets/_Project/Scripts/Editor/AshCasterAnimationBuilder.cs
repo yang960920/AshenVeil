@@ -40,6 +40,16 @@ namespace AshenVeil.EditorTools
         private const string AnimFolder = "Assets/_Project/Animation/Enemies/AshCaster";
         private const string ControllerPath = AnimFolder + "/AshCaster_Locomotion.controller";
         private const string EnemyDataPath = "Assets/_Project/ScriptableObjects/Enemies/EnemyData_AshCaster.asset";
+        private const string ProjectilePath = "Assets/_Project/Art/Enemies/AshCaster/Projectile/AshCaster_Projectile.png";
+
+        // AshCaster-exclusive fireball (owner 2026-08-10, WizardMS.png keyed copy, Docs/17).
+        // The art flies +X; the pivot sits on the fireball head's center (measured opaque
+        // bounds) so the pooled projectile's collider and rotation both anchor on the head
+        // while the debris trail sweeps behind. PPU 225 maps the ~300px head to ~1.33 import
+        // units = ~0.4 world units under the Projectile prefab's 0.3 scale (a touch larger
+        // than the 0.3-unit default blob, matching the heavier fireball read).
+        private static readonly Vector2 ProjectilePivot = new Vector2(0.602073f, 0.505582f);
+        private const float ProjectilePpu = 225f;
 
         // Delivery-stated ground line: the Blender world origin projected into the 512px cell.
         // Never replace with Bottom Center or per-frame alpha bounds (facing swaps would hop).
@@ -202,6 +212,60 @@ namespace AshenVeil.EditorTools
                 + $"wired EnemyData_AshCaster (controller + white tint).\n  Controller: {ControllerPath}\n"
                 + "  NOTE: Walk art is pending - moving AshCasters play Idle for now (approved "
                 + "temporary state).");
+        }
+
+        [MenuItem("AshenVeil/Sprites/Apply AshCaster Projectile Art")]
+        public static void ApplyProjectileArt()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("AshCasterAnimationBuilder must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            var importer = AssetImporter.GetAtPath(ProjectilePath) as TextureImporter;
+            if (importer == null)
+            {
+                Debug.LogError($"Projectile art not found or not imported yet: {ProjectilePath}. "
+                    + "Copy the PNG there, let Unity import it, then re-run.");
+                return;
+            }
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.textureType = TextureImporterType.Sprite;
+            settings.spriteMode = (int)SpriteImportMode.Single;
+            settings.spriteMeshType = SpriteMeshType.Tight;
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            settings.spritePivot = ProjectilePivot;
+            settings.spritePixelsPerUnit = ProjectilePpu;
+            settings.mipmapEnabled = false;
+            settings.wrapMode = TextureWrapMode.Clamp;
+            settings.filterMode = FilterMode.Bilinear;
+            settings.alphaIsTransparency = true;
+            settings.npotScale = TextureImporterNPOTScale.None;
+            importer.SetTextureSettings(settings);
+            importer.maxTextureSize = 2048;
+            // 1254px is not 4px-aligned, so block compression cannot apply; Uncompressed also
+            // keeps the ember-glow gradients band-free.
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ProjectilePath);
+            var data = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
+            if (sprite == null || data == null)
+            {
+                Debug.LogError("AshCasterAnimationBuilder: projectile sprite or EnemyData_AshCaster missing; nothing wired.");
+                return;
+            }
+            var serialized = new SerializedObject(data);
+            serialized.FindProperty("projectileSprite").objectReferenceValue = sprite;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();
+
+            Debug.Log("AshCaster projectile art applied: head-pivot fireball sprite (PPU 225, +X "
+                + "flight axis) wired to EnemyData_AshCaster.projectileSprite. Only AshCaster "
+                + "shots use it - every other shooter keeps the shared pool visual.");
         }
 
         /// <summary>Builds a looping sprite clip from a sliced sheet, rebuilt in place (stable

@@ -22,6 +22,10 @@ namespace AshenVeil.Enemy
         private float fireRange;
         private float cooldownTimer;
 
+        // Optional variant-exclusive projectile art (EnemyData.ProjectileSprite); null keeps the
+        // shared pool visual, so only variants with their own art (Ash Caster) look different.
+        private Sprite projectileSprite;
+
         private void Awake()
         {
             controller = GetComponent<EnemyController>();
@@ -36,6 +40,7 @@ namespace AshenVeil.Enemy
             speed = data.ProjectileSpeed;
             cooldown = data.ProjectileCooldown;
             fireRange = data.FireRange;
+            projectileSprite = data.ProjectileSprite;
             enabled = damage > 0f && fireRange > 0f;
         }
 
@@ -60,7 +65,7 @@ namespace AshenVeil.Enemy
 
             int targetMask = 1 << controller.Target.gameObject.layer;
             ProjectilePool.SpawnSpread(transform.position, toTarget, 1, 0f,
-                damage, 1f, speed, fireRange + 2f, targetMask);
+                damage, 1f, speed, fireRange + 2f, targetMask, projectileSprite);
             cooldownTimer = cooldown;
         }
     }

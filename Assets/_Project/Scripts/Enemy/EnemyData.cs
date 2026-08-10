@@ -75,6 +75,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Seconds between shots.")]
         [SerializeField] private float projectileCooldown = 2.5f;
 
+        [Tooltip("Optional variant-exclusive projectile art (owner 2026-08-10: the AshCaster fireball). The sprite must face +X; the pooled projectile shows it untinted and rotated to the flight direction. Null = the shared default projectile visual (orange square), used by every other shooter.")]
+        [SerializeField] private Sprite projectileSprite;
+
         [Header("Death Explosion (0 damage = off)")]
         [Tooltip("Damage dealt to the player when this enemy dies in range. Also detonates on player contact.")]
         [SerializeField] private float explosionDamage = 0f;
@@ -122,6 +125,7 @@ namespace AshenVeil.Enemy
         public float ProjectileDamage => projectileDamage;
         public float ProjectileSpeed => projectileSpeed;
         public float ProjectileCooldown => projectileCooldown;
+        public Sprite ProjectileSprite => projectileSprite;
         public float ExplosionDamage => explosionDamage;
         public float ExplosionRadius => explosionRadius;
         public float AuraRadius => auraRadius;

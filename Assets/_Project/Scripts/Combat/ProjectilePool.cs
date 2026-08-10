@@ -59,9 +59,13 @@ namespace AshenVeil.Combat
         /// <summary>
         /// Fires a fan of projectiles centered on the direction (one flies straight when count is 1).
         /// Safe to call when no pool exists in the scene: logs once per call and fires nothing.
+        /// visualOverride swaps the shot's art for this spawn only (variant-exclusive projectiles,
+        /// e.g. the AshCaster fireball); null keeps the shared prefab look. The override is
+        /// re-applied per shot, so pooled reuse can never leak a previous shooter's art.
         /// </summary>
         public static void SpawnSpread(Vector2 origin, Vector2 direction, int count, float totalSpreadDegrees,
-            float attackValue, float damageMultiplier, float speed, float maxDistance, LayerMask targetLayers)
+            float attackValue, float damageMultiplier, float speed, float maxDistance, LayerMask targetLayers,
+            Sprite visualOverride = null)
         {
             if (instance == null || instance.projectilePrefab == null)
             {
@@ -77,6 +81,7 @@ namespace AshenVeil.Combat
             for (int i = 0; i < written; i++)
             {
                 Projectile projectile = instance.available.Count > 0 ? instance.available.Dequeue() : instance.CreateInstance();
+                projectile.SetVisualOverride(visualOverride);
                 projectile.Launch(origin, spreadBuffer[i], attackValue, damageMultiplier, speed, maxDistance, targetLayers, instance);
             }
         }

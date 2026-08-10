@@ -110,6 +110,24 @@ namespace AshenVeil.Tests
         }
 
         [Test]
+        public void ProjectileArt_IsExclusiveToAshCaster()
+        {
+            var ashCaster = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
+            Assert.IsNotNull(ashCaster);
+            Assert.IsNotNull(ashCaster.ProjectileSprite,
+                "AshCaster must carry its exclusive fireball projectile sprite.");
+            Assert.AreEqual("AshCaster_Projectile", ashCaster.ProjectileSprite.name);
+
+            // The only other ranged variant must keep the shared pool visual (owner contract:
+            // the fireball is AshCaster-exclusive).
+            var boneArcher = AssetDatabase.LoadAssetAtPath<EnemyData>(
+                "Assets/_Project/ScriptableObjects/Enemies/EnemyData_BoneArcher.asset");
+            Assert.IsNotNull(boneArcher);
+            Assert.IsNull(boneArcher.ProjectileSprite,
+                "BoneArcher must keep the shared default projectile visual.");
+        }
+
+        [Test]
         public void EnemyDataAshCaster_WiredWithWhiteTint_AndGameplayValuesUntouched()
         {
             var data = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
