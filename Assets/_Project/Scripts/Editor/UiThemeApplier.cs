@@ -451,6 +451,11 @@ namespace AshenVeil.EditorTools
 
             switch (name)
             {
+                // The inventory window owns its forge-variant chrome (InventoryWindowBuilder,
+                // owner-approved 2026-08-09) - a theme re-run must not repaint it.
+                case "Window" when image.GetComponentInParent<InventoryPanelUI>(true) != null:
+                    return;
+
                 // Framed window/box outer frames (child "Fill" carries the fill).
                 case "Window" when image.transform.Find("Fill") != null:
                 case "PortraitFrame" when image.transform.Find("Fill") != null:

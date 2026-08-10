@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using TMPro;
 using AshenVeil.Items;
 
@@ -37,6 +38,18 @@ namespace AshenVeil.UI
         [Tooltip("Panel title. Filled from UiTextSource at Start so the string stays extractable for localization.")]
         [SerializeField] private TMP_Text titleText;
 
+        [Tooltip("Ghost close button in the window corner (design layout 2026-08-08). Optional - the I key still closes. Wired by Build Inventory Window Layout.")]
+        [SerializeField] private Button closeButton;
+
+        [Tooltip("BAG section heading. Optional; filled from UiTextSource. Wired by Build Inventory Window Layout.")]
+        [SerializeField] private TMP_Text bagTitleText;
+
+        [Tooltip("Bag usage counter next to the BAG heading (e.g. 9 / 24). Optional. Wired by Build Inventory Window Layout.")]
+        [SerializeField] private TMP_Text bagCounterText;
+
+        [Tooltip("Footer input hints line. Optional; filled from UiTextSource. Wired by Build Inventory Window Layout.")]
+        [SerializeField] private TMP_Text hintsText;
+
         private readonly List<ItemSlotUI> slots = new List<ItemSlotUI>();
         private Loot.PlayerItemDropper itemDropper;
 
@@ -44,6 +57,11 @@ namespace AshenVeil.UI
         {
             ApplyTexts();
             UiTextSource.LocaleTextsChanged += ApplyTexts;
+
+            if (closeButton != null)
+            {
+                closeButton.onClick.AddListener(Close);
+            }
 
             // Lives on the same GameObject as the Inventory (Player), so no inspector field is needed.
             if (inventory != null)
@@ -84,6 +102,14 @@ namespace AshenVeil.UI
             if (titleText != null)
             {
                 titleText.text = UiTextSource.Get("ui.inventory.title");
+            }
+            if (bagTitleText != null)
+            {
+                bagTitleText.text = UiTextSource.Get("ui.inventory.bag_heading");
+            }
+            if (hintsText != null)
+            {
+                hintsText.text = UiTextSource.Get("ui.inventory.hints");
             }
         }
 
@@ -143,6 +169,12 @@ namespace AshenVeil.UI
             for (int i = 0; i < slots.Count; i++)
             {
                 slots[i].SetItem(i < items.Count ? items[i] : null);
+            }
+
+            // Design layout: bag usage counter next to the BAG heading (numbers only, no prose).
+            if (bagCounterText != null)
+            {
+                bagCounterText.text = $"{items.Count} / {inventory.Capacity}";
             }
         }
 

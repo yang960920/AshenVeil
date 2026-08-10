@@ -23,8 +23,11 @@ namespace AshenVeil.UI
         [Tooltip("Slot widget prefab instantiated once per equipment slot. Assign ItemSlot.prefab.")]
         [SerializeField] private ItemSlotUI slotPrefab;
 
-        [Tooltip("Parent with the GridLayoutGroup that arranges the equipment slots.")]
+        [Tooltip("Fallback parent for the equipment slots (legacy grid flow). Used only when slotAnchors is not fully wired.")]
         [SerializeField] private Transform slotParent;
+
+        [Tooltip("Design layout 2026-08-09: one 72px anchor per EquipmentSlot enum value (Weapon/Armor/Gloves/Boots/Amulet/Ring), placed around the character mannequin. When all six are wired, each slot widget fills its anchor; otherwise slots fall back to slotParent. Wired by Build Inventory Window Layout.")]
+        [SerializeField] private RectTransform[] slotAnchors;
 
         [Tooltip("Panel title. Filled from UiTextSource at Start so the string stays extractable for localization.")]
         [SerializeField] private TMP_Text titleText;
@@ -77,9 +80,20 @@ namespace AshenVeil.UI
                 return;
             }
 
+            bool useAnchors = HasAllAnchors();
             foreach (EquipmentSlot slotValue in (EquipmentSlot[])Enum.GetValues(typeof(EquipmentSlot)))
             {
-                ItemSlotUI widget = Instantiate(slotPrefab, slotParent);
+                Transform parent = useAnchors ? slotAnchors[(int)slotValue] : slotParent;
+                ItemSlotUI widget = Instantiate(slotPrefab, parent);
+                if (useAnchors)
+                {
+                    // The anchor IS the design position; the widget just fills it.
+                    var rt = (RectTransform)widget.transform;
+                    rt.anchorMin = Vector2.zero;
+                    rt.anchorMax = Vector2.one;
+                    rt.offsetMin = Vector2.zero;
+                    rt.offsetMax = Vector2.zero;
+                }
                 widget.SetLabel(UiTextSource.GetSlotName(slotValue));
                 // The foreach variable is captured per iteration (C# 5+), so each closure keeps its own slot.
                 widget.Bind(
@@ -88,6 +102,24 @@ namespace AshenVeil.UI
                     HandleHoverExit);
                 slots[slotValue] = widget;
             }
+        }
+
+        /// <summary>True when every enum value has its own wired anchor (the mannequin layout).</summary>
+        private bool HasAllAnchors()
+        {
+            int slotCount = Enum.GetValues(typeof(EquipmentSlot)).Length;
+            if (slotAnchors == null || slotAnchors.Length < slotCount)
+            {
+                return false;
+            }
+            for (int i = 0; i < slotCount; i++)
+            {
+                if (slotAnchors[i] == null)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         private void Refresh()

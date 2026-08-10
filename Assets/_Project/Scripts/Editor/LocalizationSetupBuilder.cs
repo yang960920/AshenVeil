@@ -113,6 +113,8 @@ namespace AshenVeil.EditorTools
 
             // Inventory / equipment screens
             { "ui.inventory.title", "인벤토리" },
+            { "ui.inventory.bag_heading", "가방 · 6×4" },
+            { "ui.inventory.hints", "우클릭 장착 · Shift+우클릭 버리기 · 장착 아이템 우클릭 해제" },
             { "ui.equipment.title", "장비" },
             { "ui.tooltip.equipped_heading", "현재 장착 중:" },
 

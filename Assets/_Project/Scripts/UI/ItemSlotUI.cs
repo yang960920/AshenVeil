@@ -30,6 +30,9 @@ namespace AshenVeil.UI
         [Tooltip("Border outline on the background. Colored by rarity (or the soft frame line when empty) and brightened on hover. Auto-found on the background when left empty (wired by Apply UI Theme).")]
         [SerializeField] private Outline rarityOutline;
 
+        [Tooltip("Small rotated-diamond rarity marker in the slot corner (design 2026-08-09: rarity is border + marker, never color alone). Hidden for empty slots and Common items. Wired by Build Inventory Window Layout.")]
+        [SerializeField] private Image rarityMarker;
+
         private ItemData item;
         private bool hovered;
         private Action<ItemSlotUI> onRightClick;
@@ -69,6 +72,17 @@ namespace AshenVeil.UI
                 icon.enabled = item != null && item.Icon != null;
             }
 
+            // Corner marker: Magic/Rare/Relic only (Common deliberately has none).
+            if (rarityMarker != null)
+            {
+                bool marked = item != null && item.Rarity != ItemRarity.Common;
+                rarityMarker.enabled = marked;
+                if (marked)
+                {
+                    rarityMarker.color = RarityColors.Get(item.Rarity);
+                }
+            }
+
             RefreshBorder();
         }
 
@@ -93,9 +107,10 @@ namespace AshenVeil.UI
             }
             else
             {
+                // Empty: the design's near-extinguished forge border, waking slightly on hover.
                 rarityOutline.effectColor = hovered
                     ? (Color)new Color32(0x6E, 0x66, 0x5C, 0xFF)
-                    : (Color)new Color32(0x37, 0x30, 0x2A, 0xFF);
+                    : (Color)new Color32(0x24, 0x1E, 0x17, 0xFF);
             }
         }
 

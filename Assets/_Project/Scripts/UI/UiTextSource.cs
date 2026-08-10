@@ -82,6 +82,8 @@ namespace AshenVeil.UI
 
             // Inventory / equipment screens
             { "ui.inventory.title", "Inventory" },
+            { "ui.inventory.bag_heading", "Bag · 6×4" },
+            { "ui.inventory.hints", "RMB Equip · Shift+RMB Drop · RMB on equipped Unequip" },
             { "ui.equipment.title", "Equipment" },
             { "ui.tooltip.equipped_heading", "Currently equipped:" },
 

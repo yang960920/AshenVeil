@@ -829,3 +829,34 @@ Risk Notes: Player-facing AI-generated art -> stays in the Steam AI content
 Approved for Demo: owner Play Mode 실측 PASSED 2026-08-08, committed/pushed
       as 9f50541; GPT terms evidence capture is the only open follow-up.
 ```
+
+### Inventory character mannequin render (2026-08-09)
+
+```text
+Asset Name: Inventory window character mannequin (equipment silhouette)
+File Path: Assets/_Project/Art/UI/Mannequin_Character.png
+      (byte-identical project copy of the owner-provided
+      Downloads/ChatGPT Image 2026-08-08 오후 10_08_18.png; original
+      untouched. SHA-256:
+      88B5DAD59A0D108C4666C0A9960F45B67CC0FCAE7D3B05498CEF0893D2161ED6.
+      English project filename only.)
+AI Tool: GPT image generation (the source filename is a ChatGPT export and
+      the owner directed its use 2026-08-09; consistent with the standing
+      plain-images-are-GPT-only attestation 2026-07-29). Exact
+      product/plan/prompt/terms evidence remains the shared GPT follow-up.
+Generated Date: 2026-08-08 (per source filename).
+Edited By: Claude Code copied the file unmodified (hash-verified).
+      1024x1536 RGBA with a real transparent background (opaque pixels
+      ~15.6% = the figure only; corners/backdrop alpha 0 verified).
+      Imported as a single sprite, no mipmaps, displayed 240x360
+      (2:3 exact fit) with preserveAspect.
+Used In: Inventory + Equipment window equipment zone (01_Town and
+      02_Dungeon01 HUD_Canvas > CharacterPanel > Window > EquipmentSlots >
+      MannequinImage), baked by AshenVeil > Setup > Build Inventory Window
+      Layout; the six equipment slots anchor around it per the revised
+      Claude Design section-08 layout.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT commercial-use terms evidence = shared follow-up.
+Approved for Demo: owner Play Mode 실측 PASSED 2026-08-10.
+```
+
