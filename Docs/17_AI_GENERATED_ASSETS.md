@@ -957,3 +957,37 @@ Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
 Approved for Demo: wall-top/bedrock/corridor 실측 PASSED 2026-08-10;
       pillar wall-top patch re-check pending.
 ```
+
+### Dungeon entrance pillar, crack-free regeneration (2026-08-10)
+
+```text
+Asset Name: Dungeon entrance two-piece pillar prop (crack-free regeneration)
+File Path: Assets/_Project/Art/Environment/DungeonEntrance_Pillar.png
+      (byte-identical project copy of the owner-provided regenerated
+      Downloads/던전입구/기둥.png, replacing the ember-crack first
+      generation IN PLACE at the same path - the old file remains
+      recoverable from git history, commit 0da4ceb. SHA-256:
+      6E10165681E089E501259DD99D08495955B3C1264FB03312ED99DE7F563C9651.)
+AI Tool: GPT image generation from the Claude-written English prompt with
+      the explicit "no glowing cracks / no ember / no orange or red light"
+      constraint (the first generation's ember crack read as an identical
+      red mark on all five pillars in the owner's Play Mode pass). Per the
+      standing plain-images-are-GPT-only attestation (owner 2026-07-29);
+      terms evidence = shared GPT follow-up.
+Generated Date: 2026-08-10.
+Edited By: Claude Code copied the file unmodified (hash-verified), no
+      pixel edits. 1024x1536 RGBA with real alpha; opaque body measured
+      x 48..976 / y 116..1420 image coords (928px wide) -> PPU 464 maps
+      the visible pillar to the exact 2-unit footprint; imported as TWO
+      sprites split at the 1044px footprint-top line (Pillar_Base /
+      Pillar_Cap, sprite GUIDs unchanged from the first import).
+      CompressedHQ (BC7, clean straight alpha), no mipmaps.
+Used In: The five TutorialField blockout pillars in
+      02_Dungeon01_RuinedOutskirts via AshenVeil > Setup > Apply Dungeon
+      Entrance Art: the pillar stands on the floor-tile overlay
+      (owner-requested form), base piece under / cap piece over the
+      player for 3/4 occlusion. Replaces the interim wall-top patches.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT commercial-use terms evidence = shared follow-up.
+Approved for Demo: pending owner Play Mode 실측 of the restored props.
+```
