@@ -19,11 +19,14 @@ namespace AshenVeil.EditorTools
     /// the ancient magic circle decal under the player arrival point (0,0).
     /// Menu: AshenVeil > Setup > Apply Dungeon Entrance Art.
     /// Re-runnable: an existing EntranceArt root is deleted and rebuilt, so import/scale tweaks
-    /// re-apply cleanly. Bakes visuals only - colliders and tilemap CELLS are untouched; the only
-    /// tilemap change is per-cell COLOR (alpha 0) on the five pillar footprints so the flat
-    /// blockout squares cannot peek out through the prop's transparent notches (collision is
-    /// unaffected; re-running Build Tutorial Field resets those colors, so re-run this menu
-    /// after a rebuild).
+    /// re-apply cleanly. Bakes visuals only - the only tilemap change is swapping the five
+    /// pillar footprints to Tile_WallHidden, an invisible twin of the wall tile (same sprite and
+    /// collision shape, color alpha 0), so the flat blockout squares cannot peek out through the
+    /// prop's transparent notches. The transparency lives in the TILE ASSET, so it survives
+    /// scene reloads - unlike the per-cell SetColor override it replaces, which Unity reverted
+    /// to the tile's LockColor default on the next load (owner-reported residue 2026-08-10).
+    /// Collision is unaffected; re-running Build Tutorial Field re-stamps the opaque wall tile
+    /// on the pillars, so re-run this menu after a rebuild.
     /// </summary>
     public static class DungeonEntranceArtBuilder
     {
@@ -36,6 +39,10 @@ namespace AshenVeil.EditorTools
         private const string WallTopPath = "Assets/_Project/Art/Environment/DungeonEntrance_WallTop.png";
         private const string BedrockPath = "Assets/_Project/Art/Environment/DungeonEntrance_Bedrock.png";
         private const string PillarPath = "Assets/_Project/Art/Environment/DungeonEntrance_Pillar.png";
+
+        // Invisible twin of Tile_Wall for the pillar cells: same square sprite (same collider
+        // shape), color alpha 0. Lives next to the other tutorial-field tile assets.
+        private const string HiddenWallTilePath = "Assets/_Project/Art/Tilesets/Tile_WallHidden.asset";
 
         // World size the art maps to. Floor/wall-top: 1254px repeats every 6 units so single
         // stones stay in the 0.2-0.6 unit range beside the 2-unit-tall hero. Wall face: 887px
@@ -199,15 +206,16 @@ namespace AshenVeil.EditorTools
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log("Dungeon entrance art applied: bedrock underlay (void fill, corridor covered), "
                 + "floor overlay + corridor floor, north/south + corridor wall faces, west/east "
-                + "wall tops, 5 two-piece pillar props (regenerated crack-free art on the floor "
-                + "tile, blockout cells tinted invisible, collision unchanged), magic circle at "
-                + "(0,0). Save the scene (Ctrl+S) to keep it.");
+                + "wall tops, 5 two-piece pillar props (crack-free art on the floor tile, blockout "
+                + "cells swapped to the reload-proof invisible wall tile, collision unchanged), "
+                + "magic circle at (0,0). Save the scene (Ctrl+S) to keep it.");
         }
 
         /// <summary>Places the two-piece pillar prop on each blockout pillar - the pillar stands
-        /// directly on the floor-tile overlay (owner-requested form 2026-08-10) - and hides the
-        /// flat wall tiles underneath via per-cell color alpha (the tiles and their collider
-        /// remain).</summary>
+        /// directly on the floor-tile overlay (owner-requested form 2026-08-10) - and swaps the
+        /// flat wall tiles underneath to the invisible Tile_WallHidden twin (identical collision,
+        /// transparent tile-asset color, survives scene reloads). Any leftover per-cell color
+        /// override from the earlier SetColor approach is reset by the SetTile call itself.</summary>
         private static void DressPillars(GameObject field, Transform root, Sprite pillarBase, Sprite pillarCap)
         {
             Transform wallsTransform = field.transform.Find("Walls");
@@ -216,6 +224,9 @@ namespace AshenVeil.EditorTools
             {
                 Debug.LogWarning("TutorialField/Walls not found; pillar blockout tiles stay visible behind the props.");
             }
+            Tile hiddenWallTile = walls != null
+                ? MapSetupBuilder.LoadOrCreateTile(HiddenWallTilePath, "Tile_WallHidden", new Color(1f, 1f, 1f, 0f))
+                : null;
 
             float baseCenterOffset = (PillarBaseMarginPx * -1f + PillarSplitPx * 0.5f) / PillarPpu;
             float capCenterOffset = (PillarBaseMarginPx * -1f + (PillarSplitPx + PillarTexHeight) * 0.5f) / PillarPpu;
@@ -238,7 +249,7 @@ namespace AshenVeil.EditorTools
                 capRenderer.sprite = pillarCap;
                 capRenderer.sortingOrder = PillarCapOrder;
 
-                if (walls == null)
+                if (walls == null || hiddenWallTile == null)
                 {
                     continue;
                 }
@@ -246,9 +257,7 @@ namespace AshenVeil.EditorTools
                 {
                     for (int dy = 0; dy < 2; dy++)
                     {
-                        var cell = new Vector3Int(corner.x + dx, corner.y + dy, 0);
-                        walls.SetTileFlags(cell, TileFlags.None);
-                        walls.SetColor(cell, new Color(1f, 1f, 1f, 0f));
+                        walls.SetTile(new Vector3Int(corner.x + dx, corner.y + dy, 0), hiddenWallTile);
                     }
                 }
             }
