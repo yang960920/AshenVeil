@@ -81,8 +81,10 @@ namespace AshenVeil.EditorTools
 
         // Corridor to the dungeon grid: floor rows -1..1 (world y -1..2), wall rows at cells
         // y=-2 / y=2, spanning x 20..28 between the two fields (DungeonGridBuilder constants).
-        // The floor strip runs 1 unit further east (to 29) so the grid's entry opening doorway
-        // shows entrance floor instead of the flat grid tile.
+        // The corridor overlay deliberately covers the dungeon PatternTile floor through the
+        // passage and 1 unit into the grid's entry doorway (to 29), so the transition reads
+        // "entrance stone up to the doorway, dungeon stone from the rooms on" (owner-approved
+        // 2026-08-10).
         private const float CorridorMinX = ArenaMaxX;
         private const float CorridorMaxX = 28f;
         private const float CorridorFloorMinY = -1f;
