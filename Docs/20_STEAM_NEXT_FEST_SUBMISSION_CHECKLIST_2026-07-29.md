@@ -251,7 +251,8 @@ Steam 공식 기준:
 
 - [ ] `Veilwarden` 최종 Sprite/Animation/VFX를 연결한다.
 - [x] `AshCaster` 8방향 Idle/Attack, 전용 투사체, 실제 발사 연동, 공격 중 이동 잠금을 연결하고 오너 Play Mode 실측을 완료한다 — 2026-08-10 완료.
-- [ ] `AshCaster` Walk/Death/독립 마법 VFX를 제작한다 — **Approved Deferred: 오너 일정상 2026-08-31 이후 제작. 그 전 전수조사에서는 결함·회귀·Steam 등록 차단 사유로 판정하지 않는다. 재개 시점은 오너가 별도 지정한다.**
+- [x] `AshCaster` 8방향 Walk를 연결한다 — 2026-08-13 오너가 조기 재개를 지시하고 8방향 결과물을 승인(Approved Deferred에서 Walk만 해제, Docs/12). 시트/클립/Walk 상태·전환 구현, EditMode 257/257·PlayMode 3/3 통과, 오너 Play Mode 실측 완료 — 2026-08-13 완료.
+- [ ] `AshCaster` Death/독립 마법 VFX를 제작한다 — **Approved Deferred 유지: 오너 일정상 2026-08-31 이후 제작. 그 전 전수조사에서는 결함·회귀·Steam 등록 차단 사유로 판정하지 않는다. 재개 시점은 오너가 별도 지정한다.**
 - [ ] `BoneArcher` 최종 아트와 Animator를 연결한다.
 - [ ] `BurningWarden` 최종 아트와 Animator를 연결한다.
 - [ ] `CursedCaptain` 최종 아트와 Animator를 연결한다.

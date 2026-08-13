@@ -20,17 +20,28 @@ namespace AshenVeil.EditorTools
     ///     (0.5, 0.237308277) = the Blender world origin projected into the cell, shared by
     ///     every frame of every direction so facing swaps never hop.
     ///
-    /// Menu: AshenVeil > Sprites > Build AshCaster Animator (Idle 8-Dir)
+    /// Menu: AshenVeil > Sprites > Slice AshCaster Walk 8-Dir (8 sheets, 8x4)
+    ///   - Same sheet contract as Idle ("Crouch Walk Forward" retarget rendered with the
+    ///     Idle camera, owner-approved early restart 2026-08-13). Pivot is the Idle
+    ///     Blender-origin value on seven directions; E ONLY uses pivot X 0.4375 because the
+    ///     delivery shifted the E cell content 32px left for edge margin and moved the
+    ///     projected world origin by the same 32/512 - a 0.5 pivot on E would hop the body
+    ///     horizontally on facing changes.
+    ///
+    /// Menu: AshenVeil > Sprites > Build AshCaster Animator (Idle/Walk/Attack 8-Dir)
     ///   - 8 looping Idle clips at 6.153846 fps (157 source frames / 30 fps sampled to 32
-    ///     without a duplicated end frame) plus 8 one-shot Attack clips at 14.5454545 fps
-    ///     ("Standing 1H Magic Attack 02" frames 1-67 / 30 fps sampled to 32), and
-    ///     AshCaster_Locomotion.controller: params Speed/DirX/DirY/LocomotionPlayback (all read
-    ///     by EnemyAnimator every frame) + the Attack trigger, default facing S (DirX 0 /
-    ///     DirY -1), Idle (default) and Attack states on SimpleDirectional2D trees with DIRECT
-    ///     direction mapping (E sheet faces screen-right; no HollowThrall E/W mirror).
-    ///     Idle -> Attack fires instantly on the trigger; Attack -> Idle returns on exit time 1.
-    ///     No Walk state by owner instruction - while Walk art is pending, moving AshCasters
-    ///     play Idle (explicit temporary state, do not clone Walk from it).
+    ///     without a duplicated end frame), 8 looping Walk clips at 28.235294 fps (34 unique
+    ///     "Crouch Walk Forward" frames / 30 fps resampled to 32, ~1.1333 s loop), 8 one-shot
+    ///     Attack clips at 14.5454545 fps ("Standing 1H Magic Attack 02" frames 1-67 / 30 fps
+    ///     sampled to 32), and AshCaster_Locomotion.controller: params
+    ///     Speed/DirX/DirY/LocomotionPlayback (all read by EnemyAnimator every frame) + the
+    ///     Attack trigger, default facing S (DirX 0 / DirY -1), Idle (default) / Walk / Attack
+    ///     states on SimpleDirectional2D trees with DIRECT direction mapping (E sheet faces
+    ///     screen-right; no HollowThrall E/W mirror). Idle <-> Walk switch on Speed vs the
+    ///     0.1 threshold (no exit time, duration 0); Idle -> Attack and Walk -> Attack fire
+    ///     instantly on the trigger; Attack -> Idle returns on exit time 1 (leftover Speed
+    ///     re-enters Walk through the Idle -> Walk condition on the next frame). The Walk
+    ///     state multiplies playback by LocomotionPlayback (EnemyAnimator's move-speed ratio).
     ///   - Wires EnemyData_AshCaster: animatorController + tint white (art shows true colors).
     ///
     /// The slice/build menus are re-runnable: SliceGrid keeps sprite GUIDs by name, clips rebuild
@@ -39,6 +50,7 @@ namespace AshenVeil.EditorTools
     public static class AshCasterAnimationBuilder
     {
         private const string SheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Idle";
+        private const string WalkSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Walk";
         private const string AttackSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Attack";
         private const string AnimFolder = "Assets/_Project/Animation/Enemies/AshCaster";
         private const string ControllerPath = AnimFolder + "/AshCaster_Locomotion.controller";
@@ -60,6 +72,14 @@ namespace AshenVeil.EditorTools
         private static readonly Vector2 IdlePivot = new Vector2(0.5f, 0.237308277f);
         private static readonly Vector2 AttackPivot = new Vector2(0.5f, 0.248639205f);
 
+        // Walk shares the Idle camera (metadata: ortho_scale matches Necromancer_Idle_Retargeted),
+        // so seven directions reuse the Idle ground line. E ONLY: the delivered E cells were
+        // shifted 32px left inside the transparent canvas (the raw arm silhouette reached 1px
+        // from the right edge), moving the projected world origin by 32/512 = 0.0625. A 0.5
+        // pivot on E would therefore hop the body horizontally on facing changes.
+        private static readonly Vector2 WalkPivot = new Vector2(0.5f, 0.237308277f);
+        private static readonly Vector2 WalkEastPivot = new Vector2(0.4375f, 0.237308277f);
+
         // 157 source frames at 30 fps sampled to 32 frames without the duplicated end frame:
         // 32 * (30 / 156) = 6.153846 fps keeps the approved single-direction preview timing.
         private const float Idle8Fps = 6.153846f;
@@ -68,6 +88,13 @@ namespace AshenVeil.EditorTools
         // duplicated end frame: 32 * (30 / 66) = 14.5454545 fps (one-shot, ~2.2 s < the 3.2 s
         // projectile cooldown, so every volley plays the full swing).
         private const float Attack8Fps = 14.5454545f;
+
+        // "Crouch Walk Forward" has 34 unique source frames at 30 fps, resampled evenly to 32:
+        // 32 * (30 / 34) = 28.235294 fps keeps the source stride timing (~1.1333 s loop).
+        private const float Walk8Fps = 28.235294117647058f;
+
+        // Idle <-> Walk switch point for the Speed float EnemyAnimator writes every frame.
+        private const float MoveThreshold = 0.1f;
 
         /// <summary>
         /// Blend positions index-aligned with CharacterSheetSlicer.Walk8Suffixes
@@ -106,6 +133,28 @@ namespace AshenVeil.EditorTools
             }
         }
 
+        [MenuItem("AshenVeil/Sprites/Slice AshCaster Walk 8-Dir (8 sheets, 8x4)")]
+        public static void SliceAshCasterWalk8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                // E ONLY carries the 32px canvas-shift pivot; see the pivot constants above.
+                Vector2 pivot = suffix == "E" ? WalkEastPivot : WalkPivot;
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{WalkSheetFolder}/AshCaster_Walk8_{suffix}.png",
+                    columns: 8,
+                    rows: 4,
+                    frameCount: 32,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: 256,
+                    pivot: pivot,
+                    namePrefix: $"AshCaster_Walk8_{suffix}_",
+                    maxTextureSize: 4096, // full-res cells; the default 2048 would halve them
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
         [MenuItem("AshenVeil/Sprites/Slice AshCaster Attack 8-Dir (8 sheets, 8x4)")]
         public static void SliceAshCasterAttack8()
         {
@@ -126,7 +175,7 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        [MenuItem("AshenVeil/Sprites/Build AshCaster Animator (Idle 8-Dir)")]
+        [MenuItem("AshenVeil/Sprites/Build AshCaster Animator (Idle/Walk/Attack 8-Dir)")]
         public static void BuildAnimator()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -155,6 +204,19 @@ namespace AshenVeil.EditorTools
                 {
                     Debug.LogError("AshCasterAnimationBuilder: missing 8-dir idle sheet. Run " +
                         "'AshenVeil > Sprites > Slice AshCaster Idle 8-Dir (8 sheets, 8x4)' first.");
+                    return;
+                }
+            }
+
+            var walk8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                walk8[i] = BuildClip($"{WalkSheetFolder}/AshCaster_Walk8_{suffixes[i]}.png",
+                    $"AshCaster_Walk8_{suffixes[i]}", Walk8Fps, loop: true);
+                if (walk8[i] == null)
+                {
+                    Debug.LogError("AshCasterAnimationBuilder: missing 8-dir walk sheet. Run " +
+                        "'AshenVeil > Sprites > Slice AshCaster Walk 8-Dir (8 sheets, 8x4)' first.");
                     return;
                 }
             }
@@ -221,8 +283,6 @@ namespace AshenVeil.EditorTools
             }
             controller.parameters = parameters;
 
-            // Idle (default) + Attack only: Walk art does not exist yet (owner instruction: do
-            // not clone or fake it). Moving AshCasters play Idle until the Walk drop lands.
             AnimatorState idleState = stateMachine.AddState("Idle");
             var idleTree = new BlendTree
             {
@@ -240,6 +300,26 @@ namespace AshenVeil.EditorTools
             idleState.motion = idleTree;
             stateMachine.defaultState = idleState;
 
+            // Walk playback scales with EnemyAnimator's LocomotionPlayback (move-speed ratio),
+            // exactly like the other walking enemies - stride speed follows actual velocity.
+            AnimatorState walkState = stateMachine.AddState("Walk");
+            walkState.speedParameterActive = true;
+            walkState.speedParameter = "LocomotionPlayback";
+            var walkTree = new BlendTree
+            {
+                name = "Walk8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(walkTree, controller);
+            for (int i = 0; i < walk8.Length; i++)
+            {
+                walkTree.AddChild(walk8[i], BlendPositions[i]);
+            }
+            walkState.motion = walkTree;
+
             AnimatorState attackState = stateMachine.AddState("Attack");
             var attackTree = new BlendTree
             {
@@ -256,14 +336,36 @@ namespace AshenVeil.EditorTools
             }
             attackState.motion = attackTree;
 
-            // Idle -> Attack on the trigger (instant), Attack -> Idle when the one-shot ends.
-            // Presentation only - the projectile fires on EnemyRangedAttack's own schedule and
-            // this swing merely plays alongside it (no wind-up, no timing changes).
+            // Idle <-> Walk switch instantly on the Speed threshold (EnemyAnimator writes Speed
+            // from Rigidbody2D velocity every frame).
+            AnimatorStateTransition idleToWalk = idleState.AddTransition(walkState);
+            idleToWalk.hasExitTime = false;
+            idleToWalk.hasFixedDuration = true;
+            idleToWalk.duration = 0f;
+            idleToWalk.AddCondition(AnimatorConditionMode.Greater, MoveThreshold, "Speed");
+
+            AnimatorStateTransition walkToIdle = walkState.AddTransition(idleState);
+            walkToIdle.hasExitTime = false;
+            walkToIdle.hasFixedDuration = true;
+            walkToIdle.duration = 0f;
+            walkToIdle.AddCondition(AnimatorConditionMode.Less, MoveThreshold, "Speed");
+
+            // Idle/Walk -> Attack on the trigger (instant), Attack -> Idle when the one-shot
+            // ends. Presentation only - the projectile fires on EnemyRangedAttack's own schedule
+            // and this swing merely plays alongside it (no wind-up, no timing changes). After
+            // Attack returns to Idle, any leftover Speed re-enters Walk via Idle -> Walk on the
+            // very next evaluation, so no dedicated Attack -> Walk transition is needed.
             AnimatorStateTransition idleToAttack = idleState.AddTransition(attackState);
             idleToAttack.hasExitTime = false;
             idleToAttack.hasFixedDuration = true;
             idleToAttack.duration = 0f;
             idleToAttack.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
+
+            AnimatorStateTransition walkToAttack = walkState.AddTransition(attackState);
+            walkToAttack.hasExitTime = false;
+            walkToAttack.hasFixedDuration = true;
+            walkToAttack.duration = 0f;
+            walkToAttack.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
 
             AnimatorStateTransition attackToIdle = attackState.AddTransition(idleState);
             attackToIdle.hasExitTime = true;
@@ -293,6 +395,10 @@ namespace AshenVeil.EditorTools
             {
                 AssetDatabase.SaveAssetIfDirty(clip);
             }
+            foreach (AnimationClip clip in walk8)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
             foreach (AnimationClip clip in attack8)
             {
                 AssetDatabase.SaveAssetIfDirty(clip);
@@ -302,11 +408,11 @@ namespace AshenVeil.EditorTools
             AssetDatabase.Refresh();
 
             Debug.Log("AshCasterAnimationBuilder: configured 8 looping Idle clips (6.153846 fps), 8 "
-                + "one-shot Attack clips (14.5454545 fps), the SimpleDirectional2D Idle/Attack "
-                + "blend trees (direct mapping, default facing S), the Attack trigger transitions "
-                + $"and wired EnemyData_AshCaster (controller + white tint).\n  Controller: {ControllerPath}\n"
-                + "  NOTE: Walk art is pending - moving AshCasters play Idle for now (approved "
-                + "temporary state).");
+                + "looping Walk clips (28.235294 fps, LocomotionPlayback-scaled), 8 one-shot Attack "
+                + "clips (14.5454545 fps), the SimpleDirectional2D Idle/Walk/Attack blend trees "
+                + "(direct mapping, default facing S), the Speed-threshold Idle<->Walk and Attack "
+                + "trigger transitions, and wired EnemyData_AshCaster (controller + white tint).\n"
+                + $"  Controller: {ControllerPath}");
         }
 
         [MenuItem("AshenVeil/Sprites/Apply AshCaster Projectile Art")]

@@ -1213,3 +1213,70 @@ Approved for Demo: Compile 0 errors; AshCaster EditMode suite 9/9 passed;
       Animator parameter warning, no NullReferenceException). Owner visual
       Play Mode pass for the transition feel: PENDING.
 ```
+
+### AshCaster Walk art - Necromancer 8-direction set (2026-08-13)
+
+```text
+Asset Name: AshCaster 8-direction Walk sprite sheets (Necromancer render)
+File Path: Assets/_Project/Art/Enemies/AshCaster/Walk/
+      AshCaster_Walk8_{S,SE,E,NE,N,NW,W,SW}.png
+      (byte-identical, SHA-256-verified copies of the owner-provided
+      ExportedBuilds/Necromancer/Walk_8Direction/Necromancer_Walk_{dir}.png,
+      renamed to the project convention. Frames/Frames_Raw/OrientationCheck,
+      GIF, previews, ZIP, metadata JSON and Blender files were not imported.
+      SHA-256: SE 79703424bd5742859e4e0972c4ff29ddd0eb8bafda1c20e9240a2df85bfa4618,
+      S cd96b5ba1ef34d9f13bf87ac70aaecd3a6b226dc154352f18b1562c5e3825cdc,
+      SW 1c6c929ae272d85f848cfd8c5f3c29b03accfaae500dd029eea9a54a436c53a9,
+      W 0c395cafeefc157df4859e91df58dca3a19e7a2d1156e6ba0d27c8e88198b43c,
+      NW 0633572d2bd4d2cd22ea559f69bff07f93629b59c30f5b6183c09c2439057c8c,
+      N 61c2caa4ade4a2d4aff8de40cb1ae0095778d06b0511552d3dad3b361c438f0e,
+      NE 9c88d5d3b9c84c39980a7530b0e1fcfe11f145aee4da489188492601d7cb0a70,
+      E 0dd0a3322545306211cef3bc2460b2218ea77114af353f28aa9784c24e53021d.)
+AI Tool: GPT source image -> Tripo image-to-model -> Blender rig retarget/
+      render pipeline (the established Necromancer chain). Input motion:
+      "Crouch Walk Forward.fbx" - the FBX internals are Mixamo-format
+      (confirmed), but the exact license, download account and plan are NOT
+      assumed: Pending (do not guess). Forward root travel removed; lateral
+      weight shift and vertical crouch/bob preserved. 34 unique source
+      frames at 30 fps resampled evenly to 32. Rendered with the SAME Idle
+      camera (metadata ortho_scale 1.4310696 matches
+      Necromancer_Idle_Retargeted.blend), so Walk needs no scale correction.
+Generated Date: Pending (delivered / owner-approved 2026-08-13; owner
+      explicitly restarted Walk early - the Approved-Deferred-after-
+      2026-08-31 state is lifted for Walk ONLY, Docs/12).
+Edited By: Claude Code copied the eight PNGs without pixel edits (all
+      source/destination hashes matched) and sliced them via the new
+      AshenVeil > Sprites > Slice AshCaster Walk 8-Dir menu reusing
+      CharacterSheetSlicer.SliceGrid: 4096x2048 RGBA, 8x4 row-major grid,
+      32 frames of 512x512 per direction, PPU 256, Bilinear/Clamp/
+      no mipmaps/alpha-is-transparency, max size 4096, CompressedHQ.
+      Pivot: Idle Blender-origin (0.5, 0.237308277) on SE/S/SW/W/NW/N/NE;
+      E ONLY (0.4375, 0.237308277) because the delivery shifted the E cell
+      content 32px left for filter/compression margin (raw arm silhouette
+      reached 1px from the right edge) and the projected world origin moved
+      by the same 32/512 - world alignment unchanged, and a 0.5 pivot on E
+      would hop the body horizontally on facing changes. Minimum alpha edge
+      margin after the shift: 33px (E), all directions >= 33px.
+Used In: AshCaster_Locomotion.controller (existing GUID retained): 8 new
+      looping AshCaster_Walk8_* clips at 28.235294 fps (~1.1333s loop, all
+      32 frames, no duplicated end frame), Walk state on a
+      SimpleDirectional2D DirX/DirY tree with DIRECT direction mapping,
+      Walk.speedParameter = LocomotionPlayback (stride speed follows
+      EnemyAnimator's move-speed ratio), Idle <-> Walk on the Speed 0.1
+      threshold (no exit time, duration 0), Walk -> Attack on the Attack
+      trigger, Attack -> Idle unchanged at exit time 1.0. Idle sprites/
+      clips, corrected Attack sheets/clips, EnemyData_AshCaster gameplay
+      values (scale 1.05, 2.2s move lock, projectile timing) and
+      EnemyAnimator are untouched. Moving AshCasters no longer slide on
+      Idle.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT/Tripo license evidence remains Pending; the Mixamo-format
+      motion's license/account evidence is Pending (recorded, not guessed).
+      Death and standalone magic VFX stay Approved Deferred (after
+      2026-08-31) - do not report their absence as a defect.
+Approved for Demo: Owner approved the 8-direction Walk output 2026-08-13.
+      AshCaster EditMode suite 11/11 (Walk sheet/pivot incl. the E-only
+      0.4375 exception, clip timing, 3-state controller contract; Attack
+      pixel-scale guard kept), full EditMode 257/257, full PlayMode 3/3,
+      console clean. Owner visual Play Mode pass DONE 2026-08-13.
+```

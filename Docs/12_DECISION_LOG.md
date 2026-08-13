@@ -328,3 +328,34 @@ Guardrails:
 Impact: `Docs/20_STEAM_NEXT_FEST_SUBMISSION_CHECKLIST_2026-07-29.md`에서 완료된 AshCaster 범위와 승인된 잔여 범위를 분리한다. 향후 AI 전수조사는 이 결정 로그를 우선 적용하며, 잔여 아트는 일정 추적 항목으로만 보고한다.
 
 Owner: Project owner (제작 일정·결함 분류 결정), 기록 by Codex.
+
+### 2026-08-13 — Official localized game titles fixed for five demo languages
+
+Decision: Use the following exact player-facing titles: English `ASHENVEIL`, Korean `잿빛 장막`, Japanese `灰の帳`, Simplified Chinese `灰烬帷幕`, and Traditional Chinese `灰燼帷幕`.
+
+Reason: The project owner finalized one official display name for each supported Steam Next Fest demo language.
+
+Alternatives considered: Keeping `AshenVeil` unchanged in every locale or treating the non-English names as meaning references only. The owner instead approved locale-specific official titles.
+
+Impact: Steam localized app names, localized logo/capsule variants, trailers, marketing copy, and player-facing title text must use the exact approved form for their locale. The internal identifier `AshenVeil` remains unchanged in namespaces, assembly names, Unity editor menus, filenames, application identifiers, and save paths to avoid compatibility regressions. Unity `productName` uses the official English display form `ASHENVEIL`.
+
+Owner: Project owner.
+
+### 2026-08-13 — AshCaster Walk 조기 재개 및 8방향 결과물 승인 (Death/VFX 보류 유지)
+
+Decision: 오너가 2026-08-13에 AshCaster Walk 제작을 명시적으로 재개하고 8방향 결과물을 승인했다. 2026-08-10 결정의 `Approved Deferred — scheduled after 2026-08-31` 상태는 **Walk에 한해** 이번 지시로 해제된다. Death와 독립 마법 VFX는 계속 Approved Deferred 상태이며 이번 작업에서 제작·변경하지 않는다.
+
+Reason: 이동 중 Idle이 재생되는 임시 표현을 승인된 Walk 아트로 교체할 준비(8방향 시트 + 메타데이터)가 완료되어 오너가 일정을 앞당겼다. 보류 해제는 오너의 명시 지시로만 이루어진다는 기존 가드레일과 일치한다.
+
+Guardrails:
+
+- 입력 모션은 `Crouch Walk Forward.fbx`이다. FBX 내부가 Mixamo 형식임은 확인됐지만 정확한 라이선스·다운로드 계정/플랜은 추정하지 않고 Pending으로 기록한다(`Docs/17`).
+- 기존 Tripo 네크로맨서 리그에 리타깃했고, 전방 루트 이동은 제거하되 좌우 체중 이동과 상하 웅크림/흔들림은 보존했다.
+- 34개 고유 30fps 소스 프레임을 32개로 균등 재샘플링, 재생 28.235294fps(약 1.133초 루프), Idle과 동일한 카메라 직교 배율(ortho_scale 1.4310696) 사용.
+- E 방향은 원본 팔 실루엣이 우측 경계 1px까지 접근해 캔버스 내용을 32px 왼쪽으로 이동했고, 피벗 X도 동일하게 32/512 이동한 0.4375를 사용한다(다른 7방향은 0.5). E에 0.5 피벗을 쓰면 방향 전환 때 수평 튐이 발생하므로 금지.
+- 기존 GUID(시트/클립/컨트롤러)와 Idle/Attack 규격, 게임플레이 값(scale 1.05, 이동 잠금 2.2초, 발사 시점 등)은 변경하지 않는다.
+- Death는 공용 `EnemyDeathPresentation` 폴백 유지, 독립 마법 VFX 부재도 결함으로 판정하지 않는다(2026-08-10 가드레일 유지).
+
+Impact: `AshCaster_Locomotion.controller`에 Walk 상태(SimpleDirectional2D, DIRECT 매핑, LocomotionPlayback 속도 스케일)와 Speed 0.1 임계 Idle↔Walk 전환, Walk→Attack 트리거 전환이 추가된다. `Docs/20`의 잔여 아트 체크 항목은 Walk 완료와 Death/VFX 보류로 분리한다.
+
+Owner: Project owner (조기 재개·결과물 승인), 구현 by Claude Code.

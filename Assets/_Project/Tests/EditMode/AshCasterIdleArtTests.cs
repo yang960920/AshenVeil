@@ -8,15 +8,18 @@ using AshenVeil.Enemy;
 namespace AshenVeil.Tests
 {
     /// <summary>
-    /// Guards the AshCaster 8-direction Idle + Attack art contract (Necromancer render sets,
-    /// 2026-08-10): slicing, action-specific Blender-origin pivots, clip timing/loop flags,
-    /// the EnemyAnimator parameter and transition contract, DIRECT direction mapping (no
-    /// HollowThrall-style E/W mirror), and EnemyData_AshCaster wiring with gameplay values
-    /// untouched.
+    /// Guards the AshCaster 8-direction Idle + Walk + Attack art contract (Necromancer render
+    /// sets, 2026-08-10 / Walk 2026-08-13): slicing, action-specific Blender-origin pivots
+    /// (including the Walk E-only 0.4375 canvas-shift pivot), clip timing/loop flags, the
+    /// EnemyAnimator parameter and transition contract (Speed-threshold Idle&lt;-&gt;Walk,
+    /// LocomotionPlayback-scaled Walk, trigger Attack), DIRECT direction mapping (no
+    /// HollowThrall-style E/W mirror), the Idle/Attack pixel-scale parity guard, and
+    /// EnemyData_AshCaster wiring with gameplay values untouched.
     /// </summary>
     public class AshCasterIdleArtTests
     {
         private const string SheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Idle";
+        private const string WalkSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Walk";
         private const string AttackSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Attack";
         private const string AnimFolder = "Assets/_Project/Animation/Enemies/AshCaster";
         private const string ControllerPath = AnimFolder + "/AshCaster_Locomotion.controller";
@@ -102,6 +105,72 @@ namespace AshenVeil.Tests
                 {
                     string expected = $"AshCaster_Attack8_{suffix}_{frame:00}";
                     Assert.IsTrue(sprites.Any(s => s.name == expected), $"Missing sprite '{expected}'.");
+                }
+            }
+        }
+
+        [Test]
+        public void WalkSheets_SliceInto32FullResSprites_WithDirectionSpecificPivots()
+        {
+            // Walk shares the Idle camera/ground line on seven directions; E ONLY uses pivot X
+            // 0.4375 because the delivered E cells were canvas-shifted 32px left (32/512 =
+            // 0.0625) for edge margin - a 0.5 pivot on E would hop the body horizontally on
+            // facing changes (owner-approved early Walk restart, 2026-08-13).
+            foreach (string suffix in Suffixes)
+            {
+                string path = $"{WalkSheetFolder}/AshCaster_Walk8_{suffix}.png";
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                Assert.IsNotNull(importer, $"Missing texture importer for {path}.");
+                Assert.AreEqual(SpriteImportMode.Multiple, importer.spriteImportMode);
+                Assert.AreEqual(256f, importer.spritePixelsPerUnit);
+                Assert.AreEqual(FilterMode.Bilinear, importer.filterMode);
+                Assert.AreEqual(TextureWrapMode.Clamp, importer.wrapMode);
+                Assert.IsFalse(importer.mipmapEnabled);
+                Assert.IsTrue(importer.alphaIsTransparency);
+                Assert.AreEqual(4096, importer.maxTextureSize);
+                Assert.AreEqual(TextureImporterCompression.CompressedHQ, importer.textureCompression);
+
+                float expectedPivotX = suffix == "E" ? 0.4375f : 0.5f;
+                Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+                Assert.AreEqual(32, sprites.Length, $"{suffix} Walk sheet must contain exactly 32 sprites.");
+                foreach (Sprite sprite in sprites)
+                {
+                    Assert.AreEqual(512f, sprite.rect.width, $"{sprite.name} must be a full-res 512px cell.");
+                    Assert.AreEqual(512f, sprite.rect.height, $"{sprite.name} must be a full-res 512px cell.");
+                    Vector2 normalizedPivot = sprite.pivot / sprite.rect.size;
+                    Assert.AreEqual(expectedPivotX, normalizedPivot.x, 0.0001f,
+                        $"{sprite.name} pivot X must be {expectedPivotX} (E carries the 32px canvas-shift).");
+                    Assert.AreEqual(0.237308277f, normalizedPivot.y, 0.0001f,
+                        $"{sprite.name} pivot Y must stay at the Idle Blender world-origin ground line.");
+                }
+                for (int frame = 0; frame < 32; frame++)
+                {
+                    string expected = $"AshCaster_Walk8_{suffix}_{frame:00}";
+                    Assert.IsTrue(sprites.Any(s => s.name == expected), $"Missing sprite '{expected}'.");
+                }
+            }
+        }
+
+        [Test]
+        public void WalkClips_LoopAtTheApprovedSourceTiming_WithAllFrames()
+        {
+            foreach (string suffix in Suffixes)
+            {
+                string path = $"{AnimFolder}/AshCaster_Walk8_{suffix}.anim";
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+                Assert.IsNotNull(clip, $"Missing clip at {path}.");
+                Assert.AreEqual(28.235294f, clip.frameRate, 0.001f,
+                    $"{clip.name} must keep the 34f/30fps->32f source stride timing (~1.1333s loop).");
+                Assert.IsTrue(AnimationUtility.GetAnimationClipSettings(clip).loopTime,
+                    $"{clip.name} must loop.");
+
+                EditorCurveBinding binding = AnimationUtility.GetObjectReferenceCurveBindings(clip).Single();
+                ObjectReferenceKeyframe[] keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
+                Assert.AreEqual(32, keys.Length, $"{clip.name} must key all 32 frames without duplicating the end.");
+                for (int frame = 0; frame < keys.Length; frame++)
+                {
+                    Assert.AreEqual($"AshCaster_Walk8_{suffix}_{frame:00}", ((Sprite)keys[frame].value).name,
+                        $"{clip.name} frame {frame} references the wrong sprite.");
                 }
             }
         }
@@ -212,30 +281,68 @@ namespace AshenVeil.Tests
 
             AnimatorStateMachine stateMachine = controller.layers[0].stateMachine;
             Assert.AreEqual("Idle", stateMachine.defaultState.name);
-            CollectionAssert.AreEquivalent(new[] { "Idle", "Attack" },
+            CollectionAssert.AreEquivalent(new[] { "Idle", "Walk", "Attack" },
                 stateMachine.states.Select(s => s.state.name).ToArray());
 
             AnimatorState idleState = stateMachine.states.Single(s => s.state.name == "Idle").state;
+            AnimatorState walkState = stateMachine.states.Single(s => s.state.name == "Walk").state;
             AnimatorState attackState = stateMachine.states.Single(s => s.state.name == "Attack").state;
             var idleTree = idleState.motion as BlendTree;
+            var walkTree = walkState.motion as BlendTree;
             var attackTree = attackState.motion as BlendTree;
             AssertDirectionalTree(idleTree, "Idle");
+            AssertDirectionalTree(walkTree, "Walk");
             AssertDirectionalTree(attackTree, "Attack");
 
             // Direct mapping: the E sheet must sit at (1,0) and W at (-1,0) - the delivered
             // renders already face their own compass direction (no HollowThrall E/W remap).
             AssertDirectCardinalMapping(idleTree, "AshCaster_Idle8");
+            AssertDirectCardinalMapping(walkTree, "AshCaster_Walk8");
             AssertDirectCardinalMapping(attackTree, "AshCaster_Attack8");
 
-            Assert.AreEqual(1, idleState.transitions.Length);
-            AnimatorStateTransition idleToAttack = idleState.transitions.Single();
-            Assert.AreEqual(attackState, idleToAttack.destinationState);
+            // Walk stride speed follows EnemyAnimator's move-speed ratio.
+            Assert.IsTrue(walkState.speedParameterActive,
+                "Walk must scale playback with the LocomotionPlayback parameter.");
+            Assert.AreEqual("LocomotionPlayback", walkState.speedParameter);
+            Assert.IsFalse(idleState.speedParameterActive);
+            Assert.IsFalse(attackState.speedParameterActive);
+
+            // Idle: -> Walk on Speed > 0.1 and -> Attack on the trigger, both instant.
+            Assert.AreEqual(2, idleState.transitions.Length);
+            AnimatorStateTransition idleToWalk = idleState.transitions.Single(t => t.destinationState == walkState);
+            Assert.IsFalse(idleToWalk.hasExitTime);
+            Assert.AreEqual(0f, idleToWalk.duration, 0.0001f);
+            Assert.AreEqual(1, idleToWalk.conditions.Length);
+            Assert.AreEqual("Speed", idleToWalk.conditions[0].parameter);
+            Assert.AreEqual(AnimatorConditionMode.Greater, idleToWalk.conditions[0].mode);
+            Assert.AreEqual(0.1f, idleToWalk.conditions[0].threshold, 0.0001f);
+
+            AnimatorStateTransition idleToAttack = idleState.transitions.Single(t => t.destinationState == attackState);
             Assert.IsFalse(idleToAttack.hasExitTime);
             Assert.AreEqual(0f, idleToAttack.duration, 0.0001f);
             Assert.AreEqual(1, idleToAttack.conditions.Length);
             Assert.AreEqual("Attack", idleToAttack.conditions[0].parameter);
             Assert.AreEqual(AnimatorConditionMode.If, idleToAttack.conditions[0].mode);
 
+            // Walk: -> Idle on Speed < 0.1 and -> Attack on the trigger, both instant.
+            Assert.AreEqual(2, walkState.transitions.Length);
+            AnimatorStateTransition walkToIdle = walkState.transitions.Single(t => t.destinationState == idleState);
+            Assert.IsFalse(walkToIdle.hasExitTime);
+            Assert.AreEqual(0f, walkToIdle.duration, 0.0001f);
+            Assert.AreEqual(1, walkToIdle.conditions.Length);
+            Assert.AreEqual("Speed", walkToIdle.conditions[0].parameter);
+            Assert.AreEqual(AnimatorConditionMode.Less, walkToIdle.conditions[0].mode);
+            Assert.AreEqual(0.1f, walkToIdle.conditions[0].threshold, 0.0001f);
+
+            AnimatorStateTransition walkToAttack = walkState.transitions.Single(t => t.destinationState == attackState);
+            Assert.IsFalse(walkToAttack.hasExitTime);
+            Assert.AreEqual(0f, walkToAttack.duration, 0.0001f);
+            Assert.AreEqual(1, walkToAttack.conditions.Length);
+            Assert.AreEqual("Attack", walkToAttack.conditions[0].parameter);
+            Assert.AreEqual(AnimatorConditionMode.If, walkToAttack.conditions[0].mode);
+
+            // Attack: unchanged one-shot return to Idle (leftover Speed re-enters Walk via
+            // the Idle -> Walk condition on the next evaluation).
             Assert.AreEqual(1, attackState.transitions.Length);
             AnimatorStateTransition attackToIdle = attackState.transitions.Single();
             Assert.AreEqual(idleState, attackToIdle.destinationState);
