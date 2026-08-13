@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: d8efa2e6da7e6e544a1a93499e4eecaf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1692422668916002744
+    second: AshCaster_Death8_S_0
+  - first:
+      213: -4077823501610956576
+    second: AshCaster_Death8_S_1
+  - first:
+      213: 3444740856515764383
+    second: AshCaster_Death8_S_2
+  - first:
+      213: -576798953692020219
+    second: AshCaster_Death8_S_3
+  - first:
+      213: 3747011964425371083
+    second: AshCaster_Death8_S_4
+  - first:
+      213: -3107059054601652088
+    second: AshCaster_Death8_S_5
+  - first:
+      213: -8999104680300060233
+    second: AshCaster_Death8_S_6
+  - first:
+      213: -1307615566469516757
+    second: AshCaster_Death8_S_7
+  - first:
+      213: 3330550699066592021
+    second: AshCaster_Death8_S_8
+  - first:
+      213: -378194938100656707
+    second: AshCaster_Death8_S_9
+  - first:
+      213: 6805957206663902490
+    second: AshCaster_Death8_S_10
+  - first:
+      213: -1092203154109159843
+    second: AshCaster_Death8_S_11
+  - first:
+      213: 1875433789800158458
+    second: AshCaster_Death8_S_12
+  - first:
+      213: 3066328754163440268
+    second: AshCaster_Death8_S_13
+  - first:
+      213: 4985764703013557109
+    second: AshCaster_Death8_S_14
+  - first:
+      213: -1030949451202313930
+    second: AshCaster_Death8_S_15
+  - first:
+      213: 242952213366990964
+    second: AshCaster_Death8_S_16
+  - first:
+      213: -6883277615144546103
+    second: AshCaster_Death8_S_17
+  - first:
+      213: 2793059829820246687
+    second: AshCaster_Death8_S_18
+  - first:
+      213: -6259771706949076761
+    second: AshCaster_Death8_S_19
+  - first:
+      213: 1326869463128547929
+    second: AshCaster_Death8_S_20
+  - first:
+      213: 5803825884133793982
+    second: AshCaster_Death8_S_21
+  - first:
+      213: -1467714214468879755
+    second: AshCaster_Death8_S_22
+  - first:
+      213: -1991252341988832277
+    second: AshCaster_Death8_S_23
+  - first:
+      213: -6260353466864439210
+    second: AshCaster_Death8_S_24
+  - first:
+      213: -6873542750108036428
+    second: AshCaster_Death8_S_25
+  - first:
+      213: 2449081301980971793
+    second: AshCaster_Death8_S_26
+  - first:
+      213: 4121319329282006876
+    second: AshCaster_Death8_S_27
+  - first:
+      213: -5980676557148771968
+    second: AshCaster_Death8_S_28
+  - first:
+      213: 7358946984687360188
+    second: AshCaster_Death8_S_29
+  - first:
+      213: 292559223951148409
+    second: AshCaster_Death8_S_30
+  - first:
+      213: -8524078202273642082
+    second: AshCaster_Death8_S_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 384
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_10
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1536bb150e937e50800000000000000
+      internalID: 6805957206663902490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_11
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5623c0a407b7d0f0800000000000000
+      internalID: -1092203154109159843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_12
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af49dc86811e60a10800000000000000
+      internalID: 1875433789800158458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_13
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a5a7c71c9cd8a20800000000000000
+      internalID: 3066328754163440268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_14
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573ddc8e49ef03540800000000000000
+      internalID: 4985764703013557109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_15
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631c3b3bfe451b1f0800000000000000
+      internalID: -1030949451202313930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478622730c32f5300800000000000000
+      internalID: 242952213366990964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_17
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c059ea6a7fa970a0800000000000000
+      internalID: -6883277615144546103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_18
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a49d0fd11f2c620800000000000000
+      internalID: 2793059829820246687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_19
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e872485cc2d029a0800000000000000
+      internalID: -6259771706949076761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_20
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95227152fbcf96210800000000000000
+      internalID: 1326869463128547929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_21
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0230244e45b8050800000000000000
+      internalID: 5803825884133793982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_22
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a7aceb2b1a1abe0800000000000000
+      internalID: -1467714214468879755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_23
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 768
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb47998b86ad54e0800000000000000
+      internalID: -1991252341988832277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650f82fc0b1ce19a0800000000000000
+      internalID: -6260353466864439210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_25
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2595f49454c90a0800000000000000
+      internalID: -6873542750108036428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_26
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11380a6e772ecf120800000000000000
+      internalID: 2449081301980971793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_27
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f1ec3281ed13930800000000000000
+      internalID: 4121319329282006876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_28
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08924a6bb5e500da0800000000000000
+      internalID: -5980676557148771968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_29
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8d83f0b4b302660800000000000000
+      internalID: 7358946984687360188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_30
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9754f5b60116f0400800000000000000
+      internalID: 292559223951148409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_31
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 0
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9944db990464b980800000000000000
+      internalID: -8524078202273642082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28fef80714621e648aacc9863946f636
+      internalID: -1473360680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_01
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf89191de4b82a648bc1cbf87c7bc30e
+      internalID: 713047174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_02
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 596daaec43a6ed84bb12088be4284042
+      internalID: 765323612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_03
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0876354152c7cba439e7400b38671337
+      internalID: 876013641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_04
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df0b47e6cde2f8749879d355a96dab7c
+      internalID: -721689678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_05
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b52b71ffcc8b4da4e8158aee6ddc1781
+      internalID: 1189941299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_06
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0622a975cfd1bb4ca924363c0db6f43
+      internalID: 1863341849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_07
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 2304
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eada653c14a6e245a7b09a6a1248f25
+      internalID: 824130419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef3cfef6377dbb64fb2bbca3c5607f29
+      internalID: -734028918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AshCaster_Death8_S_09
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1536
+        width: 768
+        height: 768
+      alignment: 9
+      pivot: {x: 0.7600353, y: 0.30536172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 701a56db40b51374baff22c6c8efddbd
+      internalID: -2008440172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 886093f79faeb764c9cb1755c726c00e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AshCaster_Death8_S_00: -1473360680
+      AshCaster_Death8_S_01: 713047174
+      AshCaster_Death8_S_02: 765323612
+      AshCaster_Death8_S_03: 876013641
+      AshCaster_Death8_S_04: -721689678
+      AshCaster_Death8_S_05: 1189941299
+      AshCaster_Death8_S_06: 1863341849
+      AshCaster_Death8_S_07: 824130419
+      AshCaster_Death8_S_08: -734028918
+      AshCaster_Death8_S_09: -2008440172
+      AshCaster_Death8_S_10: 6805957206663902490
+      AshCaster_Death8_S_11: -1092203154109159843
+      AshCaster_Death8_S_12: 1875433789800158458
+      AshCaster_Death8_S_13: 3066328754163440268
+      AshCaster_Death8_S_14: 4985764703013557109
+      AshCaster_Death8_S_15: -1030949451202313930
+      AshCaster_Death8_S_16: 242952213366990964
+      AshCaster_Death8_S_17: -6883277615144546103
+      AshCaster_Death8_S_18: 2793059829820246687
+      AshCaster_Death8_S_19: -6259771706949076761
+      AshCaster_Death8_S_20: 1326869463128547929
+      AshCaster_Death8_S_21: 5803825884133793982
+      AshCaster_Death8_S_22: -1467714214468879755
+      AshCaster_Death8_S_23: -1991252341988832277
+      AshCaster_Death8_S_24: -6260353466864439210
+      AshCaster_Death8_S_25: -6873542750108036428
+      AshCaster_Death8_S_26: 2449081301980971793
+      AshCaster_Death8_S_27: 4121319329282006876
+      AshCaster_Death8_S_28: -5980676557148771968
+      AshCaster_Death8_S_29: 7358946984687360188
+      AshCaster_Death8_S_30: 292559223951148409
+      AshCaster_Death8_S_31: -8524078202273642082
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

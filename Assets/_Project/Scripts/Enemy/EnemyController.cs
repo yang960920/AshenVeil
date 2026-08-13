@@ -325,6 +325,12 @@ namespace AshenVeil.Enemy
             {
                 pulse.Configure(data);
             }
+
+            EnemyDeathPresentation deathPresentation = GetComponent<EnemyDeathPresentation>();
+            if (deathPresentation != null)
+            {
+                deathPresentation.Configure(data);
+            }
         }
 
         /// <summary>Temporarily multiplies move speed (Cursed Captain aura). Refreshed by repeated calls.</summary>

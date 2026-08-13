@@ -26,6 +26,7 @@ MonoBehaviour:
   scale: 1.05
   animatorController: {fileID: 9100000, guid: 0b32c9e8d81d2c24baf406864f23fa08, type: 2}
   locomotionPlaybackMultiplier: 1
+  deathPresentationSeconds: 3.5333333
   keepDistance: 6
   fireRange: 8
   projectileDamage: 16

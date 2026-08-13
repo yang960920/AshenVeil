@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using AshenVeil.Enemy;
@@ -28,7 +29,18 @@ namespace AshenVeil.EditorTools
     ///     projected world origin by the same 32/512 - a 0.5 pivot on E would hop the body
     ///     horizontally on facing changes.
     ///
-    /// Menu: AshenVeil > Sprites > Build AshCaster Animator (Idle/Walk/Attack 8-Dir)
+    /// Menu: AshenVeil > Sprites > Slice AshCaster Death 8-Dir (8 sheets, 8x4)
+    ///   - 6144x3072 sheets, 8x4 grid of 768px cells, 32 frames per direction, PPU 384
+    ///     (NOT the shared 256 - see DeathPpu), max size 8192 (the 4096 default would halve
+    ///     the 6144px sheet), CompressedHQ. "Standing React Death Right" retarget rendered
+    ///     at 1.5x the Idle pixel density (owner-observed size pop 2026-08-14; the delivery
+    ///     metadata's matching-density claim is wrong) from a wider raw frame, then
+    ///     per-direction cropped - so each direction carries its OWN fixed Blender-origin
+    ///     pivot (delivery metadata values, identical across all 32 frames of that
+    ///     direction). Never replace them with Bottom Center, a shared pivot, or per-frame
+    ///     alpha bounds.
+    ///
+    /// Menu: AshenVeil > Sprites > Build AshCaster Animator (Idle/Walk/Attack/Death 8-Dir)
     ///   - 8 looping Idle clips at 6.153846 fps (157 source frames / 30 fps sampled to 32
     ///     without a duplicated end frame), 8 looping Walk clips at 28.235294 fps (34 unique
     ///     "Crouch Walk Forward" frames / 30 fps resampled to 32, ~1.1333 s loop), 8 one-shot
@@ -42,7 +54,14 @@ namespace AshenVeil.EditorTools
     ///     instantly on the trigger; Attack -> Idle returns on exit time 1 (leftover Speed
     ///     re-enters Walk through the Idle -> Walk condition on the next frame). The Walk
     ///     state multiplies playback by LocomotionPlayback (EnemyAnimator's move-speed ratio).
-    ///   - Wires EnemyData_AshCaster: animatorController + tint white (art shows true colors).
+    ///     Death: 8 one-shot clips at 9.0566038 fps (106 source frames / 30 fps sampled to 32,
+    ///     ~3.533 s), a Death state on its own SimpleDirectional2D tree entered from Any State
+    ///     the instant EnemyDeathPresentation sets the Dead bool (works mid-Attack too,
+    ///     canTransitionToSelf off) with NO outgoing transitions - the non-looping clip's last
+    ///     frame holds as the corpse until the shared linger/fade flow destroys it.
+    ///   - Wires EnemyData_AshCaster: animatorController + tint white (art shows true colors)
+    ///     + deathPresentationSeconds 3.5333333 (the corpse linger starts after the full
+    ///     authored Death clip instead of the shared 1.34s default; presentation only).
     ///
     /// The slice/build menus are re-runnable: SliceGrid keeps sprite GUIDs by name, clips rebuild
     /// in place via CopySerialized, and the controller asset GUID never changes.
@@ -52,6 +71,7 @@ namespace AshenVeil.EditorTools
         private const string SheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Idle";
         private const string WalkSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Walk";
         private const string AttackSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Attack";
+        private const string DeathSheetFolder = "Assets/_Project/Art/Enemies/AshCaster/Death";
         private const string AnimFolder = "Assets/_Project/Animation/Enemies/AshCaster";
         private const string ControllerPath = AnimFolder + "/AshCaster_Locomotion.controller";
         private const string EnemyDataPath = "Assets/_Project/ScriptableObjects/Enemies/EnemyData_AshCaster.asset";
@@ -80,6 +100,32 @@ namespace AshenVeil.EditorTools
         private static readonly Vector2 WalkPivot = new Vector2(0.5f, 0.237308277f);
         private static readonly Vector2 WalkEastPivot = new Vector2(0.4375f, 0.237308277f);
 
+        // Death was rendered at the Idle pixel density from a wider 1280x1024 raw frame and
+        // per-direction cropped to its 768px cells, so EVERY direction has its own fixed
+        // Blender-origin pivot (delivery metadata, constant across that direction's 32 frames).
+        // The dying body sprawls away from the world origin differently per facing - replacing
+        // these with Bottom Center, one shared value, or alpha bounds would slide the corpse
+        // off the enemy's world position.
+        private static readonly Dictionary<string, Vector2> DeathPivots = new Dictionary<string, Vector2>
+        {
+            { "SE", new Vector2(0.66368109f, 0.401715875f) },
+            { "S", new Vector2(0.760035257f, 0.305361708f) },
+            { "SW", new Vector2(0.73789984f, 0.272809625f) },
+            { "W", new Vector2(0.559514423f, 0.214215875f) },
+            { "NW", new Vector2(0.336858173f, 0.222028375f) },
+            { "N", new Vector2(0.239201923f, 0.259788791f) },
+            { "NE", new Vector2(0.262639423f, 0.370465875f) },
+            { "E", new Vector2(0.44102484f, 0.425153375f) },
+        };
+
+        // The delivered Death render is 1.5x the Idle pixel density: frame-0 alpha bounds vs
+        // Idle frame 0 measure 1.49..1.51 on all 8 directions while the retarget metadata pins
+        // the frame-0 POSE to Idle within 0.04 degrees - so the ratio is render density, not
+        // pose (the delivery metadata's "matches Idle density" claim is wrong; owner saw the
+        // body grow 1.5x at death, 2026-08-14). PPU 384 = 256 * 1.5 cancels it losslessly at
+        // import; pixels and the normalized per-direction pivots stay untouched.
+        private const int DeathPpu = 384;
+
         // 157 source frames at 30 fps sampled to 32 frames without the duplicated end frame:
         // 32 * (30 / 156) = 6.153846 fps keeps the approved single-direction preview timing.
         private const float Idle8Fps = 6.153846f;
@@ -92,6 +138,15 @@ namespace AshenVeil.EditorTools
         // "Crouch Walk Forward" has 34 unique source frames at 30 fps, resampled evenly to 32:
         // 32 * (30 / 34) = 28.235294 fps keeps the source stride timing (~1.1333 s loop).
         private const float Walk8Fps = 28.235294117647058f;
+
+        // "Standing React Death Right" frames 1-106 at 30 fps sampled to 32: 32 * (30 / 106)
+        // = 9.0566038 fps keeps the authored fall timing (~3.533 s one-shot, last frame holds).
+        private const float Death8Fps = 9.056603773584905f;
+
+        // 32 frames / Death8Fps: EnemyDeathPresentation waits this long before the corpse
+        // linger starts (wired into EnemyData_AshCaster.deathPresentationSeconds; other
+        // variants keep the component's shared 1.34s default via their 0 value).
+        private const float DeathPresentationSeconds = 3.5333333f;
 
         // Idle <-> Walk switch point for the Speed float EnemyAnimator writes every frame.
         private const float MoveThreshold = 0.1f;
@@ -155,6 +210,26 @@ namespace AshenVeil.EditorTools
             }
         }
 
+        [MenuItem("AshenVeil/Sprites/Slice AshCaster Death 8-Dir (8 sheets, 8x4)")]
+        public static void SliceAshCasterDeath8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{DeathSheetFolder}/AshCaster_Death8_{suffix}.png",
+                    columns: 8,
+                    rows: 4,
+                    frameCount: 32,
+                    cellWidth: 768,
+                    cellHeight: 768,
+                    pixelsPerUnit: DeathPpu, // 384: the render is 1.5x Idle density, see above
+                    pivot: DeathPivots[suffix],
+                    namePrefix: $"AshCaster_Death8_{suffix}_",
+                    maxTextureSize: 8192, // 6144px sheet; the 4096 default would halve it
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
         [MenuItem("AshenVeil/Sprites/Slice AshCaster Attack 8-Dir (8 sheets, 8x4)")]
         public static void SliceAshCasterAttack8()
         {
@@ -175,7 +250,7 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        [MenuItem("AshenVeil/Sprites/Build AshCaster Animator (Idle/Walk/Attack 8-Dir)")]
+        [MenuItem("AshenVeil/Sprites/Build AshCaster Animator (Idle/Walk/Attack/Death 8-Dir)")]
         public static void BuildAnimator()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -234,6 +309,19 @@ namespace AshenVeil.EditorTools
                 }
             }
 
+            var death8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                death8[i] = BuildClip($"{DeathSheetFolder}/AshCaster_Death8_{suffixes[i]}.png",
+                    $"AshCaster_Death8_{suffixes[i]}", Death8Fps, loop: false);
+                if (death8[i] == null)
+                {
+                    Debug.LogError("AshCasterAnimationBuilder: missing 8-dir death sheet. Run " +
+                        "'AshenVeil > Sprites > Slice AshCaster Death 8-Dir (8 sheets, 8x4)' first.");
+                    return;
+                }
+            }
+
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null)
             {
@@ -247,6 +335,10 @@ namespace AshenVeil.EditorTools
                 controller.RemoveParameter(oldParams[i]);
             }
             AnimatorStateMachine stateMachine = controller.layers[0].stateMachine;
+            foreach (AnimatorStateTransition staleAnyTransition in stateMachine.anyStateTransitions)
+            {
+                stateMachine.RemoveAnyStateTransition(staleAnyTransition);
+            }
             foreach (ChildAnimatorState child in stateMachine.states)
             {
                 stateMachine.RemoveState(child.state);
@@ -267,6 +359,9 @@ namespace AshenVeil.EditorTools
             controller.AddParameter("DirY", AnimatorControllerParameterType.Float);
             controller.AddParameter("LocomotionPlayback", AnimatorControllerParameterType.Float);
             controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
+            // Set once by EnemyDeathPresentation the moment Health dies (EnemyAnimator is
+            // disabled right after, so nothing fights the death facing it wrote).
+            controller.AddParameter("Dead", AnimatorControllerParameterType.Bool);
 
             // Default facing = south (toward the camera) before the first velocity write.
             AnimatorControllerParameter[] parameters = controller.parameters;
@@ -336,6 +431,22 @@ namespace AshenVeil.EditorTools
             }
             attackState.motion = attackTree;
 
+            AnimatorState deathState = stateMachine.AddState("Death");
+            var deathTree = new BlendTree
+            {
+                name = "Death8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(deathTree, controller);
+            for (int i = 0; i < death8.Length; i++)
+            {
+                deathTree.AddChild(death8[i], BlendPositions[i]);
+            }
+            deathState.motion = deathTree;
+
             // Idle <-> Walk switch instantly on the Speed threshold (EnemyAnimator writes Speed
             // from Rigidbody2D velocity every frame).
             AnimatorStateTransition idleToWalk = idleState.AddTransition(walkState);
@@ -373,6 +484,18 @@ namespace AshenVeil.EditorTools
             attackToIdle.hasFixedDuration = true;
             attackToIdle.duration = 0f;
 
+            // Any State -> Death the instant the Dead bool goes true - a kill mid-Attack or
+            // mid-Walk drops immediately. Death has NO outgoing transitions: the non-looping
+            // clip's last frame holds as the corpse until EnemyDeathPresentation fades and
+            // destroys the GameObject. canTransitionToSelf off, or the still-true Dead bool
+            // would restart the fall every frame.
+            AnimatorStateTransition anyToDeath = stateMachine.AddAnyStateTransition(deathState);
+            anyToDeath.hasExitTime = false;
+            anyToDeath.hasFixedDuration = true;
+            anyToDeath.duration = 0f;
+            anyToDeath.canTransitionToSelf = false;
+            anyToDeath.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+
             EditorUtility.SetDirty(controller);
 
             // Wire the variant: controller + white tint so the art shows true colors. All
@@ -387,6 +510,9 @@ namespace AshenVeil.EditorTools
             var serialized = new SerializedObject(data);
             serialized.FindProperty("animatorController").objectReferenceValue = controller;
             serialized.FindProperty("tint").colorValue = Color.white;
+            // Corpse linger waits for the full 3.533s authored Death clip (presentation only;
+            // other variants keep 0 = the EnemyDeathPresentation 1.34s default).
+            serialized.FindProperty("deathPresentationSeconds").floatValue = DeathPresentationSeconds;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             // Save only assets this builder owns. A global SaveAssets can persist unrelated
@@ -403,15 +529,21 @@ namespace AshenVeil.EditorTools
             {
                 AssetDatabase.SaveAssetIfDirty(clip);
             }
+            foreach (AnimationClip clip in death8)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
             AssetDatabase.SaveAssetIfDirty(controller);
             AssetDatabase.SaveAssetIfDirty(data);
             AssetDatabase.Refresh();
 
             Debug.Log("AshCasterAnimationBuilder: configured 8 looping Idle clips (6.153846 fps), 8 "
                 + "looping Walk clips (28.235294 fps, LocomotionPlayback-scaled), 8 one-shot Attack "
-                + "clips (14.5454545 fps), the SimpleDirectional2D Idle/Walk/Attack blend trees "
-                + "(direct mapping, default facing S), the Speed-threshold Idle<->Walk and Attack "
-                + "trigger transitions, and wired EnemyData_AshCaster (controller + white tint).\n"
+                + "clips (14.5454545 fps), 8 one-shot Death clips (9.0566038 fps, last frame holds), "
+                + "the SimpleDirectional2D Idle/Walk/Attack/Death blend trees (direct mapping, "
+                + "default facing S), the Speed-threshold Idle<->Walk, Attack trigger and Any State "
+                + "-> Death (Dead bool) transitions, and wired EnemyData_AshCaster (controller + "
+                + "white tint + 3.5333333s death presentation).\n"
                 + $"  Controller: {ControllerPath}");
         }
 

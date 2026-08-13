@@ -73,6 +73,21 @@ namespace AshenVeil.Enemy
             Corpses.Clear();
         }
 
+        /// <summary>
+        /// Applies the variant's optional death-presentation override. A positive
+        /// EnemyData.deathPresentationSeconds replaces the shared 1.34s default so a longer
+        /// authored Death clip (AshCaster: 3.533s) finishes before the corpse linger starts;
+        /// 0 keeps the serialized default, so every other variant's timing is untouched.
+        /// Called from EnemyController.ApplyDefinition alongside the other Configure calls.
+        /// </summary>
+        public void Configure(EnemyData data)
+        {
+            if (data != null && data.DeathPresentationSeconds > 0f)
+            {
+                deathAnimSeconds = data.DeathPresentationSeconds;
+            }
+        }
+
         private void Awake()
         {
             ResolveReferences();

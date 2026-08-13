@@ -1280,3 +1280,93 @@ Approved for Demo: Owner approved the 8-direction Walk output 2026-08-13.
       pixel-scale guard kept), full EditMode 257/257, full PlayMode 3/3,
       console clean. Owner visual Play Mode pass DONE 2026-08-13.
 ```
+
+### AshCaster Death art - Necromancer 8-direction set (2026-08-13)
+
+```text
+Asset Name: AshCaster 8-direction Death sprite sheets (Necromancer render)
+File Path: Assets/_Project/Art/Enemies/AshCaster/Death/
+      AshCaster_Death8_{S,SE,E,NE,N,NW,W,SW}.png
+      (byte-identical, SHA-256-verified copies of the owner-provided
+      ExportedBuilds/Necromancer/Death_8Direction/Necromancer_Death_{dir}.png,
+      renamed to the project convention. Frames/RawFrames/RawFrames32/
+      Previews, diagnostic PNGs, GIF, ZIP and crop-plan JSONs were not
+      imported. SHA-256:
+      SE 8476fca447d1b3690a10099864f328e92df44a799d1922d1ec1accab63f4b4ca,
+      S e323b5d1d0913296de6c1b077fa136a39be5d4bd761935332ebd0509deeeeb2b,
+      SW f3e4d07658a6fcdd76c8a5b5fc3289357aafa95a85665e58d44fd29c10c4553f,
+      W 0e16962dc6e503b176f392ddf975a167acf041005becadc3ec8d5bdb45085875,
+      NW 56a43f982931c3471026505867a15da5d37da6e66b32c3ee0058f93c81adb782,
+      N da6658fe5f63d003f73087db9f831eee49f3b8e05fe6f7ab5500332eeb9307b5,
+      NE 731b7444ecbf51921be8f17487b413b1208a17ef97808f258c872f6ff1e8112a,
+      E 4f2ab8b53349b128f3653a9906d3652d595c5a155b7b778cd6d984c51ad585f5.)
+AI Tool: The established Necromancer chain (GPT source image -> Tripo
+      image-to-model -> Blender rig retarget/render). Input motion:
+      "Standing React Death Right.fbx"
+      (C:/Users/YangHyeonJoon/Downloads/Enermy/네크로맨서/). The motion's
+      exact origin/tool, license, download account and plan are NOT
+      confirmed: Pending/TBD (do not guess). Blender retarget onto the
+      Tripo Necromancer rig completed (delivery metadata: max rotation
+      error vs the approved Idle rig 0.056 degrees across all 106 frames).
+      Source action frames 1..106 at 30 fps, sampled to 32 production
+      frames (1,4,8,11,15,18,21,25,28,31,35,38,42,45,48,52,55,59,62,65,
+      69,72,76,79,82,86,89,92,96,99,103,106). Rendered from a wider
+      orthographic raw frame (metadata: 1280x1024, ortho_scale 2.8621392),
+      then per-direction cropped to 768px cells - the dying body sprawls
+      too far for the 512px live-pose cells. CORRECTION 2026-08-14: the
+      metadata's "matches Idle pixel density" claim is WRONG - the actual
+      render is 1.5x the Idle density (frame-0 alpha bounds vs Idle
+      frame 0 measure 1.49..1.51 on all 8 directions, while the retarget
+      metadata pins the frame-0 pose to Idle within 0.04 degrees, so the
+      ratio is density, not pose). Canceled at import via PPU 384, below.
+Generated Date: Pending (delivered 2026-08-13; owner had announced Death
+      would arrive separately after the Walk approval the same day).
+Edited By: Claude Code copied the eight PNGs without pixel edits (all
+      source/destination hashes matched) and sliced them via the new
+      AshenVeil > Sprites > Slice AshCaster Death 8-Dir menu reusing
+      CharacterSheetSlicer.SliceGrid: 6144x3072 RGBA, 8x4 row-major grid,
+      32 frames of 768x768 per direction, PPU 384 (initially wired at the
+      shared 256 on the metadata's density claim; owner caught the 1.5x
+      body-size pop at death 2026-08-14 and the import was corrected to
+      384 = 256 * 1.5 - lossless, pixels and normalized pivots untouched,
+      guarded by DeathFrame0_RendersTheCharacterAtIdleFrame0WorldScale),
+      Bilinear/Clamp/no mipmaps/alpha-is-transparency, max size 8192 (a
+      4096 cap would downscale the sheet), CompressedHQ. Pivot: per-direction fixed
+      Blender-origin values from the delivery metadata (SE 0.6636811/
+      0.4017159, S 0.7600353/0.3053617, SW 0.7378998/0.2728096,
+      W 0.5595144/0.2142159, NW 0.3368582/0.2220284, N 0.2392019/
+      0.2597888, NE 0.2626394/0.3704659, E 0.4410248/0.4251534), constant
+      across each direction's 32 frames - never Bottom Center, one shared
+      value, or alpha bounds. Minimum alpha edge margin: 76px (E).
+Used In: AshCaster_Locomotion.controller (existing GUID retained): 8 new
+      one-shot AshCaster_Death8_* clips at 9.0566038 fps (~3.533s, all 32
+      frames, loop off so frame _31 holds as the corpse), Death state on a
+      SimpleDirectional2D DirX/DirY tree with DIRECT direction mapping,
+      entered from Any State the instant the Dead bool goes true (works
+      mid-Attack; canTransitionToSelf off) with NO outgoing transitions.
+      Runtime reuses the existing EnemyDeathPresentation flow (colliders/
+      body/AI off, face the player, SetBool Dead, corpse linger + fade).
+      Minimal data override: new optional EnemyData.deathPresentationSeconds
+      (0 = the shared 1.34s component default) consumed by a new
+      EnemyDeathPresentation.Configure call in EnemyController.
+      ApplyDefinition; only EnemyData_AshCaster sets 3.5333333 so the
+      corpse linger waits for the full authored fall. No balance values
+      touched; every other enemy's death timing is unchanged (guarded by
+      the DeathPresentationDuration_MatchesTheDeathClip_AndOnlyForAshCaster
+      EditMode test).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT/Tripo license evidence remains Pending; the death
+      motion's origin/license evidence is Pending/TBD (recorded, not
+      guessed). Standalone magic VFX remains Approved Deferred - do not
+      report its absence as a defect.
+Approved for Demo: AshCaster EditMode suite 15/15 (Death sheet/per-direction
+      pivots incl. the PPU 384 density correction, the Death world-scale
+      parity guard, clip timing/one-shot/held end, 4-state controller
+      contract incl. Any State -> Death and zero Death exits, AshCaster-only
+      death duration; Idle/Walk/Attack guards kept), full EditMode 261/261
+      (2026-08-14, after the PPU fix), full PlayMode 3/3 (2026-08-13),
+      console clean, builder re-run semantically idempotent (clips and
+      EnemyData byte-stable; the controller regenerates sub-asset local
+      fileIDs each rebuild, contract verified by the suite). Owner visual
+      Play Mode pass: PENDING (re-measure after the size fix).
+```

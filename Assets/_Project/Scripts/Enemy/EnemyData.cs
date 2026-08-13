@@ -59,6 +59,9 @@ namespace AshenVeil.Enemy
         [Tooltip("Walk-cycle playback multiplier at this variant's own Move Speed (1 = the authored 24fps cycle). Foot-slide mitigation per creature, mirroring the player's stride fix: small fast creatures need faster cycling per world unit (RotHound ~3), human-sized shamblers are fine at 1.")]
         [SerializeField] private float locomotionPlaybackMultiplier = 1f;
 
+        [Tooltip("Seconds this variant's authored Death clip plays before the corpse linger starts. 0 = keep the EnemyDeathPresentation component default (the shared 1.34s clip length). Set only for variants whose Death clip is longer (AshCaster: 32 frames @ 9.0566 fps = 3.533s). Presentation timing only - never a balance value.")]
+        [SerializeField] private float deathPresentationSeconds = 0f;
+
         [Header("Ranged (0 damage = melee only)")]
         [Tooltip("Preferred distance: the enemy stops approaching once within this range. 0 = melee chaser.")]
         [SerializeField] private float keepDistance = 0f;
@@ -123,6 +126,7 @@ namespace AshenVeil.Enemy
         public float Scale => scale;
         public RuntimeAnimatorController AnimatorController => animatorController;
         public float LocomotionPlaybackMultiplier => locomotionPlaybackMultiplier;
+        public float DeathPresentationSeconds => deathPresentationSeconds;
         public float KeepDistance => keepDistance;
         public float FireRange => fireRange;
         public float ProjectileDamage => projectileDamage;
@@ -149,6 +153,7 @@ namespace AshenVeil.Enemy
             attackCooldown = Mathf.Max(0.1f, attackCooldown);
             meleeRange = Mathf.Max(0.1f, meleeRange);
             locomotionPlaybackMultiplier = Mathf.Max(0.1f, locomotionPlaybackMultiplier);
+            deathPresentationSeconds = Mathf.Max(0f, deathPresentationSeconds);
             xpReward = Mathf.Max(0, xpReward);
             detectionRadius = Mathf.Max(0f, detectionRadius);
             deaggroRadius = Mathf.Max(0f, deaggroRadius);
