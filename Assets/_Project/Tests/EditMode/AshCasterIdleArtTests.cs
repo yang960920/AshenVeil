@@ -107,6 +107,67 @@ namespace AshenVeil.Tests
         }
 
         [Test]
+        public void AttackFrame0_RendersTheCharacterAtIdleFrame0PixelScale()
+        {
+            // 2026-08-13 follow-up: the Attack render camera used a larger orthographic scale
+            // than Idle's, so the delivered Attack frames drew the character ~5.9% smaller and
+            // the swap on Idle <-> Attack visibly shrank/grew the enemy. The sheets were
+            // corrected by a pivot-centered 18/17 resample; this guard compares the frame-0
+            // standing pose's alpha bounds straight from the PNGs (importer-independent) so a
+            // future art drop with mismatched camera zoom fails here instead of in Play Mode.
+            const float tolerance = 0.02f; // frame-0 poses differ slightly; scale error was 5.9%
+            foreach (string suffix in Suffixes)
+            {
+                Vector2Int idle = Frame0AlphaBoundsSize($"{SheetFolder}/AshCaster_Idle8_{suffix}.png");
+                Vector2Int attack = Frame0AlphaBoundsSize($"{AttackSheetFolder}/AshCaster_Attack8_{suffix}.png");
+                Assert.AreEqual(1f, (float)attack.x / idle.x, tolerance,
+                    $"{suffix}: Attack frame 0 width {attack.x}px vs Idle frame 0 width {idle.x}px "
+                    + "- the Attack sheet's render scale drifted from Idle's.");
+                Assert.AreEqual(1f, (float)attack.y / idle.y, tolerance,
+                    $"{suffix}: Attack frame 0 height {attack.y}px vs Idle frame 0 height {idle.y}px "
+                    + "- the Attack sheet's render scale drifted from Idle's.");
+            }
+        }
+
+        /// <summary>Width/height of the alpha>8 bounding box of frame 0 (top-left 512px cell),
+        /// decoded from the PNG bytes so texture compression cannot skew the measurement.</summary>
+        private static Vector2Int Frame0AlphaBoundsSize(string assetPath)
+        {
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                Assert.IsTrue(texture.LoadImage(System.IO.File.ReadAllBytes(assetPath)),
+                    $"Failed to decode {assetPath}.");
+                Assert.AreEqual(4096, texture.width, $"{assetPath} must stay a 4096x2048 sheet.");
+                Assert.AreEqual(2048, texture.height, $"{assetPath} must stay a 4096x2048 sheet.");
+
+                // Frame 0 = top-left cell; Unity texture y runs bottom-up.
+                Color32[] pixels = texture.GetPixels32();
+                int minX = int.MaxValue, maxX = int.MinValue, minY = int.MaxValue, maxY = int.MinValue;
+                for (int y = texture.height - 512; y < texture.height; y++)
+                {
+                    for (int x = 0; x < 512; x++)
+                    {
+                        if (pixels[y * texture.width + x].a <= 8)
+                        {
+                            continue;
+                        }
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+                Assert.Less(minX, int.MaxValue, $"{assetPath} frame 0 is fully transparent.");
+                return new Vector2Int(maxX - minX + 1, maxY - minY + 1);
+            }
+            finally
+            {
+                Object.DestroyImmediate(texture);
+            }
+        }
+
+        [Test]
         public void AttackClips_AreOneShotAtTheApprovedSourceTiming_WithAllFrames()
         {
             foreach (string suffix in Suffixes)

@@ -1167,3 +1167,49 @@ Approved for Demo: EditMode exclusivity test passed; automated and live
       AshCaster volley Play Mode checks passed. Owner final visual Play Mode
       sign-off DONE 2026-08-10.
 ```
+
+### AshCaster Attack scale correction - pivot-centered 18/17 resample (2026-08-13)
+
+```text
+Asset Name: AshCaster 8-direction Attack sprite sheets (in-place scale fix)
+File Path: Assets/_Project/Art/Enemies/AshCaster/Attack/
+      AshCaster_Attack8_{S,SE,E,NE,N,NW,W,SW}.png (same files as the
+      2026-08-10 entry above, content corrected in place; .meta files and
+      sprite GUIDs untouched)
+AI Tool: None for this step - algorithmic edit of the existing AI renders
+      (Python/Pillow premultiplied-alpha Lanczos). No new AI generation.
+Generated Date: Edit applied 2026-08-13.
+Edited By: Claude Code. Cause: the delivered Attack set was rendered with a
+      wider orthographic camera than Idle (preview .blend inspection:
+      Idle ortho_scale 1.431069613 vs Attack 1.527104497, same 512px ORTHO
+      rig, rot X 55.7354deg), so Attack drew the character ~5.5% smaller and
+      the zero-duration Idle<->Attack animator swap popped in size. The
+      production correction factor was measured from the delivered pixels:
+      all 16 frame-0 alpha-bound measurements match 18/17 = 1.058823529
+      within 1px. Blender is not installed on this machine, so instead of a
+      re-render every 512px cell (8 sheets x 32 frames) was resampled in
+      place by exactly 18/17 around the unchanged Blender-origin pivot
+      (0.5, 0.248639205) in a single premultiplied-alpha Lanczos pass (float
+      source box, pivot is a true fixed point). Frame order, count, timing,
+      pose and the 4096x2048 RGBA sheet layout are unchanged.
+Used In: Same as the 2026-08-10 Attack entry (AshCaster_Locomotion.controller
+      one-shot clips). Post-fix frame-0 W/H vs Idle frame 0: within +/-0.8%
+      on all 8 directions; frame-31 return-pose widths on diagonals remain
+      up to 1.6% off (authored pose difference, not scale). No alpha touches
+      any cell border (min margin 85px across all 256 frames). Guarded by the
+      new AshCasterIdleArtTests.AttackFrame0_RendersTheCharacterAtIdleFrame0
+      PixelScale EditMode test (PNG-byte based, 2% tolerance).
+Risk Notes: Pre-scale originals preserved outside Assets in
+      ExportedBuilds/Necromancer/Attack_8Direction_PreScale_Backup_2026-08-13/
+      (plus overlay diagnostics in Diagnostics_AttackScale_2026-08-13/); the
+      raw delivery in Attack_8Direction/ is untouched. One-time Lanczos
+      resample of AI art - re-running the slicer/builder does NOT revert it,
+      but re-copying the raw delivery over Assets would; if a corrected-camera
+      re-render arrives later, replace the PNGs and the guard test will verify
+      the scale. License/terms evidence for the original render remains
+      Pending per the 2026-08-10 entry.
+Approved for Demo: Compile 0 errors; AshCaster EditMode suite 9/9 passed;
+      AshCasterRangedAttackPlayModeTests 1/1 passed; console clean (no
+      Animator parameter warning, no NullReferenceException). Owner visual
+      Play Mode pass for the transition feel: PENDING.
+```
