@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: 916fd5f468864014d8a14de96a25cc8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1466611313274344979
+    second: GraveBrute_Idle8_SW_0
+  - first:
+      213: 598764931217769288
+    second: GraveBrute_Idle8_SW_1
+  - first:
+      213: -3273636710075789937
+    second: GraveBrute_Idle8_SW_2
+  - first:
+      213: 7839058269818980724
+    second: GraveBrute_Idle8_SW_3
+  - first:
+      213: -2347533896267548463
+    second: GraveBrute_Idle8_SW_4
+  - first:
+      213: 9182945548462721288
+    second: GraveBrute_Idle8_SW_5
+  - first:
+      213: -1311839092812548298
+    second: GraveBrute_Idle8_SW_6
+  - first:
+      213: 5707300394952661755
+    second: GraveBrute_Idle8_SW_7
+  - first:
+      213: 2651892385331859560
+    second: GraveBrute_Idle8_SW_8
+  - first:
+      213: -2351681882831448719
+    second: GraveBrute_Idle8_SW_9
+  - first:
+      213: 2548431295090772026
+    second: GraveBrute_Idle8_SW_10
+  - first:
+      213: 8001729189832732870
+    second: GraveBrute_Idle8_SW_11
+  - first:
+      213: 7368695028172775989
+    second: GraveBrute_Idle8_SW_12
+  - first:
+      213: -7134713860140165012
+    second: GraveBrute_Idle8_SW_13
+  - first:
+      213: 2843024862782582367
+    second: GraveBrute_Idle8_SW_14
+  - first:
+      213: 8339461896729117830
+    second: GraveBrute_Idle8_SW_15
+  - first:
+      213: -2548130791094301180
+    second: GraveBrute_Idle8_SW_16
+  - first:
+      213: -6006025151684290186
+    second: GraveBrute_Idle8_SW_17
+  - first:
+      213: 3942683161436703866
+    second: GraveBrute_Idle8_SW_18
+  - first:
+      213: 5795398461386893554
+    second: GraveBrute_Idle8_SW_19
+  - first:
+      213: -1746237488211813945
+    second: GraveBrute_Idle8_SW_20
+  - first:
+      213: -4248472391310879010
+    second: GraveBrute_Idle8_SW_21
+  - first:
+      213: -2345632505594947661
+    second: GraveBrute_Idle8_SW_22
+  - first:
+      213: -9163915672078809149
+    second: GraveBrute_Idle8_SW_23
+  - first:
+      213: -7291129063566629998
+    second: GraveBrute_Idle8_SW_24
+  - first:
+      213: -7731300514176724151
+    second: GraveBrute_Idle8_SW_25
+  - first:
+      213: -8744821403625197776
+    second: GraveBrute_Idle8_SW_26
+  - first:
+      213: 339230107665398163
+    second: GraveBrute_Idle8_SW_27
+  - first:
+      213: 6809626868774915420
+    second: GraveBrute_Idle8_SW_28
+  - first:
+      213: 5085509394924307492
+    second: GraveBrute_Idle8_SW_29
+  - first:
+      213: -2845450930786028860
+    second: GraveBrute_Idle8_SW_30
+  - first:
+      213: -3776960331527698353
+    second: GraveBrute_Idle8_SW_31
+  - first:
+      213: 264521098701640295
+    second: GraveBrute_Idle8_SW_32
+  - first:
+      213: -4597332111815459711
+    second: GraveBrute_Idle8_SW_33
+  - first:
+      213: 6258323279449757908
+    second: GraveBrute_Idle8_SW_34
+  - first:
+      213: -4881557817755620312
+    second: GraveBrute_Idle8_SW_35
+  - first:
+      213: -4170294452078571198
+    second: GraveBrute_Idle8_SW_36
+  - first:
+      213: -4406838963054425151
+    second: GraveBrute_Idle8_SW_37
+  - first:
+      213: 2713529330285239227
+    second: GraveBrute_Idle8_SW_38
+  - first:
+      213: -6290524694429285187
+    second: GraveBrute_Idle8_SW_39
+  - first:
+      213: 8849211100676888342
+    second: GraveBrute_Idle8_SW_40
+  - first:
+      213: -6330000454858931704
+    second: GraveBrute_Idle8_SW_41
+  - first:
+      213: 8720521551689302053
+    second: GraveBrute_Idle8_SW_42
+  - first:
+      213: -8843834792827828635
+    second: GraveBrute_Idle8_SW_43
+  - first:
+      213: 8032937707040881831
+    second: GraveBrute_Idle8_SW_44
+  - first:
+      213: -7368897178356782345
+    second: GraveBrute_Idle8_SW_45
+  - first:
+      213: 9098726856181519533
+    second: GraveBrute_Idle8_SW_46
+  - first:
+      213: 6387083265191177338
+    second: GraveBrute_Idle8_SW_47
+  - first:
+      213: 1026792426090383682
+    second: GraveBrute_Idle8_SW_48
+  - first:
+      213: -6311641776638910517
+    second: GraveBrute_Idle8_SW_49
+  - first:
+      213: 833932522599107026
+    second: GraveBrute_Idle8_SW_50
+  - first:
+      213: -6710403469683850824
+    second: GraveBrute_Idle8_SW_51
+  - first:
+      213: -768036078686843912
+    second: GraveBrute_Idle8_SW_52
+  - first:
+      213: -6171303563732665925
+    second: GraveBrute_Idle8_SW_53
+  - first:
+      213: 1171287729917403708
+    second: GraveBrute_Idle8_SW_54
+  - first:
+      213: -8091783626696015152
+    second: GraveBrute_Idle8_SW_55
+  - first:
+      213: -8874172882778815027
+    second: GraveBrute_Idle8_SW_56
+  - first:
+      213: -4031220314540890991
+    second: GraveBrute_Idle8_SW_57
+  - first:
+      213: 4068092273706269939
+    second: GraveBrute_Idle8_SW_58
+  - first:
+      213: -170034469017135839
+    second: GraveBrute_Idle8_SW_59
+  - first:
+      213: -4216909283717839953
+    second: GraveBrute_Idle8_SW_60
+  - first:
+      213: -5840748204922745031
+    second: GraveBrute_Idle8_SW_61
+  - first:
+      213: 5802134017240276211
+    second: GraveBrute_Idle8_SW_62
+  - first:
+      213: -6812784519367310923
+    second: GraveBrute_Idle8_SW_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 178
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38cf5eb2c8dd5320800000000000000
+      internalID: 2548431295090772026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c0badc9d4adb0f60800000000000000
+      internalID: 8001729189832732870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_12
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532ec6c461dd24660800000000000000
+      internalID: 7368695028172775989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_13
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c681a48ab876cfc90800000000000000
+      internalID: -7134713860140165012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_14
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e62c9bc04747720800000000000000
+      internalID: 2843024862782582367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_15
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684c1742968bbb370800000000000000
+      internalID: 8339461896729117830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ec69bcb8833acd0800000000000000
+      internalID: -2548130791094301180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_17
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679dbc122ff46aca0800000000000000
+      internalID: -6006025151684290186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_18
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c4953327937b630800000000000000
+      internalID: 3942683161436703866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_19
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8afcef1346d6050800000000000000
+      internalID: 5795398461386893554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_20
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c91aa5a14e14c7e0800000000000000
+      internalID: -1746237488211813945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_21
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed65cd59ed46a05c0800000000000000
+      internalID: -4248472391310879010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_22
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b75762f9a3a27fd0800000000000000
+      internalID: -2345632505594947661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_23
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c78b1eaf3b33d080800000000000000
+      internalID: -9163915672078809149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293a59a2fb4b0da90800000000000000
+      internalID: -7291129063566629998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_25
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94393b00527e4b490800000000000000
+      internalID: -7731300514176724151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_26
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fefa4f34724a680800000000000000
+      internalID: -8744821403625197776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_27
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39973805cff25b400800000000000000
+      internalID: 339230107665398163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_28
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5dc846ee87a08e50800000000000000
+      internalID: 6809626868774915420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_29
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 424006ab9db539640800000000000000
+      internalID: 5085509394924307492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_30
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2b1bc447de288d0800000000000000
+      internalID: -2845450930786028860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_31
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f48cc84f69a859bc0800000000000000
+      internalID: -3776960331527698353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76215bba984cba300800000000000000
+      internalID: 264521098701640295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c3eb05dcef230c0800000000000000
+      internalID: -4597332111815459711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_34
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d819295dd70ad650800000000000000
+      internalID: 6258323279449757908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_35
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c25224709314cb0800000000000000
+      internalID: -4881557817755620312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_36
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241131f7a432026c0800000000000000
+      internalID: -4170294452078571198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_37
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb4ac0cf43c7d2c0800000000000000
+      internalID: -4406838963054425151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_38
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb514b8c8468a520800000000000000
+      internalID: 2713529330285239227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_39
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db448b97e1193b8a0800000000000000
+      internalID: -6290524694429285187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6171a466c96beca70800000000000000
+      internalID: 8849211100676888342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_41
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8028214cf125728a0800000000000000
+      internalID: -6330000454858931704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_42
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5204490e524850970800000000000000
+      internalID: 8720521551689302053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_43
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566c141dc13644580800000000000000
+      internalID: -8843834792827828635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_44
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac3303c84aba7f60800000000000000
+      internalID: 8032937707040881831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_45
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa6aa1fe0b6cb990800000000000000
+      internalID: -7368897178356782345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_46
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4910b5edb254e70800000000000000
+      internalID: 9098726856181519533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_47
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7cef84b36a73a850800000000000000
+      internalID: 6387083265191177338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 249cd277546ef3e00800000000000000
+      internalID: 1026792426090383682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_49
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf1ce1ae3b8868a0800000000000000
+      internalID: -6311641776638910517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_50
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d94a200639b29b00800000000000000
+      internalID: 833932522599107026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_51
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b102f9f89bdfd2a0800000000000000
+      internalID: -6710403469683850824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_52
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbcf2371436755f0800000000000000
+      internalID: -768036078686843912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_53
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9bc921b102b5aa0800000000000000
+      internalID: -6171303563732665925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_54
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32208f0cff314010800000000000000
+      internalID: 1171287729917403708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_55
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d24673e9a534bf80800000000000000
+      internalID: -8091783626696015152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5809ec7ca98d480800000000000000
+      internalID: -8874172882778815027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_57
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194a3747b7a3e08c0800000000000000
+      internalID: -4031220314540890991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_58
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcf5c78e54c47830800000000000000
+      internalID: 4068092273706269939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_59
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12559a22d8ae3adf0800000000000000
+      internalID: -170034469017135839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_60
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa383fd39578a75c0800000000000000
+      internalID: -4216909283717839953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_61
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f4417047e71fea0800000000000000
+      internalID: -5840748204922745031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_62
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc11dcc522558050800000000000000
+      internalID: 5802134017240276211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_63
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1c4d743902471a0800000000000000
+      internalID: -6812784519367310923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef754892b1ed584489992758c1556f06
+      internalID: -1141598383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 940a4affc30d9e54bb89dd49d6756bc7
+      internalID: -1012365925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e5a48f2329cb248b78dfb8a8777e10
+      internalID: -469834078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 057dce2027575cc4b85322f1a61932d1
+      internalID: 1160364631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_04
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 510221e52fae22d4aae6209b01a6b493
+      internalID: 550894809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_05
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52d61d2da802c734fb33734331f733da
+      internalID: -1901958013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_06
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b80a81a9acd39140afc5b15225aef36
+      internalID: 1806173911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_07
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76bd7f311345dc54d816ac4cdff98531
+      internalID: -732725954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6226b4085e0bde949bca625f7da493e1
+      internalID: -741169687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Idle8_SW_09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2655573}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e2db1bc2d941624983f6cd891b2a16b
+      internalID: 9569249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c53bc340949e9b241922d444f1a5c29b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveBrute_Idle8_SW_00: -1141598383
+      GraveBrute_Idle8_SW_01: -1012365925
+      GraveBrute_Idle8_SW_02: -469834078
+      GraveBrute_Idle8_SW_03: 1160364631
+      GraveBrute_Idle8_SW_04: 550894809
+      GraveBrute_Idle8_SW_05: -1901958013
+      GraveBrute_Idle8_SW_06: 1806173911
+      GraveBrute_Idle8_SW_07: -732725954
+      GraveBrute_Idle8_SW_08: -741169687
+      GraveBrute_Idle8_SW_09: 9569249
+      GraveBrute_Idle8_SW_10: 2548431295090772026
+      GraveBrute_Idle8_SW_11: 8001729189832732870
+      GraveBrute_Idle8_SW_12: 7368695028172775989
+      GraveBrute_Idle8_SW_13: -7134713860140165012
+      GraveBrute_Idle8_SW_14: 2843024862782582367
+      GraveBrute_Idle8_SW_15: 8339461896729117830
+      GraveBrute_Idle8_SW_16: -2548130791094301180
+      GraveBrute_Idle8_SW_17: -6006025151684290186
+      GraveBrute_Idle8_SW_18: 3942683161436703866
+      GraveBrute_Idle8_SW_19: 5795398461386893554
+      GraveBrute_Idle8_SW_20: -1746237488211813945
+      GraveBrute_Idle8_SW_21: -4248472391310879010
+      GraveBrute_Idle8_SW_22: -2345632505594947661
+      GraveBrute_Idle8_SW_23: -9163915672078809149
+      GraveBrute_Idle8_SW_24: -7291129063566629998
+      GraveBrute_Idle8_SW_25: -7731300514176724151
+      GraveBrute_Idle8_SW_26: -8744821403625197776
+      GraveBrute_Idle8_SW_27: 339230107665398163
+      GraveBrute_Idle8_SW_28: 6809626868774915420
+      GraveBrute_Idle8_SW_29: 5085509394924307492
+      GraveBrute_Idle8_SW_30: -2845450930786028860
+      GraveBrute_Idle8_SW_31: -3776960331527698353
+      GraveBrute_Idle8_SW_32: 264521098701640295
+      GraveBrute_Idle8_SW_33: -4597332111815459711
+      GraveBrute_Idle8_SW_34: 6258323279449757908
+      GraveBrute_Idle8_SW_35: -4881557817755620312
+      GraveBrute_Idle8_SW_36: -4170294452078571198
+      GraveBrute_Idle8_SW_37: -4406838963054425151
+      GraveBrute_Idle8_SW_38: 2713529330285239227
+      GraveBrute_Idle8_SW_39: -6290524694429285187
+      GraveBrute_Idle8_SW_40: 8849211100676888342
+      GraveBrute_Idle8_SW_41: -6330000454858931704
+      GraveBrute_Idle8_SW_42: 8720521551689302053
+      GraveBrute_Idle8_SW_43: -8843834792827828635
+      GraveBrute_Idle8_SW_44: 8032937707040881831
+      GraveBrute_Idle8_SW_45: -7368897178356782345
+      GraveBrute_Idle8_SW_46: 9098726856181519533
+      GraveBrute_Idle8_SW_47: 6387083265191177338
+      GraveBrute_Idle8_SW_48: 1026792426090383682
+      GraveBrute_Idle8_SW_49: -6311641776638910517
+      GraveBrute_Idle8_SW_50: 833932522599107026
+      GraveBrute_Idle8_SW_51: -6710403469683850824
+      GraveBrute_Idle8_SW_52: -768036078686843912
+      GraveBrute_Idle8_SW_53: -6171303563732665925
+      GraveBrute_Idle8_SW_54: 1171287729917403708
+      GraveBrute_Idle8_SW_55: -8091783626696015152
+      GraveBrute_Idle8_SW_56: -8874172882778815027
+      GraveBrute_Idle8_SW_57: -4031220314540890991
+      GraveBrute_Idle8_SW_58: 4068092273706269939
+      GraveBrute_Idle8_SW_59: -170034469017135839
+      GraveBrute_Idle8_SW_60: -4216909283717839953
+      GraveBrute_Idle8_SW_61: -5840748204922745031
+      GraveBrute_Idle8_SW_62: 5802134017240276211
+      GraveBrute_Idle8_SW_63: -6812784519367310923
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

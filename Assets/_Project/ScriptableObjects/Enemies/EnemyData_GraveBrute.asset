@@ -18,16 +18,22 @@ MonoBehaviour:
   moveSpeed: 1.8
   contactDamage: 14
   attackCooldown: 1.4
+  meleeRange: 1.5
   xpReward: 20
   detectionRadius: 9
   deaggroRadius: 12
-  tint: {r: 0.5, g: 0.25, b: 0.2, a: 1}
+  tint: {r: 1, g: 1, b: 1, a: 1}
   scale: 1.4
+  animatorController: {fileID: 9100000, guid: 5f938def723596c4aacc3b0bee3da043, type: 2}
+  locomotionPlaybackMultiplier: 1
+  deathPresentationSeconds: 0
   keepDistance: 0
   fireRange: 0
   projectileDamage: 0
   projectileSpeed: 8
   projectileCooldown: 2.5
+  rangedAttackMoveLockDuration: 0
+  projectileSprite: {fileID: 0}
   explosionDamage: 0
   explosionRadius: 0
   auraRadius: 0
