@@ -1370,3 +1370,77 @@ Approved for Demo: AshCaster EditMode suite 15/15 (Death sheet/per-direction
       fileIDs each rebuild, contract verified by the suite). Owner visual
       Play Mode pass: PENDING (re-measure after the size fix).
 ```
+
+### BoneArcher Aim Idle art - SkeletonArcher 8-direction set (2026-08-14)
+
+```text
+Asset Name: BoneArcher 8-direction Aim Idle sprite sheets (SkeletonArcher render)
+File Path: Assets/_Project/Art/Enemies/BoneArcher/Idle/
+      BoneArcher_Idle8_{SE,S,SW,W,NW,N,NE,E}.png
+      (byte-identical, SHA-256-verified copies of the owner-provided
+      ExportedBuilds/SkeletonArcher/AimIdle_8Direction_QuiverUVRigid/
+      SpriteSheets_Final/SkeletonArcher_AimIdle_{dir}.png, renamed to the
+      project convention. GIF/Frames/Frames_Final/intermediate
+      SpriteSheets/ZIP were not imported. SHA-256:
+      SE 1c1ef05548c0bd9097d90e56010e548778f8d61df099f0552d033e81573f2d44,
+      S 1113879fe61de141199bd350cc2e96e35e6081197b095c6cfb8787963ad45da3,
+      SW df751f6e8c292c7f06b9ed421d53ab0dfc2798b8e72b0e834447fc515770c562,
+      W b1c9a31e20771556a820ac1061bba5c602a6abe1958e0d90a0b964cdd805d0ab,
+      NW 27758c1c8f9352806b0f4b0243ef5f7233a37fd7605fd2eada9a7409815328d5,
+      N 7c7d721ce8cb9252e7899ab61e8a3f5f3d6702002f52bfa29edaf415cd224ee6,
+      NE 50136f85dc2ece5df6c2677612dbd0d2d2dacec1ee96e51a9f0581b7288d3ebc,
+      E fbb263dd86c9f090738945fd2275abf61dbd2bad119131999d33d19e319edd0e.)
+AI Tool: The established enemy chain (GPT source image -> Tripo
+      image-to-model -> Blender rig retarget/render; model
+      tripo_convert_40a66de9-67ef-49f3-b24b-669a349df57d.fbm, blend
+      SkeletonArcher_AimIdle_QuiverUVRigid.blend with the rigid quiver-UV
+      fix). Input motion: "Standing Aim Idle 02 Looking.fbx" - exact
+      origin/tool, license, download account and plan are NOT confirmed:
+      Pending/TBD (do not guess). Source action frames 1..151 at 30 fps,
+      sampled to 32 production frames (1,6,10,15,20,24,29,34,38,43,48,53,
+      57,62,67,71,76,81,85,90,95,99,104,109,113,118,123,128,132,137,142,
+      146). Rendered orthographic ~40-degree quarter view at ortho_scale
+      1.72 (widened from the approved single-direction preview's
+      1.4310696125 so the bow tips keep an edge margin; min alpha edge
+      margin 21px on SW/NE).
+Generated Date: Pending (delivered 2026-08-14).
+Edited By: Claude Code copied the eight PNGs without pixel edits (all
+      source/destination hashes matched) and sliced them via the new
+      AshenVeil > Sprites > Slice BoneArcher Idle 8-Dir menu reusing
+      CharacterSheetSlicer.SliceGrid: 4096x2048 RGBA, 8x4 row-major grid,
+      32 frames of 512x512 per direction, PPU 213 (compensates the 1.72
+      camera: 256 * 1.4310696125 / 1.72 - restores the approved world
+      size; never the shared 256), Bilinear/Clamp/no mipmaps/
+      alpha-is-transparency, max size 4096, CompressedHQ. Pivot: fixed
+      Blender world-origin (0.5, 0.275040567) on every frame of every
+      direction - never Bottom Center or alpha bounds.
+Used In: BoneArcher_Locomotion.controller (new asset, GUID stable across
+      builder re-runs): 8 looping BoneArcher_Idle8_* clips at 6.4 fps
+      (~5s authored aim-idle loop, all 32 frames row-major), a single
+      Idle default state on a SimpleDirectional2D DirX/DirY tree with
+      DIRECT direction mapping (no E/W mirror), params Speed/DirX/DirY/
+      LocomotionPlayback (DirY default -1 = facing S), no transitions.
+      IDLE ONLY by owner contract: no Walk/Attack/Death states, no Attack
+      trigger (EnemyAnimator.hasAttackParameter skips the swing), no Dead
+      bool (EnemyDeathPresentation keeps its fall-over fallback); the
+      enemy holds the directional Aim Idle while moving - intended
+      interim state. EnemyData_BoneArcher wired via SerializedObject:
+      animatorController + tint white only; all stats/ranged settings/
+      scale 0.95/projectileSprite(null) untouched, guarded by the
+      BoneArcherIdleArtTests EditMode suite.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT/Tripo license evidence remains Pending; the aim-idle
+      motion's origin/license evidence is Pending/TBD (recorded, not
+      guessed). Walk/Attack/Death art for BoneArcher does not exist yet -
+      do not report their absence as a defect.
+Approved for Demo: BoneArcher EditMode suite 4/4 (sheet/PPU 213/pivot
+      contract, 6.4fps loop clips in row-major order, Idle-only 4-float
+      controller with all-8 direct blend positions, EnemyData wiring +
+      gameplay isolation), full EditMode 265/265, console clean. Builder
+      re-run: sheet metas + EnemyData byte-stable; clips re-serialize
+      once on the first in-place rebuild then converge (run2 == run3
+      byte-identical, the known CreateAsset -> CopySerialized behavior);
+      controller regenerates sub-asset local fileIDs per rebuild by
+      design (semantics test-guarded). Owner visual Play Mode pass:
+      PENDING.
+```
