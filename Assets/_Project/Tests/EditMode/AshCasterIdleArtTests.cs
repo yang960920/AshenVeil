@@ -264,19 +264,25 @@ namespace AshenVeil.Tests
         }
 
         [Test]
-        public void DeathPresentationDuration_MatchesTheDeathClip_AndOnlyForAshCaster()
+        public void DeathPresentationDurations_MatchAshCasterAndBoneArcherDeathClips_Only()
         {
-            // Corpse linger must wait for the full 3.533s authored Death clip; every other
-            // variant keeps 0 = the EnemyDeathPresentation component's shared 1.34s default.
+            // Each authored Death set overrides the shared 1.34s default with its full clip
+            // length. Variants without Death art keep 0 and use the shared fallback timing.
             var ashCaster = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
+            const string boneArcherPath =
+                "Assets/_Project/ScriptableObjects/Enemies/EnemyData_BoneArcher.asset";
+            var boneArcher = AssetDatabase.LoadAssetAtPath<EnemyData>(boneArcherPath);
             Assert.IsNotNull(ashCaster);
+            Assert.IsNotNull(boneArcher);
             Assert.AreEqual(32f / 9.056603773584905f, ashCaster.DeathPresentationSeconds, 0.001f,
                 "AshCaster death presentation must cover the 32-frame 9.0566fps Death clip.");
+            Assert.AreEqual(2.4f, boneArcher.DeathPresentationSeconds, 0.0001f,
+                "BoneArcher death presentation must cover the 32-frame 13.3333fps Death clip.");
 
             foreach (string guid in AssetDatabase.FindAssets("t:EnemyData"))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (path == EnemyDataPath)
+                if (path == EnemyDataPath || path == boneArcherPath)
                 {
                     continue;
                 }
@@ -543,7 +549,7 @@ namespace AshenVeil.Tests
         }
 
         [Test]
-        public void ProjectileArt_IsExclusiveToAshCaster()
+        public void ProjectileArt_IsDistinctForAshCasterAndBoneArcher_AndNullForOtherEnemies()
         {
             var ashCaster = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
             Assert.IsNotNull(ashCaster);
@@ -551,13 +557,32 @@ namespace AshenVeil.Tests
                 "AshCaster must carry its exclusive fireball projectile sprite.");
             Assert.AreEqual("AshCaster_Projectile", ashCaster.ProjectileSprite.name);
 
-            // The only other ranged variant must keep the shared pool visual (owner contract:
-            // the fireball is AshCaster-exclusive).
+            // The other ranged variant now has its own arrow. The two overrides must never
+            // share the same sprite asset, while every unrelated enemy stays on the shared
+            // default/null projectile visual.
             var boneArcher = AssetDatabase.LoadAssetAtPath<EnemyData>(
                 "Assets/_Project/ScriptableObjects/Enemies/EnemyData_BoneArcher.asset");
             Assert.IsNotNull(boneArcher);
-            Assert.IsNull(boneArcher.ProjectileSprite,
-                "BoneArcher must keep the shared default projectile visual.");
+            Assert.IsNotNull(boneArcher.ProjectileSprite,
+                "BoneArcher must carry its exclusive arrow projectile sprite.");
+            Assert.AreEqual("BoneArcher_Projectile", boneArcher.ProjectileSprite.name);
+            Assert.AreNotSame(ashCaster.ProjectileSprite, boneArcher.ProjectileSprite);
+            Assert.AreNotEqual(AssetDatabase.AssetPathToGUID(
+                    AssetDatabase.GetAssetPath(ashCaster.ProjectileSprite)),
+                AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(boneArcher.ProjectileSprite)));
+
+            foreach (string guid in AssetDatabase.FindAssets("t:EnemyData"))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (path == EnemyDataPath || path.EndsWith("EnemyData_BoneArcher.asset"))
+                {
+                    continue;
+                }
+
+                var other = AssetDatabase.LoadAssetAtPath<EnemyData>(path);
+                Assert.IsNull(other.ProjectileSprite,
+                    $"Unrelated enemy must keep the shared default projectile visual: {path}");
+            }
         }
 
         [Test]
