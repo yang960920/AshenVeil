@@ -1,0 +1,1794 @@
+fileFormatVersion: 2
+guid: 13c1de2654bf28048ac50e204b4c016b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5248237861594194176
+    second: GraveBrute_Death8_SW_0
+  - first:
+      213: -568599418379373783
+    second: GraveBrute_Death8_SW_1
+  - first:
+      213: 6145875216679325885
+    second: GraveBrute_Death8_SW_2
+  - first:
+      213: 2205842933375181397
+    second: GraveBrute_Death8_SW_3
+  - first:
+      213: -3566180954146062966
+    second: GraveBrute_Death8_SW_4
+  - first:
+      213: -4238420941549908396
+    second: GraveBrute_Death8_SW_5
+  - first:
+      213: 4604196518176416019
+    second: GraveBrute_Death8_SW_6
+  - first:
+      213: -5506707663779812950
+    second: GraveBrute_Death8_SW_7
+  - first:
+      213: 7248004944373184392
+    second: GraveBrute_Death8_SW_8
+  - first:
+      213: -8663195422221342305
+    second: GraveBrute_Death8_SW_9
+  - first:
+      213: 3823378982736123679
+    second: GraveBrute_Death8_SW_10
+  - first:
+      213: -4069386440141363273
+    second: GraveBrute_Death8_SW_11
+  - first:
+      213: -7740628293857541486
+    second: GraveBrute_Death8_SW_12
+  - first:
+      213: 7851295550749440174
+    second: GraveBrute_Death8_SW_13
+  - first:
+      213: -1853498969284664567
+    second: GraveBrute_Death8_SW_14
+  - first:
+      213: -3138022100946763789
+    second: GraveBrute_Death8_SW_15
+  - first:
+      213: 1401859071573492810
+    second: GraveBrute_Death8_SW_16
+  - first:
+      213: 6470085886887224385
+    second: GraveBrute_Death8_SW_17
+  - first:
+      213: 3721653283732905006
+    second: GraveBrute_Death8_SW_18
+  - first:
+      213: 8509781518966462632
+    second: GraveBrute_Death8_SW_19
+  - first:
+      213: -7418406206091829237
+    second: GraveBrute_Death8_SW_20
+  - first:
+      213: 7310891126416521122
+    second: GraveBrute_Death8_SW_21
+  - first:
+      213: 2817002267086120390
+    second: GraveBrute_Death8_SW_22
+  - first:
+      213: -6212959248602669841
+    second: GraveBrute_Death8_SW_23
+  - first:
+      213: -9140813844777606121
+    second: GraveBrute_Death8_SW_24
+  - first:
+      213: 3096881837564704024
+    second: GraveBrute_Death8_SW_25
+  - first:
+      213: -1552359914241847767
+    second: GraveBrute_Death8_SW_26
+  - first:
+      213: -4665810614036943307
+    second: GraveBrute_Death8_SW_27
+  - first:
+      213: -8870693026505431875
+    second: GraveBrute_Death8_SW_28
+  - first:
+      213: 4036469426733513108
+    second: GraveBrute_Death8_SW_29
+  - first:
+      213: 3137527953943118172
+    second: GraveBrute_Death8_SW_30
+  - first:
+      213: 8180312999573822651
+    second: GraveBrute_Death8_SW_31
+  - first:
+      213: -7261775384709904722
+    second: GraveBrute_Death8_SW_32
+  - first:
+      213: -3211386371427926812
+    second: GraveBrute_Death8_SW_33
+  - first:
+      213: 7960987828474557887
+    second: GraveBrute_Death8_SW_34
+  - first:
+      213: -182050311046131574
+    second: GraveBrute_Death8_SW_35
+  - first:
+      213: 8021541532666836354
+    second: GraveBrute_Death8_SW_36
+  - first:
+      213: 2665773552151295383
+    second: GraveBrute_Death8_SW_37
+  - first:
+      213: -7627436913346300834
+    second: GraveBrute_Death8_SW_38
+  - first:
+      213: 6513797092712370128
+    second: GraveBrute_Death8_SW_39
+  - first:
+      213: 3539018572577394792
+    second: GraveBrute_Death8_SW_40
+  - first:
+      213: -9003894173151059133
+    second: GraveBrute_Death8_SW_41
+  - first:
+      213: -2518730505692299715
+    second: GraveBrute_Death8_SW_42
+  - first:
+      213: -1943567263735935050
+    second: GraveBrute_Death8_SW_43
+  - first:
+      213: 2726395659089129740
+    second: GraveBrute_Death8_SW_44
+  - first:
+      213: -8214974158390937321
+    second: GraveBrute_Death8_SW_45
+  - first:
+      213: -3382830017771599662
+    second: GraveBrute_Death8_SW_46
+  - first:
+      213: -1082583161374225697
+    second: GraveBrute_Death8_SW_47
+  - first:
+      213: 875143362927080877
+    second: GraveBrute_Death8_SW_48
+  - first:
+      213: 4624733707724966393
+    second: GraveBrute_Death8_SW_49
+  - first:
+      213: -8211369620011019509
+    second: GraveBrute_Death8_SW_50
+  - first:
+      213: -258595411174658828
+    second: GraveBrute_Death8_SW_51
+  - first:
+      213: 525352400712332520
+    second: GraveBrute_Death8_SW_52
+  - first:
+      213: 3924251767720607628
+    second: GraveBrute_Death8_SW_53
+  - first:
+      213: 7449461522233296756
+    second: GraveBrute_Death8_SW_54
+  - first:
+      213: -684768643092310563
+    second: GraveBrute_Death8_SW_55
+  - first:
+      213: 5886085005390368147
+    second: GraveBrute_Death8_SW_56
+  - first:
+      213: 9175407405653845936
+    second: GraveBrute_Death8_SW_57
+  - first:
+      213: -2179179842588924514
+    second: GraveBrute_Death8_SW_58
+  - first:
+      213: -6185165955332312300
+    second: GraveBrute_Death8_SW_59
+  - first:
+      213: 8449342147165670464
+    second: GraveBrute_Death8_SW_60
+  - first:
+      213: -8937758312711174370
+    second: GraveBrute_Death8_SW_61
+  - first:
+      213: 2060866431067831291
+    second: GraveBrute_Death8_SW_62
+  - first:
+      213: -1822061334019335446
+    second: GraveBrute_Death8_SW_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 164
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f175eab7dee5f0530800000000000000
+      internalID: 3823378982736123679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7259dd792a687c0800000000000000
+      internalID: -4069386440141363273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_12
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292884e0493c39490800000000000000
+      internalID: -7740628293857541486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_13
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8760994b765fc60800000000000000
+      internalID: 7851295550749440174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_14
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9032c38f18c0746e0800000000000000
+      internalID: -1853498969284664567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_15
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff3ebf66818374d0800000000000000
+      internalID: -3138022100946763789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a440c42f567647310800000000000000
+      internalID: 1401859071573492810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_17
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1446e2a85dc5ac950800000000000000
+      internalID: 6470085886887224385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_18
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2cd01281f7f5a330800000000000000
+      internalID: 3721653283732905006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_19
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a81e2a6431d81670800000000000000
+      internalID: 8509781518966462632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_20
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00e7562cd68c0990800000000000000
+      internalID: -7418406206091829237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_21
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7bc95aeb0857560800000000000000
+      internalID: 7310891126416521122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_22
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c5632503a0081720800000000000000
+      internalID: 2817002267086120390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_23
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec5f072b7227c9a0800000000000000
+      internalID: -6212959248602669841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714ee000d3e452180800000000000000
+      internalID: -9140813844777606121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_25
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815376f8f955afa20800000000000000
+      internalID: 3096881837564704024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_26
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e0f0cf1e8e47ae0800000000000000
+      internalID: -1552359914241847767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_27
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ea41197f5bf3fb0800000000000000
+      internalID: -4665810614036943307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_28
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4eb9bf0b7f4e480800000000000000
+      internalID: -8870693026505431875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_29
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499fc27be8b640830800000000000000
+      internalID: 4036469426733513108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_30
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5143affc0dba8b20800000000000000
+      internalID: 3137527953943118172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_31
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc9b1bf45f468170800000000000000
+      internalID: 8180312999573822651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea6c0bb13cdf83b90800000000000000
+      internalID: -7261775384709904722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ecf18e1c1dde63d0800000000000000
+      internalID: -3211386371427926812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_34
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb53f69304c1b7e60800000000000000
+      internalID: 7960987828474557887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_35
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8098d6e43a397df0800000000000000
+      internalID: -182050311046131574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_36
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28536a5268d325f60800000000000000
+      internalID: 8021541532666836354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_37
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795fb9bfbeabef420800000000000000
+      internalID: 2665773552151295383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_38
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e54ba490a86e52690800000000000000
+      internalID: -7627436913346300834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_39
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfc71ab1f7a56a50800000000000000
+      internalID: 6513797092712370128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8605cf724ae1d1130800000000000000
+      internalID: 3539018572577394792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_41
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3432f1644fdbb0380800000000000000
+      internalID: -9003894173151059133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_42
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e354b23fbab0dd0800000000000000
+      internalID: -2518730505692299715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_43
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf01fffedf0705e0800000000000000
+      internalID: -1943567263735935050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_44
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01bc29286a16d520800000000000000
+      internalID: 2726395659089129740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_45
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719381a178c8efd80800000000000000
+      internalID: -8214974158390937321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_46
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d802379506cd01d0800000000000000
+      internalID: -3382830017771599662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_47
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda487ab954e9f0f0800000000000000
+      internalID: -1082583161374225697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da53fca7042252c00800000000000000
+      internalID: 875143362927080877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_49
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f9c8b5edca5e2040800000000000000
+      internalID: 4624733707724966393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_50
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b031fc716da5b0e80800000000000000
+      internalID: -8211369620011019509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_51
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc6368f7d8496cf0800000000000000
+      internalID: -258595411174658828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_52
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e47b5a993d6a4700800000000000000
+      internalID: 525352400712332520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_53
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f7f20f03eb57630800000000000000
+      internalID: 3924251767720607628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_54
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47708a819cdc16760800000000000000
+      internalID: 7449461522233296756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_55
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd518231c863f76f0800000000000000
+      internalID: -684768643092310563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dcb0860239fa150800000000000000
+      internalID: 5886085005390368147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_57
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b76c7b0c68955f70800000000000000
+      internalID: 9175407405653845936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_58
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95abcc9a7ff1c1e0800000000000000
+      internalID: -2179179842588924514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_59
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413f3938550e92aa0800000000000000
+      internalID: -6185165955332312300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_60
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ccb839ae7124570800000000000000
+      internalID: 8449342147165670464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_61
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e174e8a3b24b6f380800000000000000
+      internalID: -8937758312711174370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_62
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb3351a91ba99c10800000000000000
+      internalID: 2060866431067831291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_63
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea9dc2dedcb6b6e0800000000000000
+      internalID: -1822061334019335446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87c9987b8e6702d4db18018088a52bf3
+      internalID: -1797242591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c8b20e22dbb53843af7e6c346876c85
+      internalID: 1538602919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 566692c89a23e98449b24938baa97ffa
+      internalID: 1425003367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4585921cde9031948bc547fbdda89a51
+      internalID: -1539206252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_04
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6ebda033e3c6024e888f6fc5bda0d6b
+      internalID: 221442758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_05
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d783465596b2e42bf0c4e41bfb58bd
+      internalID: -1545594136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_06
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dabbbf34a59fd843a76f02b1ee3c51e
+      internalID: -1108604666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_07
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8db9b1e0c193394e989a232799f22be
+      internalID: -1281578505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5474d4baf0eb4df49b45cf924bf63f59
+      internalID: 660116471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GraveBrute_Death8_SW_09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.28406593}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b41266d2ba27c848b70cf8ded7fe63c
+      internalID: -2020140380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7411a4a9935b20348a2ba38fc717fc31
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GraveBrute_Death8_SW_00: -1797242591
+      GraveBrute_Death8_SW_01: 1538602919
+      GraveBrute_Death8_SW_02: 1425003367
+      GraveBrute_Death8_SW_03: -1539206252
+      GraveBrute_Death8_SW_04: 221442758
+      GraveBrute_Death8_SW_05: -1545594136
+      GraveBrute_Death8_SW_06: -1108604666
+      GraveBrute_Death8_SW_07: -1281578505
+      GraveBrute_Death8_SW_08: 660116471
+      GraveBrute_Death8_SW_09: -2020140380
+      GraveBrute_Death8_SW_10: 3823378982736123679
+      GraveBrute_Death8_SW_11: -4069386440141363273
+      GraveBrute_Death8_SW_12: -7740628293857541486
+      GraveBrute_Death8_SW_13: 7851295550749440174
+      GraveBrute_Death8_SW_14: -1853498969284664567
+      GraveBrute_Death8_SW_15: -3138022100946763789
+      GraveBrute_Death8_SW_16: 1401859071573492810
+      GraveBrute_Death8_SW_17: 6470085886887224385
+      GraveBrute_Death8_SW_18: 3721653283732905006
+      GraveBrute_Death8_SW_19: 8509781518966462632
+      GraveBrute_Death8_SW_20: -7418406206091829237
+      GraveBrute_Death8_SW_21: 7310891126416521122
+      GraveBrute_Death8_SW_22: 2817002267086120390
+      GraveBrute_Death8_SW_23: -6212959248602669841
+      GraveBrute_Death8_SW_24: -9140813844777606121
+      GraveBrute_Death8_SW_25: 3096881837564704024
+      GraveBrute_Death8_SW_26: -1552359914241847767
+      GraveBrute_Death8_SW_27: -4665810614036943307
+      GraveBrute_Death8_SW_28: -8870693026505431875
+      GraveBrute_Death8_SW_29: 4036469426733513108
+      GraveBrute_Death8_SW_30: 3137527953943118172
+      GraveBrute_Death8_SW_31: 8180312999573822651
+      GraveBrute_Death8_SW_32: -7261775384709904722
+      GraveBrute_Death8_SW_33: -3211386371427926812
+      GraveBrute_Death8_SW_34: 7960987828474557887
+      GraveBrute_Death8_SW_35: -182050311046131574
+      GraveBrute_Death8_SW_36: 8021541532666836354
+      GraveBrute_Death8_SW_37: 2665773552151295383
+      GraveBrute_Death8_SW_38: -7627436913346300834
+      GraveBrute_Death8_SW_39: 6513797092712370128
+      GraveBrute_Death8_SW_40: 3539018572577394792
+      GraveBrute_Death8_SW_41: -9003894173151059133
+      GraveBrute_Death8_SW_42: -2518730505692299715
+      GraveBrute_Death8_SW_43: -1943567263735935050
+      GraveBrute_Death8_SW_44: 2726395659089129740
+      GraveBrute_Death8_SW_45: -8214974158390937321
+      GraveBrute_Death8_SW_46: -3382830017771599662
+      GraveBrute_Death8_SW_47: -1082583161374225697
+      GraveBrute_Death8_SW_48: 875143362927080877
+      GraveBrute_Death8_SW_49: 4624733707724966393
+      GraveBrute_Death8_SW_50: -8211369620011019509
+      GraveBrute_Death8_SW_51: -258595411174658828
+      GraveBrute_Death8_SW_52: 525352400712332520
+      GraveBrute_Death8_SW_53: 3924251767720607628
+      GraveBrute_Death8_SW_54: 7449461522233296756
+      GraveBrute_Death8_SW_55: -684768643092310563
+      GraveBrute_Death8_SW_56: 5886085005390368147
+      GraveBrute_Death8_SW_57: 9175407405653845936
+      GraveBrute_Death8_SW_58: -2179179842588924514
+      GraveBrute_Death8_SW_59: -6185165955332312300
+      GraveBrute_Death8_SW_60: 8449342147165670464
+      GraveBrute_Death8_SW_61: -8937758312711174370
+      GraveBrute_Death8_SW_62: 2060866431067831291
+      GraveBrute_Death8_SW_63: -1822061334019335446
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

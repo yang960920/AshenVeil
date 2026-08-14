@@ -8,9 +8,8 @@ using UnityEngine;
 namespace AshenVeil.EditorTools
 {
     /// <summary>
-    /// Imports the delivered GraveBrute Idle, Walk and Attack 8-direction render sets and wires
-    /// them to the existing GraveBrute enemy definition. Death deliberately remains absent until
-    /// its authored assets are delivered.
+    /// Imports the delivered GraveBrute Idle, Walk, Attack and Death 8-direction render sets and
+    /// wires them to the existing GraveBrute enemy definition.
     ///
     /// Every operation is re-runnable: CharacterSheetSlicer preserves sprite IDs by name,
     /// AnimationClips rebuild in place through CopySerialized, and the AnimatorController asset
@@ -21,6 +20,7 @@ namespace AshenVeil.EditorTools
         private const string IdleSheetFolder = "Assets/_Project/Art/Enemies/GraveBrute/Idle";
         private const string WalkSheetFolder = "Assets/_Project/Art/Enemies/GraveBrute/Walk";
         private const string AttackSheetFolder = "Assets/_Project/Art/Enemies/GraveBrute/Attack";
+        private const string DeathSheetFolder = "Assets/_Project/Art/Enemies/GraveBrute/Death";
         private const string AnimFolder = "Assets/_Project/Animation/Enemies/GraveBrute";
         private const string ControllerPath = AnimFolder + "/GraveBrute_Locomotion.controller";
         private const string EnemyDataPath =
@@ -32,13 +32,21 @@ namespace AshenVeil.EditorTools
         private const float IdleFps = 4.496487f;
         private const float WalkFps = 22.325581f;
         private const float AttackFps = 28.235294f;
+        private const float DeathFps = 13.81295f;
+        private const float DeathPresentationSeconds = 4.633333f;
         private const float MoveThreshold = 0.1f;
         private const int IdleFrameCount = 64;
         private const int WalkFrameCount = 32;
         private const int AttackFrameCount = 32;
+        private const int DeathFrameCount = 64;
+        private const int DeathPixelsPerUnit = 164;
 
         // Shared projected Blender world origin. Never derive it from per-frame alpha bounds.
         private static readonly Vector2 SharedPivot = new Vector2(0.5f, 0.265557289f);
+
+        // Death uses a wider ortho_scale 1.90 safety camera. This dedicated PPU/pivot pair keeps
+        // its world size and projected origin aligned with the 1.75-camera locomotion renders.
+        private static readonly Vector2 DeathPivot = new Vector2(0.5f, 0.284065924f);
 
         private static readonly Vector2[] BlendPositions =
         {
@@ -112,7 +120,27 @@ namespace AshenVeil.EditorTools
             }
         }
 
-        [MenuItem("AshenVeil/Sprites/Build GraveBrute Animator (Idle + Walk + Attack 8-Dir)")]
+        [MenuItem("AshenVeil/Sprites/Slice GraveBrute Death 8-Dir (8 sheets, 8x8)")]
+        public static void SliceGraveBruteDeath8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{DeathSheetFolder}/GraveBrute_Death8_{suffix}.png",
+                    columns: 8,
+                    rows: 8,
+                    frameCount: DeathFrameCount,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: DeathPixelsPerUnit,
+                    pivot: DeathPivot,
+                    namePrefix: $"GraveBrute_Death8_{suffix}_",
+                    maxTextureSize: 4096,
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Build GraveBrute Animator (Idle + Walk + Attack + Death 8-Dir)")]
         public static void BuildGraveBruteAnimator()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -125,7 +153,7 @@ namespace AshenVeil.EditorTools
             BuildAnimatorAssets();
         }
 
-        [MenuItem("AshenVeil/Sprites/Build GraveBrute Art (Idle + Walk + Attack 8-Dir)")]
+        [MenuItem("AshenVeil/Sprites/Build GraveBrute Art (Idle + Walk + Attack + Death 8-Dir)")]
         public static void BuildGraveBruteArt()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -138,6 +166,7 @@ namespace AshenVeil.EditorTools
             SliceGraveBruteIdle8();
             SliceGraveBruteWalk8();
             SliceGraveBruteAttack8();
+            SliceGraveBruteDeath8();
             BuildAnimatorAssets();
         }
 
@@ -191,6 +220,21 @@ namespace AshenVeil.EditorTools
                 }
             }
 
+            var death8 = new AnimationClip[suffixes.Length];
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                string clipName = $"GraveBrute_Death8_{suffixes[i]}";
+                death8[i] = BuildClip(
+                    $"{DeathSheetFolder}/{clipName}.png", clipName, DeathFrameCount, DeathFps,
+                    loop: false);
+                if (death8[i] == null)
+                {
+                    Debug.LogError("GraveBruteAnimationBuilder: a Death sheet is missing or not "
+                        + "sliced to exactly 64 sprites. Run the GraveBrute Death slice menu first.");
+                    return;
+                }
+            }
+
             AnimatorController controller =
                 AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null)
@@ -222,12 +266,13 @@ namespace AshenVeil.EditorTools
             }
 
             // EnemyAnimator writes these four floats every frame and fires Attack only when a
-            // contact hit lands. Dead remains absent until the authored Death set arrives.
+            // contact hit lands. EnemyDeathPresentation sets Dead once when Health dies.
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
             controller.AddParameter("DirX", AnimatorControllerParameterType.Float);
             controller.AddParameter("DirY", AnimatorControllerParameterType.Float);
             controller.AddParameter("LocomotionPlayback", AnimatorControllerParameterType.Float);
             controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("Dead", AnimatorControllerParameterType.Bool);
 
             AnimatorControllerParameter[] parameters = controller.parameters;
             foreach (AnimatorControllerParameter parameter in parameters)
@@ -239,6 +284,10 @@ namespace AshenVeil.EditorTools
                 else if (parameter.name == "LocomotionPlayback")
                 {
                     parameter.defaultFloat = 1f;
+                }
+                else if (parameter.name == "Dead")
+                {
+                    parameter.defaultBool = false;
                 }
             }
             controller.parameters = parameters;
@@ -296,6 +345,24 @@ namespace AshenVeil.EditorTools
             }
             attackState.motion = attackTree;
 
+            // Death keeps its authored 13.81295 fps and holds the final corpse frame forever.
+            AnimatorState deathState = stateMachine.AddState("Death");
+            deathState.speedParameterActive = false;
+            var deathTree = new BlendTree
+            {
+                name = "Death8",
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            AssetDatabase.AddObjectToAsset(deathTree, controller);
+            for (int i = 0; i < death8.Length; i++)
+            {
+                deathTree.AddChild(death8[i], BlendPositions[i]);
+            }
+            deathState.motion = deathTree;
+
             // Put Attack transitions first so the trigger wins over a same-frame Speed change.
             AnimatorStateTransition idleToAttack = idleState.AddTransition(attackState);
             idleToAttack.hasExitTime = false;
@@ -327,19 +394,30 @@ namespace AshenVeil.EditorTools
             walkToIdle.duration = 0f;
             walkToIdle.AddCondition(AnimatorConditionMode.Less, MoveThreshold, "Speed");
 
+            // Death overrides Idle, Walk and Attack immediately. It cannot re-enter itself while
+            // Dead remains true, and Death has no outgoing transition so its last frame holds.
+            AnimatorStateTransition anyToDeath = stateMachine.AddAnyStateTransition(deathState);
+            anyToDeath.hasExitTime = false;
+            anyToDeath.hasFixedDuration = true;
+            anyToDeath.duration = 0f;
+            anyToDeath.canTransitionToSelf = false;
+            anyToDeath.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+
             EditorUtility.SetDirty(controller);
 
             var data = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
             if (data == null)
             {
                 Debug.LogError($"EnemyData_GraveBrute not found at {EnemyDataPath}; "
-                    + "Idle/Walk assets were built but not wired.");
+                    + "Idle/Walk/Attack/Death assets were built but not wired.");
                 return;
             }
 
             var serialized = new SerializedObject(data);
             serialized.FindProperty("animatorController").objectReferenceValue = controller;
             serialized.FindProperty("tint").colorValue = Color.white;
+            serialized.FindProperty("deathPresentationSeconds").floatValue =
+                DeathPresentationSeconds;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             foreach (AnimationClip clip in idle8)
@@ -354,6 +432,10 @@ namespace AshenVeil.EditorTools
             {
                 AssetDatabase.SaveAssetIfDirty(clip);
             }
+            foreach (AnimationClip clip in death8)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
             AssetDatabase.SaveAssetIfDirty(controller);
             AssetDatabase.SaveAssetIfDirty(data);
 
@@ -365,10 +447,11 @@ namespace AshenVeil.EditorTools
             Debug.Log("GraveBruteAnimationBuilder: built 8 looping Idle clips "
                 + "(64 frames at 4.496487 fps) and 8 looping Walk clips "
                 + "(32 frames at 22.325581 fps, LocomotionPlayback-scaled), plus 8 one-shot "
-                + "Attack clips (32 frames at 28.235294 fps). Configured direct 8-direction "
-                + "SimpleDirectional2D trees with priority Attack and zero-duration Speed "
-                + "transitions, then wired EnemyData_GraveBrute (controller + white tint). "
-                + "Death remains intentionally absent.");
+                + "Attack clips (32 frames at 28.235294 fps) and 8 one-shot Death clips "
+                + "(64 frames at 13.81295 fps). Configured direct 8-direction SimpleDirectional2D "
+                + "trees with priority Attack, zero-duration Speed transitions and Any State -> "
+                + "Death, then wired EnemyData_GraveBrute (controller + white tint + 4.633333s "
+                + "death presentation).");
         }
 
         private static AnimationClip BuildClip(

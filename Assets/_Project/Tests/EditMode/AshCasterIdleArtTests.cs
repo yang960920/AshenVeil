@@ -264,25 +264,31 @@ namespace AshenVeil.Tests
         }
 
         [Test]
-        public void DeathPresentationDurations_MatchAshCasterAndBoneArcherDeathClips_Only()
+        public void DeathPresentationDurations_MatchAllAuthoredDeathClips_Only()
         {
             // Each authored Death set overrides the shared 1.34s default with its full clip
             // length. Variants without Death art keep 0 and use the shared fallback timing.
             var ashCaster = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
             const string boneArcherPath =
                 "Assets/_Project/ScriptableObjects/Enemies/EnemyData_BoneArcher.asset";
+            const string graveBrutePath =
+                "Assets/_Project/ScriptableObjects/Enemies/EnemyData_GraveBrute.asset";
             var boneArcher = AssetDatabase.LoadAssetAtPath<EnemyData>(boneArcherPath);
+            var graveBrute = AssetDatabase.LoadAssetAtPath<EnemyData>(graveBrutePath);
             Assert.IsNotNull(ashCaster);
             Assert.IsNotNull(boneArcher);
+            Assert.IsNotNull(graveBrute);
             Assert.AreEqual(32f / 9.056603773584905f, ashCaster.DeathPresentationSeconds, 0.001f,
                 "AshCaster death presentation must cover the 32-frame 9.0566fps Death clip.");
             Assert.AreEqual(2.4f, boneArcher.DeathPresentationSeconds, 0.0001f,
                 "BoneArcher death presentation must cover the 32-frame 13.3333fps Death clip.");
+            Assert.AreEqual(4.633333f, graveBrute.DeathPresentationSeconds, 0.0001f,
+                "GraveBrute death presentation must cover the 64-frame 13.81295fps Death clip.");
 
             foreach (string guid in AssetDatabase.FindAssets("t:EnemyData"))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (path == EnemyDataPath || path == boneArcherPath)
+                if (path == EnemyDataPath || path == boneArcherPath || path == graveBrutePath)
                 {
                     continue;
                 }
