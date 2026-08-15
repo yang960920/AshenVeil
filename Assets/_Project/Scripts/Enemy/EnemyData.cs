@@ -59,6 +59,12 @@ namespace AshenVeil.Enemy
         [Tooltip("Walk-cycle playback multiplier at this variant's own Move Speed (1 = the authored 24fps cycle). Foot-slide mitigation per creature, mirroring the player's stride fix: small fast creatures need faster cycling per world unit (RotHound ~3), human-sized shamblers are fine at 1.")]
         [SerializeField] private float locomotionPlaybackMultiplier = 1f;
 
+        [Tooltip("Quantizes movement-facing to eight sprite directions and keeps the current sector briefly across boundaries. Enable only for direct-rendered 8-direction sprite sets whose asymmetric silhouettes visibly pop when raw steering jitters.")]
+        [SerializeField] private bool useEightDirectionFacingHysteresis = false;
+
+        [Tooltip("Extra degrees beyond each 22.5-degree sector boundary before an eight-direction facing change is accepted. Presentation only; 0 selects the nearest direction immediately.")]
+        [SerializeField] private float directionHysteresisDegrees = 0f;
+
         [Tooltip("Seconds this variant's authored Death clip plays before the corpse linger starts. 0 = keep the EnemyDeathPresentation component default (the shared 1.34s clip length). Set only for variants whose Death clip is longer (AshCaster: 32 frames @ 9.0566 fps = 3.533s). Presentation timing only - never a balance value.")]
         [SerializeField] private float deathPresentationSeconds = 0f;
 
@@ -126,6 +132,8 @@ namespace AshenVeil.Enemy
         public float Scale => scale;
         public RuntimeAnimatorController AnimatorController => animatorController;
         public float LocomotionPlaybackMultiplier => locomotionPlaybackMultiplier;
+        public bool UseEightDirectionFacingHysteresis => useEightDirectionFacingHysteresis;
+        public float DirectionHysteresisDegrees => directionHysteresisDegrees;
         public float DeathPresentationSeconds => deathPresentationSeconds;
         public float KeepDistance => keepDistance;
         public float FireRange => fireRange;
@@ -153,6 +161,7 @@ namespace AshenVeil.Enemy
             attackCooldown = Mathf.Max(0.1f, attackCooldown);
             meleeRange = Mathf.Max(0.1f, meleeRange);
             locomotionPlaybackMultiplier = Mathf.Max(0.1f, locomotionPlaybackMultiplier);
+            directionHysteresisDegrees = Mathf.Clamp(directionHysteresisDegrees, 0f, 22.4f);
             deathPresentationSeconds = Mathf.Max(0f, deathPresentationSeconds);
             xpReward = Mathf.Max(0, xpReward);
             detectionRadius = Mathf.Max(0f, detectionRadius);

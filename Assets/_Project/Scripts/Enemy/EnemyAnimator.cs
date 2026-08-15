@@ -52,6 +52,19 @@ namespace AshenVeil.Enemy
         // owner report 2026-07-19: RotHound glided at 1x - half-scale legs need faster cycling).
         private float basePlayback = 1f;
 
+        // Direct-rendered asymmetric sprite sets cannot visually interpolate across direction
+        // boundaries. Selected variants quantize facing and retain the current sector until the
+        // raw velocity clears a small angular margin, preventing steering jitter from swapping
+        // entire sprite sheets every few physics steps.
+        private bool useEightDirectionFacingHysteresis;
+        private float directionHysteresisDegrees;
+        private int facingSector;
+        private bool facingSectorInitialized;
+
+        private const int DirectionCount = 8;
+        private const float DirectionSectorDegrees = 360f / DirectionCount;
+        private const float DirectionHalfSectorDegrees = DirectionSectorDegrees * 0.5f;
+
         // Whether the assigned controller exposes the Attack trigger. Cached once in Configure:
         // firing SetTrigger on a missing parameter logs an editor warning PER HIT, and
         // locomotion-only variants (controller arrives before the attack set) simply skip the
@@ -157,6 +170,9 @@ namespace AshenVeil.Enemy
             animator.runtimeAnimatorController = data.AnimatorController;
             baseMoveSpeed = Mathf.Max(0.1f, data.MoveSpeed);
             basePlayback = Mathf.Max(0.1f, data.LocomotionPlaybackMultiplier);
+            useEightDirectionFacingHysteresis = data.UseEightDirectionFacingHysteresis;
+            directionHysteresisDegrees = Mathf.Clamp(data.DirectionHysteresisDegrees, 0f, 22.4f);
+            facingSectorInitialized = false;
             hasAttackParameter = false;
             foreach (AnimatorControllerParameter parameter in animator.parameters)
             {
@@ -184,6 +200,10 @@ namespace AshenVeil.Enemy
             if (speed > moveThreshold)
             {
                 Vector2 direction = velocity / speed;
+                if (useEightDirectionFacingHysteresis)
+                {
+                    direction = QuantizeFacingWithHysteresis(direction);
+                }
                 animator.SetFloat(DirXHash, direction.x);
                 animator.SetFloat(DirYHash, direction.y);
                 // Speed ratio (clamped) x per-variant stride multiplier: aura boosts still
@@ -197,6 +217,34 @@ namespace AshenVeil.Enemy
                 // at a stale ratio.
                 animator.SetFloat(LocomotionPlaybackHash, basePlayback);
             }
+        }
+
+        private Vector2 QuantizeFacingWithHysteresis(Vector2 direction)
+        {
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            if (angle < 0f)
+            {
+                angle += 360f;
+            }
+
+            int nearestSector = Mathf.RoundToInt(angle / DirectionSectorDegrees) % DirectionCount;
+            if (!facingSectorInitialized)
+            {
+                facingSector = nearestSector;
+                facingSectorInitialized = true;
+            }
+            else
+            {
+                float currentCenter = facingSector * DirectionSectorDegrees;
+                float delta = Mathf.Abs(Mathf.DeltaAngle(currentCenter, angle));
+                if (delta > DirectionHalfSectorDegrees + directionHysteresisDegrees)
+                {
+                    facingSector = nearestSector;
+                }
+            }
+
+            float snappedRadians = facingSector * DirectionSectorDegrees * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(snappedRadians), Mathf.Sin(snappedRadians));
         }
     }
 }
