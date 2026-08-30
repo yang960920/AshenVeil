@@ -119,7 +119,7 @@ is the source language and changes there are content changes, not translations.
 | | ui.intro.controls | Move: WASD ... (3 lines) | 이동: WASD ... (3줄, 테이블에서 확인) |
 | | ui.intro.continue | Continue | 이어하기 |
 | | ui.demoend.title | The Veil Holds... For Now | 장막은 버텼다... 지금은. |
-| | ui.demoend.body | Thank you for playing ... (3 lines) | AshenVeil 데모를 플레이해 주셔서 ... (3줄, 테이블에서 확인) |
+| | ui.demoend.body | Thank you for playing ... (3 lines) | 잿빛 장막 데모를 플레이해 주셔서 ... (3줄, 테이블에서 확인) |
 | | ui.demoend.wishlist | Wishlist on Steam | Steam 찜 목록에 추가 |
 | | ui.demoend.continue | Keep Playing | 계속 플레이 |
 | | ui.death.title | You Died | 당신은 죽었습니다 |

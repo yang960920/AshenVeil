@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Skills.SkillData
   skillNameKey: skill.ruin_leap.name
   skillDescKey: skill.ruin_leap.desc
+  icon: {fileID: 21300000, guid: 493abae6e9261354f964f8852825900f, type: 3}
   damage: 20
   cooldown: 5
   range: 1.8
@@ -24,3 +25,6 @@ MonoBehaviour:
   dashDistance: 4
   buffAttackPower: 0
   buffDuration: 0
+  projectileSpeed: 10
+  projectileCount: 1
+  projectileSpread: 0

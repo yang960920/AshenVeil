@@ -243,7 +243,7 @@ namespace AshenVeil.Tests
             StringAssert.Contains("contactDamage: 0", dataYaml);
             StringAssert.Contains("attackCooldown: 1", dataYaml);
             StringAssert.Contains("meleeRange: 1.5", dataYaml);
-            StringAssert.Contains("xpReward: 12", dataYaml);
+            StringAssert.Contains("xpReward: 8", dataYaml); // stage-1 prototype XP (plan section 4: 12 -> 8)
             StringAssert.Contains("detectionRadius: 9", dataYaml);
             StringAssert.Contains("deaggroRadius: 12", dataYaml);
             StringAssert.Contains("scale: 0.5", dataYaml,

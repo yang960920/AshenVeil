@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3812a7cf430104aa26edacfe51ec44, type: 3}
+  m_Name: Item_HandsOfTheDyingForge
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Items.ItemData
+  itemId: item.hands_of_the_dying_forge
+  displayNameKey: item.hands_of_the_dying_forge.name
+  descriptionKey: item.hands_of_the_dying_forge.desc
+  icon: {fileID: 21300000, guid: 0108138040a173a4eaf2052d5f47909d, type: 3}
+  rarity: 3
+  equipmentSlot: 2
+  requiredLevel: 1
+  sellValue: 40
+  statModifiers:
+  - statType: 0
+    value: 11
+  - statType: 3
+    value: 14
+  - statType: 5
+    value: 6
+  - statType: 7
+    value: 1

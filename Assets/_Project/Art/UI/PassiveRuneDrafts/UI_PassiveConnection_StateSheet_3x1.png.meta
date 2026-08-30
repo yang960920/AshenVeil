@@ -1,0 +1,1040 @@
+fileFormatVersion: 2
+guid: a0c4976d4e586e7489214a599dcf61c4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6924257025307116497
+    second: UI_PassiveConnection_StateSheet_3x1_0
+  - first:
+      213: 4472439429699658241
+    second: UI_PassiveConnection_StateSheet_3x1_1
+  - first:
+      213: 9121337073777156375
+    second: UI_PassiveConnection_StateSheet_3x1_2
+  - first:
+      213: 6618694311755378966
+    second: UI_PassiveConnection_StateSheet_3x1_3
+  - first:
+      213: -6024076224682594823
+    second: UI_PassiveConnection_StateSheet_3x1_4
+  - first:
+      213: -6282872785031651886
+    second: UI_PassiveConnection_StateSheet_3x1_5
+  - first:
+      213: 2654895056505445829
+    second: UI_PassiveConnection_StateSheet_3x1_6
+  - first:
+      213: 3733211424740344325
+    second: UI_PassiveConnection_StateSheet_3x1_7
+  - first:
+      213: -1998605254408520990
+    second: UI_PassiveConnection_StateSheet_3x1_8
+  - first:
+      213: 5072922563566508031
+    second: UI_PassiveConnection_StateSheet_3x1_9
+  - first:
+      213: -886714883883124076
+    second: UI_PassiveConnection_StateSheet_3x1_10
+  - first:
+      213: -5675203760473949753
+    second: UI_PassiveConnection_StateSheet_3x1_11
+  - first:
+      213: 6791611513958913226
+    second: UI_PassiveConnection_StateSheet_3x1_12
+  - first:
+      213: -5935023236191306910
+    second: UI_PassiveConnection_StateSheet_3x1_13
+  - first:
+      213: -4855407000476632968
+    second: UI_PassiveConnection_StateSheet_3x1_14
+  - first:
+      213: -5387563539090939463
+    second: UI_PassiveConnection_StateSheet_3x1_15
+  - first:
+      213: 9117061999927240096
+    second: UI_PassiveConnection_StateSheet_3x1_16
+  - first:
+      213: -519930358902882417
+    second: UI_PassiveConnection_StateSheet_3x1_17
+  - first:
+      213: 5038514033584932645
+    second: UI_PassiveConnection_StateSheet_3x1_18
+  - first:
+      213: 6915994316276268564
+    second: UI_PassiveConnection_StateSheet_3x1_19
+  - first:
+      213: 8275281527445597878
+    second: UI_PassiveConnection_StateSheet_3x1_20
+  - first:
+      213: 5550618278232429810
+    second: UI_PassiveConnection_StateSheet_3x1_21
+  - first:
+      213: -5581569245562304028
+    second: UI_PassiveConnection_StateSheet_3x1_22
+  - first:
+      213: -700506162214440538
+    second: UI_PassiveConnection_StateSheet_3x1_23
+  - first:
+      213: 2910351505185399382
+    second: UI_PassiveConnection_StateSheet_3x1_24
+  - first:
+      213: -8324288035537497759
+    second: UI_PassiveConnection_StateSheet_3x1_25
+  - first:
+      213: -2255082000862116189
+    second: UI_PassiveConnection_StateSheet_3x1_26
+  - first:
+      213: 5048898879062237866
+    second: UI_PassiveConnection_StateSheet_3x1_27
+  - first:
+      213: -424269595886030772
+    second: UI_PassiveConnection_StateSheet_3x1_28
+  - first:
+      213: 9164547866120860024
+    second: UI_PassiveConnection_StateSheet_3x1_29
+  - first:
+      213: 667075394760975437
+    second: UI_PassiveConnection_StateSheet_3x1_30
+  - first:
+      213: 7143174746120052025
+    second: UI_PassiveConnection_StateSheet_3x1_31
+  - first:
+      213: 7352434992146086224
+    second: UI_PassiveConnection_StateSheet_3x1_32
+  - first:
+      213: -1088774442509108741
+    second: UI_PassiveConnection_StateSheet_3x1_33
+  - first:
+      213: 5268525947638713884
+    second: UI_PassiveConnection_StateSheet_3x1_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 500
+        width: 2107
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d30fe60417e71060800000000000000
+      internalID: 6924257025307116497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_1
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 669
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102e2be17fb411e30800000000000000
+      internalID: 4472439429699658241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_2
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 659
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711a61fddbf759e70800000000000000
+      internalID: 9121337073777156375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 637
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611f311c8635adb50800000000000000
+      internalID: 6618694311755378966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_4
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 635
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdeaef279e266ca0800000000000000
+      internalID: -6024076224682594823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_5
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 644
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd18377d70cec8a0800000000000000
+      internalID: -6282872785031651886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_6
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 643
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd92f6dcf418d420800000000000000
+      internalID: 2654895056505445829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_7
+      rect:
+        serializedVersion: 2
+        x: 1738
+        y: 643
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 502041be2080fc330800000000000000
+      internalID: 3733211424740344325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_8
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 220
+        width: 2135
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ea30c43c178344e0800000000000000
+      internalID: -1998605254408520990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_9
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 425
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7127ea134a66640800000000000000
+      internalID: 5072922563566508031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_10
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 230
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a3819d281c1b3f0800000000000000
+      internalID: -886714883883124076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_11
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 39
+        width: 78
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c93df49f30ad31b0800000000000000
+      internalID: -5675203760473949753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_12
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 162
+        width: 171
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac459fd30b6a04e50800000000000000
+      internalID: 6791611513958913226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 160
+        width: 81
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26bb021dfcf82ada0800000000000000
+      internalID: -5935023236191306910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_14
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 162
+        width: 81
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87835a0ee012e9cb0800000000000000
+      internalID: -4855407000476632968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_15
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 160
+        width: 38
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b163a771878b35b0800000000000000
+      internalID: -5387563539090939463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_16
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 161
+        width: 78
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a520eca59f468e70800000000000000
+      internalID: 9117061999927240096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_17
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 158
+        width: 77
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ff6a1e716d8c8f0800000000000000
+      internalID: -519930358902882417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_18
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 161
+        width: 75
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52786af71d56ce540800000000000000
+      internalID: 5038514033584932645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_19
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 87
+        width: 82
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e744a203c8aff50800000000000000
+      internalID: 6915994316276268564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_20
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 158
+        width: 75
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be2fb374b4b7d270800000000000000
+      internalID: 8275281527445597878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_21
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 161
+        width: 81
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f495d56ae1c70d40800000000000000
+      internalID: 5550618278232429810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_22
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 160
+        width: 77
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e98305f7584a82b0800000000000000
+      internalID: -5581569245562304028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_23
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 162
+        width: 80
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a17c3e5b5d4746f0800000000000000
+      internalID: -700506162214440538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_24
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 162
+        width: 78
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65269163645a36820800000000000000
+      internalID: 2910351505185399382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_25
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 160
+        width: 75
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161d0c9b2203a7c80800000000000000
+      internalID: -8324288035537497759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_26
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 160
+        width: 82
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a68c3f3ed654b0e0800000000000000
+      internalID: -2255082000862116189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_27
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 160
+        width: 75
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa26f51c7ca411640800000000000000
+      internalID: 5048898879062237866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_28
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 160
+        width: 82
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40f638ec01bc1af0800000000000000
+      internalID: -424269595886030772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_29
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 160
+        width: 75
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871b2377ab30f2f70800000000000000
+      internalID: 9164547866120860024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_30
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 161
+        width: 83
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44a127898de14900800000000000000
+      internalID: 667075394760975437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_31
+      rect:
+        serializedVersion: 2
+        x: 1791
+        y: 63
+        width: 77
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93dd60fd597a12360800000000000000
+      internalID: 7143174746120052025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_32
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 162
+        width: 83
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 059f405aba8190660800000000000000
+      internalID: 7352434992146086224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_33
+      rect:
+        serializedVersion: 2
+        x: 1925
+        y: 51
+        width: 121
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf978b1c965e3e0f0800000000000000
+      internalID: -1088774442509108741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveConnection_StateSheet_3x1_34
+      rect:
+        serializedVersion: 2
+        x: 2055
+        y: 160
+        width: 75
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e0fee7f609d1940800000000000000
+      internalID: 5268525947638713884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_PassiveConnection_StateSheet_3x1_0: 6924257025307116497
+      UI_PassiveConnection_StateSheet_3x1_1: 4472439429699658241
+      UI_PassiveConnection_StateSheet_3x1_10: -886714883883124076
+      UI_PassiveConnection_StateSheet_3x1_11: -5675203760473949753
+      UI_PassiveConnection_StateSheet_3x1_12: 6791611513958913226
+      UI_PassiveConnection_StateSheet_3x1_13: -5935023236191306910
+      UI_PassiveConnection_StateSheet_3x1_14: -4855407000476632968
+      UI_PassiveConnection_StateSheet_3x1_15: -5387563539090939463
+      UI_PassiveConnection_StateSheet_3x1_16: 9117061999927240096
+      UI_PassiveConnection_StateSheet_3x1_17: -519930358902882417
+      UI_PassiveConnection_StateSheet_3x1_18: 5038514033584932645
+      UI_PassiveConnection_StateSheet_3x1_19: 6915994316276268564
+      UI_PassiveConnection_StateSheet_3x1_2: 9121337073777156375
+      UI_PassiveConnection_StateSheet_3x1_20: 8275281527445597878
+      UI_PassiveConnection_StateSheet_3x1_21: 5550618278232429810
+      UI_PassiveConnection_StateSheet_3x1_22: -5581569245562304028
+      UI_PassiveConnection_StateSheet_3x1_23: -700506162214440538
+      UI_PassiveConnection_StateSheet_3x1_24: 2910351505185399382
+      UI_PassiveConnection_StateSheet_3x1_25: -8324288035537497759
+      UI_PassiveConnection_StateSheet_3x1_26: -2255082000862116189
+      UI_PassiveConnection_StateSheet_3x1_27: 5048898879062237866
+      UI_PassiveConnection_StateSheet_3x1_28: -424269595886030772
+      UI_PassiveConnection_StateSheet_3x1_29: 9164547866120860024
+      UI_PassiveConnection_StateSheet_3x1_3: 6618694311755378966
+      UI_PassiveConnection_StateSheet_3x1_30: 667075394760975437
+      UI_PassiveConnection_StateSheet_3x1_31: 7143174746120052025
+      UI_PassiveConnection_StateSheet_3x1_32: 7352434992146086224
+      UI_PassiveConnection_StateSheet_3x1_33: -1088774442509108741
+      UI_PassiveConnection_StateSheet_3x1_34: 5268525947638713884
+      UI_PassiveConnection_StateSheet_3x1_4: -6024076224682594823
+      UI_PassiveConnection_StateSheet_3x1_5: -6282872785031651886
+      UI_PassiveConnection_StateSheet_3x1_6: 2654895056505445829
+      UI_PassiveConnection_StateSheet_3x1_7: 3733211424740344325
+      UI_PassiveConnection_StateSheet_3x1_8: -1998605254408520990
+      UI_PassiveConnection_StateSheet_3x1_9: 5072922563566508031
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

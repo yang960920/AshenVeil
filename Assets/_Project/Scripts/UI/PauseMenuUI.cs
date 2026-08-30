@@ -77,6 +77,8 @@ namespace AshenVeil.UI
         private HealerDialogueUI healerDialogue;
         private InventoryPanelUI inventoryPanel;
         private SkillTreeUI skillTree;
+        private PassiveTreeUI passiveTree;
+        private RunePanelUI runePanel;
 
         private void Start()
         {
@@ -95,6 +97,8 @@ namespace AshenVeil.UI
             healerDialogue = FindFirstObjectByType<HealerDialogueUI>(FindObjectsInactive.Include);
             inventoryPanel = FindFirstObjectByType<InventoryPanelUI>(FindObjectsInactive.Include);
             skillTree = FindFirstObjectByType<SkillTreeUI>(FindObjectsInactive.Include);
+            passiveTree = FindFirstObjectByType<PassiveTreeUI>(FindObjectsInactive.Include);
+            runePanel = FindFirstObjectByType<RunePanelUI>(FindObjectsInactive.Include);
 
             if (mainMenuButton != null)
             {
@@ -180,6 +184,16 @@ namespace AshenVeil.UI
             if (skillTree != null && skillTree.IsOpen)
             {
                 skillTree.Close();
+                closed = true;
+            }
+            if (passiveTree != null && passiveTree.IsOpen)
+            {
+                passiveTree.Close();
+                closed = true;
+            }
+            if (runePanel != null && runePanel.IsOpen)
+            {
+                runePanel.Close();
                 closed = true;
             }
             return closed;

@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.kingsbane_ember
   displayNameKey: item.kingsbane_ember.name
   descriptionKey: item.kingsbane_ember.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b790da778820ddd4bba5e2d59a8f4311, type: 3}
   rarity: 3
   equipmentSlot: 5
   requiredLevel: 1

@@ -30,5 +30,29 @@ namespace AshenVeil.Combat
             float def = defender != null ? defender.Get(StatType.Defense) : 0f;
             return Calculate(ap, skillMultiplier, def);
         }
+
+        /// <summary>Critical hits deal 150% before the CriticalDamage stat adds more (+30 = 180%).</summary>
+        public const float BaseCriticalMultiplier = 1.5f;
+
+        /// <summary>
+        /// True when the 0..1 roll lands inside the CriticalChance percent (clamped 0..100).
+        /// The roll is injected so EditMode tests stay deterministic; runtime passes Random.value.
+        /// </summary>
+        public static bool RollCritical(float critChancePercent, float roll01)
+        {
+            return roll01 < Mathf.Clamp(critChancePercent, 0f, 100f) / 100f;
+        }
+
+        /// <summary>Applies the critical multiplier: damage * (1.5 + CriticalDamage% / 100).</summary>
+        public static float ApplyCritical(float damage, float criticalDamageBonusPercent)
+        {
+            return damage * (BaseCriticalMultiplier + Mathf.Max(0f, criticalDamageBonusPercent) / 100f);
+        }
+
+        /// <summary>Heal returned by the LifeSteal stat for the damage actually dealt (percent, clamped 0..100).</summary>
+        public static float LifeStealHeal(float damageDealt, float lifeStealPercent)
+        {
+            return Mathf.Max(0f, damageDealt) * Mathf.Clamp(lifeStealPercent, 0f, 100f) / 100f;
+        }
     }
 }

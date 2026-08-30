@@ -26,10 +26,9 @@ namespace AshenVeil.EditorTools
     /// localized status line, and a fully wired CharacterCreateUI.
     ///
     /// The class list itself is DATA: the builder also creates/refreshes
-    /// CharacterCreateCatalog.asset with exactly the two approved demo classes - Ashbound
-    /// Berserker (Berserker_Locomotion preview, BuffSkill select flourish) and Ember
-    /// Arcanist (no preview art yet, so no animator - the screen shows the localized
-    /// placeholder instead of borrowing another class's art).
+    /// CharacterCreateCatalog.asset with the first-public-demo class only: Ashbound
+    /// Berserker (Berserker_Locomotion preview, BuffSkill select flourish). Ember Arcanist's
+    /// save identity remains registered, but it is not selectable in this demo.
     ///
     /// Build Settings gain the scene as the LAST entry ([5]) through the shared canonical
     /// list - the existing five indices never shift. Editor-safety mirrors the other
@@ -51,7 +50,6 @@ namespace AshenVeil.EditorTools
         private const string RegistryPath = "Assets/_Project/ScriptableObjects/SaveRegistry.asset";
         internal const string CatalogPath = "Assets/_Project/ScriptableObjects/Characters/CharacterCreateCatalog.asset";
         private const string BerserkerClassPath = "Assets/_Project/ScriptableObjects/Characters/Class_AshboundBerserker.asset";
-        private const string ArcanistClassPath = "Assets/_Project/ScriptableObjects/Characters/Class_EmberArcanist.asset";
         private const string BerserkerAnimatorPath = "Assets/_Project/Animation/Berserker/Berserker_Locomotion.controller";
 
         // Preview framing: the RawImage is 940x560 at the 1920x1080 reference resolution, and
@@ -124,26 +122,23 @@ namespace AshenVeil.EditorTools
             LoadingSetupBuilder.ApplyBuildSettings();
             Debug.Log("AshenVeil character create scene built (00_CharacterCreate): crossfade video background, " +
                       "top-left logo, PreviewCamera + RenderTexture class preview row, class arrows, name input, " +
-                      "Create/Back, and the two-class CharacterCreateCatalog. Build Settings keep [0]-[4] fixed " +
+                       "Create/Back, and the Berserker-only CharacterCreateCatalog. Build Settings keep [0]-[4] fixed " +
                       "with 00_CharacterCreate appended last ([5]).");
         }
 
         // ---- catalog (data-driven class list) ----
 
         /// <summary>
-        /// Creates/refreshes CharacterCreateCatalog.asset with exactly the two approved demo
-        /// classes. Berserker gets its real locomotion controller as the preview (idle loop +
-        /// one-shot BuffSkill battlecry as the select flourish); Ember Arcanist has NO preview
-        /// art yet, so its animator stays empty on purpose - the screen shows the localized
-        /// placeholder, never another class's art.
+        /// Creates/refreshes CharacterCreateCatalog.asset with the first-demo Berserker entry.
+        /// The Arcanist asset and save identity are deliberately left untouched outside this
+        /// selectable catalog for compatibility with existing local saves.
         /// </summary>
         internal static CharacterCreateClassCatalog EnsureCatalog()
         {
             var berserker = AssetDatabase.LoadAssetAtPath<PlayerClassData>(BerserkerClassPath);
-            var arcanist = AssetDatabase.LoadAssetAtPath<PlayerClassData>(ArcanistClassPath);
-            if (berserker == null || arcanist == null)
+            if (berserker == null)
             {
-                Debug.LogError($"Class assets not found ({BerserkerClassPath}, {ArcanistClassPath}); cannot build the class catalog.");
+                Debug.LogError($"Class asset not found ({BerserkerClassPath}); cannot build the class catalog.");
                 return null;
             }
 
@@ -162,7 +157,7 @@ namespace AshenVeil.EditorTools
 
             var so = new SerializedObject(catalog);
             SerializedProperty entries = so.FindProperty("entries");
-            entries.arraySize = 2;
+            entries.arraySize = 1;
 
             SerializedProperty berserkerEntry = entries.GetArrayElementAtIndex(0);
             berserkerEntry.FindPropertyRelative("classData").objectReferenceValue = berserker;
@@ -171,14 +166,6 @@ namespace AshenVeil.EditorTools
             berserkerEntry.FindPropertyRelative("selectTriggerName").stringValue = "BuffSkill";
             berserkerEntry.FindPropertyRelative("previewScale").floatValue = 1f;
             berserkerEntry.FindPropertyRelative("previewFeetOffset").vector2Value = Vector2.zero;
-
-            SerializedProperty arcanistEntry = entries.GetArrayElementAtIndex(1);
-            arcanistEntry.FindPropertyRelative("classData").objectReferenceValue = arcanist;
-            arcanistEntry.FindPropertyRelative("previewAnimator").objectReferenceValue = null; // no art yet - placeholder by design
-            arcanistEntry.FindPropertyRelative("idleStateName").stringValue = "Idle";
-            arcanistEntry.FindPropertyRelative("selectTriggerName").stringValue = "";
-            arcanistEntry.FindPropertyRelative("previewScale").floatValue = 1f;
-            arcanistEntry.FindPropertyRelative("previewFeetOffset").vector2Value = Vector2.zero;
 
             so.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.SaveAssetIfDirty(catalog);

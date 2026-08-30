@@ -19,13 +19,15 @@ MonoBehaviour:
   contactDamage: 14
   attackCooldown: 1.4
   meleeRange: 1.5
-  xpReward: 20
+  xpReward: 14
   detectionRadius: 9
   deaggroRadius: 12
   tint: {r: 1, g: 1, b: 1, a: 1}
   scale: 1.4
   animatorController: {fileID: 9100000, guid: 5f938def723596c4aacc3b0bee3da043, type: 2}
   locomotionPlaybackMultiplier: 1
+  useEightDirectionFacingHysteresis: 0
+  directionHysteresisDegrees: 0
   deathPresentationSeconds: 4.633333
   keepDistance: 0
   fireRange: 0
@@ -42,3 +44,4 @@ MonoBehaviour:
   pulseRadius: 0
   pulseInterval: 4
   isElite: 0
+  dropProfile: {fileID: 11400000, guid: 1e8aea6ddbb98b54c8d0d5514e7ff6d7, type: 2}

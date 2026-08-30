@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.wanderers_boots
   displayNameKey: item.wanderers_boots.name
   descriptionKey: item.wanderers_boots.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 1815ac7d041482d4298c66958ae4ed66, type: 3}
   rarity: 0
   equipmentSlot: 3
   requiredLevel: 1

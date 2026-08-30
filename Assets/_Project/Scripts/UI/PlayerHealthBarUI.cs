@@ -19,6 +19,16 @@ namespace AshenVeil.UI
         [Tooltip("Slider showing the current health fraction. Min 0, max 1, non-interactable.")]
         [SerializeField] private Slider slider;
 
+        [Tooltip("Optional orb liquid image. Configure it as Filled / Vertical / Bottom.")]
+        [SerializeField] private Image healthLiquid;
+
+        [Tooltip("Optional delayed liquid layer shown behind the main liquid after taking damage.")]
+        [SerializeField] private Image damageTrailLiquid;
+
+        [Tooltip("How quickly the delayed damage layer catches up to the current HP fraction.")]
+        [Min(0f)]
+        [SerializeField] private float damageTrailSpeed = 0.45f;
+
         [Tooltip("Optional numeric label, e.g. '96 / 140'. May be left empty.")]
         [SerializeField] private TMP_Text valueText;
 
@@ -41,13 +51,38 @@ namespace AshenVeil.UI
 
         private void Update()
         {
-            if (playerHealth == null || slider == null)
+            if (playerHealth == null)
             {
                 return;
             }
 
             float max = Mathf.Max(1f, playerHealth.MaxHealth);
-            slider.value = playerHealth.CurrentHealth / max;
+            float fraction = Mathf.Clamp01(playerHealth.CurrentHealth / max);
+
+            if (slider != null)
+            {
+                slider.value = fraction;
+            }
+
+            if (healthLiquid != null)
+            {
+                healthLiquid.fillAmount = fraction;
+            }
+
+            if (damageTrailLiquid != null)
+            {
+                if (fraction >= damageTrailLiquid.fillAmount)
+                {
+                    damageTrailLiquid.fillAmount = fraction;
+                }
+                else
+                {
+                    damageTrailLiquid.fillAmount = Mathf.MoveTowards(
+                        damageTrailLiquid.fillAmount,
+                        fraction,
+                        damageTrailSpeed * Time.unscaledDeltaTime);
+                }
+            }
 
             if (valueText != null)
             {

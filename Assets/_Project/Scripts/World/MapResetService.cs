@@ -9,8 +9,8 @@ namespace AshenVeil.World
     /// Regenerates the combat field on demand (the town-NPC re-fight loop, Docs/12 2026-06-20/06-21).
     /// On scene entry it consumes a one-shot <see cref="DungeonResetRequest"/> (queued by the town
     /// healer's dungeon-reset choice) in Awake - BEFORE any spawner's Start - wiping the
-    /// <see cref="DungeonFieldState"/> kill ledger so the scene's own Start bursts ARE the refill
-    /// (no destroy + double re-burst on the entry frame), then re-arms each boss on the first
+    /// <see cref="DungeonFieldState"/> kill ledger so immediate legacy rooms refill on Start and
+    /// large authored rooms refill when their proximity encounter activates, then re-arms each boss on the first
     /// Update via <see cref="BossController.ResetEncounter"/> (after every Start, so bosses are
     /// fully initialized). Without a pending request the ledger is left alone, so cleared rooms
     /// stay cleared across town round trips. <see cref="RegenerateField"/> (full clear + spawner
@@ -41,8 +41,8 @@ namespace AshenVeil.World
         private void Awake()
         {
             // Consume before any spawner's Start (all Awakes precede all Starts on scene load):
-            // wiping the kill ledger here lets the spawners' own Start bursts BE the refill,
-            // instead of a destroy + double re-burst on the entry frame (review 2026-07-03).
+            // Wiping the ledger here lets each spawner's normal activation path be the refill,
+            // instead of a destroy + duplicate burst on the entry frame (review 2026-07-03).
             resetRequested = DungeonResetRequest.Consume(fieldId);
             if (resetRequested)
             {
@@ -84,8 +84,8 @@ namespace AshenVeil.World
                 }
             }
 
-            // 2) Reset each spawner (counters to 0, respawn the initial burst). Its old instances were
-            //    just destroyed above, so this does not accumulate.
+            // 2) Reset each spawner. Immediate legacy rooms refill now; authored large-dungeon
+            //    rooms wait unless the player is already inside their activation distance.
             foreach (EnemySpawner spawner in ResolveSpawners())
             {
                 if (spawner != null)

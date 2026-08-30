@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.gravewalker_boots
   displayNameKey: item.gravewalker_boots.name
   descriptionKey: item.gravewalker_boots.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b355fdf36df519446b2acaa3b706eca0, type: 3}
   rarity: 1
   equipmentSlot: 3
   requiredLevel: 1

@@ -1,4 +1,4 @@
-# AshenVeil Unity + Claude Code Starter Pack
+# ASHENVEIL Unity + Claude Code Starter Pack
 
 이 압축 파일은 **AshenVeil** 프로젝트의 초기 개발 규칙, Git 안전 규칙, Unity 폴더 구조, Claude Code 첫 프롬프트, Codex 리뷰 규칙, Steam Next Fest 기준 타임라인을 한 번에 정리한 스타터팩입니다.
 
@@ -29,7 +29,7 @@ Claude Code가 커밋/푸시를 도와주더라도 아래 폴더는 절대 Git�
 
 ## 프로젝트 고정 방향
 
-- Project Title: **AshenVeil**
+- Official English Title: **ASHENVEIL**
 - Engine: **Unity**
 - IDE: **VSCode**
 - Main Coding Agent: **Claude Code Opus 4.7**

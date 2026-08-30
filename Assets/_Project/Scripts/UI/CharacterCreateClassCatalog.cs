@@ -11,7 +11,8 @@ namespace AshenVeil.UI
     /// preview needs (animator, idle state, one-shot select flourish, framing). The screen
     /// iterates this list - it never hardcodes per-class if/switch behaviour - so the demo
     /// scope stays exactly the entries registered here (the two approved demo classes; adding
-    /// a class is a data change gated by the scope rules, not a code change).
+    /// a class is a data change gated by the scope rules, not a code change). The first public
+    /// demo exposes Berserker only; old Arcanist save identity stays in SaveRegistry.
     /// Asset location: Assets/_Project/ScriptableObjects/Characters/CharacterCreateCatalog.asset
     /// (created/refreshed by AshenVeil > Setup > Build Character Create Scene).
     /// </summary>
@@ -44,7 +45,7 @@ namespace AshenVeil.UI
             public string ClassKey => classData != null ? classData.ClassNameKey : "";
         }
 
-        [Tooltip("Selectable classes in display order. Demo scope: exactly Ashbound Berserker and Ember Arcanist.")]
+        [Tooltip("Selectable classes in display order. First public demo scope: Ashbound Berserker only.")]
         [SerializeField] private List<Entry> entries = new List<Entry>();
 
         /// <summary>Selectable classes in display order.</summary>

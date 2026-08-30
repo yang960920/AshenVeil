@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.cinderhide_vest
   displayNameKey: item.cinderhide_vest.name
   descriptionKey: item.cinderhide_vest.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2f6a652af71a9d54889657d4ae262265, type: 3}
   rarity: 0
   equipmentSlot: 1
   requiredLevel: 1

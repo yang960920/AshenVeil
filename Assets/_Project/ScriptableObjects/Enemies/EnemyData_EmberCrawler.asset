@@ -19,7 +19,7 @@ MonoBehaviour:
   contactDamage: 0
   attackCooldown: 1
   meleeRange: 1.5
-  xpReward: 12
+  xpReward: 8
   detectionRadius: 9
   deaggroRadius: 12
   tint: {r: 1, g: 1, b: 1, a: 1}
@@ -44,3 +44,4 @@ MonoBehaviour:
   pulseRadius: 0
   pulseInterval: 4
   isElite: 0
+  dropProfile: {fileID: 11400000, guid: 25d15713a13e1ca4aa1f0c51e44ed11b, type: 2}

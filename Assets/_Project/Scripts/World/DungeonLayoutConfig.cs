@@ -20,14 +20,14 @@ namespace AshenVeil.World
         [SerializeField] private int seed = 20261003;
 
         [Header("Grid")]
-        [Tooltip("Rooms across (east-west). The 6x4 default with 23-cell interiors is ~10x the original 40x30 arena. Clamped 2..32.")]
+        [Tooltip("Rooms across (east-west). The 6x4 demo layout uses 40-cell interiors for the approved large-room balance pass. Clamped 2..32.")]
         [SerializeField] private int gridWidth = 6;
 
         [Tooltip("Rooms down (north-south). Clamped 2..32.")]
         [SerializeField] private int gridHeight = 4;
 
         [Tooltip("Interior cells per room side; walls are 1 shared cell thick and 1 cell = 1 world unit. Clamped 17..64 - below 17 a centered spawner's 4-8 unit spawn ring would reach into walls (EnemySpawner does no geometry check).")]
-        [SerializeField] private int roomInterior = 23;
+        [SerializeField] private int roomInterior = 40;
 
         [Tooltip("Cells removed from a shared wall to form a door (also the outer-wall corridor opening). Clamped 1..roomInterior-2. NOTE: the demo's tutorial-field corridor is fixed at 3 rows, so Build Dungeon Grid refuses any value other than 3.")]
         [SerializeField] private int doorWidth = 3;

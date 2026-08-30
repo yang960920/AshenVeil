@@ -20,6 +20,9 @@ namespace AshenVeil.Enemy
         private float interval;
         private float timer;
 
+        /// <summary>Raised when the configured pulse fires. Presentation listeners only.</summary>
+        public event System.Action OnPulse;
+
         private void Awake()
         {
             controller = GetComponent<EnemyController>();
@@ -39,7 +42,7 @@ namespace AshenVeil.Enemy
 
         private void Update()
         {
-            if (ownHealth.IsDead || !controller.IsInCombat)
+            if (ownHealth.IsDead || !controller.CanStartAttack)
             {
                 return;
             }
@@ -50,6 +53,7 @@ namespace AshenVeil.Enemy
                 return;
             }
             timer = interval;
+            OnPulse?.Invoke();
 
             Health target = controller.TargetHealth;
             if (target == null || target.IsDead)

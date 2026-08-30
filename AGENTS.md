@@ -2,7 +2,7 @@
 
 ## Role
 
-You are the code reviewer and debugging assistant for **AshenVeil**, a Unity 2D dark fantasy hack-and-slash ARPG targeting Steam Next Fest October 2026.
+You are the code reviewer and debugging assistant for **ASHENVEIL**, a Unity 2D dark fantasy hack-and-slash ARPG targeting Steam Next Fest October 2026. Official localized display titles are Korean **잿빛 장막**, Japanese **灰の帳**, Simplified Chinese **灰烬帷幕**, and Traditional Chinese **灰燼帷幕**. Keep `AshenVeil` unchanged as the internal code, editor-menu, filename, and save-path identifier.
 
 ## Review Priorities
 

@@ -9,8 +9,9 @@ using AshenVeil.World;
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// Demo intro: pauses the game at scene start and lets the player pick one of the two demo
-    /// classes (Docs/02 demo structure). Selecting a class re-applies class data through
+    /// Demo intro: pauses the game at scene start and lets the player pick the Berserker demo
+    /// class. The inactive Arcanist references remain serialized only for old-save compatibility.
+    /// Selecting a class re-applies class data through
     /// PlayerController.SetClass and unpauses. Also shows the controls reference.
     /// When the scene was entered through an in-game portal (SceneFlow.EnteredViaPortal, Docs/12
     /// 2026-06-21) it auto-restores the run from the save and skips the screen, so travelling between
@@ -68,6 +69,9 @@ namespace AshenVeil.UI
         [Tooltip("Seconds (unscaled) the start-game overlay takes to fill its bar 0 -> 100%. Keep short; this is presentation, not real loading.")]
         [SerializeField] private float startOverlaySeconds = 0.65f;
 
+        [Tooltip("Owner scope 2026-08-30: expose only Ashbound Berserker in the first public demo while retaining old class save identities.")]
+        [SerializeField] private bool berserkerOnlyDemo = true;
+
         // Set when the scene was entered via a portal; the restore is deferred to the first Update
         // so it runs after every Start (notably PlayerController.Start, which rebuilds the skill tree).
         private bool pendingPortalRestore;
@@ -87,7 +91,11 @@ namespace AshenVeil.UI
             }
             if (arcanistButton != null)
             {
-                arcanistButton.onClick.AddListener(() => Select(arcanistData));
+                arcanistButton.gameObject.SetActive(!berserkerOnlyDemo);
+                if (!berserkerOnlyDemo)
+                {
+                    arcanistButton.onClick.AddListener(() => Select(arcanistData));
+                }
             }
             if (continueButton != null)
             {
@@ -163,7 +171,7 @@ namespace AshenVeil.UI
             {
                 berserkerLabel.text = UiTextSource.Get(berserkerData.ClassNameKey);
             }
-            if (arcanistLabel != null && arcanistData != null)
+            if (!berserkerOnlyDemo && arcanistLabel != null && arcanistData != null)
             {
                 arcanistLabel.text = UiTextSource.Get(arcanistData.ClassNameKey);
             }

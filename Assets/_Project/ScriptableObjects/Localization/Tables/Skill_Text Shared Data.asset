@@ -143,6 +143,1110 @@ MonoBehaviour:
     m_Key: skilltree.cinder_storm.cooldown
     m_Metadata:
       m_Items: []
+  - m_Id: 28606741017419776
+    m_Key: passive.berserker.ember.entry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362816
+    m_Key: passive.berserker.ember.entry.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362817
+    m_Key: passive.berserker.ember.b0_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362818
+    m_Key: passive.berserker.ember.b0_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362819
+    m_Key: passive.berserker.ember.b0_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362820
+    m_Key: passive.berserker.ember.b0_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362821
+    m_Key: passive.berserker.ember.b0_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362822
+    m_Key: passive.berserker.ember.b0_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362823
+    m_Key: passive.berserker.ember.b0_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362824
+    m_Key: passive.berserker.ember.b0_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362825
+    m_Key: passive.berserker.ember.b0_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362826
+    m_Key: passive.berserker.ember.b0_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362827
+    m_Key: passive.berserker.ember.b0_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362828
+    m_Key: passive.berserker.ember.b0_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362829
+    m_Key: passive.berserker.ember.b0_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362830
+    m_Key: passive.berserker.ember.b0_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362831
+    m_Key: passive.berserker.ember.b0_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362832
+    m_Key: passive.berserker.ember.b0_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362833
+    m_Key: passive.berserker.ember.b0_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362834
+    m_Key: passive.berserker.ember.b0_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362835
+    m_Key: passive.berserker.ember.b0_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362836
+    m_Key: passive.berserker.ember.b0_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362837
+    m_Key: passive.berserker.ember.b0_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362838
+    m_Key: passive.berserker.ember.b0_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362839
+    m_Key: passive.berserker.ember.b0_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362840
+    m_Key: passive.berserker.ember.b0_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362841
+    m_Key: passive.berserker.ember.b0_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362842
+    m_Key: passive.berserker.ember.b0_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362843
+    m_Key: passive.berserker.ember.b1_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362844
+    m_Key: passive.berserker.ember.b1_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362845
+    m_Key: passive.berserker.ember.b1_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362846
+    m_Key: passive.berserker.ember.b1_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362847
+    m_Key: passive.berserker.ember.b1_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362848
+    m_Key: passive.berserker.ember.b1_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362849
+    m_Key: passive.berserker.ember.b1_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362850
+    m_Key: passive.berserker.ember.b1_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362851
+    m_Key: passive.berserker.ember.b1_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362852
+    m_Key: passive.berserker.ember.b1_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362853
+    m_Key: passive.berserker.ember.b1_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362854
+    m_Key: passive.berserker.ember.b1_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362855
+    m_Key: passive.berserker.ember.b1_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362856
+    m_Key: passive.berserker.ember.b1_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362857
+    m_Key: passive.berserker.ember.b1_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362858
+    m_Key: passive.berserker.ember.b1_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362859
+    m_Key: passive.berserker.ember.b1_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362860
+    m_Key: passive.berserker.ember.b1_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362861
+    m_Key: passive.berserker.ember.b1_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362862
+    m_Key: passive.berserker.ember.b1_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362863
+    m_Key: passive.berserker.ember.b1_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362864
+    m_Key: passive.berserker.ember.b1_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362865
+    m_Key: passive.berserker.ember.b1_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362866
+    m_Key: passive.berserker.ember.b1_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362867
+    m_Key: passive.berserker.ember.b1_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362868
+    m_Key: passive.berserker.ember.b1_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362869
+    m_Key: passive.berserker.ember.b2_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362870
+    m_Key: passive.berserker.ember.b2_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362871
+    m_Key: passive.berserker.ember.b2_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362872
+    m_Key: passive.berserker.ember.b2_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362873
+    m_Key: passive.berserker.ember.b2_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362874
+    m_Key: passive.berserker.ember.b2_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362875
+    m_Key: passive.berserker.ember.b2_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362876
+    m_Key: passive.berserker.ember.b2_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362877
+    m_Key: passive.berserker.ember.b2_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362878
+    m_Key: passive.berserker.ember.b2_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362879
+    m_Key: passive.berserker.ember.b2_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362880
+    m_Key: passive.berserker.ember.b2_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362881
+    m_Key: passive.berserker.ember.b2_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362882
+    m_Key: passive.berserker.ember.b2_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362883
+    m_Key: passive.berserker.ember.b2_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362884
+    m_Key: passive.berserker.ember.b2_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362885
+    m_Key: passive.berserker.ember.b2_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362886
+    m_Key: passive.berserker.ember.b2_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362887
+    m_Key: passive.berserker.ember.b2_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362888
+    m_Key: passive.berserker.ember.b2_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362889
+    m_Key: passive.berserker.ember.b2_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362890
+    m_Key: passive.berserker.ember.b2_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362891
+    m_Key: passive.berserker.ember.b2_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362892
+    m_Key: passive.berserker.ember.b2_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362893
+    m_Key: passive.berserker.ember.b2_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362894
+    m_Key: passive.berserker.ember.b2_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362895
+    m_Key: passive.berserker.iron.entry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362896
+    m_Key: passive.berserker.iron.entry.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362897
+    m_Key: passive.berserker.iron.b0_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362898
+    m_Key: passive.berserker.iron.b0_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362899
+    m_Key: passive.berserker.iron.b0_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362900
+    m_Key: passive.berserker.iron.b0_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362901
+    m_Key: passive.berserker.iron.b0_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362902
+    m_Key: passive.berserker.iron.b0_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362903
+    m_Key: passive.berserker.iron.b0_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362904
+    m_Key: passive.berserker.iron.b0_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362905
+    m_Key: passive.berserker.iron.b0_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362906
+    m_Key: passive.berserker.iron.b0_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362907
+    m_Key: passive.berserker.iron.b0_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362908
+    m_Key: passive.berserker.iron.b0_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362909
+    m_Key: passive.berserker.iron.b0_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362910
+    m_Key: passive.berserker.iron.b0_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362911
+    m_Key: passive.berserker.iron.b0_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362912
+    m_Key: passive.berserker.iron.b0_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362913
+    m_Key: passive.berserker.iron.b0_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362914
+    m_Key: passive.berserker.iron.b0_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362915
+    m_Key: passive.berserker.iron.b0_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362916
+    m_Key: passive.berserker.iron.b0_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362917
+    m_Key: passive.berserker.iron.b0_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362918
+    m_Key: passive.berserker.iron.b0_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362919
+    m_Key: passive.berserker.iron.b0_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362920
+    m_Key: passive.berserker.iron.b0_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362921
+    m_Key: passive.berserker.iron.b0_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362922
+    m_Key: passive.berserker.iron.b0_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362923
+    m_Key: passive.berserker.iron.b1_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362924
+    m_Key: passive.berserker.iron.b1_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362925
+    m_Key: passive.berserker.iron.b1_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362926
+    m_Key: passive.berserker.iron.b1_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362927
+    m_Key: passive.berserker.iron.b1_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362928
+    m_Key: passive.berserker.iron.b1_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362929
+    m_Key: passive.berserker.iron.b1_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362930
+    m_Key: passive.berserker.iron.b1_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362931
+    m_Key: passive.berserker.iron.b1_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362932
+    m_Key: passive.berserker.iron.b1_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362933
+    m_Key: passive.berserker.iron.b1_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362934
+    m_Key: passive.berserker.iron.b1_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362935
+    m_Key: passive.berserker.iron.b1_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362936
+    m_Key: passive.berserker.iron.b1_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362937
+    m_Key: passive.berserker.iron.b1_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362938
+    m_Key: passive.berserker.iron.b1_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362939
+    m_Key: passive.berserker.iron.b1_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362940
+    m_Key: passive.berserker.iron.b1_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362941
+    m_Key: passive.berserker.iron.b1_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362942
+    m_Key: passive.berserker.iron.b1_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362943
+    m_Key: passive.berserker.iron.b1_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362944
+    m_Key: passive.berserker.iron.b1_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362945
+    m_Key: passive.berserker.iron.b1_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362946
+    m_Key: passive.berserker.iron.b1_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362947
+    m_Key: passive.berserker.iron.b1_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362948
+    m_Key: passive.berserker.iron.b1_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362949
+    m_Key: passive.berserker.iron.b2_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362950
+    m_Key: passive.berserker.iron.b2_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362951
+    m_Key: passive.berserker.iron.b2_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362952
+    m_Key: passive.berserker.iron.b2_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362953
+    m_Key: passive.berserker.iron.b2_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362954
+    m_Key: passive.berserker.iron.b2_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362955
+    m_Key: passive.berserker.iron.b2_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362956
+    m_Key: passive.berserker.iron.b2_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362957
+    m_Key: passive.berserker.iron.b2_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362958
+    m_Key: passive.berserker.iron.b2_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362959
+    m_Key: passive.berserker.iron.b2_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362960
+    m_Key: passive.berserker.iron.b2_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362961
+    m_Key: passive.berserker.iron.b2_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362962
+    m_Key: passive.berserker.iron.b2_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362963
+    m_Key: passive.berserker.iron.b2_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362964
+    m_Key: passive.berserker.iron.b2_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362965
+    m_Key: passive.berserker.iron.b2_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362966
+    m_Key: passive.berserker.iron.b2_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362967
+    m_Key: passive.berserker.iron.b2_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362968
+    m_Key: passive.berserker.iron.b2_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362969
+    m_Key: passive.berserker.iron.b2_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362970
+    m_Key: passive.berserker.iron.b2_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362971
+    m_Key: passive.berserker.iron.b2_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362972
+    m_Key: passive.berserker.iron.b2_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362973
+    m_Key: passive.berserker.iron.b2_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362974
+    m_Key: passive.berserker.iron.b2_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362975
+    m_Key: passive.berserker.pursuit.entry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362976
+    m_Key: passive.berserker.pursuit.entry.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362977
+    m_Key: passive.berserker.pursuit.b0_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362978
+    m_Key: passive.berserker.pursuit.b0_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362979
+    m_Key: passive.berserker.pursuit.b0_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362980
+    m_Key: passive.berserker.pursuit.b0_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362981
+    m_Key: passive.berserker.pursuit.b0_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362982
+    m_Key: passive.berserker.pursuit.b0_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362983
+    m_Key: passive.berserker.pursuit.b0_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362984
+    m_Key: passive.berserker.pursuit.b0_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362985
+    m_Key: passive.berserker.pursuit.b0_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362986
+    m_Key: passive.berserker.pursuit.b0_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362987
+    m_Key: passive.berserker.pursuit.b0_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362988
+    m_Key: passive.berserker.pursuit.b0_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362989
+    m_Key: passive.berserker.pursuit.b0_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362990
+    m_Key: passive.berserker.pursuit.b0_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362991
+    m_Key: passive.berserker.pursuit.b0_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362992
+    m_Key: passive.berserker.pursuit.b0_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362993
+    m_Key: passive.berserker.pursuit.b0_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362994
+    m_Key: passive.berserker.pursuit.b0_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362995
+    m_Key: passive.berserker.pursuit.b0_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362996
+    m_Key: passive.berserker.pursuit.b0_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362997
+    m_Key: passive.berserker.pursuit.b0_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362998
+    m_Key: passive.berserker.pursuit.b0_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059362999
+    m_Key: passive.berserker.pursuit.b0_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363000
+    m_Key: passive.berserker.pursuit.b0_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363001
+    m_Key: passive.berserker.pursuit.b0_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363002
+    m_Key: passive.berserker.pursuit.b0_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363003
+    m_Key: passive.berserker.pursuit.b1_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363004
+    m_Key: passive.berserker.pursuit.b1_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363005
+    m_Key: passive.berserker.pursuit.b1_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363006
+    m_Key: passive.berserker.pursuit.b1_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363007
+    m_Key: passive.berserker.pursuit.b1_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363008
+    m_Key: passive.berserker.pursuit.b1_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363009
+    m_Key: passive.berserker.pursuit.b1_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363010
+    m_Key: passive.berserker.pursuit.b1_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363011
+    m_Key: passive.berserker.pursuit.b1_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363012
+    m_Key: passive.berserker.pursuit.b1_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363013
+    m_Key: passive.berserker.pursuit.b1_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363014
+    m_Key: passive.berserker.pursuit.b1_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363015
+    m_Key: passive.berserker.pursuit.b1_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363016
+    m_Key: passive.berserker.pursuit.b1_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363017
+    m_Key: passive.berserker.pursuit.b1_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363018
+    m_Key: passive.berserker.pursuit.b1_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363019
+    m_Key: passive.berserker.pursuit.b1_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363020
+    m_Key: passive.berserker.pursuit.b1_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363021
+    m_Key: passive.berserker.pursuit.b1_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363022
+    m_Key: passive.berserker.pursuit.b1_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363023
+    m_Key: passive.berserker.pursuit.b1_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363024
+    m_Key: passive.berserker.pursuit.b1_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363025
+    m_Key: passive.berserker.pursuit.b1_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363026
+    m_Key: passive.berserker.pursuit.b1_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363027
+    m_Key: passive.berserker.pursuit.b1_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363028
+    m_Key: passive.berserker.pursuit.b1_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363029
+    m_Key: passive.berserker.pursuit.b2_n00.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363030
+    m_Key: passive.berserker.pursuit.b2_n00.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363031
+    m_Key: passive.berserker.pursuit.b2_n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363032
+    m_Key: passive.berserker.pursuit.b2_n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363033
+    m_Key: passive.berserker.pursuit.b2_n02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363034
+    m_Key: passive.berserker.pursuit.b2_n02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363035
+    m_Key: passive.berserker.pursuit.b2_n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363036
+    m_Key: passive.berserker.pursuit.b2_n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363037
+    m_Key: passive.berserker.pursuit.b2_n04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363038
+    m_Key: passive.berserker.pursuit.b2_n04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363039
+    m_Key: passive.berserker.pursuit.b2_n05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363040
+    m_Key: passive.berserker.pursuit.b2_n05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363041
+    m_Key: passive.berserker.pursuit.b2_n06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363042
+    m_Key: passive.berserker.pursuit.b2_n06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363043
+    m_Key: passive.berserker.pursuit.b2_n07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363044
+    m_Key: passive.berserker.pursuit.b2_n07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363045
+    m_Key: passive.berserker.pursuit.b2_n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363046
+    m_Key: passive.berserker.pursuit.b2_n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363047
+    m_Key: passive.berserker.pursuit.b2_n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363048
+    m_Key: passive.berserker.pursuit.b2_n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363049
+    m_Key: passive.berserker.pursuit.b2_n10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363050
+    m_Key: passive.berserker.pursuit.b2_n10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363051
+    m_Key: passive.berserker.pursuit.b2_n11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363052
+    m_Key: passive.berserker.pursuit.b2_n11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363053
+    m_Key: passive.berserker.pursuit.b2_n12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363054
+    m_Key: passive.berserker.pursuit.b2_n12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363055
+    m_Key: rune.berserker.ruinleap.wide_impact.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363056
+    m_Key: rune.berserker.ruinleap.wide_impact.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363057
+    m_Key: rune.berserker.ruinleap.focused_wrath.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741059363058
+    m_Key: rune.berserker.ruinleap.focused_wrath.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751424
+    m_Key: rune.berserker.ruinleap.swift_leap.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751425
+    m_Key: rune.berserker.ruinleap.swift_leap.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751426
+    m_Key: rune.berserker.ruinleap.relentless_leap.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751427
+    m_Key: rune.berserker.ruinleap.relentless_leap.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751428
+    m_Key: rune.berserker.ruinleap.crushing_verdict.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751429
+    m_Key: rune.berserker.ruinleap.crushing_verdict.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751430
+    m_Key: rune.berserker.ruinleap.echoing_ruin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751431
+    m_Key: rune.berserker.ruinleap.echoing_ruin.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751432
+    m_Key: rune.berserker.bloodroar.swift_howl.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751433
+    m_Key: rune.berserker.bloodroar.swift_howl.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751434
+    m_Key: rune.berserker.bloodroar.frenzied_howl.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751435
+    m_Key: rune.berserker.bloodroar.frenzied_howl.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751436
+    m_Key: rune.berserker.bloodroar.enduring_roar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751437
+    m_Key: rune.berserker.bloodroar.enduring_roar.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751438
+    m_Key: rune.berserker.bloodroar.rapid_roar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751439
+    m_Key: rune.berserker.bloodroar.rapid_roar.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751440
+    m_Key: rune.berserker.bloodroar.overwhelming_roar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751441
+    m_Key: rune.berserker.bloodroar.overwhelming_roar.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751442
+    m_Key: rune.berserker.bloodroar.warding_roar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751443
+    m_Key: rune.berserker.bloodroar.warding_roar.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751444
+    m_Key: rune.berserker.executionspin.wide_arc.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751445
+    m_Key: rune.berserker.executionspin.wide_arc.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751446
+    m_Key: rune.berserker.executionspin.tight_arc.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751447
+    m_Key: rune.berserker.executionspin.tight_arc.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751448
+    m_Key: rune.berserker.executionspin.rapid_cycle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751449
+    m_Key: rune.berserker.executionspin.rapid_cycle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751450
+    m_Key: rune.berserker.executionspin.enduring_cycle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751451
+    m_Key: rune.berserker.executionspin.enduring_cycle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751452
+    m_Key: rune.berserker.executionspin.executioners_edge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751453
+    m_Key: rune.berserker.executionspin.executioners_edge.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751454
+    m_Key: rune.berserker.executionspin.elite_hunter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606741067751455
+    m_Key: rune.berserker.executionspin.elite_hunter.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

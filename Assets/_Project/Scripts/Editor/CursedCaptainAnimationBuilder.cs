@@ -1,0 +1,459 @@
+using System.IO;
+using System.Linq;
+using AshenVeil.Enemy;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEngine;
+
+namespace AshenVeil.EditorTools
+{
+    /// <summary>
+    /// Imports the Blender-rendered Cursed Captain Idle, Walk, Bayonet Stab and Dying Backwards
+    /// sets in eight directions and wires them to EnemyData_CursedCaptain.
+    /// </summary>
+    public static class CursedCaptainAnimationBuilder
+    {
+        private const string AttackSheetFolder =
+            "Assets/_Project/Art/Enemies/CursedCaptain/Attack";
+        private const string IdleSheetFolder =
+            "Assets/_Project/Art/Enemies/CursedCaptain/Idle";
+        private const string WalkSheetFolder =
+            "Assets/_Project/Art/Enemies/CursedCaptain/Walk";
+        private const string DeathSheetFolder =
+            "Assets/_Project/Art/Enemies/CursedCaptain/Death";
+        private const string AnimFolder =
+            "Assets/_Project/Animation/Enemies/CursedCaptain";
+        private const string ControllerPath =
+            AnimFolder + "/CursedCaptain_Attack.controller";
+        private const string EnemyDataPath =
+            "Assets/_Project/ScriptableObjects/Enemies/EnemyData_CursedCaptain.asset";
+
+        private const int AttackFrameCount = 24;
+        private const int IdleFrameCount = 64;
+        private const int WalkFrameCount = 41;
+        private const int DeathFrameCount = 64;
+        private const int PixelsPerUnit = 128;
+        private const float AttackFps = 24f;
+        private const float IdleFps = 15f;
+        private const float WalkFps = 30f;
+        private const float DeathFps = 15f;
+        private const float DeathPresentationSeconds = DeathFrameCount / DeathFps;
+        private const float MoveThreshold = 0.1f;
+
+        // Projected Blender world origin with the fixed 1.8891289 orthographic camera.
+        // Every direction and frame uses this exact pivot; never derive it from alpha bounds.
+        private static readonly Vector2 SharedPivot = new Vector2(0.5f, 0.342f);
+
+        private static readonly Vector2[] BlendPositions =
+        {
+            new Vector2(0.7071f, -0.7071f),  // SE
+            new Vector2(0f, -1f),            // S
+            new Vector2(-0.7071f, -0.7071f), // SW
+            new Vector2(-1f, 0f),            // W
+            new Vector2(-0.7071f, 0.7071f),  // NW
+            new Vector2(0f, 1f),             // N
+            new Vector2(0.7071f, 0.7071f),   // NE
+            new Vector2(1f, 0f),             // E
+        };
+
+        [MenuItem("AshenVeil/Sprites/Slice CursedCaptain Attack 8-Dir (8 sheets, 8x3)")]
+        public static void SliceCursedCaptainAttack8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{AttackSheetFolder}/CursedCaptain_Attack8_{suffix}.png",
+                    columns: 8,
+                    rows: 3,
+                    frameCount: AttackFrameCount,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: PixelsPerUnit,
+                    pivot: SharedPivot,
+                    namePrefix: $"CursedCaptain_Attack8_{suffix}_",
+                    maxTextureSize: 4096,
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Slice CursedCaptain Walk 8-Dir (8 sheets, 8x6)")]
+        public static void SliceCursedCaptainWalk8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{WalkSheetFolder}/CursedCaptain_Walk8_{suffix}.png",
+                    columns: 8,
+                    rows: 6,
+                    frameCount: WalkFrameCount,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: PixelsPerUnit,
+                    pivot: SharedPivot,
+                    namePrefix: $"CursedCaptain_Walk8_{suffix}_",
+                    maxTextureSize: 4096,
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Slice CursedCaptain Idle 8-Dir (8 sheets, 8x8)")]
+        public static void SliceCursedCaptainIdle8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{IdleSheetFolder}/CursedCaptain_Idle8_{suffix}.png",
+                    columns: 8,
+                    rows: 8,
+                    frameCount: IdleFrameCount,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: PixelsPerUnit,
+                    pivot: SharedPivot,
+                    namePrefix: $"CursedCaptain_Idle8_{suffix}_",
+                    maxTextureSize: 4096,
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Slice CursedCaptain Death 8-Dir (8 sheets, 8x8)")]
+        public static void SliceCursedCaptainDeath8()
+        {
+            foreach (string suffix in CharacterSheetSlicer.Walk8Suffixes)
+            {
+                CharacterSheetSlicer.SliceGrid(
+                    assetPath: $"{DeathSheetFolder}/CursedCaptain_Death8_{suffix}.png",
+                    columns: 8,
+                    rows: 8,
+                    frameCount: DeathFrameCount,
+                    cellWidth: 512,
+                    cellHeight: 512,
+                    pixelsPerUnit: PixelsPerUnit,
+                    pivot: SharedPivot,
+                    namePrefix: $"CursedCaptain_Death8_{suffix}_",
+                    maxTextureSize: 4096,
+                    compression: TextureImporterCompression.CompressedHQ);
+            }
+        }
+
+        [MenuItem("AshenVeil/Sprites/Build CursedCaptain Idle + Walk + Attack + Death Art (8-Dir)")]
+        public static void BuildCursedCaptainAttackArt()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("CursedCaptainAnimationBuilder must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            SliceCursedCaptainIdle8();
+            SliceCursedCaptainWalk8();
+            SliceCursedCaptainAttack8();
+            SliceCursedCaptainDeath8();
+            BuildAnimatorAssets();
+        }
+
+        private static void BuildAnimatorAssets()
+        {
+            EnsureFolder(AnimFolder);
+            string[] suffixes = CharacterSheetSlicer.Walk8Suffixes;
+            var idles = new AnimationClip[suffixes.Length];
+            var walks = new AnimationClip[suffixes.Length];
+            var attacks = new AnimationClip[suffixes.Length];
+            var deaths = new AnimationClip[suffixes.Length];
+
+            for (int i = 0; i < suffixes.Length; i++)
+            {
+                string suffix = suffixes[i];
+                string idleSheetPath =
+                    $"{IdleSheetFolder}/CursedCaptain_Idle8_{suffix}.png";
+                Sprite[] idleFrames = LoadFrames(idleSheetPath);
+                if (idleFrames.Length != IdleFrameCount)
+                {
+                    Debug.LogError($"CursedCaptainAnimationBuilder: '{idleSheetPath}' has "
+                        + $"{idleFrames.Length} sprites; expected {IdleFrameCount}. "
+                        + "Rendering/build stopped.");
+                    return;
+                }
+
+                string walkSheetPath =
+                    $"{WalkSheetFolder}/CursedCaptain_Walk8_{suffix}.png";
+                Sprite[] walkFrames = LoadFrames(walkSheetPath);
+                if (walkFrames.Length != WalkFrameCount)
+                {
+                    Debug.LogError($"CursedCaptainAnimationBuilder: '{walkSheetPath}' has "
+                        + $"{walkFrames.Length} sprites; expected {WalkFrameCount}. "
+                        + "Rendering/build stopped.");
+                    return;
+                }
+
+                string attackSheetPath =
+                    $"{AttackSheetFolder}/CursedCaptain_Attack8_{suffix}.png";
+                Sprite[] attackFrames = LoadFrames(attackSheetPath);
+                if (attackFrames.Length != AttackFrameCount)
+                {
+                    Debug.LogError($"CursedCaptainAnimationBuilder: '{attackSheetPath}' has "
+                        + $"{attackFrames.Length} sprites; expected {AttackFrameCount}. "
+                        + "Rendering/build stopped.");
+                    return;
+                }
+
+                string deathSheetPath =
+                    $"{DeathSheetFolder}/CursedCaptain_Death8_{suffix}.png";
+                Sprite[] deathFrames = LoadFrames(deathSheetPath);
+                if (deathFrames.Length != DeathFrameCount)
+                {
+                    Debug.LogError($"CursedCaptainAnimationBuilder: '{deathSheetPath}' has "
+                        + $"{deathFrames.Length} sprites; expected {DeathFrameCount}. "
+                        + "Rendering/build stopped.");
+                    return;
+                }
+
+                idles[i] = BuildClip(
+                    $"CursedCaptain_Idle8_{suffix}", idleFrames, IdleFps, true);
+                walks[i] = BuildClip(
+                    $"CursedCaptain_Walk8_{suffix}", walkFrames, WalkFps, true);
+                attacks[i] = BuildClip(
+                    $"CursedCaptain_Attack8_{suffix}", attackFrames, AttackFps, false);
+                deaths[i] = BuildClip(
+                    $"CursedCaptain_Death8_{suffix}", deathFrames, DeathFps, false);
+            }
+
+            AnimatorController controller =
+                AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+            if (controller == null)
+            {
+                controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            }
+
+            AnimatorControllerParameter[] oldParameters = controller.parameters;
+            for (int i = oldParameters.Length - 1; i >= 0; i--)
+            {
+                controller.RemoveParameter(oldParameters[i]);
+            }
+
+            AnimatorStateMachine stateMachine = controller.layers[0].stateMachine;
+            foreach (AnimatorStateTransition transition in stateMachine.anyStateTransitions)
+            {
+                stateMachine.RemoveAnyStateTransition(transition);
+            }
+            foreach (ChildAnimatorState child in stateMachine.states)
+            {
+                stateMachine.RemoveState(child.state);
+            }
+            foreach (Object subAsset in AssetDatabase.LoadAllAssetsAtPath(ControllerPath))
+            {
+                if (subAsset is BlendTree staleTree)
+                {
+                    Object.DestroyImmediate(staleTree, true);
+                }
+            }
+
+            // EnemyAnimator writes the locomotion/facing values. EnemyDeathPresentation sets the
+            // Dead bool once, then disables EnemyAnimator so the final Death frame holds.
+            controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            controller.AddParameter("DirX", AnimatorControllerParameterType.Float);
+            controller.AddParameter("DirY", AnimatorControllerParameterType.Float);
+            controller.AddParameter("LocomotionPlayback", AnimatorControllerParameterType.Float);
+            controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("Dead", AnimatorControllerParameterType.Bool);
+
+            AnimatorControllerParameter[] parameters = controller.parameters;
+            foreach (AnimatorControllerParameter parameter in parameters)
+            {
+                if (parameter.name == "DirY")
+                {
+                    parameter.defaultFloat = -1f;
+                }
+                else if (parameter.name == "LocomotionPlayback")
+                {
+                    parameter.defaultFloat = 1f;
+                }
+            }
+            controller.parameters = parameters;
+
+            AnimatorState idleState = stateMachine.AddState("Idle");
+            var idleTree = CreateDirectionTree("Idle8", idles);
+            AssetDatabase.AddObjectToAsset(idleTree, controller);
+            idleState.motion = idleTree;
+            stateMachine.defaultState = idleState;
+
+            AnimatorState walkState = stateMachine.AddState("Walk");
+            var walkTree = CreateDirectionTree("Walk8", walks);
+            AssetDatabase.AddObjectToAsset(walkTree, controller);
+            walkState.motion = walkTree;
+            walkState.speedParameterActive = true;
+            walkState.speedParameter = "LocomotionPlayback";
+
+            AnimatorState attackState = stateMachine.AddState("Attack");
+            var attackTree = CreateDirectionTree("Attack8", attacks);
+            AssetDatabase.AddObjectToAsset(attackTree, controller);
+            attackState.motion = attackTree;
+
+            AnimatorState deathState = stateMachine.AddState("Death");
+            var deathTree = CreateDirectionTree("Death8", deaths);
+            AssetDatabase.AddObjectToAsset(deathTree, controller);
+            deathState.motion = deathTree;
+
+            AnimatorStateTransition anyToDeath =
+                stateMachine.AddAnyStateTransition(deathState);
+            anyToDeath.hasExitTime = false;
+            anyToDeath.hasFixedDuration = true;
+            anyToDeath.duration = 0f;
+            anyToDeath.canTransitionToSelf = false;
+            anyToDeath.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+
+            AnimatorStateTransition idleToAttack = idleState.AddTransition(attackState);
+            idleToAttack.hasExitTime = false;
+            idleToAttack.hasFixedDuration = true;
+            idleToAttack.duration = 0f;
+            idleToAttack.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
+
+            AnimatorStateTransition walkToAttack = walkState.AddTransition(attackState);
+            walkToAttack.hasExitTime = false;
+            walkToAttack.hasFixedDuration = true;
+            walkToAttack.duration = 0f;
+            walkToAttack.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
+
+            AnimatorStateTransition attackToIdle = attackState.AddTransition(idleState);
+            attackToIdle.hasExitTime = true;
+            attackToIdle.exitTime = 1f;
+            attackToIdle.hasFixedDuration = true;
+            attackToIdle.duration = 0f;
+
+            AnimatorStateTransition idleToWalk = idleState.AddTransition(walkState);
+            idleToWalk.hasExitTime = false;
+            idleToWalk.hasFixedDuration = true;
+            idleToWalk.duration = 0f;
+            idleToWalk.AddCondition(
+                AnimatorConditionMode.Greater, MoveThreshold, "Speed");
+
+            AnimatorStateTransition walkToIdle = walkState.AddTransition(idleState);
+            walkToIdle.hasExitTime = false;
+            walkToIdle.hasFixedDuration = true;
+            walkToIdle.duration = 0f;
+            walkToIdle.AddCondition(
+                AnimatorConditionMode.Less, MoveThreshold, "Speed");
+
+            EditorUtility.SetDirty(controller);
+
+            var data = AssetDatabase.LoadAssetAtPath<EnemyData>(EnemyDataPath);
+            if (data == null)
+            {
+                Debug.LogError($"CursedCaptainAnimationBuilder: missing {EnemyDataPath}; "
+                    + "art assets were built but not wired.");
+                return;
+            }
+
+            var serialized = new SerializedObject(data);
+            serialized.FindProperty("animatorController").objectReferenceValue = controller;
+            serialized.FindProperty("tint").colorValue = Color.white;
+            serialized.FindProperty("useEightDirectionFacingHysteresis").boolValue = true;
+            serialized.FindProperty("directionHysteresisDegrees").floatValue = 6f;
+            serialized.FindProperty("deathPresentationSeconds").floatValue =
+                DeathPresentationSeconds;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            foreach (AnimationClip clip in idles)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
+            foreach (AnimationClip clip in walks)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
+            foreach (AnimationClip clip in attacks)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
+            foreach (AnimationClip clip in deaths)
+            {
+                AssetDatabase.SaveAssetIfDirty(clip);
+            }
+            AssetDatabase.SaveAssetIfDirty(controller);
+            AssetDatabase.SaveAssetIfDirty(data);
+            AssetDatabase.Refresh();
+
+            Debug.Log("CursedCaptainAnimationBuilder: configured 8 looping Idle clips "
+                + "(64 frames at 15fps), 8 looping Walk clips (41 frames at 30fps, "
+                + "LocomotionPlayback-scaled), and "
+                + "8 one-shot Bayonet Stab Attack clips (24 frames at 24fps), and "
+                + "8 one-shot Dying Backwards Death clips (64 frames at 15fps). Direct "
+                + "8-direction trees, zero-duration movement/attack transitions, white source "
+                + "tint, and 6-degree facing hysteresis are wired to EnemyData_CursedCaptain. "
+                + "Dead enters Death immediately from Any State and holds its final frame; the "
+                + "death presentation delay is matched to 4.267 seconds.");
+        }
+
+        private static BlendTree CreateDirectionTree(string name, AnimationClip[] clips)
+        {
+            var tree = new BlendTree
+            {
+                name = name,
+                blendType = BlendTreeType.SimpleDirectional2D,
+                blendParameter = "DirX",
+                blendParameterY = "DirY",
+                hideFlags = HideFlags.HideInHierarchy,
+            };
+            for (int i = 0; i < clips.Length; i++)
+            {
+                tree.AddChild(clips[i], BlendPositions[i]);
+            }
+            return tree;
+        }
+
+        private static Sprite[] LoadFrames(string sheetPath)
+        {
+            return AssetDatabase.LoadAllAssetsAtPath(sheetPath)
+                .OfType<Sprite>()
+                .OrderBy(sprite => sprite.name, System.StringComparer.Ordinal)
+                .ToArray();
+        }
+
+        private static AnimationClip BuildClip(
+            string clipName, Sprite[] frames, float framesPerSecond, bool loop)
+        {
+            var clip = new AnimationClip { name = clipName, frameRate = framesPerSecond };
+            var binding = EditorCurveBinding.PPtrCurve(
+                string.Empty, typeof(SpriteRenderer), "m_Sprite");
+            var keyframes = new ObjectReferenceKeyframe[frames.Length];
+            for (int i = 0; i < frames.Length; i++)
+            {
+                keyframes[i] = new ObjectReferenceKeyframe
+                {
+                    time = i / framesPerSecond,
+                    value = frames[i],
+                };
+            }
+            AnimationUtility.SetObjectReferenceCurve(clip, binding, keyframes);
+
+            AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.loopTime = loop;
+            AnimationUtility.SetAnimationClipSettings(clip, settings);
+
+            string clipPath = $"{AnimFolder}/{clipName}.anim";
+            AnimationClip existing = AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+            if (existing != null)
+            {
+                EditorUtility.CopySerialized(clip, existing);
+                return existing;
+            }
+
+            AssetDatabase.CreateAsset(clip, clipPath);
+            return clip;
+        }
+
+        private static void EnsureFolder(string folderPath)
+        {
+            if (AssetDatabase.IsValidFolder(folderPath))
+            {
+                return;
+            }
+
+            string parent = Path.GetDirectoryName(folderPath).Replace('\\', '/');
+            string leaf = Path.GetFileName(folderPath);
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, leaf);
+        }
+    }
+}

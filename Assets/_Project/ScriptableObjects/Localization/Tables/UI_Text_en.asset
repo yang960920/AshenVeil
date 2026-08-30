@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4130222081
-    m_Localized: 'Currently equipped:'
+    m_Localized: Currently Equipped
     m_Metadata:
       m_Items: []
   - m_Id: 4130222082
@@ -69,12 +69,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4151193603
-    m_Localized: 'Thank you for playing the AshenVeil demo!
+    m_Localized: 'Thank you for playing the ASHENVEIL demo!
 
       The Veilwarden
       has fallen, but the ash still whispers.
 
-      Wishlist AshenVeil to follow
+      Wishlist ASHENVEIL to follow
       the journey to launch.'
     m_Metadata:
       m_Items: []
@@ -490,6 +490,132 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 20707234718560256
     m_Localized: "RMB Equip \xB7 Shift+RMB Drop \xB7 RMB on equipped Unequip"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20707234718560257
+    m_Localized: Acquired Equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742762250240
+    m_Localized: Berserker Passive Tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776192
+    m_Localized: 'Passive Points: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776193
+    m_Localized: Level 50 Budget 49P / Purchasable 117P
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776194
+    m_Localized: "Drag to move \xB7 Mouse wheel to zoom \xB7 Click to purchase \xB7
+      K to close"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776195
+    m_Localized: Reset All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776196
+    m_Localized: 'Cost: 1 Point'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776197
+    m_Localized: Free region entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776198
+    m_Localized: Purchased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776199
+    m_Localized: Available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776200
+    m_Localized: Not enough passive points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776201
+    m_Localized: Not connected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776202
+    m_Localized: Skill Runes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776203
+    m_Localized: Acquired Runes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776204
+    m_Localized: 'Runes Owned: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776205
+    m_Localized: "Select a rune, then click a compatible slot \xB7 Right-click to
+      unequip \xB7 U to close"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776206
+    m_Localized: No runes acquired yet. Hidden runes can drop from enemies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776207
+    m_Localized: Select an acquired rune to preview its effect.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776208
+    m_Localized: Transform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776209
+    m_Localized: Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776210
+    m_Localized: Amplify
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776211
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776212
+    m_Localized: Unlocks at Lv {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776213
+    m_Localized: Rune equipped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776214
+    m_Localized: Rune unequipped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776215
+    m_Localized: This slot is still level-locked.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776216
+    m_Localized: This rune belongs to a different direction.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776217
+    m_Localized: This rune belongs to a different skill.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776218
+    m_Localized: This rune has not been acquired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776219
+    m_Localized: This rune is already equipped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776220
+    m_Localized: "Current \u2192 Preview"
     m_Metadata:
       m_Items: []
   references:

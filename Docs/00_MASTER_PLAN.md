@@ -1,8 +1,8 @@
-# AshenVeil Master Plan
+# ASHENVEIL Master Plan
 
 ## Project Identity
 
-- Title: **AshenVeil**
+- Official English title: **ASHENVEIL**
 - Genre: 2D Dark Fantasy Hack-and-Slash ARPG
 - Engine: Unity
 - IDE: VSCode

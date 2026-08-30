@@ -2,19 +2,21 @@
 
 ## Title
 
-**AshenVeil**
+Official localized display names (fixed 2026-08-13):
+
+| Locale | Official title |
+|---|---|
+| English | **ASHENVEIL** |
+| 한국어 | **잿빛 장막** |
+| 日本語 | **灰の帳** |
+| 简体中文 | **灰烬帷幕** |
+| 繁體中文 | **灰燼帷幕** |
+
+Use these exact forms in Steam localized app names, localized title text, capsule logos, trailers, and marketing. `AshenVeil` remains the internal project, namespace, tool-menu, filename, and save-folder identifier for compatibility.
 
 ## One-Line Pitch
 
 A fast 2D dark fantasy hack-and-slash ARPG where players cut through cursed hordes, collect randomized gear, and descend into ruined lands hidden behind the Ashen Veil.
-
-## Korean Meaning
-
-AshenVeil can be interpreted as:
-
-> 잿빛 장막
-
-This title is short, dark, and localization-friendly.
 
 ## Player Fantasy
 

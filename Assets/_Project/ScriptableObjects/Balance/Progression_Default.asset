@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ba6b8fcc804db6993cd1c330f75d1e, type: 3}
   m_Name: Progression_Default
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Progression.ProgressionData
-  maxLevel: 8
+  maxLevel: 50
   baseXpToNext: 20
-  xpGrowthPerLevel: 10
+  xpGrowthPerLevel: 6
   skillPointsPerLevel: 1
   attackPowerPerLevel: 1
   maxHealthPerLevel: 8

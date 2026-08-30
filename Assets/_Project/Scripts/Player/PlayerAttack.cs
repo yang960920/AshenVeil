@@ -52,6 +52,7 @@ namespace AshenVeil.Player
         private Health ownHealth;
         private PlayerAim aim;
         private PlayerSkillTree skillTree;
+        private PlayerStats stats;
         private float cooldownTimer;
 
         // In-flight melee swing: the player is committed (movement locked via IsAttacking) and
@@ -101,6 +102,8 @@ namespace AshenVeil.Player
             }
             // Optional: resolves enhancement nodes for the basic attack. Raw values are used when absent.
             skillTree = GetComponent<PlayerSkillTree>();
+            // Optional: critical/lifesteal stats. Attacks work without it (0% crit, 0% steal).
+            stats = GetComponent<PlayerStats>();
             if (aim == null)
             {
                 Debug.LogError("PlayerAttack requires a PlayerAim component on the same GameObject; attacks will use the +X direction fallback.", this);
@@ -234,6 +237,13 @@ namespace AshenVeil.Player
             filter.SetLayerMask(enemyLayers);
             filter.useTriggers = true;
 
+            // Critical/lifesteal stats come from the same effective pool the passives feed.
+            CombatStats effective = stats != null ? stats.EffectiveStats : null;
+            float critChance = effective != null ? effective.Get(StatType.CriticalChance) : 0f;
+            float critBonus = effective != null ? effective.Get(StatType.CriticalDamage) : 0f;
+            float lifeSteal = effective != null ? effective.Get(StatType.LifeSteal) : 0f;
+            float totalDealt = 0f;
+
             hitTargets.Clear();
             int count = Physics2D.OverlapBox(center, size, angle, filter, overlapBuffer);
             for (int i = 0; i < count; i++)
@@ -250,9 +260,19 @@ namespace AshenVeil.Player
                     // Defense is read per target. The floating text shows the post-defense outgoing
                     // damage; it is still NOT clamped against the target's remaining HP (C-1 decision).
                     float finalDamage = DamageCalculator.Calculate(attackValue, resolved.DamageMultiplier, target.Defense);
+                    if (DamageCalculator.RollCritical(critChance, Random.value))
+                    {
+                        finalDamage = DamageCalculator.ApplyCritical(finalDamage, critBonus);
+                    }
                     target.TakeDamage(finalDamage);
+                    totalDealt += finalDamage;
                     DamageTextPool.Spawn(target.transform.position, finalDamage);
                 }
+            }
+
+            if (totalDealt > 0f && lifeSteal > 0f && ownHealth != null)
+            {
+                ownHealth.Heal(DamageCalculator.LifeStealHeal(totalDealt, lifeSteal));
             }
         }
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using AshenVeil.Passives;
 using AshenVeil.Skills;
 
 namespace AshenVeil.Player
@@ -35,6 +36,9 @@ namespace AshenVeil.Player
         [Tooltip("Skill tree for this class (unlocks + enhancement nodes). Assign SkillTree_AshboundBerserker.")]
         [SerializeField] private SkillTreeData skillTree;
 
+        [Tooltip("Passive graph for this class. Assign PassiveTree_AshboundBerserker (built by AshenVeil > Setup > Build Berserker Passive Tree). May stay null for classes without a tree yet.")]
+        [SerializeField] private PassiveTreeData passiveTree;
+
         /// <summary>Localization key for the class name.</summary>
         public string ClassNameKey => classNameKey;
 
@@ -55,6 +59,9 @@ namespace AshenVeil.Player
 
         /// <summary>Skill tree for this class. May be null while a class has no tree yet.</summary>
         public SkillTreeData SkillTree => skillTree;
+
+        /// <summary>Passive graph for this class. May be null while a class has no passive tree yet.</summary>
+        public PassiveTreeData PassiveTree => passiveTree;
 
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()

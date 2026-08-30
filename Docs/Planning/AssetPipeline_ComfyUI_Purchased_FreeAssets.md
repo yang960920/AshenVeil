@@ -23,7 +23,7 @@
 | 로컬라이즈 | 한국어 미검수 92키 AI 초안, ja/zh 빈 테이블(영문 폴백) | 확인된 사실 |
 | 라이선스 기록 문서 | `Docs/16_ASSET_LICENSES.md` 존재(고정 포맷, 폰트 2건 등록) | 확인된 사실 |
 | AI 에셋 기록 문서 | `Docs/17_AI_GENERATED_ASSETS.md` 존재(고정 포맷, 현재 0건 "No AI-generated assets logged yet") | 확인된 사실 |
-| 식별/스토어 | companyName MongMaStudio, productName AshenVeil, applicationIdentifier 비어있음, Steamworks SDK 없음 | 확인된 사실 |
+| 식별/스토어 | companyName MongMaStudio, productName ASHENVEIL, applicationIdentifier 비어있음, Steamworks SDK 없음 | 2026-08-13 확인된 사실 |
 
 ---
 

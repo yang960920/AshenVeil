@@ -19,17 +19,23 @@ MonoBehaviour:
   contactDamage: 8
   attackCooldown: 1
   meleeRange: 1.5
-  xpReward: 10
+  xpReward: 6
   detectionRadius: 9
   deaggroRadius: 12
   tint: {r: 1, g: 1, b: 1, a: 1}
   scale: 1
   animatorController: {fileID: 9100000, guid: 57233e8d6a204a9896fa2455e70160e1, type: 2}
+  locomotionPlaybackMultiplier: 1
+  useEightDirectionFacingHysteresis: 0
+  directionHysteresisDegrees: 0
+  deathPresentationSeconds: 0
   keepDistance: 0
   fireRange: 0
   projectileDamage: 0
   projectileSpeed: 8
   projectileCooldown: 2.5
+  rangedAttackMoveLockDuration: 0
+  projectileSprite: {fileID: 0}
   explosionDamage: 0
   explosionRadius: 0
   auraRadius: 0
@@ -38,3 +44,4 @@ MonoBehaviour:
   pulseRadius: 0
   pulseInterval: 4
   isElite: 0
+  dropProfile: {fileID: 11400000, guid: 3b3474388c92e424bb3d39259e8b21c3, type: 2}

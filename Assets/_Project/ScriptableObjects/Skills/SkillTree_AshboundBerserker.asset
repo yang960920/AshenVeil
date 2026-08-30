@@ -30,8 +30,8 @@ MonoBehaviour:
       cost: 1
   - nodeId: berserker.ruin_leap
     skill: {fileID: 11400000, guid: 22b96d997cf8475e8c589705d434eccf, type: 2}
-    unlockCost: 1
-    unlockedByDefault: 0
+    unlockCost: 0
+    unlockedByDefault: 1
     enhancements:
     - nodeId: berserker.ruin_leap.distance
       nameKey: skilltree.ruin_leap.distance
@@ -45,8 +45,8 @@ MonoBehaviour:
       cost: 1
   - nodeId: berserker.blood_roar
     skill: {fileID: 11400000, guid: 97d5c563e10c46958e9e0559fa8a712e, type: 2}
-    unlockCost: 1
-    unlockedByDefault: 0
+    unlockCost: 0
+    unlockedByDefault: 1
     enhancements:
     - nodeId: berserker.blood_roar.power
       nameKey: skilltree.blood_roar.power
@@ -60,8 +60,8 @@ MonoBehaviour:
       cost: 1
   - nodeId: berserker.execution_spin
     skill: {fileID: 11400000, guid: b429e326ceb647ada66bd6c314a8cd86, type: 2}
-    unlockCost: 1
-    unlockedByDefault: 0
+    unlockCost: 0
+    unlockedByDefault: 1
     enhancements:
     - nodeId: berserker.execution_spin.damage
       nameKey: skilltree.execution_spin.damage

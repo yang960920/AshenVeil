@@ -42,7 +42,10 @@ namespace AshenVeil.Player
 
         /// <summary>Intended velocity from input (direction * speed), independent of physics collisions.
         /// PlayerAnimator reads this so an enemy shoving the player never triggers the walk animation.</summary>
-        public Vector2 PlannedVelocity => moveInput * moveSpeed;
+        public Vector2 PlannedVelocity => moveInput * moveSpeed * SkillMovementMultiplier;
+
+        private float SkillMovementMultiplier => caster != null
+            ? caster.CurrentMovementMultiplier : 1f;
 
         private void Awake()
         {
@@ -81,13 +84,13 @@ namespace AshenVeil.Player
             // committed facing. During the leap, SkillCaster moves the body itself; other casts
             // stay in place.
             bool committed = (attack != null && attack.IsAttacking)
-                || (caster != null && caster.IsBusy);
+                || (caster != null && caster.IsBusy && SkillMovementMultiplier <= 0f);
             moveInput = committed ? Vector2.zero : ReadMoveInput();
         }
 
         private void FixedUpdate()
         {
-            body.linearVelocity = ClampAgainstBlockers(moveInput * moveSpeed);
+            body.linearVelocity = ClampAgainstBlockers(moveInput * moveSpeed * SkillMovementMultiplier);
         }
 
         /// <summary>

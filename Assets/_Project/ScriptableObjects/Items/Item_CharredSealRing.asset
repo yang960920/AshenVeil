@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.charred_seal_ring
   displayNameKey: item.charred_seal_ring.name
   descriptionKey: item.charred_seal_ring.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 855c4aff281065a4b99e4bfb3a49a480, type: 3}
   rarity: 2
   equipmentSlot: 5
   requiredLevel: 1

@@ -1,5 +1,6 @@
 using UnityEngine;
 using AshenVeil.Combat;
+using AshenVeil.Loot;
 using AshenVeil.Core;
 using AshenVeil.Progression;
 using AshenVeil.UI;
@@ -54,6 +55,15 @@ namespace AshenVeil.Enemy
         [Tooltip("Distance beyond which an engaged enemy gives up and returns to idle after a short delay. 0 = never de-aggro (chase to death). Overwritten by the definition when one is applied.")]
         [SerializeField] private float deaggroRadius = 0f;
 
+        [Tooltip("Normalized viewport inset on the left, right, and top. Idle enemies must be this far inside the gameplay camera before they can notice the player.")]
+        [SerializeField, Range(0f, 0.25f)] private float viewEdgeInset = 0.02f;
+
+        [Tooltip("Normalized viewport area hidden by the bottom HUD. Enemies behind this area stay dormant and cannot begin attacks.")]
+        [SerializeField, Range(0f, 0.4f)] private float viewBottomInset = 0.18f;
+
+        [Tooltip("Brief reaction time after first becoming visible before an enemy may start an attack. Chasing can begin immediately.")]
+        [SerializeField] private float firstAttackDelay = 0.35f;
+
         private Rigidbody2D body;
         private Health ownHealth;
         private int obstacleMask;
@@ -65,6 +75,14 @@ namespace AshenVeil.Enemy
         private float speedBoostMultiplier = 1f;
         private float rangedAttackMoveLockUntil;
         private bool definitionApplied;
+        private Camera playerViewCamera;
+        private float firstAttackReadyAt;
+        private bool viewGateExempt;
+
+        // Visibility is queried by melee, ranged, pulse, and aggro code during the same frame.
+        // Cache the viewport projection so each enemy pays for it at most once per frame.
+        private int visibilityCacheFrame = -1;
+        private bool cachedPlayerViewVisibility;
 
         private enum AggroState { Idle, Combat, Returning }
         private AggroState aggroState = AggroState.Idle;
@@ -145,9 +163,22 @@ namespace AshenVeil.Enemy
         /// <summary>The chase target's Health, used by the behavior components on this prefab.</summary>
         public Health TargetHealth => targetHealth;
 
+        /// <summary>The currently applied roster definition, if any.</summary>
+        public EnemyData Definition => definition;
+
+        /// <summary>True only for enemies whose applied definition is explicitly elite.</summary>
+        public bool IsElite => definition != null && definition.IsElite;
+
         /// <summary>True once this enemy has detected the player and entered combat. Behavior
         /// components (ranged, pulse) gate their attacks on this so idle enemies never harm the player.</summary>
         public bool IsInCombat => aggroState == AggroState.Combat;
+
+        /// <summary>True when combat has started, the first-reaction delay has elapsed, and this
+        /// enemy is inside the player's actual gameplay viewport. Forced-combat summons bypass
+        /// the viewport gate because their encounter explicitly owns their activation.</summary>
+        public bool CanStartAttack => aggroState == AggroState.Combat
+            && Time.time >= firstAttackReadyAt
+            && (viewGateExempt || IsInsidePlayerView());
 
         /// <summary>True while a ranged attack's authored motion owns movement. Exposed read-only
         /// for behavior verification; only BeginRangedAttackMovementLock can extend the lock.</summary>
@@ -167,6 +198,8 @@ namespace AshenVeil.Enemy
             aggroState = AggroState.Combat;
             deaggroTimer = 0f;
             leashExempt = true;
+            viewGateExempt = true;
+            firstAttackReadyAt = Time.time;
         }
 
         /// <summary>Returns this enemy to the pre-combat idle state. Public for reset/regeneration
@@ -176,6 +209,8 @@ namespace AshenVeil.Enemy
             aggroState = AggroState.Idle;
             deaggroTimer = 0f;
             leashExempt = false;
+            viewGateExempt = false;
+            firstAttackReadyAt = 0f;
             flankUntil = 0f;
             noProgressTimer = 0f;
             bestDistanceToTarget = float.MaxValue;
@@ -220,6 +255,7 @@ namespace AshenVeil.Enemy
             // scene-placed ones, the summon point for boss adds.
             homePosition = transform.position;
             homeCaptured = true;
+            playerViewCamera = Camera.main;
 
             // Scene-placed variants: apply the inspector-assigned definition once.
             // Spawner-spawned instances already received ApplyDefinition right after Instantiate.
@@ -254,7 +290,7 @@ namespace AshenVeil.Enemy
         /// <summary>
         /// Specializes this instance from roster data: stats into Health and this controller,
         /// XP into XpReward, tint/scale into the visuals, and behavior parameters into the
-        /// dormant behavior components (ranged attack, death explosion, aura, pulse).
+        /// dormant behavior components (ranged attack, death explosion, aura, pulse, elite VFX).
         /// Called by EnemySpawner right after Instantiate, or from Start for scene-placed enemies.
         /// </summary>
         public void ApplyDefinition(EnemyData data)
@@ -287,6 +323,12 @@ namespace AshenVeil.Enemy
             if (xpReward != null)
             {
                 xpReward.Configure(data.XpReward);
+            }
+
+            LootDropper lootDropper = GetComponent<LootDropper>();
+            if (lootDropper != null)
+            {
+                lootDropper.Configure(data.DropProfile);
             }
 
             SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
@@ -330,6 +372,20 @@ namespace AshenVeil.Enemy
             if (deathPresentation != null)
             {
                 deathPresentation.Configure(data);
+            }
+
+            // Elite presentation is deliberately separate from the authored character sheets:
+            // it persists across Idle/Walk/Attack, fades independently on death, and stays
+            // completely absent from normal enemies. Add the component only to elite instances
+            // so the common prefab pays no per-frame cost for ordinary roster entries.
+            EliteAuraVfx eliteAuraVfx = GetComponent<EliteAuraVfx>();
+            if (eliteAuraVfx != null || data.IsElite)
+            {
+                if (eliteAuraVfx == null)
+                {
+                    eliteAuraVfx = gameObject.AddComponent<EliteAuraVfx>();
+                }
+                eliteAuraVfx.Configure(data);
             }
         }
 
@@ -399,7 +455,7 @@ namespace AshenVeil.Enemy
         private void TryMeleeAttack()
         {
             if (Time.timeScale == 0f || contactDamage <= 0f || attackTimer > 0f
-                || ownHealth.IsDead || aggroState != AggroState.Combat
+                || ownHealth.IsDead || !CanStartAttack
                 || target == null || targetHealth == null || targetHealth.IsDead)
             {
                 return;
@@ -427,8 +483,9 @@ namespace AshenVeil.Enemy
 
         /// <summary>
         /// Idle/Combat/Returning transitions. With detectionRadius == 0 the enemy is always in
-        /// combat (legacy global chase, used for tight tutorial rooms). With a positive radius it
-        /// idles until the player comes within detectionRadius AND is in line of sight, then
+        /// combat (legacy global chase, used only by explicit encounters). With a positive radius it
+        /// idles until the player comes within detectionRadius, is inside the gameplay viewport,
+        /// AND is in line of sight, then
         /// chases; if deaggroRadius is positive it gives up after staying beyond that radius from
         /// the player - OR beyond it from its own home (leash: a slowly-kited enemy must not be
         /// draggable across the map) - for DeaggroDelay seconds, then WALKS BACK to its home
@@ -442,7 +499,10 @@ namespace AshenVeil.Enemy
         {
             if (detectionRadius <= 0f)
             {
-                aggroState = AggroState.Combat;
+                if (aggroState != AggroState.Combat)
+                {
+                    EnterCombat(skipReactionDelay: true);
+                }
                 return;
             }
 
@@ -457,10 +517,9 @@ namespace AshenVeil.Enemy
 
             if (aggroState == AggroState.Idle)
             {
-                if (targetAlive && distance <= detectionRadius && HasLineOfSight())
+                if (CanAcquireTarget(targetAlive, distance))
                 {
-                    aggroState = AggroState.Combat;
-                    deaggroTimer = 0f;
+                    EnterCombat(skipReactionDelay: false);
                 }
                 return;
             }
@@ -468,10 +527,9 @@ namespace AshenVeil.Enemy
             if (aggroState == AggroState.Returning)
             {
                 // The player caught up mid-return: fight again instead of walking home immune.
-                if (targetAlive && distance <= detectionRadius && HasLineOfSight())
+                if (CanAcquireTarget(targetAlive, distance))
                 {
-                    aggroState = AggroState.Combat;
-                    deaggroTimer = 0f;
+                    EnterCombat(skipReactionDelay: false);
                     return;
                 }
                 if (Vector2.Distance(homePosition, transform.position) <= HomeArriveDistance)
@@ -508,6 +566,54 @@ namespace AshenVeil.Enemy
             {
                 deaggroTimer = 0f;
             }
+        }
+
+        private bool CanAcquireTarget(bool targetAlive, float distance)
+        {
+            return targetAlive
+                && distance <= detectionRadius
+                && IsInsidePlayerView()
+                && HasLineOfSight();
+        }
+
+        private void EnterCombat(bool skipReactionDelay)
+        {
+            aggroState = AggroState.Combat;
+            deaggroTimer = 0f;
+            firstAttackReadyAt = Time.time + (skipReactionDelay ? 0f : firstAttackDelay);
+        }
+
+        /// <summary>
+        /// Uses the gameplay camera viewport rather than SpriteRenderer.isVisible, because the
+        /// latter also counts the Scene view camera in the Editor. The larger bottom inset keeps
+        /// enemies covered by the HUD from waking or beginning an attack before the player can
+        /// actually see them. Line of sight remains a separate obstacle-layer test.
+        /// </summary>
+        private bool IsInsidePlayerView()
+        {
+            if (visibilityCacheFrame == Time.frameCount)
+            {
+                return cachedPlayerViewVisibility;
+            }
+
+            visibilityCacheFrame = Time.frameCount;
+            if (playerViewCamera == null || !playerViewCamera.isActiveAndEnabled)
+            {
+                playerViewCamera = Camera.main;
+            }
+
+            if (playerViewCamera == null)
+            {
+                cachedPlayerViewVisibility = false;
+                return false;
+            }
+
+            Vector3 viewport = playerViewCamera.WorldToViewportPoint(transform.position);
+            float topEdge = 1f - viewEdgeInset;
+            cachedPlayerViewVisibility = viewport.z > 0f
+                && viewport.x >= viewEdgeInset && viewport.x <= topEdge
+                && viewport.y >= viewBottomInset && viewport.y <= topEdge;
+            return cachedPlayerViewVisibility;
         }
 
         /// <summary>
@@ -790,6 +896,13 @@ namespace AshenVeil.Enemy
             {
                 Destroy(gameObject);
             }
+        }
+
+        private void OnValidate()
+        {
+            viewEdgeInset = Mathf.Clamp(viewEdgeInset, 0f, 0.25f);
+            viewBottomInset = Mathf.Clamp(viewBottomInset, viewEdgeInset, 0.4f);
+            firstAttackDelay = Mathf.Max(0f, firstAttackDelay);
         }
     }
 }

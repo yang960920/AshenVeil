@@ -81,10 +81,12 @@ namespace AshenVeil.Player
         private static readonly int DirYHash = Animator.StringToHash("DirY");
         private static readonly int AttackSpeedHash = Animator.StringToHash("AttackSpeed");
         private static readonly int QSkillHash = Animator.StringToHash("QSkill");
+        private static readonly int QSkillSpeedHash = Animator.StringToHash("QSkillSpeed");
         private static readonly int QSkillStateHash = Animator.StringToHash("QSkill");
         private static readonly int BuffSkillHash = Animator.StringToHash("BuffSkill");
         private static readonly int BuffSkillStateHash = Animator.StringToHash("BuffSkill");
         private static readonly int RSkillHash = Animator.StringToHash("RSkill");
+        private static readonly int RSkillSpeedHash = Animator.StringToHash("RSkillSpeed");
         private static readonly int RSkillStateHash = Animator.StringToHash("RSkill");
         private static readonly int WalkStateHash = Animator.StringToHash("Walk");
         private static readonly int IdleStateHash = Animator.StringToHash("Idle");
@@ -174,6 +176,8 @@ namespace AshenVeil.Player
             // Attack-speed items scale the swing: the Attack state's speed multiplier reads this
             // parameter, so the animation always matches PlayerAttack's scaled timers.
             animator.SetFloat(AttackSpeedHash, attack != null ? attack.AttackSpeed : 1f);
+            animator.SetFloat(QSkillSpeedHash, caster != null ? caster.LeapAnimationSpeed : 1f);
+            animator.SetFloat(RSkillSpeedHash, caster != null ? caster.RadialAnimationSpeed : 1f);
 
             // 8-direction heading: written only while there is real input, so the last direction
             // persists into the Walk/Idle trees. Frozen during the committed melee swing and the

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd1029872da8243449d4da2efc1f5f84, type: 3}
+  m_Name: Rune_RuinLeap_FocusedWrath
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Runes.SkillRuneData
+  runeId: berserker.rune.ruinleap.focused_wrath
+  nameKey: rune.berserker.ruinleap.focused_wrath.name
+  descKey: rune.berserker.ruinleap.focused_wrath.desc
+  icon: {fileID: 21300000, guid: eb6d992e74abd2e4faabfd916b2d3ff7, type: 3}
+  compatibleSkill: {fileID: 11400000, guid: 22b96d997cf8475e8c589705d434eccf, type: 2}
+  family: 0
+  rarity: 2
+  effects:
+  - kind: 3
+    value: -25
+    durationSeconds: 0
+  - kind: 12
+    value: 30
+    durationSeconds: 0

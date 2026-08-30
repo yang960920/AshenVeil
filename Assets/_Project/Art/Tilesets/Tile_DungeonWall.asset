@@ -9,31 +9,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a8a273029b848b990d96d77cf16693c, type: 3}
+  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Tile_DungeonWall
-  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.World.WallFaceTile
-  topSprites:
-  - {fileID: 21300000, guid: d72651ba1b3c41588c45e38df2574a9a, type: 3}
-  - {fileID: 21300000, guid: c18f09255d3a4f13a756072b571bc880, type: 3}
-  - {fileID: 21300000, guid: bed45a17ca044e96af4c0ad93f5c0cd1, type: 3}
-  - {fileID: 21300000, guid: 1d6b1141dd1643c7b7a0dcf66278e4ed, type: 3}
-  - {fileID: 21300000, guid: 2da7997ce2bf44b69da029ae4294ef82, type: 3}
-  - {fileID: 21300000, guid: 6b24e7dd4b41432983f6469944774884, type: 3}
-  - {fileID: 21300000, guid: ef090d23a2e94017acf2f8c8394ca7ad, type: 3}
-  - {fileID: 21300000, guid: 0b81d2b9738046a59c62de434ca19f21, type: 3}
-  - {fileID: 21300000, guid: 7ff55d4dd9eb4a92889f845b0a073e28, type: 3}
-  - {fileID: 21300000, guid: 32a1ac0c2d0f4cb5a5fa737c290fd2ab, type: 3}
-  - {fileID: 21300000, guid: 710e8eff5a48470490317f8a0c22e1db, type: 3}
-  - {fileID: 21300000, guid: aa5c9140b6e44d2baa3000a2c224f4c6, type: 3}
-  - {fileID: 21300000, guid: 4f5f7ed9156b40699ccc45c71daf285e, type: 3}
-  - {fileID: 21300000, guid: 0c6933c6f89d469492e5103c1c90d180, type: 3}
-  - {fileID: 21300000, guid: 68d89e885cd846e1880ed5c6e84862bc, type: 3}
-  - {fileID: 21300000, guid: a9d49c6f1cfc4ebbb9e0b14f7e14fbf1, type: 3}
-  topGridWidth: 4
-  topGridHeight: 4
-  faceSprites:
-  - {fileID: 21300000, guid: 89a9aaee8e1246f38dbd5cedc2cbd2b8, type: 3}
-  - {fileID: 21300000, guid: 2967ce09866e4b4886abf7986b656197, type: 3}
-  - {fileID: 21300000, guid: dff1e6da2de946aa8189d63ed9d6a8e6, type: 3}
-  - {fileID: 21300000, guid: 443193c58a834f7bac070b69e68facaa, type: 3}
-  colliderType: 2
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Color: {r: 0.07, g: 0.06, b: 0.09, a: 1}
+  m_Transform:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  m_InstancedGameObject: {fileID: 0}
+  m_Flags: 1
+  m_ColliderType: 1

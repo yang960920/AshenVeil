@@ -9,26 +9,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca35b2cf78174bb1852d2f790c3176be, type: 3}
+  m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: Tile_DungeonGround
-  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.World.PatternTile
-  sprites:
-  - {fileID: 21300000, guid: 2e49404bbe67492890bff1bb5b4d0310, type: 3}
-  - {fileID: 21300000, guid: a05808481ad544129ba7a3ed7218433b, type: 3}
-  - {fileID: 21300000, guid: 73bd23bbacd343e29d04a5fba99bf0f6, type: 3}
-  - {fileID: 21300000, guid: 440d2e7ba788400e93437b15bbf3e783, type: 3}
-  - {fileID: 21300000, guid: 213d6c8e1375483ebdaf25f0df084caa, type: 3}
-  - {fileID: 21300000, guid: 8b6fb1312713458c98840a9898a92fb3, type: 3}
-  - {fileID: 21300000, guid: 1ec89e93b63947b7a840d0ff11d7ae47, type: 3}
-  - {fileID: 21300000, guid: f3f5da99117b4675ad49b8222e68218a, type: 3}
-  - {fileID: 21300000, guid: 32596bd28c3d47d39a1cbd00a5e779ec, type: 3}
-  - {fileID: 21300000, guid: 0b4e568a3ff4463691cccd916272285e, type: 3}
-  - {fileID: 21300000, guid: d668cf00bff546fab9b02479fa386f49, type: 3}
-  - {fileID: 21300000, guid: 395c8172783346378891dca7676883ca, type: 3}
-  - {fileID: 21300000, guid: ce93a91a0a1548688782359552200c0f, type: 3}
-  - {fileID: 21300000, guid: 03d1a755170e4b159924b0f15e376eaa, type: 3}
-  - {fileID: 21300000, guid: 16745df434134cbb8049ddc910e7dddf, type: 3}
-  - {fileID: 21300000, guid: f1ea4d1aeff342aba582e01bae46cdf7, type: 3}
-  gridWidth: 4
-  gridHeight: 4
-  colliderType: 0
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Color: {r: 0.16, g: 0.14, b: 0.18, a: 1}
+  m_Transform:
+    e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
+    e10: 0
+    e11: 1
+    e12: 0
+    e13: 0
+    e20: 0
+    e21: 0
+    e22: 1
+    e23: 0
+    e30: 0
+    e31: 0
+    e32: 0
+    e33: 1
+  m_InstancedGameObject: {fileID: 0}
+  m_Flags: 1
+  m_ColliderType: 1

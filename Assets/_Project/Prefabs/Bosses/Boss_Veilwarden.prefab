@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 4000000000000000008}
   - component: {fileID: 4000000000000000009}
   - component: {fileID: 4000000000000000010}
+  - component: {fileID: 5055408717416837028}
+  - component: {fileID: 5530532002166869614}
   m_Layer: 8
   m_Name: Boss_Veilwarden
   m_TagString: Untagged
@@ -87,8 +89,9 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.55, g: 0.2, b: 0.65, a: 1}
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 14039413, guid: ccfc6fe7e8d14594889490f1242e4cfa, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -161,8 +164,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0.13643923}
+    oldSize: {x: 1.28, y: 1.28}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -180,7 +183,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3f1a9c4b2d6e8f0a1c3d5e7f9b0d2a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.Health
   maxHealth: 600
   defense: 4
@@ -194,7 +197,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc9ef3be253c4990ba917fe8e572b3b8, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Boss.BossController
   bossNameKey: boss.veilwarden.name
   bossId: veilwarden
@@ -228,9 +231,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cae3edb39ad841759e11ccd79c643d58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Progression.XpReward
-  xpAmount: 100
+  xpAmount: 150
 --- !u!114 &4000000000000000009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,11 +244,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63fe0b76efd27ec4190587e28f0719de, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.LootDropper
   lootTable: {fileID: 11400000, guid: 8d99c7f70ba345739e234d7c5b570a0c, type: 2}
   dropPrefab: {fileID: 3017169781720975417, guid: f6033008c107a174e85df91f2eeb7a16, type: 3}
   dropChance: 1
+  dropProfile: {fileID: 11400000, guid: 1df8ae86890cda541b1b5c389fe03d2b, type: 2}
+  registry: {fileID: 11400000, guid: adb5b4ae78ed07b4ea2d3ed7b568771f, type: 2}
+  runeDropPrefab: {fileID: 2635745861131624828, guid: 2463f8af39521f94b8a00b9d0a3d155f, type: 3}
 --- !u!114 &4000000000000000010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,8 +262,46 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e97c012fbae642859b163d5917dd89fd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.HitFlash
   spriteRenderer: {fileID: 4000000000000000003}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.08
+--- !u!95 &5055408717416837028
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4cbc447af56bd6242bae1186ec276013, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5530532002166869614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000000000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf1a9e89efda8f46ae5ff4ad108b31d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Boss.BossAnimator
+  animator: {fileID: 0}
+  body: {fileID: 0}
+  moveThreshold: 0.05
+  directionHysteresisDegrees: 7.5

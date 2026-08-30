@@ -43,6 +43,30 @@ namespace AshenVeil.UI
             { "item.heart_of_the_veil.desc", "A shard of the Veil itself. It is still beating." },
             { "item.kingsbane_ember.name", "Kingsbane Ember" },
             { "item.kingsbane_ember.desc", "An ember said to have unmade a king." },
+            { "item.last_cinders_verdict.name", "Last Cinder's Verdict" },
+            { "item.last_cinders_verdict.desc", "A headsman's axe that passes the final sentence of a dying pyre." },
+            { "item.gravetithe_brigandine.name", "Gravetithe Brigandine" },
+            { "item.gravetithe_brigandine.desc", "Each rivet marks a debt collected from the dead." },
+            { "item.furnace_saints_carapace.name", "Furnace Saint's Carapace" },
+            { "item.furnace_saints_carapace.desc", "The sealed furnace still burns behind its iron ribs." },
+            { "item.sootbound_handwraps.name", "Sootbound Handwraps" },
+            { "item.sootbound_handwraps.desc", "Plain wraps tightened by fighters who owned nothing but their fists." },
+            { "item.gallowsmith_gauntlets.name", "Gallowsmith Gauntlets" },
+            { "item.gallowsmith_gauntlets.desc", "Forged by a smith who measured every cuff against the condemned." },
+            { "item.hands_of_the_dying_forge.name", "Hands of the Dying Forge" },
+            { "item.hands_of_the_dying_forge.desc", "The forge died, but its heat still answers these gauntlets." },
+            { "item.houndstep_greaves.name", "Houndstep Greaves" },
+            { "item.houndstep_greaves.desc", "Greaves shaped for hunters who never let wounded prey rest." },
+            { "item.march_of_the_unburied.name", "March of the Unburied" },
+            { "item.march_of_the_unburied.desc", "Each step sounds like earth refusing another burial." },
+            { "item.blackcord_talisman.name", "Blackcord Talisman" },
+            { "item.blackcord_talisman.desc", "A crude iron tally worn by those with no crest to claim." },
+            { "item.emberglass_pendant.name", "Emberglass Pendant" },
+            { "item.emberglass_pendant.desc", "A sliver of fire cooled into glass without ever going dark." },
+            { "item.gravenail_band.name", "Gravenail Band" },
+            { "item.gravenail_band.desc", "A grave nail bent into a promise that outlived its maker." },
+            { "item.wraithglass_loop.name", "Wraithglass Loop" },
+            { "item.wraithglass_loop.desc", "Cold glass clouds whenever something unseen draws near." },
 
             // Skills
             { "skill.ash_cleave.name", "Ash Cleave" },
@@ -85,7 +109,8 @@ namespace AshenVeil.UI
             { "ui.inventory.bag_heading", "Bag · 6×4" },
             { "ui.inventory.hints", "RMB Equip · Shift+RMB Drop · RMB on equipped Unequip" },
             { "ui.equipment.title", "Equipment" },
-            { "ui.tooltip.equipped_heading", "Currently equipped:" },
+            { "ui.tooltip.equipped_heading", "Currently Equipped" },
+            { "ui.tooltip.acquired_heading", "Acquired Equipment" },
 
             // Item rarity names (tooltip rarity tag - paired with the marker glyph, design 2026-08-08)
             { "ui.rarity.common", "Common" },
@@ -103,6 +128,36 @@ namespace AshenVeil.UI
             { "ui.skilltree.state.available", "Available - click to learn" },
             { "ui.skilltree.state.insufficient", "Not enough skill points" },
             { "ui.skilltree.state.locked", "Locked - unlock the skill first" },
+            { "ui.passive.title", "Berserker Passive Tree" },
+            { "ui.passive.points", "Passive Points: {0}" },
+            { "ui.passive.budget", "Level 50 Budget 49P / Purchasable 117P" },
+            { "ui.passive.hints", "Drag to move · Mouse wheel to zoom · Click to purchase · K to close" },
+            { "ui.passive.reset", "Reset All" },
+            { "ui.passive.cost", "Cost: 1 Point" },
+            { "ui.passive.entry", "Free region entry" },
+            { "ui.passive.state.owned", "Purchased" },
+            { "ui.passive.state.available", "Available" },
+            { "ui.passive.state.insufficient", "Not enough passive points" },
+            { "ui.passive.state.locked", "Not connected" },
+            { "ui.rune.title", "Skill Runes" },
+            { "ui.rune.inventory", "Acquired Runes" },
+            { "ui.rune.owned", "Runes Owned: {0}" },
+            { "ui.rune.hints", "Select a rune, then click a compatible slot · Right-click to unequip · U to close" },
+            { "ui.rune.empty", "No runes acquired yet. Hidden runes can drop from enemies." },
+            { "ui.rune.select", "Select an acquired rune to preview its effect." },
+            { "ui.rune.family.transform", "Transform" },
+            { "ui.rune.family.operation", "Operation" },
+            { "ui.rune.family.amplify", "Amplify" },
+            { "ui.rune.slot.empty", "Empty" },
+            { "ui.rune.slot.locked", "Unlocks at Lv {0}" },
+            { "ui.rune.status.equipped", "Rune equipped." },
+            { "ui.rune.status.unequipped", "Rune unequipped." },
+            { "ui.rune.reject.locked", "This slot is still level-locked." },
+            { "ui.rune.reject.family", "This rune belongs to a different direction." },
+            { "ui.rune.reject.skill", "This rune belongs to a different skill." },
+            { "ui.rune.reject.not_owned", "This rune has not been acquired." },
+            { "ui.rune.reject.duplicate", "This rune is already equipped." },
+            { "ui.rune.compare", "Current → Preview" },
             { "ui.hud.level_prefix", "Lv. " },
 
             // Classes
@@ -142,7 +197,7 @@ namespace AshenVeil.UI
 
             // Demo ending
             { "ui.demoend.title", "The Veil Holds... For Now" },
-            { "ui.demoend.body", "Thank you for playing the AshenVeil demo!\nThe Veilwarden has fallen, but the ash still whispers.\nWishlist AshenVeil to follow the journey to launch." },
+            { "ui.demoend.body", "Thank you for playing the ASHENVEIL demo!\nThe Veilwarden has fallen, but the ash still whispers.\nWishlist ASHENVEIL to follow the journey to launch." },
             { "ui.demoend.wishlist", "Wishlist on Steam" },
             { "ui.demoend.continue", "Keep Playing" },
 
@@ -291,6 +346,8 @@ namespace AshenVeil.UI
             if (key.StartsWith("item.", System.StringComparison.Ordinal)) return "Item_Text";
             if (key.StartsWith("skill.", System.StringComparison.Ordinal)) return "Skill_Text";
             if (key.StartsWith("skilltree.", System.StringComparison.Ordinal)) return "Skill_Text";
+            if (key.StartsWith("passive.", System.StringComparison.Ordinal)) return "Skill_Text";
+            if (key.StartsWith("rune.", System.StringComparison.Ordinal)) return "Skill_Text";
             if (key.StartsWith("class.", System.StringComparison.Ordinal)) return "Class_Text";
             if (key.StartsWith("boss.", System.StringComparison.Ordinal)) return "Boss_Text";
             if (key.StartsWith("enemy.", System.StringComparison.Ordinal)) return "Enemy_Text";

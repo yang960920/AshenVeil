@@ -1,0 +1,19 @@
+{
+    "name": "AshenVeil.AIReferenceCapture.Editor",
+    "rootNamespace": "AshenVeil.Capture.Editor",
+    "references": [
+        "AshenVeil.Runtime",
+        "Unity.Recorder.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

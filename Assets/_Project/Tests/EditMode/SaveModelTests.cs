@@ -219,5 +219,22 @@ namespace AshenVeil.Tests.EditMode
             flask.SetCharges(-5);
             Assert.AreEqual(0, flask.Charges, "Restore must clamp negatives to 0.");
         }
+
+        [TestCase(5, 1f)]
+        [TestCase(4, 0.8f)]
+        [TestCase(3, 0.6f)]
+        [TestCase(2, 0.4f)]
+        [TestCase(1, 0.2f)]
+        [TestCase(0, 0f)]
+        public void PotionFlask_TotalFillNormalized_UsesOneFifthPerCharge(int charges, float expected)
+        {
+            var go = new GameObject("FlaskFillHolder");
+            created.Add(go);
+            PotionFlask flask = go.AddComponent<PotionFlask>();
+
+            flask.SetCharges(charges);
+
+            Assert.AreEqual(expected, flask.TotalFillNormalized, 0.0001f);
+        }
     }
 }

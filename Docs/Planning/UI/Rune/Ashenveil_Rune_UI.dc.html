@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#101014;font-family:'Noto Serif KR',serif;color:#c9ccd4}
+a{color:#e0a45c;text-decoration:none} a:hover{color:#ffce8f}
+</style>
+</helmet>
+<section id="rune-wireframe" style="padding:28px 30px 10px;width:1920px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:12px">
+    <div style="font-family:Cinzel,serif;font-size:15px;letter-spacing:3px;color:#8a7550">ASHENVEIL</div>
+    <div style="font-size:17px;font-weight:700;color:#d8dbe2">① 스킬 룬 관리 — 16:9 전체 화면 와이어프레임 (1920×1080)</div>
+    <div style="font-size:12px;color:#6d7480">Ashbound Berserker · Lv 26 기준 · Q/E/R 스킬당 슬롯 3 (변형·운용·증폭) · 기본 공격 제외 · 신규 액티브 없음</div>
+  </div>
+  <div style="position:relative;width:1920px;height:1080px;overflow:hidden;border:1px solid #2a2d35;background:radial-gradient(1250px 850px at 55% 40%, #15111a 0%, #0b0c11 55%, #07080b 100%)">
+    <div style="position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:9px 40px;border:1px solid #574a33;background:linear-gradient(180deg,#1a1712,#0e0d0a);text-align:center;pointer-events:none">
+      <div style="font-size:19px;font-weight:700;letter-spacing:8px;color:#e6c98d">스킬 룬</div>
+      <div style="font-family:Cinzel;font-size:10px;letter-spacing:4px;color:#8a7550;margin-top:1px">ASHENVEIL — SKILL RUNES</div>
+    </div>
+    <div style="position:absolute;top:22px;left:24px;display:flex;gap:10px;align-items:center;pointer-events:none">
+      <div style="width:34px;height:34px;border:1px solid #574a33;background:#14110c;display:flex;align-items:center;justify-content:center;color:#c96a2e;font-family:Cinzel;font-weight:700;font-size:15px">Æ</div>
+      <div>
+        <div style="font-family:Cinzel;font-size:12px;letter-spacing:2px;color:#c8a86a">ASHBOUND BERSERKER</div>
+        <div style="font-size:11px;color:#6d7480">데모 클래스 · <b style="color:#e0c48c">Lv 26</b> — 증폭 슬롯 Lv 35 잠김</div>
+      </div>
+    </div>
+    <div style="position:absolute;top:26px;right:84px;border:1px solid #3c3527;background:rgba(13,12,9,0.92);padding:8px 14px;font-size:12px;color:#a89e88">보유 룬 <b style="color:#e0c48c">12</b> / 20 &nbsp;·&nbsp; 활성 슬롯 <b style="color:#e0c48c">6</b> / 9</div>
+    <div style="position:absolute;top:22px;right:24px;width:40px;height:40px;border:1px solid #574a33;background:#14110c;display:flex;align-items:center;justify-content:center;color:#b0885a;font-size:16px;cursor:pointer">✕</div>
+
+    <div style="position:absolute;left:24px;top:84px;width:540px;bottom:24px;border:1px solid #2a2d35;background:rgba(13,13,17,0.9);padding:16px 18px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <div style="font-size:14px;font-weight:700;letter-spacing:3px;color:#b8a377">획득한 룬</div>
+        <div style="font-size:11.5px;color:#6d7480">히든 드롭 전용 · <b style="color:#e0c48c">12</b> / 20</div>
+      </div>
+      <div style="display:flex;gap:6px;margin:12px 0 14px;flex-wrap:wrap">
+        <div style="border:1px solid #b9762f;background:#241a10;color:#e0a45c;font-size:11px;padding:4px 10px">전체 12</div>
+        <div style="border:1px solid #2a2d35;color:#8a8272;font-size:11px;padding:4px 10px">Q 4</div>
+        <div style="border:1px solid #2a2d35;color:#8a8272;font-size:11px;padding:4px 10px">E 4</div>
+        <div style="border:1px solid #2a2d35;color:#8a8272;font-size:11px;padding:4px 10px">R 4</div>
+        <div style="width:1px;background:#2a2d35;margin:0 4px"></div>
+        <div style="border:1px solid #2a2d35;color:#8a8272;font-size:11px;padding:4px 10px">▲ 변형</div>
+        <div style="border:1px solid #2a2d35;color:#8a8272;font-size:11px;padding:4px 10px">◆ 운용</div>
+        <div style="border:1px solid #2a2d35;color:#8a8272;font-size:11px;padding:4px 10px">● 증폭</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+          <div style="position:relative;height:148px;border:1px solid {{t.border}};background:#111218;opacity:{{t.dim}};box-shadow:{{t.shadow}};padding:10px 8px;text-align:center">
+            <sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:6px;right:6px;font-size:9.5px;color:#0d0c09;background:#b8a377;padding:1px 6px;font-weight:700">장착 중</div>
+            </sc-if>
+            <svg width="42" height="42" viewBox="-21 -21 42 42" style="display:block;margin:4px auto 2px">
+              <circle r="19" fill="#14161b" stroke="#3a3527" stroke-width="1.5"></circle>
+              <sc-if value="{{t.isTri}}" hint-placeholder-val="{{ false }}"><path d="M0,-9 L8,6 L-8,6 Z" fill="{{t.skillC}}"></path></sc-if>
+              <sc-if value="{{t.isDia}}" hint-placeholder-val="{{ false }}"><path d="M0,-10 L9,0 L0,10 L-9,0 Z" fill="{{t.skillC}}"></path></sc-if>
+              <sc-if value="{{t.isAmp}}" hint-placeholder-val="{{ false }}"><circle r="5" fill="{{t.skillC}}"></circle><circle r="9" fill="none" stroke="{{t.skillC}}" stroke-width="1.4"></circle></sc-if>
+            </svg>
+            <div style="font-size:12px;font-weight:600;color:#d3c8ab;line-height:1.3">{{t.name}}</div>
+            <div style="display:flex;gap:5px;justify-content:center;margin-top:7px">
+              <div style="font-size:10px;font-weight:700;color:#0d0c09;background:{{t.skillC}};padding:0 6px">{{t.skill}}</div>
+              <div style="font-size:10px;color:#8a8272;border:1px solid #2f3138;padding:0 6px">{{t.orient}}</div>
+            </div>
+            <sc-if value="{{t.hasCapt}}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:10px;color:{{t.captC}};margin-top:6px">{{t.capt}}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-for list="{{emptyCells}}" as="ec" hint-placeholder-count="4">
+          <div style="height:148px;border:1px dashed #22242b;background:rgba(10,11,14,0.5);display:flex;align-items:center;justify-content:center;color:#33363f;font-size:11px">빈 칸</div>
+        </sc-for>
+      </div>
+      <div style="margin-top:auto;border-top:1px solid #22242b;padding-top:10px;font-size:11.5px;color:#8a8272">드래그 — <b style="color:#e0c48c">장착</b> · 우클릭 — <b style="color:#e0c48c">해제</b> · 더블클릭 — <b style="color:#e0c48c">호환 슬롯 자동 장착</b></div>
+    </div>
+
+    <div style="position:absolute;left:588px;top:84px;width:1308px">
+      <sc-for list="{{cards}}" as="cd" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:330px 1fr;border:1px solid #2a2d35;background:rgba(15,16,21,0.92);height:188px;margin-bottom:14px">
+          <div style="padding:18px 18px 0;border-right:1px solid #1d1f26">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:52px;height:52px;border:1px solid #6a5636;background:#14110c;display:flex;align-items:center;justify-content:center;font-family:Cinzel;font-weight:700;font-size:24px;color:#e0a45c;flex:none">{{cd.key}}</div>
+              <div>
+                <div style="font-size:17px;font-weight:700;color:#e6d3a8">{{cd.name}}</div>
+                <div style="font-size:11px;color:#6d7480;margin-top:2px">{{cd.tagline}}</div>
+              </div>
+            </div>
+            <div style="font-size:11.5px;color:#8a8272;margin-top:11px;line-height:1.65">{{cd.desc}}</div>
+            <div style="font-size:11px;color:#5c626d;margin-top:5px">{{cd.stats}} &nbsp;·&nbsp; 활성 슬롯 {{cd.active}}</div>
+          </div>
+          <div style="position:relative;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px">
+            <div style="position:absolute;left:-1px;top:59px;width:96%;height:2px;background:linear-gradient(90deg,#6a5636,#3a3527 72%,transparent)"></div>
+            <sc-for list="{{cd.slots}}" as="sl" hint-placeholder-count="3">
+              <div style="position:relative;text-align:center;width:220px">
+                <svg width="96" height="96" viewBox="-48 -48 96 96" style="display:block;margin:0 auto">
+                  <circle r="41" fill="none" stroke="{{sl.glowC}}" stroke-width="7" opacity="{{sl.glowOp}}"></circle>
+                  <sc-if value="{{sl.hasOut}}" hint-placeholder-val="{{ false }}">
+                    <circle r="37" fill="none" stroke="{{sl.outC}}" stroke-width="2" stroke-dasharray="{{sl.outDash}}"></circle>
+                  </sc-if>
+                  <circle r="30" fill="{{sl.fill}}" stroke="{{sl.ring}}" stroke-width="2.2"></circle>
+                  <circle r="25" fill="none" stroke="{{sl.ring}}" stroke-width="0.8" opacity="0.5"></circle>
+                  <sc-if value="{{sl.isTri}}" hint-placeholder-val="{{ false }}"><path d="M0,-11 L10,7 L-10,7 Z" fill="{{sl.glyphC}}"></path></sc-if>
+                  <sc-if value="{{sl.isDia}}" hint-placeholder-val="{{ false }}"><path d="M0,-12 L11,0 L0,12 L-11,0 Z" fill="{{sl.glyphC}}"></path></sc-if>
+                  <sc-if value="{{sl.isAmp}}" hint-placeholder-val="{{ false }}"><circle r="6" fill="{{sl.glyphC}}"></circle><circle r="10.5" fill="none" stroke="{{sl.glyphC}}" stroke-width="1.5"></circle></sc-if>
+                  <sc-if value="{{sl.lock}}" hint-placeholder-val="{{ false }}">
+                    <rect x="-8" y="-3" width="16" height="12" fill="none" stroke="#5c626d" stroke-width="2"></rect>
+                    <path d="M-5,-3 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#5c626d" stroke-width="2"></path>
+                  </sc-if>
+                  <sc-if value="{{sl.slash}}" hint-placeholder-val="{{ false }}"><line x1="-19" y1="-19" x2="19" y2="19" stroke="#a04a52" stroke-width="2.5"></line></sc-if>
+                  <sc-if value="{{sl.xmark}}" hint-placeholder-val="{{ false }}"><path d="M-8,-8 L8,8 M8,-8 L-8,8" stroke="#c25a63" stroke-width="3" fill="none"></path></sc-if>
+                </svg>
+                <div style="font-size:12.5px;color:#b8a377;font-weight:600">{{sl.title}} <span style="color:#5c626d;font-weight:400">· {{sl.unlock}}</span></div>
+                <div style="font-size:11.5px;color:{{sl.stateColor}};margin-top:2px;font-weight:600">{{sl.stateLabel}}</div>
+                <div style="font-size:10.5px;color:#5c626d;margin-top:1px">{{sl.detail}}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="position:absolute;left:588px;top:690px;width:1308px;bottom:24px;border:1px solid #2a2d35;background:rgba(13,13,17,0.92);padding:16px 20px;display:flex;gap:22px">
+      <div style="width:320px;flex:none;border:1px solid #3c3527;background:#0f0e0b;padding:14px 16px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <svg width="52" height="52" viewBox="-26 -26 52 52">
+            <circle r="24" fill="#14161b" stroke="#b9762f" stroke-width="2"></circle>
+            <path d="M0,-12 L11,0 L0,12 L-11,0 Z" fill="#e08033"></path>
+          </svg>
+          <div>
+            <div style="font-size:17px;font-weight:700;color:#eed9a8">잿불 속행</div>
+            <div style="display:flex;gap:5px;margin-top:4px">
+              <div style="font-size:10px;font-weight:700;color:#0d0c09;background:#e08033;padding:0 6px">Q</div>
+              <div style="font-size:10px;color:#8a8272;border:1px solid #2f3138;padding:0 6px">◆ 운용</div>
+              <div style="font-size:10px;color:#c96a2e;border:1px solid #6a4522;padding:0 6px">히든 드롭</div>
+            </div>
+          </div>
+        </div>
+        <div style="height:1px;background:#26231a;margin:12px 0"></div>
+        <div style="font-size:12.5px;color:#a8b4e0;line-height:1.8">발동 속도 15% 증가<br>시전 후 1.5초간 이동 속도 8% 증가<br>재사용 대기시간 0.8초 증가</div>
+        <div style="font-size:11px;color:#6d7480;margin-top:10px">획득 — 잿불 회랑 · 히든 몬스터 드롭</div>
+      </div>
+      <div style="display:flex;align-items:center;color:#6a5636;font-size:26px;flex:none">⟶</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+          <div style="font-size:14px;font-weight:700;color:#b8a377;letter-spacing:2px">장착 전후 비교 — Q 잿불 강타 <span style="color:#5c626d;font-weight:400;font-size:12px">(운용 슬롯 · 호환)</span></div>
+          <div style="font-size:11px;color:#6d7480">호환 슬롯 클릭 시 확정 · 교체 시 기존 룬 인벤토리 복귀</div>
+        </div>
+        <div style="display:grid;grid-template-columns:170px 1fr 34px 1fr 200px;font-size:12px;color:#6d7480;border-bottom:1px solid #26282f;padding:4px 0">
+          <div>항목</div><div>장착 전</div><div></div><div>장착 후</div><div>변화</div>
+        </div>
+        <sc-for list="{{cmpRows}}" as="cr" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:170px 1fr 34px 1fr 200px;align-items:center;font-size:13px;border-bottom:1px solid #1a1c22;padding:8px 0">
+            <div style="color:#9a917c">{{cr.label}}</div>
+            <div style="color:#c9ccd4">{{cr.before}}</div>
+            <div style="color:#5c626d">→</div>
+            <div style="color:#e6d3a8">{{cr.after}}</div>
+            <div style="color:{{cr.dcolor}};font-weight:600">{{cr.delta}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:1160px;top:498px;width:186px;pointer-events:none;z-index:50;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.7))">
+      <div style="border:1px solid #6b5a3a;background:linear-gradient(180deg,#221c12,#141009);padding:6px 10px;text-align:center">
+        <div style="font-size:12.5px;font-weight:700;color:#eed9a8">빈 슬롯 — 변형</div>
+      </div>
+      <div style="border:1px solid #3a3527;border-top:none;background:rgba(10,9,7,0.95);padding:7px 10px;font-size:11px;color:#a8b4e0;line-height:1.65">변형 룬 드래그 장착<br><span style="color:#8a8272">R 전용 · 우클릭 해제</span></div>
+    </div>
+
+    <sc-for list="{{annotations}}" as="a" hint-placeholder-count="4">
+      <div style="position:absolute;left:{{a.left}}px;top:{{a.top}}px;transform:translate(-50%,-100%);border:1px dashed #b97a33;background:rgba(8,8,10,0.9);color:#e8a04c;font-size:11px;padding:3px 9px;white-space:nowrap;pointer-events:none;z-index:40;border-radius:2px">{{a.label}}</div>
+    </sc-for>
+  </div>
+  <div style="font-size:11.5px;color:#5c626d;margin-top:10px">기준 상태 — 인벤토리에서 Q·운용 룬 "잿불 속행" 선택 중: Q 운용 슬롯=호환 가능, Q 변형 슬롯=방향 불일치, E 운용 슬롯=스킬 불일치(드래그 중 표시 예시). Lv 26이므로 증폭(Lv 35) 열 전체 잠김. 참고 이미지는 스킬 행-보조 슬롯 정보 구조만 차용, 프레임·아이콘·비율은 신규.</div>
+</section>
+<section id="rune-stateboard" style="padding:34px 30px 70px;width:1920px">
+  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:12px">
+    <div style="font-family:Cinzel,serif;font-size:15px;letter-spacing:3px;color:#8a7550">ASHENVEIL</div>
+    <div style="font-size:17px;font-weight:700;color:#d8dbe2">② 스킬 룬 UI — 상태별 컴포넌트 보드</div>
+    <div style="font-size:12px;color:#6d7480">슬롯 7상태 · 인벤토리 타일 4상태 · 방향·해금 규칙 · 비교 표기</div>
+  </div>
+  <div style="width:1920px;border:1px solid #2a2d35;background:#0c0d11;padding:28px 32px 32px">
+    <div style="font-size:13px;letter-spacing:3px;color:#b8a377;font-weight:600;margin-bottom:4px">A. 룬 슬롯 상태 (7)</div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #22242b">
+      <sc-for list="{{slotSpecs}}" as="sp" hint-placeholder-count="7">
+        <div style="text-align:center;padding:14px 10px 16px;border-left:1px dashed #1d1f26">
+          <svg width="96" height="96" viewBox="-48 -48 96 96" style="display:block;margin:0 auto">
+            <circle r="41" fill="none" stroke="{{sp.glowC}}" stroke-width="7" opacity="{{sp.glowOp}}"></circle>
+            <sc-if value="{{sp.hasOut}}" hint-placeholder-val="{{ false }}">
+              <circle r="37" fill="none" stroke="{{sp.outC}}" stroke-width="2" stroke-dasharray="{{sp.outDash}}"></circle>
+            </sc-if>
+            <circle r="30" fill="{{sp.fill}}" stroke="{{sp.ring}}" stroke-width="2.2"></circle>
+            <circle r="25" fill="none" stroke="{{sp.ring}}" stroke-width="0.8" opacity="0.5"></circle>
+            <sc-if value="{{sp.isTri}}" hint-placeholder-val="{{ false }}"><path d="M0,-11 L10,7 L-10,7 Z" fill="{{sp.glyphC}}"></path></sc-if>
+            <sc-if value="{{sp.isDia}}" hint-placeholder-val="{{ false }}"><path d="M0,-12 L11,0 L0,12 L-11,0 Z" fill="{{sp.glyphC}}"></path></sc-if>
+            <sc-if value="{{sp.isAmp}}" hint-placeholder-val="{{ false }}"><circle r="6" fill="{{sp.glyphC}}"></circle><circle r="10.5" fill="none" stroke="{{sp.glyphC}}" stroke-width="1.5"></circle></sc-if>
+            <sc-if value="{{sp.lock}}" hint-placeholder-val="{{ false }}">
+              <rect x="-8" y="-3" width="16" height="12" fill="none" stroke="#5c626d" stroke-width="2"></rect>
+              <path d="M-5,-3 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#5c626d" stroke-width="2"></path>
+            </sc-if>
+            <sc-if value="{{sp.slash}}" hint-placeholder-val="{{ false }}"><line x1="-19" y1="-19" x2="19" y2="19" stroke="#a04a52" stroke-width="2.5"></line></sc-if>
+            <sc-if value="{{sp.xmark}}" hint-placeholder-val="{{ false }}"><path d="M-8,-8 L8,8 M8,-8 L-8,8" stroke="#c25a63" stroke-width="3" fill="none"></path></sc-if>
+          </svg>
+          <div style="font-size:13px;font-weight:700;color:{{sp.stateColor}}">{{sp.stateLabel}}</div>
+          <div style="font-size:11px;color:#6d7480;margin-top:4px;line-height:1.6">{{sp.cond}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:560px 1fr 1fr;gap:28px;margin-top:28px">
+      <div>
+        <div style="font-size:13px;letter-spacing:3px;color:#b8a377;font-weight:600;margin-bottom:10px">B. 인벤토리 타일 상태 (4)</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+          <sc-for list="{{tileSpecs}}" as="ts" hint-placeholder-count="4">
+            <div style="position:relative;border:1px solid {{ts.border}};background:#111218;opacity:{{ts.dim}};box-shadow:{{ts.shadow}};padding:10px 6px;text-align:center">
+              <sc-if value="{{ts.hasBadge}}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:5px;right:5px;font-size:9px;color:#0d0c09;background:#b8a377;padding:0 5px;font-weight:700">장착 중</div>
+              </sc-if>
+              <svg width="36" height="36" viewBox="-18 -18 36 36" style="display:block;margin:2px auto">
+                <circle r="16" fill="#14161b" stroke="#3a3527" stroke-width="1.4"></circle>
+                <path d="M0,-8 L7,5 L-7,5 Z" fill="#e08033"></path>
+              </svg>
+              <div style="font-size:11px;color:#d3c8ab">잿불 파열</div>
+              <div style="font-size:11px;font-weight:700;color:{{ts.stateColor}};margin-top:6px">{{ts.stateLabel}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:11px;color:#6d7480;margin-top:10px;line-height:1.7">선택됨 — 잿불 주황 외곽 + 호환 슬롯 점선 강조 연동 · 장착 중 — 감광 + 황동 배지, 재장착 시 기존 슬롯에서 이동</div>
+      </div>
+      <div>
+        <div style="font-size:13px;letter-spacing:3px;color:#b8a377;font-weight:600;margin-bottom:10px">C. 슬롯 방향 · 해금 규칙</div>
+        <div style="border:1px solid #22242b;background:#0a0b0e;padding:14px 18px;font-size:12.5px;line-height:2.05;color:#9aa0ab">
+          <b style="color:#e0a45c">▲ 변형</b> — 스킬 형태·범위 변경 · 슬롯 1 · <b style="color:#e0c48c">시작부터</b><br>
+          <b style="color:#e0a45c">◆ 운용</b> — 발동 속도·기동 변경 · 슬롯 2 · <b style="color:#e0c48c">Lv 18</b><br>
+          <b style="color:#e0a45c">● 증폭</b> — 지속·버프 강도·쿨타임 증폭 · 슬롯 3 · <b style="color:#e0c48c">Lv 35</b><br>
+          <span style="color:#6d7480">스킬(Q/E/R)과 방향이 모두 일치해야 장착 가능 · 기본 공격은 룬 슬롯 없음</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;letter-spacing:3px;color:#b8a377;font-weight:600;margin-bottom:10px">D. 비교 표기 · 상호작용</div>
+        <div style="border:1px solid #22242b;background:#0a0b0e;padding:14px 18px;font-size:12.5px;line-height:2.05;color:#9aa0ab">
+          <b style="color:#e0c48c">▲ 향상</b> #E0C48C · <b style="color:#c25a63">▼ 페널티</b> #C25A63 · <b style="color:#5c626d">— 변화 없음</b><br>
+          드래그 장착 · 우클릭 해제 · 더블클릭 호환 슬롯 자동 장착<br>
+          불일치 드롭 — 반려 + ✕ 흔들림, 룬은 인벤토리 유지<br>
+          룬은 새 액티브 스킬을 추가하지 않음 — Q/E/R 수치·운용만 변경
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;characterLevel&quot;: {&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:26,&quot;min&quot;:1,&quot;max&quot;:50,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;룬 UI&quot;},
+  &quot;showAnnotations&quot;: {&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;룬 UI&quot;},
+  &quot;glowIntensity&quot;: {&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.55,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;룬 UI&quot;}
+}">
+class Component extends DCLogic {
+  slotStyle(state, orient){
+    const C={
+      empty:{fill:'#14161b',ring:'#6a5636',glyphC:'#454b57',out:null,dash:'none',glowC:'#000000',glowOp:0},
+      equipped:{fill:'#2b1c0e',ring:'#ffce8f',glyphC:'#f09d3c',out:null,dash:'none',glowC:'#e0812f',glowOp:0.5},
+      locked:{fill:'#0e0f13',ring:'#333945',glyphC:'#000000',out:null,dash:'none',glowC:'#000000',glowOp:0},
+      hover:{fill:'#1a1712',ring:'#ffdca3',glyphC:'#8a8272',out:'#ffdca3',dash:'none',glowC:'#ffb24d',glowOp:0.5},
+      compat:{fill:'#1a1712',ring:'#b9762f',glyphC:'#b9762f',out:'#e08033',dash:'5 6',glowC:'#e08033',glowOp:0.45},
+      skillx:{fill:'#141018',ring:'#4a3a3e',glyphC:'#3a3440',out:null,dash:'none',glowC:'#000000',glowOp:0},
+      dirx:{fill:'#14161b',ring:'#6a5636',glyphC:'#454b57',out:'#8a3d43',dash:'5 6',glowC:'#a04a52',glowOp:0.18}
+    }[state];
+    const g=this.props.glowIntensity!=null?this.props.glowIntensity:0.55;
+    const noGlyph = state==='locked'||state==='dirx';
+    return {
+      fill:C.fill, ring:C.ring, glyphC:C.glyphC,
+      hasOut:!!C.out, outC:C.out||'#000000', outDash:C.dash,
+      glowC:C.glowC, glowOp:+(C.glowOp*(g/0.55)).toFixed(2),
+      isTri:!noGlyph&&orient==='t', isDia:!noGlyph&&orient==='d', isAmp:!noGlyph&&orient==='a',
+      lock:state==='locked', slash:state==='skillx', xmark:state==='dirx'
+    };
+  }
+  renderVals(){
+    const lvl=this.props.characterLevel!=null?this.props.characterLevel:26;
+    const SLAB={empty:['빈 슬롯','#8a8272'],equipped:['장착됨','#ffce8f'],locked:['레벨 잠김','#5c626d'],hover:['Hover','#ffdca3'],compat:['호환 가능','#e08033'],skillx:['스킬 불일치','#a04a52'],dirx:['방향 불일치','#c25a63']};
+    const ORI=[['변형','t','시작'],['운용','d','Lv 18'],['증폭','a','Lv 35']];
+    const UNLOCK=[1,18,35];
+    const CARDS=[
+      {key:'Q',name:'잿불 강타',tagline:'화염 강타 — 잿불 공격 계열',desc:'전방 부채꼴을 도끼로 내리쳐 화염 피해를 주고 잿불 중첩을 남긴다.',stats:'범위 3.2m · 발동 0.45s · 쿨타임 6.0s',
+       states:['dirx','compat','empty'],details:['선택 룬 방향: 운용','잿불 속행 — 장착 미리보기','']},
+      {key:'E',name:'철의 포효',tagline:'방어 버프 — 철의 생존 계열',desc:'포효하여 5초간 방어도를 높이고 받는 피해를 줄인다.',stats:'지속 5.0s · 발동 0.30s · 쿨타임 12.0s',
+       states:['equipped','skillx','empty'],details:['무쇠 함성','Q 전용 룬 드래그 중 표시 예시','']},
+      {key:'R',name:'추격 돌진',tagline:'돌진 — 추격과 압박 계열',desc:'6m를 돌진하며 경로의 적을 둔화시킨다.',stats:'거리 6.0m · 발동 0.25s · 쿨타임 15.0s',
+       states:['hover','empty','empty'],details:['툴팁 표시 중','','']}
+    ];
+    const cards=CARDS.map(cd=>{
+      let active=0;
+      const slots=cd.states.map((st0,i)=>{
+        let st=st0;
+        if(lvl<UNLOCK[i]) st='locked';
+        else active++;
+        const detail = st==='locked' ? ('Lv '+UNLOCK[i]+' 도달 시 해금') : cd.details[i];
+        return Object.assign({title:ORI[i][0], unlock:ORI[i][2], stateLabel:SLAB[st][0], stateColor:SLAB[st][1], detail},
+          this.slotStyle(st, ORI[i][1]));
+      });
+      return Object.assign({}, cd, {slots, active:active+' / 3'});
+    });
+    const SK={Q:'#e08033',E:'#8fa3ad',R:'#d9a441'};
+    const T=(name,skill,ori,st)=>{
+      const base={name, skill, skillC:SK[skill],
+        orient:ori==='t'?'▲ 변형':(ori==='d'?'◆ 운용':'● 증폭'),
+        isTri:ori==='t', isDia:ori==='d', isAmp:ori==='a',
+        border:'#2a2d35', shadow:'none', dim:1, hasBadge:false, hasCapt:false, capt:'', captC:'#8a8272'};
+      if(st==='sel'){base.border='#e08033';base.shadow='0 0 16px rgba(224,128,51,0.3)';base.hasCapt=true;base.capt='선택됨';base.captC='#e08033';}
+      if(st==='eq'){base.dim=0.72;base.hasBadge=true;}
+      if(st==='hov'){base.border='#8a7550';base.shadow='0 0 10px rgba(255,220,163,0.15)';base.hasCapt=true;base.capt='Hover';base.captC='#ffdca3';}
+      return base;
+    };
+    const tiles=[
+      T('잿불 파열','Q','t',''), T('잿불 속행','Q','d','sel'), T('백열 증폭','Q','a',''),
+      T('무쇠 함성','E','t','eq'), T('견고한 맥박','E','d',''), T('강철 공명','E','a',''),
+      T('사냥의 낙인','R','t',''), T('추격 본능','R','d','hov'), T('압박 증폭','R','a',''),
+      T('재의 각인','Q','t',''), T('묵직한 고동','E','d',''), T('핏빛 추적','R','a','')
+    ];
+    const cmpRows=[
+      {label:'범위', before:'3.2m', after:'3.2m', delta:'— 변화 없음', dcolor:'#5c626d'},
+      {label:'발동 속도', before:'0.45s', after:'0.38s', delta:'▲ 15% 빨라짐', dcolor:'#e0c48c'},
+      {label:'버프 지속시간', before:'—', after:'—', delta:'— 해당 없음', dcolor:'#5c626d'},
+      {label:'이동속도 버프', before:'없음', after:'시전 후 +8% · 1.5s', delta:'▲ 신규 부여', dcolor:'#e0c48c'},
+      {label:'쿨타임', before:'6.0s', after:'6.8s', delta:'▼ +0.8s 페널티', dcolor:'#c25a63'}
+    ];
+    const SPEC=[
+      ['empty','d','해금됨 · 미장착 — 방향 글리프를 흐리게 표시'],
+      ['equipped','t','룬 장착 — 링·코어 잿불 발광'],
+      ['locked','a','해금 레벨 미달 — 자물쇠 표시 (시작 / Lv 18 / Lv 35)'],
+      ['hover','d','커서 진입 — 밝은 외곽 링 + 툴팁 표시'],
+      ['compat','d','선택·드래그 룬과 스킬·방향 일치 — 점선 링 1.6s 펄스'],
+      ['skillx','d','다른 스킬 전용 룬 — 슬래시 + 감광, 드롭 반려'],
+      ['dirx','d','같은 스킬 · 다른 방향 — ✕ 표시, 드롭 반려']
+    ];
+    const slotSpecs=SPEC.map(s=>Object.assign({stateLabel:SLAB[s[0]][0], stateColor:SLAB[s[0]][1], cond:s[2]}, this.slotStyle(s[0], s[1])));
+    const tileSpecs=[
+      Object.assign(T('잿불 파열','Q','t',''), {stateLabel:'기본', stateColor:'#8a8272'}),
+      Object.assign(T('잿불 파열','Q','t','hov'), {stateLabel:'Hover', stateColor:'#ffdca3'}),
+      Object.assign(T('잿불 파열','Q','t','sel'), {stateLabel:'선택됨', stateColor:'#e08033'}),
+      Object.assign(T('잿불 파열','Q','t','eq'), {stateLabel:'장착 중', stateColor:'#b8a377'})
+    ];
+    let annotations=[];
+    if(this.props.showAnnotations!==false){
+      annotations=[
+        {left:430, top:78, label:'획득한 룬 인벤토리 — 히든 드롭 · 필터'},
+        {left:1400, top:78, label:'Q/E/R 스킬 카드 — 스킬당 슬롯 3 (변형·운용·증폭)'},
+        {left:1770, top:502, label:'증폭 열 — Lv 35 해금 · 현재 Lv '+lvl+(lvl<35?' 잠김':' 해금됨')},
+        {left:1500, top:736, label:'장착 전후 효과 비교 — 확정 전 미리보기'}
+      ];
+    }
+    return {cards, tiles, emptyCells:[1,2,3,4,5,6,7,8], cmpRows, slotSpecs, tileSpecs, annotations};
+  }
+}
+</script>
+</body>
+</html>

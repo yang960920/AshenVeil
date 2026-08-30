@@ -19,9 +19,3 @@ MonoBehaviour:
     selectTriggerName: BuffSkill
     previewScale: 1
     previewFeetOffset: {x: 0, y: 0}
-  - classData: {fileID: 11400000, guid: 5afb25a8627c478485eb257d30487d90, type: 2}
-    previewAnimator: {fileID: 0}
-    idleStateName: Idle
-    selectTriggerName: 
-    previewScale: 1
-    previewFeetOffset: {x: 0, y: 0}

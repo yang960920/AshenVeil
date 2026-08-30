@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.ashen_knuckles
   displayNameKey: item.ashen_knuckles.name
   descriptionKey: item.ashen_knuckles.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e11f8328a34e5dd4fb2f9534b92200cb, type: 3}
   rarity: 1
   equipmentSlot: 2
   requiredLevel: 1

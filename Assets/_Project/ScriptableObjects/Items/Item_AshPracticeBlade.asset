@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.ash_practice_blade
   displayNameKey: item.ash_practice_blade.name
   descriptionKey: item.ash_practice_blade.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 503bf7d77d6deaa4a98c3bc1c0e27c4a, type: 3}
   rarity: 0
   equipmentSlot: 0
   requiredLevel: 1

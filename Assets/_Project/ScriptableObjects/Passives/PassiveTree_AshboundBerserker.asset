@@ -1,0 +1,2049 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6489bf0615592d743a75db3d1af42dcf, type: 3}
+  m_Name: PassiveTree_AshboundBerserker
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Passives.PassiveTreeData
+  treeKey: berserker
+  nodes:
+  - nodeId: berserker.passive.ember.entry
+    nameKey: passive.berserker.ember.entry
+    kind: 0
+    regionKey: ember
+    cost: 0
+    position: {x: -0, y: -210}
+    effects: []
+  - nodeId: berserker.passive.ember.b0.n00
+    nameKey: passive.berserker.ember.b0_n00
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -167.5, y: -230.6}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n01
+    nameKey: passive.berserker.ember.b0_n01
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -151.6, y: -279.9}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n02
+    nameKey: passive.berserker.ember.b0_n02
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -244.8, y: -282.6}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n03
+    nameKey: passive.berserker.ember.b0_n03
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: -280.8, y: -329.8}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 6
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n04
+    nameKey: passive.berserker.ember.b0_n04
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -220.3, y: -409.8}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n05
+    nameKey: passive.berserker.ember.b0_n05
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -315.9, y: -425.4}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n06
+    nameKey: passive.berserker.ember.b0_n06
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -397, y: -420.5}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n07
+    nameKey: passive.berserker.ember.b0_n07
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: -313.8, y: -529.8}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 6
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n08
+    nameKey: passive.berserker.ember.b0_n08
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -363.6, y: -579.4}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n09
+    nameKey: passive.berserker.ember.b0_n09
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -500.6, y: -520.7}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n10
+    nameKey: passive.berserker.ember.b0_n10
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: -439.3, y: -632}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 6
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n11
+    nameKey: passive.berserker.ember.b0_n11
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -403.5, y: -730.9}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b0.n12
+    nameKey: passive.berserker.ember.b0_n12
+    kind: 2
+    regionKey: ember
+    cost: 1
+    position: {x: -577.9, y: -646.6}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 25
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 1
+      operation: 0
+      value: -6
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n00
+    nameKey: passive.berserker.ember.b1_n00
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -20.7, y: -279.6}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n01
+    nameKey: passive.berserker.ember.b1_n01
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -27.7, y: -313.9}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n02
+    nameKey: passive.berserker.ember.b1_n02
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 50, y: -379.5}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n03
+    nameKey: passive.berserker.ember.b1_n03
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: 1.5, y: -424.5}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n04
+    nameKey: passive.berserker.ember.b1_n04
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -62.1, y: -463.7}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n05
+    nameKey: passive.berserker.ember.b1_n05
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 44.2, y: -533.2}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n06
+    nameKey: passive.berserker.ember.b1_n06
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 45.3, y: -567}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n07
+    nameKey: passive.berserker.ember.b1_n07
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: -83.4, y: -617.6}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n08
+    nameKey: passive.berserker.ember.b1_n08
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 4.8, y: -683.5}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n09
+    nameKey: passive.berserker.ember.b1_n09
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 92.5, y: -709.4}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n10
+    nameKey: passive.berserker.ember.b1_n10
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: -70.7, y: -776}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n11
+    nameKey: passive.berserker.ember.b1_n11
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: -58.7, y: -826.8}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b1.n12
+    nameKey: passive.berserker.ember.b1_n12
+    kind: 2
+    regionKey: ember
+    cost: 1
+    position: {x: 118, y: -857.4}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 20
+      condition: 1
+      conditionThresholdPercent: 35
+      conditionDurationSeconds: 0
+    - statType: 2
+      operation: 1
+      value: -10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n00
+    nameKey: passive.berserker.ember.b2_n00
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 185.4, y: -197.5}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n01
+    nameKey: passive.berserker.ember.b2_n01
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 193.2, y: -256.4}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n02
+    nameKey: passive.berserker.ember.b2_n02
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 181.5, y: -339}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n03
+    nameKey: passive.berserker.ember.b2_n03
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: 268, y: -318.6}
+    effects:
+    - statType: 6
+      operation: 0
+      value: 10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n04
+    nameKey: passive.berserker.ember.b2_n04
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 314.2, y: -358.9}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n05
+    nameKey: passive.berserker.ember.b2_n05
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 253.9, y: -466.3}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n06
+    nameKey: passive.berserker.ember.b2_n06
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 329, y: -459.4}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n07
+    nameKey: passive.berserker.ember.b2_n07
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: 436.8, y: -457.2}
+    effects:
+    - statType: 6
+      operation: 0
+      value: 10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n08
+    nameKey: passive.berserker.ember.b2_n08
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 352, y: -576.2}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n09
+    nameKey: passive.berserker.ember.b2_n09
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 372.4, y: -613.2}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n10
+    nameKey: passive.berserker.ember.b2_n10
+    kind: 1
+    regionKey: ember
+    cost: 1
+    position: {x: 541.6, y: -568.1}
+    effects:
+    - statType: 6
+      operation: 0
+      value: 10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n11
+    nameKey: passive.berserker.ember.b2_n11
+    kind: 0
+    regionKey: ember
+    cost: 1
+    position: {x: 479.2, y: -664.6}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.ember.b2.n12
+    nameKey: passive.berserker.ember.b2_n12
+    kind: 2
+    regionKey: ember
+    cost: 1
+    position: {x: 416.3, y: -766.8}
+    effects:
+    - statType: 5
+      operation: 0
+      value: 10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 6
+      operation: 0
+      value: 30
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 3
+      operation: 0
+      value: -8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.entry
+    nameKey: passive.berserker.iron.entry
+    kind: 0
+    regionKey: iron
+    cost: 0
+    position: {x: -181.9, y: 105}
+    effects: []
+  - nodeId: berserker.passive.iron.b0.n00
+    nameKey: passive.berserker.iron.b0_n00
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -146.4, y: 244.5}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n01
+    nameKey: passive.berserker.iron.b0_n01
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -98.1, y: 302.9}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n02
+    nameKey: passive.berserker.iron.b0_n02
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -134, y: 349}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n03
+    nameKey: passive.berserker.iron.b0_n03
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -229.5, y: 367.4}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n04
+    nameKey: passive.berserker.iron.b0_n04
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -173, y: 431.9}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n05
+    nameKey: passive.berserker.iron.b0_n05
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -158.6, y: 505.5}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n06
+    nameKey: passive.berserker.iron.b0_n06
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -292.9, y: 498.6}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n07
+    nameKey: passive.berserker.iron.b0_n07
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -274, y: 551.4}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n08
+    nameKey: passive.berserker.iron.b0_n08
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -188.6, y: 657.5}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n09
+    nameKey: passive.berserker.iron.b0_n09
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -325, y: 645}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n10
+    nameKey: passive.berserker.iron.b0_n10
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -387.4, y: 665.1}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n11
+    nameKey: passive.berserker.iron.b0_n11
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -247.3, y: 797.4}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b0.n12
+    nameKey: passive.berserker.iron.b0_n12
+    kind: 2
+    regionKey: iron
+    cost: 1
+    position: {x: -327, y: 803.2}
+    effects:
+    - statType: 2
+      operation: 1
+      value: 20
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 4
+      operation: 1
+      value: -8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n00
+    nameKey: passive.berserker.iron.b1_n00
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -233.2, y: 155.6}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n01
+    nameKey: passive.berserker.iron.b1_n01
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -292, y: 118.5}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n02
+    nameKey: passive.berserker.iron.b1_n02
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -326.7, y: 199.4}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n03
+    nameKey: passive.berserker.iron.b1_n03
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -339, y: 255.5}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 2
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n04
+    nameKey: passive.berserker.iron.b1_n04
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -427.2, y: 190.9}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n05
+    nameKey: passive.berserker.iron.b1_n05
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -477.4, y: 241.4}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n06
+    nameKey: passive.berserker.iron.b1_n06
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -448.4, y: 350}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n07
+    nameKey: passive.berserker.iron.b1_n07
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -550.2, y: 292.8}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 8
+      condition: 2
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 3
+  - nodeId: berserker.passive.iron.b1.n08
+    nameKey: passive.berserker.iron.b1_n08
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -627.7, y: 270.4}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n09
+    nameKey: passive.berserker.iron.b1_n09
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -576.5, y: 423.6}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n10
+    nameKey: passive.berserker.iron.b1_n10
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -656.4, y: 420}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 2
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n11
+    nameKey: passive.berserker.iron.b1_n11
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -768.6, y: 310.5}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b1.n12
+    nameKey: passive.berserker.iron.b1_n12
+    kind: 2
+    regionKey: iron
+    cost: 1
+    position: {x: -729.5, y: 465.8}
+    effects:
+    - statType: 1
+      operation: 0
+      value: 12
+      condition: 1
+      conditionThresholdPercent: 35
+      conditionDurationSeconds: 0
+    - statType: 0
+      operation: 1
+      value: -8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n00
+    nameKey: passive.berserker.iron.b2_n00
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -269.6, y: -25.5}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n01
+    nameKey: passive.berserker.iron.b2_n01
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -320.9, y: 7.6}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n02
+    nameKey: passive.berserker.iron.b2_n02
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -377, y: -75.7}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n03
+    nameKey: passive.berserker.iron.b2_n03
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -410.2, y: -71.5}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 1.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n04
+    nameKey: passive.berserker.iron.b2_n04
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -476.8, y: 15.6}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n05
+    nameKey: passive.berserker.iron.b2_n05
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -526.8, y: -66.5}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n06
+    nameKey: passive.berserker.iron.b2_n06
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -550.3, y: -128}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n07
+    nameKey: passive.berserker.iron.b2_n07
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -632.3, y: -2.3}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 1.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n08
+    nameKey: passive.berserker.iron.b2_n08
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -674.5, y: -31.2}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n09
+    nameKey: passive.berserker.iron.b2_n09
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -696.2, y: -173}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n10
+    nameKey: passive.berserker.iron.b2_n10
+    kind: 1
+    regionKey: iron
+    cost: 1
+    position: {x: -782.8, y: -57.6}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 1.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n11
+    nameKey: passive.berserker.iron.b2_n11
+    kind: 0
+    regionKey: iron
+    cost: 1
+    position: {x: -819.3, y: 11.4}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 0.5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.iron.b2.n12
+    nameKey: passive.berserker.iron.b2_n12
+    kind: 2
+    regionKey: iron
+    cost: 1
+    position: {x: -852.9, y: -184.2}
+    effects:
+    - statType: 7
+      operation: 0
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 1
+      operation: 0
+      value: 6
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 3
+      operation: 0
+      value: -8
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.entry
+    nameKey: passive.berserker.pursuit.entry
+    kind: 0
+    regionKey: pursuit
+    cost: 0
+    position: {x: 181.9, y: 105}
+    effects: []
+  - nodeId: berserker.passive.pursuit.b0.n00
+    nameKey: passive.berserker.pursuit.b0_n00
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 277.7, y: -64}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n01
+    nameKey: passive.berserker.pursuit.b0_n01
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 315.6, y: -41.3}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n02
+    nameKey: passive.berserker.pursuit.b0_n02
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 373.7, y: 12.5}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n03
+    nameKey: passive.berserker.pursuit.b0_n03
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 427, y: -72.7}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n04
+    nameKey: passive.berserker.pursuit.b0_n04
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 455.8, y: -93.1}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n05
+    nameKey: passive.berserker.pursuit.b0_n05
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 529.7, y: 11.5}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n06
+    nameKey: passive.berserker.pursuit.b0_n06
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 576, y: -51.8}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n07
+    nameKey: passive.berserker.pursuit.b0_n07
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 598, y: -146.9}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n08
+    nameKey: passive.berserker.pursuit.b0_n08
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 683.7, y: -21.7}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n09
+    nameKey: passive.berserker.pursuit.b0_n09
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 722.2, y: -11.4}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n10
+    nameKey: passive.berserker.pursuit.b0_n10
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 748.5, y: -179.4}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 4
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 3
+      operation: 0
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n11
+    nameKey: passive.berserker.pursuit.b0_n11
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 829.9, y: -91.1}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b0.n12
+    nameKey: passive.berserker.pursuit.b0_n12
+    kind: 2
+    regionKey: pursuit
+    cost: 1
+    position: {x: 866.8, y: 25}
+    effects:
+    - statType: 3
+      operation: 0
+      value: 15
+      condition: 3
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 3
+    - statType: 4
+      operation: 1
+      value: 10
+      condition: 3
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 3
+    - statType: 2
+      operation: 1
+      value: -10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n00
+    nameKey: passive.berserker.pursuit.b1_n00
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 221, y: 172.6}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n01
+    nameKey: passive.berserker.pursuit.b1_n01
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 280.6, y: 143.4}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n02
+    nameKey: passive.berserker.pursuit.b1_n02
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 349.9, y: 155.1}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n03
+    nameKey: passive.berserker.pursuit.b1_n03
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 339.6, y: 254.7}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n04
+    nameKey: passive.berserker.pursuit.b1_n04
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 398.3, y: 245.5}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n05
+    nameKey: passive.berserker.pursuit.b1_n05
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 495.8, y: 200.9}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n06
+    nameKey: passive.berserker.pursuit.b1_n06
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 474.4, y: 313.8}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n07
+    nameKey: passive.berserker.pursuit.b1_n07
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 506.2, y: 363.6}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n08
+    nameKey: passive.berserker.pursuit.b1_n08
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 629.9, y: 265.3}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n09
+    nameKey: passive.berserker.pursuit.b1_n09
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 626.1, y: 346.2}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n10
+    nameKey: passive.berserker.pursuit.b1_n10
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 615.3, y: 478.1}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 3
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n11
+    nameKey: passive.berserker.pursuit.b1_n11
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 745.1, y: 363.2}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 1
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b1.n12
+    nameKey: passive.berserker.pursuit.b1_n12
+    kind: 2
+    regionKey: pursuit
+    cost: 1
+    position: {x: 786, y: 362.4}
+    effects:
+    - statType: 8
+      operation: 0
+      value: 10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 2
+      operation: 1
+      value: -10
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n00
+    nameKey: passive.berserker.pursuit.b2_n00
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 137.8, y: 233.2}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n01
+    nameKey: passive.berserker.pursuit.b2_n01
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 96.9, y: 306}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n02
+    nameKey: passive.berserker.pursuit.b2_n02
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 141.4, y: 357.6}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n03
+    nameKey: passive.berserker.pursuit.b2_n03
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 220.6, y: 353.1}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 10
+      condition: 3
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 2
+  - nodeId: berserker.passive.pursuit.b2.n04
+    nameKey: passive.berserker.pursuit.b2_n04
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 172.9, y: 444.6}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n05
+    nameKey: passive.berserker.pursuit.b2_n05
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 162.1, y: 505.6}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n06
+    nameKey: passive.berserker.pursuit.b2_n06
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 289.1, y: 485.5}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n07
+    nameKey: passive.berserker.pursuit.b2_n07
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 275.7, y: 569.1}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 10
+      condition: 3
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 2
+  - nodeId: berserker.passive.pursuit.b2.n08
+    nameKey: passive.berserker.pursuit.b2_n08
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 186.5, y: 648.9}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n09
+    nameKey: passive.berserker.pursuit.b2_n09
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 329.1, y: 637.5}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n10
+    nameKey: passive.berserker.pursuit.b2_n10
+    kind: 1
+    regionKey: pursuit
+    cost: 1
+    position: {x: 390.4, y: 680.9}
+    effects:
+    - statType: 4
+      operation: 1
+      value: 10
+      condition: 3
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 2
+  - nodeId: berserker.passive.pursuit.b2.n11
+    nameKey: passive.berserker.pursuit.b2_n11
+    kind: 0
+    regionKey: pursuit
+    cost: 1
+    position: {x: 238.6, y: 783.9}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 2
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  - nodeId: berserker.passive.pursuit.b2.n12
+    nameKey: passive.berserker.pursuit.b2_n12
+    kind: 2
+    regionKey: pursuit
+    cost: 1
+    position: {x: 337.4, y: 804.7}
+    effects:
+    - statType: 0
+      operation: 1
+      value: 15
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 4
+      operation: 1
+      value: 5
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+    - statType: 2
+      operation: 1
+      value: -12
+      condition: 0
+      conditionThresholdPercent: 0
+      conditionDurationSeconds: 0
+  edges:
+  - nodeA: berserker.passive.ember.entry
+    nodeB: berserker.passive.ember.b0.n00
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n00
+    nodeB: berserker.passive.ember.b0.n01
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n01
+    nodeB: berserker.passive.ember.b0.n02
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n02
+    nodeB: berserker.passive.ember.b0.n03
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n03
+    nodeB: berserker.passive.ember.b0.n04
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n04
+    nodeB: berserker.passive.ember.b0.n05
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n05
+    nodeB: berserker.passive.ember.b0.n06
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n06
+    nodeB: berserker.passive.ember.b0.n07
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n07
+    nodeB: berserker.passive.ember.b0.n08
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n08
+    nodeB: berserker.passive.ember.b0.n09
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n09
+    nodeB: berserker.passive.ember.b0.n10
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n10
+    nodeB: berserker.passive.ember.b0.n11
+    isCross: 0
+  - nodeA: berserker.passive.ember.b0.n11
+    nodeB: berserker.passive.ember.b0.n12
+    isCross: 0
+  - nodeA: berserker.passive.ember.entry
+    nodeB: berserker.passive.ember.b1.n00
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n00
+    nodeB: berserker.passive.ember.b1.n01
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n01
+    nodeB: berserker.passive.ember.b1.n02
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n02
+    nodeB: berserker.passive.ember.b1.n03
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n03
+    nodeB: berserker.passive.ember.b1.n04
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n04
+    nodeB: berserker.passive.ember.b1.n05
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n05
+    nodeB: berserker.passive.ember.b1.n06
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n06
+    nodeB: berserker.passive.ember.b1.n07
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n07
+    nodeB: berserker.passive.ember.b1.n08
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n08
+    nodeB: berserker.passive.ember.b1.n09
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n09
+    nodeB: berserker.passive.ember.b1.n10
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n10
+    nodeB: berserker.passive.ember.b1.n11
+    isCross: 0
+  - nodeA: berserker.passive.ember.b1.n11
+    nodeB: berserker.passive.ember.b1.n12
+    isCross: 0
+  - nodeA: berserker.passive.ember.entry
+    nodeB: berserker.passive.ember.b2.n00
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n00
+    nodeB: berserker.passive.ember.b2.n01
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n01
+    nodeB: berserker.passive.ember.b2.n02
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n02
+    nodeB: berserker.passive.ember.b2.n03
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n03
+    nodeB: berserker.passive.ember.b2.n04
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n04
+    nodeB: berserker.passive.ember.b2.n05
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n05
+    nodeB: berserker.passive.ember.b2.n06
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n06
+    nodeB: berserker.passive.ember.b2.n07
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n07
+    nodeB: berserker.passive.ember.b2.n08
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n08
+    nodeB: berserker.passive.ember.b2.n09
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n09
+    nodeB: berserker.passive.ember.b2.n10
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n10
+    nodeB: berserker.passive.ember.b2.n11
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n11
+    nodeB: berserker.passive.ember.b2.n12
+    isCross: 0
+  - nodeA: berserker.passive.iron.entry
+    nodeB: berserker.passive.iron.b0.n00
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n00
+    nodeB: berserker.passive.iron.b0.n01
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n01
+    nodeB: berserker.passive.iron.b0.n02
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n02
+    nodeB: berserker.passive.iron.b0.n03
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n03
+    nodeB: berserker.passive.iron.b0.n04
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n04
+    nodeB: berserker.passive.iron.b0.n05
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n05
+    nodeB: berserker.passive.iron.b0.n06
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n06
+    nodeB: berserker.passive.iron.b0.n07
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n07
+    nodeB: berserker.passive.iron.b0.n08
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n08
+    nodeB: berserker.passive.iron.b0.n09
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n09
+    nodeB: berserker.passive.iron.b0.n10
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n10
+    nodeB: berserker.passive.iron.b0.n11
+    isCross: 0
+  - nodeA: berserker.passive.iron.b0.n11
+    nodeB: berserker.passive.iron.b0.n12
+    isCross: 0
+  - nodeA: berserker.passive.iron.entry
+    nodeB: berserker.passive.iron.b1.n00
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n00
+    nodeB: berserker.passive.iron.b1.n01
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n01
+    nodeB: berserker.passive.iron.b1.n02
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n02
+    nodeB: berserker.passive.iron.b1.n03
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n03
+    nodeB: berserker.passive.iron.b1.n04
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n04
+    nodeB: berserker.passive.iron.b1.n05
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n05
+    nodeB: berserker.passive.iron.b1.n06
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n06
+    nodeB: berserker.passive.iron.b1.n07
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n07
+    nodeB: berserker.passive.iron.b1.n08
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n08
+    nodeB: berserker.passive.iron.b1.n09
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n09
+    nodeB: berserker.passive.iron.b1.n10
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n10
+    nodeB: berserker.passive.iron.b1.n11
+    isCross: 0
+  - nodeA: berserker.passive.iron.b1.n11
+    nodeB: berserker.passive.iron.b1.n12
+    isCross: 0
+  - nodeA: berserker.passive.iron.entry
+    nodeB: berserker.passive.iron.b2.n00
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n00
+    nodeB: berserker.passive.iron.b2.n01
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n01
+    nodeB: berserker.passive.iron.b2.n02
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n02
+    nodeB: berserker.passive.iron.b2.n03
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n03
+    nodeB: berserker.passive.iron.b2.n04
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n04
+    nodeB: berserker.passive.iron.b2.n05
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n05
+    nodeB: berserker.passive.iron.b2.n06
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n06
+    nodeB: berserker.passive.iron.b2.n07
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n07
+    nodeB: berserker.passive.iron.b2.n08
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n08
+    nodeB: berserker.passive.iron.b2.n09
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n09
+    nodeB: berserker.passive.iron.b2.n10
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n10
+    nodeB: berserker.passive.iron.b2.n11
+    isCross: 0
+  - nodeA: berserker.passive.iron.b2.n11
+    nodeB: berserker.passive.iron.b2.n12
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.entry
+    nodeB: berserker.passive.pursuit.b0.n00
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n00
+    nodeB: berserker.passive.pursuit.b0.n01
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n01
+    nodeB: berserker.passive.pursuit.b0.n02
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n02
+    nodeB: berserker.passive.pursuit.b0.n03
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n03
+    nodeB: berserker.passive.pursuit.b0.n04
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n04
+    nodeB: berserker.passive.pursuit.b0.n05
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n05
+    nodeB: berserker.passive.pursuit.b0.n06
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n06
+    nodeB: berserker.passive.pursuit.b0.n07
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n07
+    nodeB: berserker.passive.pursuit.b0.n08
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n08
+    nodeB: berserker.passive.pursuit.b0.n09
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n09
+    nodeB: berserker.passive.pursuit.b0.n10
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n10
+    nodeB: berserker.passive.pursuit.b0.n11
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b0.n11
+    nodeB: berserker.passive.pursuit.b0.n12
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.entry
+    nodeB: berserker.passive.pursuit.b1.n00
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n00
+    nodeB: berserker.passive.pursuit.b1.n01
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n01
+    nodeB: berserker.passive.pursuit.b1.n02
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n02
+    nodeB: berserker.passive.pursuit.b1.n03
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n03
+    nodeB: berserker.passive.pursuit.b1.n04
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n04
+    nodeB: berserker.passive.pursuit.b1.n05
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n05
+    nodeB: berserker.passive.pursuit.b1.n06
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n06
+    nodeB: berserker.passive.pursuit.b1.n07
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n07
+    nodeB: berserker.passive.pursuit.b1.n08
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n08
+    nodeB: berserker.passive.pursuit.b1.n09
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n09
+    nodeB: berserker.passive.pursuit.b1.n10
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n10
+    nodeB: berserker.passive.pursuit.b1.n11
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b1.n11
+    nodeB: berserker.passive.pursuit.b1.n12
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.entry
+    nodeB: berserker.passive.pursuit.b2.n00
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n00
+    nodeB: berserker.passive.pursuit.b2.n01
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n01
+    nodeB: berserker.passive.pursuit.b2.n02
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n02
+    nodeB: berserker.passive.pursuit.b2.n03
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n03
+    nodeB: berserker.passive.pursuit.b2.n04
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n04
+    nodeB: berserker.passive.pursuit.b2.n05
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n05
+    nodeB: berserker.passive.pursuit.b2.n06
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n06
+    nodeB: berserker.passive.pursuit.b2.n07
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n07
+    nodeB: berserker.passive.pursuit.b2.n08
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n08
+    nodeB: berserker.passive.pursuit.b2.n09
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n09
+    nodeB: berserker.passive.pursuit.b2.n10
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n10
+    nodeB: berserker.passive.pursuit.b2.n11
+    isCross: 0
+  - nodeA: berserker.passive.pursuit.b2.n11
+    nodeB: berserker.passive.pursuit.b2.n12
+    isCross: 0
+  - nodeA: berserker.passive.ember.b2.n05
+    nodeB: berserker.passive.pursuit.b0.n05
+    isCross: 1
+  - nodeA: berserker.passive.pursuit.b2.n05
+    nodeB: berserker.passive.iron.b0.n05
+    isCross: 1
+  - nodeA: berserker.passive.iron.b2.n05
+    nodeB: berserker.passive.ember.b0.n05
+    isCross: 1
+  startNodeIds:
+  - berserker.passive.ember.entry
+  - berserker.passive.iron.entry
+  - berserker.passive.pursuit.entry

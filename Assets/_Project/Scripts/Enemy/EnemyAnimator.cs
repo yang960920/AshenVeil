@@ -143,6 +143,15 @@ namespace AshenVeil.Enemy
                 return;
             }
 
+            // Direct-rendered asymmetric sets must never blend two camera angles during a
+            // swing. Movement already uses hysteresis, but a contact hit supplies its own raw
+            // player direction; snap that direction immediately to the nearest authored sector
+            // and latch it so the next velocity update continues from the attack facing.
+            if (useEightDirectionFacingHysteresis && direction.sqrMagnitude > 0.0001f)
+            {
+                direction = QuantizeFacingToNearestDirection(direction);
+            }
+
             animator.SetFloat(DirXHash, direction.x);
             animator.SetFloat(DirYHash, direction.y);
             animator.SetTrigger(AttackHash);
@@ -243,6 +252,20 @@ namespace AshenVeil.Enemy
                 }
             }
 
+            float snappedRadians = facingSector * DirectionSectorDegrees * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(snappedRadians), Mathf.Sin(snappedRadians));
+        }
+
+        private Vector2 QuantizeFacingToNearestDirection(Vector2 direction)
+        {
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            if (angle < 0f)
+            {
+                angle += 360f;
+            }
+
+            facingSector = Mathf.RoundToInt(angle / DirectionSectorDegrees) % DirectionCount;
+            facingSectorInitialized = true;
             float snappedRadians = facingSector * DirectionSectorDegrees * Mathf.Deg2Rad;
             return new Vector2(Mathf.Cos(snappedRadians), Mathf.Sin(snappedRadians));
         }

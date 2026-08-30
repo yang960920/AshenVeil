@@ -8,12 +8,12 @@ using AshenVeil.World;
 namespace AshenVeil.Enemy
 {
     /// <summary>
-    /// Populates its room: spawns enemy prefab instances scattered in a ring around this
-    /// GameObject's position on scene start, and injects the player target into each instance
+    /// Populates its room: spawns enemy prefab instances scattered in an authored area (or the
+    /// legacy ring) and injects the player target into each instance
     /// (EnemyController.SetTarget + XpReward.SetTarget) so spawned enemies never rely on the
     /// Find-by-tag fallback. There is deliberately NO over-time respawn (owner decision
     /// 2026-07-03), and kills are recorded in the runtime-only <see cref="DungeonFieldState"/>
-    /// ledger so a cleared room STAYS cleared across town round trips: Start spawns only
+    /// ledger so a cleared room STAYS cleared across town round trips: activation spawns only
     /// initialCount minus the recorded kills. The healer's explicit dungeon reset wipes the
     /// ledger (MapResetService), and <see cref="ResetField"/> wipes this spawner's entry before
     /// respawning the full population (mid-play regenerate).
@@ -47,8 +47,17 @@ namespace AshenVeil.Enemy
         [SerializeField] private Transform player;
 
         [Header("Population")]
-        [Tooltip("Enemies spawned on scene start (and again on ResetField). This is the room's whole population - there is no over-time respawn.")]
+        [Tooltip("Enemies spawned when this encounter activates (and again on ResetField when already in range). This is the room's whole population - there is no over-time respawn.")]
         [SerializeField] private int initialCount = 10;
+
+        [Tooltip("0 spawns immediately for legacy rooms. A positive value waits until the player is this close, preventing a large dungeon from instantiating every encounter on scene load.")]
+        [SerializeField] private float activationDistance = 0f;
+
+        [Tooltip("Stable first-clear ledger id for this authored encounter. Empty disables the one-time room-clear reward.")]
+        [SerializeField] private string firstClearRoomId = "";
+
+        [Tooltip("One-time XP granted after the last live enemy in this encounter dies. Paid only when First Clear Room Id is set and has not been recorded before.")]
+        [SerializeField] private int firstClearXp = 0;
 
         [Header("Placement")]
         [Tooltip("Minimum spawn distance from this spawner's position, in world units.")]
@@ -57,13 +66,23 @@ namespace AshenVeil.Enemy
         [Tooltip("Maximum spawn distance from this spawner's position, in world units.")]
         [SerializeField] private float spawnRadiusMax = 8f;
 
-        [Tooltip("Spawn points closer than this to the player are re-rolled (a few attempts, then accepted anyway).")]
+        [Tooltip("Spawn points closer than this to the player are rejected. If no valid point is found, that enemy is not spawned.")]
         [SerializeField] private float minDistanceFromPlayer = 3f;
 
-        private const int PlacementAttempts = 8;
+        [Tooltip("Optional authored walkable spawn region. When assigned, every candidate must be inside this trigger collider instead of using the legacy ring alone.")]
+        [SerializeField] private Collider2D spawnArea;
+
+        [Tooltip("Clearance kept around walls and blocking props when validating a spawn point.")]
+        [SerializeField] private float obstacleClearance = 0.55f;
+
+        [Tooltip("Layers that invalidate a spawn point. Empty automatically falls back to the Obstacle layer.")]
+        [SerializeField] private LayerMask spawnBlockerLayers;
+
+        private const int PlacementAttempts = 32;
 
         private Health playerHealth;
         private PlayerProgression playerProgression;
+        private bool encounterActivated;
 
         // Live instances spawned by THIS spawner, tracked so ResetField can clear them.
         private readonly List<EnemyController> spawnedEnemies = new List<EnemyController>();
@@ -74,17 +93,53 @@ namespace AshenVeil.Enemy
         /// </summary>
         private string SpawnerId => gameObject.name;
 
+        /// <summary>True after this encounter has performed its one-time spawn for the current scene visit.</summary>
+        public bool EncounterActivated => encounterActivated;
+
         private void Start()
         {
             ResolvePlayer();
+            if (activationDistance <= 0f)
+            {
+                ActivateEncounter();
+            }
+        }
+
+        private void Update()
+        {
+            if (encounterActivated || activationDistance <= 0f || player == null)
+            {
+                return;
+            }
+
+            float activationDistanceSquared = activationDistance * activationDistance;
+            if (((Vector2)player.position - (Vector2)transform.position).sqrMagnitude
+                <= activationDistanceSquared)
+            {
+                ActivateEncounter();
+            }
+        }
+
+        /// <summary>
+        /// Activates this encounter exactly once for the current scene visit. Public for authored
+        /// trigger/debug callers; proximity activation uses the same guarded path.
+        /// </summary>
+        public void ActivateEncounter()
+        {
+            if (encounterActivated)
+            {
+                return;
+            }
+
+            encounterActivated = true;
             SpawnRemaining();
         }
 
         /// <summary>
         /// Spawns the room population minus the kills already recorded for this spawner, so a
         /// cleared room stays cleared across town round trips until a dungeon reset wipes the
-        /// ledger. The one-time cost of the whole field's burst on scene load is a known
-        /// trade-off; stagger it in the spawner-scale-safety slice if needed.
+        /// ledger. Large authored dungeons set activationDistance so only the approached room
+        /// pays this one-time instantiation cost.
         /// </summary>
         private void SpawnRemaining()
         {
@@ -95,9 +150,19 @@ namespace AshenVeil.Enemy
             }
 
             int remaining = Mathf.Max(0, initialCount - DungeonFieldState.GetKilled(SpawnerId));
+            int failedPlacements = 0;
             for (int i = 0; i < remaining; i++)
             {
-                Spawn();
+                if (!Spawn())
+                {
+                    failedPlacements++;
+                }
+            }
+
+            if (failedPlacements > 0)
+            {
+                Debug.LogWarning($"{name} skipped {failedPlacements} enemy spawn(s) because no valid "
+                    + "walkable point was found. Check its Spawn Area and obstacle clearance.", this);
             }
         }
 
@@ -158,9 +223,14 @@ namespace AshenVeil.Enemy
             return null;
         }
 
-        private void Spawn()
+        private bool Spawn()
         {
-            EnemyController enemy = Instantiate(enemyPrefab, PickSpawnPosition(), Quaternion.identity);
+            if (!TryPickSpawnPosition(out Vector3 spawnPosition))
+            {
+                return false;
+            }
+
+            EnemyController enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
             spawnedEnemies.Add(enemy);
 
             EnemyData picked = PickDefinition();
@@ -194,6 +264,8 @@ namespace AshenVeil.Enemy
                 Debug.LogError("Spawned enemy has no Health component; it will not be tracked for field resets.", enemy);
                 HandleSpawnedDeath(enemy, countAsKill: false);
             }
+
+            return true;
         }
 
         /// <summary>Drops a dead instance from the tracking list and records real kills in the
@@ -207,6 +279,25 @@ namespace AshenVeil.Enemy
             if (countAsKill && wasTracked)
             {
                 DungeonFieldState.RecordKill(SpawnerId);
+                if (spawnedEnemies.Count == 0)
+                {
+                    GrantFirstClearXp();
+                }
+            }
+        }
+
+        private void GrantFirstClearXp()
+        {
+            if (firstClearXp <= 0 || string.IsNullOrWhiteSpace(firstClearRoomId)
+                || playerProgression == null)
+            {
+                return;
+            }
+
+            string stableRoomId = firstClearRoomId.Trim();
+            if (FirstClearProgress.MarkCleared(stableRoomId))
+            {
+                playerProgression.AddXp(firstClearXp);
             }
         }
 
@@ -226,40 +317,78 @@ namespace AshenVeil.Enemy
             }
             spawnedEnemies.Clear();
             DungeonFieldState.ClearSpawner(SpawnerId);
+            encounterActivated = false;
 
             if (enemyPrefab == null)
             {
                 return;
             }
-            SpawnRemaining();
+
+            bool playerAlreadyInRange = player != null && activationDistance > 0f
+                && ((Vector2)player.position - (Vector2)transform.position).sqrMagnitude
+                <= activationDistance * activationDistance;
+            if (activationDistance <= 0f || playerAlreadyInRange)
+            {
+                ActivateEncounter();
+            }
         }
 
         /// <summary>
-        /// Picks a random point in the ring around the spawner, re-rolling a few times when the
-        /// point lands too close to the player. Falls back to the last candidate so spawning
-        /// never stalls.
+        /// Picks a point inside the authored Spawn Area when present, otherwise in the legacy
+        /// ring. A candidate is accepted only when it is clear of the player and Obstacle
+        /// colliders. Failure is closed: never place an enemy at the last known-invalid point.
         /// </summary>
-        private Vector3 PickSpawnPosition()
+        private bool TryPickSpawnPosition(out Vector3 spawnPosition)
         {
-            Vector3 candidate = transform.position;
+            int blockerMask = spawnBlockerLayers.value != 0
+                ? spawnBlockerLayers.value
+                : LayerMask.GetMask("Obstacle");
+
             for (int i = 0; i < PlacementAttempts; i++)
             {
-                Vector2 direction = UnityEngine.Random.insideUnitCircle.normalized;
-                if (direction == Vector2.zero)
+                Vector3 candidate;
+                if (spawnArea != null)
                 {
-                    direction = Vector2.right;
+                    Bounds bounds = spawnArea.bounds;
+                    candidate = new Vector3(
+                        UnityEngine.Random.Range(bounds.min.x, bounds.max.x),
+                        UnityEngine.Random.Range(bounds.min.y, bounds.max.y),
+                        transform.position.z);
+
+                    if (!spawnArea.OverlapPoint(candidate))
+                    {
+                        continue;
+                    }
+                }
+                else
+                {
+                    Vector2 direction = UnityEngine.Random.insideUnitCircle.normalized;
+                    if (direction == Vector2.zero)
+                    {
+                        direction = Vector2.right;
+                    }
+
+                    float distance = UnityEngine.Random.Range(spawnRadiusMin, spawnRadiusMax);
+                    candidate = transform.position + (Vector3)(direction * distance);
                 }
 
-                float distance = UnityEngine.Random.Range(spawnRadiusMin, spawnRadiusMax);
-                candidate = transform.position + (Vector3)(direction * distance);
-
-                if (player == null || Vector3.Distance(candidate, player.position) >= minDistanceFromPlayer)
+                if (player != null && Vector3.Distance(candidate, player.position) < minDistanceFromPlayer)
                 {
-                    return candidate;
+                    continue;
                 }
+
+                if (blockerMask != 0 && Physics2D.OverlapCircle(
+                    candidate, obstacleClearance, blockerMask) != null)
+                {
+                    continue;
+                }
+
+                spawnPosition = candidate;
+                return true;
             }
 
-            return candidate;
+            spawnPosition = transform.position;
+            return false;
         }
 
         // Clamps inspector input so invalid values never reach Play mode.
@@ -267,9 +396,13 @@ namespace AshenVeil.Enemy
         {
             if (roster == null) roster = new List<RosterEntry>();
             if (initialCount < 0) initialCount = 0;
+            if (activationDistance < 0f) activationDistance = 0f;
+            firstClearRoomId = firstClearRoomId == null ? "" : firstClearRoomId.Trim();
+            if (firstClearXp < 0) firstClearXp = 0;
             if (spawnRadiusMin < 0f) spawnRadiusMin = 0f;
             if (spawnRadiusMax < spawnRadiusMin) spawnRadiusMax = spawnRadiusMin;
             if (minDistanceFromPlayer < 0f) minDistanceFromPlayer = 0f;
+            if (obstacleClearance < 0f) obstacleClearance = 0f;
         }
     }
 }

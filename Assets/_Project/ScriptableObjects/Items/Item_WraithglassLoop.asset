@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3812a7cf430104aa26edacfe51ec44, type: 3}
+  m_Name: Item_WraithglassLoop
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Items.ItemData
+  itemId: item.wraithglass_loop
+  displayNameKey: item.wraithglass_loop.name
+  descriptionKey: item.wraithglass_loop.desc
+  icon: {fileID: 21300000, guid: 733849d81c168314192dc6688cb0fda1, type: 3}
+  rarity: 1
+  equipmentSlot: 5
+  requiredLevel: 1
+  sellValue: 5
+  statModifiers:
+  - statType: 5
+    value: 3
+  - statType: 6
+    value: 12
+  - statType: 8
+    value: 2

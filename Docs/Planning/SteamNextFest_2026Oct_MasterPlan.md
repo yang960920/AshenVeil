@@ -107,7 +107,7 @@
 | 로컬라이즈 | Unity Localization 1.5.11 + TextMeshPro |
 | 빌드 | Windows standalone, 2026-06-19 검증(실행/한국어 렌더/세이브 정상, `Player.log` 클린) |
 | 테스트 | 81 EditMode NUnit 통과, 컴파일 오류 없음 |
-| 식별자 | `companyName` MongMaStudio / `productName` AshenVeil / **`applicationIdentifier` 비어있음** |
+| 식별자 | `companyName` MongMaStudio / `productName` ASHENVEIL / **`applicationIdentifier` 비어있음** |
 | Steam | **Steamworks SDK 없음** |
 | 패키지 블로트 | `com.unity.multiplayer.center`, `com.unity.visualscripting` 미사용 + MCP 에디터 패키지 |
 

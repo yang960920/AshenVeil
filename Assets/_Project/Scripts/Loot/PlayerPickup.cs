@@ -1,6 +1,7 @@
 using UnityEngine;
 using AshenVeil.Core;
 using AshenVeil.Inventory;
+using AshenVeil.Player;
 
 namespace AshenVeil.Loot
 {
@@ -20,10 +21,12 @@ namespace AshenVeil.Loot
     {
         // Cached so each trigger event avoids a GetComponent.
         private Inventory.Inventory inventory;
+        private PlayerRunes runes;
 
         private void Awake()
         {
             inventory = GetComponent<Inventory.Inventory>();
+            runes = GetComponent<PlayerRunes>();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -42,6 +45,20 @@ namespace AshenVeil.Loot
         {
             if (other == null || inventory == null)
             {
+                return;
+            }
+
+            RuneDrop runeDrop = other.GetComponentInParent<RuneDrop>();
+            if (runeDrop != null && !runeDrop.Consumed && runeDrop.Rune != null)
+            {
+                if (runes == null)
+                {
+                    Debug.LogError("PlayerPickup found a RuneDrop but the player has no PlayerRunes component.", this);
+                    return;
+                }
+                runes.AddRune(runeDrop.Rune);
+                runeDrop.Consume();
+                AudioManager.Play(AudioCue.ItemPickup);
                 return;
             }
 

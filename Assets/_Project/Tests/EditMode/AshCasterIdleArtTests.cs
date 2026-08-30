@@ -273,22 +273,35 @@ namespace AshenVeil.Tests
                 "Assets/_Project/ScriptableObjects/Enemies/EnemyData_BoneArcher.asset";
             const string graveBrutePath =
                 "Assets/_Project/ScriptableObjects/Enemies/EnemyData_GraveBrute.asset";
+            const string burningWardenPath =
+                "Assets/_Project/ScriptableObjects/Enemies/EnemyData_BurningWarden.asset";
+            const string cursedCaptainPath =
+                "Assets/_Project/ScriptableObjects/Enemies/EnemyData_CursedCaptain.asset";
             var boneArcher = AssetDatabase.LoadAssetAtPath<EnemyData>(boneArcherPath);
             var graveBrute = AssetDatabase.LoadAssetAtPath<EnemyData>(graveBrutePath);
+            var burningWarden = AssetDatabase.LoadAssetAtPath<EnemyData>(burningWardenPath);
+            var cursedCaptain = AssetDatabase.LoadAssetAtPath<EnemyData>(cursedCaptainPath);
             Assert.IsNotNull(ashCaster);
             Assert.IsNotNull(boneArcher);
             Assert.IsNotNull(graveBrute);
+            Assert.IsNotNull(burningWarden);
+            Assert.IsNotNull(cursedCaptain);
             Assert.AreEqual(32f / 9.056603773584905f, ashCaster.DeathPresentationSeconds, 0.001f,
                 "AshCaster death presentation must cover the 32-frame 9.0566fps Death clip.");
             Assert.AreEqual(2.4f, boneArcher.DeathPresentationSeconds, 0.0001f,
                 "BoneArcher death presentation must cover the 32-frame 13.3333fps Death clip.");
             Assert.AreEqual(4.633333f, graveBrute.DeathPresentationSeconds, 0.0001f,
                 "GraveBrute death presentation must cover the 64-frame 13.81295fps Death clip.");
+            Assert.AreEqual(4f, burningWarden.DeathPresentationSeconds, 0.0001f,
+                "BurningWarden death presentation must cover the 60-frame 15fps Death clip.");
+            Assert.AreEqual(64f / 15f, cursedCaptain.DeathPresentationSeconds, 0.0001f,
+                "CursedCaptain death presentation must cover the 64-frame 15fps Death clip.");
 
             foreach (string guid in AssetDatabase.FindAssets("t:EnemyData"))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (path == EnemyDataPath || path == boneArcherPath || path == graveBrutePath)
+                if (path == EnemyDataPath || path == boneArcherPath || path == graveBrutePath ||
+                    path == burningWardenPath || path == cursedCaptainPath)
                 {
                     continue;
                 }

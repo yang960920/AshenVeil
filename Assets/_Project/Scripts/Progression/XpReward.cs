@@ -67,6 +67,10 @@ namespace AshenVeil.Progression
 
         private void HandleDeath()
         {
+            // Report the kill before the XP lands so on-kill passives see the trigger even at
+            // the exact moment a level-up rebuilds stats.
+            KillEvents.ReportEnemyKilled(xpAmount, gameObject.name);
+
             if (target != null)
             {
                 target.AddXp(xpAmount);

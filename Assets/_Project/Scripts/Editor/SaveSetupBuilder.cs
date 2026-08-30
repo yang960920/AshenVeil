@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using AshenVeil.Items;
 using AshenVeil.Player;
+using AshenVeil.Runes;
 using AshenVeil.Save;
 using AshenVeil.UI;
 
@@ -29,6 +30,24 @@ namespace AshenVeil.EditorTools
         private const string ScanRoot = "Assets/_Project/ScriptableObjects";
         private const string ManagerName = "SaveManager";
         private const string ContinueButtonName = "ContinueSavedButton";
+
+        /// <summary>
+        /// Registry-only refresh (classes/items/runes) for data-stage work: touches NO scene
+        /// objects, so it is safe to run regardless of which scene is open. Use the full
+        /// Build Save System when the SaveManager/Continue-button wiring also needs a pass.
+        /// </summary>
+        [MenuItem("AshenVeil/Setup/Refresh Save Registry Only")]
+        public static void RefreshRegistryOnly()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Refresh Save Registry Only must run in Edit Mode, not Play Mode.");
+                return;
+            }
+
+            EnsureRegistry();
+            AssetDatabase.SaveAssets();
+        }
 
         [MenuItem("AshenVeil/Setup/Build Save System")]
         public static void BuildSaveSystem()
@@ -60,17 +79,20 @@ namespace AshenVeil.EditorTools
 
             List<PlayerClassData> classes = LoadAll<PlayerClassData>("t:PlayerClassData");
             List<ItemData> items = LoadAll<ItemData>("t:ItemData");
+            List<SkillRuneData> runes = LoadAll<SkillRuneData>("t:SkillRuneData");
 
             WarnOnBadIds(items.Select(i => (i.name, i.ItemId)), "ItemData", "Item Id");
             WarnOnBadIds(classes.Select(c => (c.name, c.ClassNameKey)), "PlayerClassData", "Class Name Key");
+            WarnOnBadIds(runes.Select(r => (r.name, r.RuneId)), "SkillRuneData", "Rune Id");
 
             var serialized = new SerializedObject(registry);
             FillList(serialized.FindProperty("classes"), classes.Cast<Object>().ToList());
             FillList(serialized.FindProperty("items"), items.Cast<Object>().ToList());
+            FillList(serialized.FindProperty("runes"), runes.Cast<Object>().ToList());
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(registry);
 
-            Debug.Log($"SaveRegistry refreshed: {classes.Count} classes, {items.Count} items.");
+            Debug.Log($"SaveRegistry refreshed: {classes.Count} classes, {items.Count} items, {runes.Count} runes.");
             return registry;
         }
 

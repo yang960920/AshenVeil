@@ -74,6 +74,30 @@ namespace AshenVeil.EditorTools
             { "item.heart_of_the_veil.desc", "장막 그 자체의 파편. 아직도 뛰고 있다." },
             { "item.kingsbane_ember.name", "왕을 멸한 잉걸불" },
             { "item.kingsbane_ember.desc", "한 왕을 무너뜨렸다고 전해지는 잉걸불." },
+            { "item.last_cinders_verdict.name", "마지막 잉걸불의 판결" },
+            { "item.last_cinders_verdict.desc", "꺼져 가는 화장불의 마지막 판결을 내리는 처형도끼." },
+            { "item.gravetithe_brigandine.name", "무덤 공물 갑주" },
+            { "item.gravetithe_brigandine.desc", "리벳 하나마다 죽은 자에게서 거둔 공물이 남아 있다." },
+            { "item.furnace_saints_carapace.name", "화로 성자의 갑각" },
+            { "item.furnace_saints_carapace.desc", "봉인된 화로가 무쇠 갈비뼈 안에서 아직 타오른다." },
+            { "item.sootbound_handwraps.name", "검댕매듭 손붕대" },
+            { "item.sootbound_handwraps.desc", "주먹밖에 가진 것이 없던 전사들이 단단히 동여맨 손붕대." },
+            { "item.gallowsmith_gauntlets.name", "교수대 대장장이의 건틀릿" },
+            { "item.gallowsmith_gauntlets.desc", "사형수의 손목에 맞춰 소매를 재던 대장장이가 벼려 냈다." },
+            { "item.hands_of_the_dying_forge.name", "꺼져가는 대장간의 손" },
+            { "item.hands_of_the_dying_forge.desc", "대장간은 죽었지만 그 열기는 아직 이 건틀릿에 응답한다." },
+            { "item.houndstep_greaves.name", "사냥개 발걸음 각반" },
+            { "item.houndstep_greaves.desc", "상처 입은 사냥감을 쉬게 두지 않는 추격자의 각반." },
+            { "item.march_of_the_unburied.name", "묻히지 못한 자의 행군" },
+            { "item.march_of_the_unburied.desc", "발을 내디딜 때마다 땅이 또 한 번의 매장을 거부하는 소리가 난다." },
+            { "item.blackcord_talisman.name", "검은끈 부적" },
+            { "item.blackcord_talisman.desc", "내세울 문장조차 없는 이들이 차던 투박한 무쇠 패." },
+            { "item.emberglass_pendant.name", "잉걸유리 펜던트" },
+            { "item.emberglass_pendant.desc", "한 번도 빛을 잃지 않은 채 유리로 식어 버린 불의 파편." },
+            { "item.gravenail_band.name", "묘못 반지" },
+            { "item.gravenail_band.desc", "주인보다 오래 남은 맹세를 품고 반지로 굽혀진 묘못." },
+            { "item.wraithglass_loop.name", "망령유리 고리" },
+            { "item.wraithglass_loop.desc", "보이지 않는 무언가가 다가오면 차가운 유리 속이 흐려진다." },
 
             // Skills
             { "skill.ash_cleave.name", "잿빛 가르기" },
@@ -117,6 +141,7 @@ namespace AshenVeil.EditorTools
             { "ui.inventory.hints", "우클릭 장착 · Shift+우클릭 버리기 · 장착 아이템 우클릭 해제" },
             { "ui.equipment.title", "장비" },
             { "ui.tooltip.equipped_heading", "현재 장착 중:" },
+            { "ui.tooltip.acquired_heading", "획득한 장비" },
 
             // Item rarity names (tooltip rarity tag, design 2026-08-08)
             { "ui.rarity.common", "일반" },
@@ -134,6 +159,36 @@ namespace AshenVeil.EditorTools
             { "ui.skilltree.state.available", "습득 가능 - 클릭하여 배우기" },
             { "ui.skilltree.state.insufficient", "스킬 포인트가 부족합니다" },
             { "ui.skilltree.state.locked", "잠김 - 먼저 스킬을 해금하세요" },
+            { "ui.passive.title", "광전사 패시브 트리" },
+            { "ui.passive.points", "패시브 포인트: {0}" },
+            { "ui.passive.budget", "레벨 50 예산 49P / 구매 가능 117P" },
+            { "ui.passive.hints", "드래그 이동 · 휠 확대/축소 · 클릭 구매 · K 닫기" },
+            { "ui.passive.reset", "전체 초기화" },
+            { "ui.passive.cost", "비용: 1 포인트" },
+            { "ui.passive.entry", "무료 영역 진입 노드" },
+            { "ui.passive.state.owned", "구매 완료" },
+            { "ui.passive.state.available", "구매 가능" },
+            { "ui.passive.state.insufficient", "패시브 포인트 부족" },
+            { "ui.passive.state.locked", "경로가 연결되지 않음" },
+            { "ui.rune.title", "스킬 룬" },
+            { "ui.rune.inventory", "획득한 룬" },
+            { "ui.rune.owned", "보유 룬: {0}" },
+            { "ui.rune.hints", "룬 선택 후 호환 슬롯 클릭 · 우클릭 해제 · U 닫기" },
+            { "ui.rune.empty", "아직 획득한 룬이 없습니다. 룬은 몬스터의 히든 드롭으로 획득합니다." },
+            { "ui.rune.select", "획득한 룬을 선택하면 효과를 미리 볼 수 있습니다." },
+            { "ui.rune.family.transform", "변형" },
+            { "ui.rune.family.operation", "운용" },
+            { "ui.rune.family.amplify", "증폭" },
+            { "ui.rune.slot.empty", "빈 슬롯" },
+            { "ui.rune.slot.locked", "Lv {0} 해금" },
+            { "ui.rune.status.equipped", "룬을 장착했습니다." },
+            { "ui.rune.status.unequipped", "룬을 해제했습니다." },
+            { "ui.rune.reject.locked", "아직 레벨 잠금 상태인 슬롯입니다." },
+            { "ui.rune.reject.family", "이 룬은 다른 방향의 슬롯에 장착해야 합니다." },
+            { "ui.rune.reject.skill", "이 룬은 다른 스킬 전용입니다." },
+            { "ui.rune.reject.not_owned", "아직 획득하지 않은 룬입니다." },
+            { "ui.rune.reject.duplicate", "이미 장착 중인 룬입니다." },
+            { "ui.rune.compare", "현재 → 장착 미리보기" },
             { "ui.hud.level_prefix", "Lv. " },
 
             // Classes (Korean display names fixed by the owner 2026-06-29 per Docs/12: standard
@@ -171,7 +226,7 @@ namespace AshenVeil.EditorTools
 
             // Demo ending
             { "ui.demoend.title", "장막은 버텼다... 지금은." },
-            { "ui.demoend.body", "AshenVeil 데모를 플레이해 주셔서 감사합니다!\n장막의 파수꾼은 쓰러졌지만, 재는 여전히 속삭입니다.\n출시까지의 여정을 함께하려면 AshenVeil을 찜해 주세요." },
+            { "ui.demoend.body", "잿빛 장막 데모를 플레이해 주셔서 감사합니다!\n장막의 파수꾼은 쓰러졌지만, 재는 여전히 속삭입니다.\n출시까지의 여정을 함께하려면 잿빛 장막을 찜해 주세요." },
             { "ui.demoend.wishlist", "Steam 찜 목록에 추가" },
             { "ui.demoend.continue", "계속 플레이" },
 
@@ -310,6 +365,23 @@ namespace AshenVeil.EditorTools
                 {
                     Debug.LogWarning($"No Korean draft for key '{pair.Key}'; Korean falls back to English.");
                 }
+            }
+
+            foreach (BerserkerPassiveRuneLocalizationImporter.Entry entry
+                in BerserkerPassiveRuneLocalizationImporter.ReadEntries())
+            {
+                StringTableCollection collection =
+                    LocalizationEditorSettings.GetStringTableCollection(UiTextSource.GetTableName(entry.Key));
+                if (collection == null)
+                {
+                    Debug.LogError($"Missing table collection for key '{entry.Key}'. Re-run the menu.");
+                    continue;
+                }
+
+                if (AddEntryIfMissing(collection, SourceLocaleCode, entry.Key, entry.English)) englishAdded++;
+                else skippedExisting++;
+                if (AddEntryIfMissing(collection, "ko", entry.Key, entry.Korean)) koreanAdded++;
+                else skippedExisting++;
             }
 
             foreach (string draftKey in KoreanDraft.Keys.Where(k => !UiTextSource.SourceEntries.ContainsKey(k)))

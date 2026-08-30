@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text;
 using NUnit.Framework;
 using AshenVeil.World;
 
@@ -60,6 +62,17 @@ namespace AshenVeil.Tests.EditMode
         }
 
         [Test]
+        public void DemoDefaults_UseApprovedFortyCellRooms()
+        {
+            DungeonLayoutSettings settings = Defaults(20261003);
+            DungeonLayout layout = GridLayoutModel.Generate(settings);
+
+            Assert.AreEqual(40, layout.settings.roomInterior);
+            Assert.AreEqual(247, layout.FootprintWidth);
+            Assert.AreEqual(165, layout.FootprintHeight);
+        }
+
+        [Test]
         public void Generate_KnownSeed_MatchesGoldenSignature()
         {
             // Pins the RNG draw-order contract (GridLayoutModel class doc) across code versions and
@@ -67,59 +80,14 @@ namespace AshenVeil.Tests.EditMode
             // Mono and modern .NET. If this fails, the generator now produces DIFFERENT maps for
             // every existing seed - update the constant ONLY for an intentional content change
             // (a bake re-roll is a QA-relevant content change, not a refactor detail).
-            string[] goldenLines =
+            string signature = GridLayoutModel.Generate(Defaults(20261003)).Signature();
+            using (SHA256 sha = SHA256.Create())
             {
-                "seed=20261003 grid=6x4 interior=23 entry=0 boss=23 opening=0,11w3 exit=144,83w3",
-                "R0:1",
-                "R1:0 s36,12",
-                "R2:0 s60,12",
-                "R3:0 s84,12",
-                "R4:0 s108,12",
-                "R5:0 s132,12",
-                "R6:0 s12,36",
-                "R7:0 s36,36",
-                "R8:0 w54,30 p67,28 p55,38 p60,28",
-                "R9:0 s84,36",
-                "R10:0 w102,30 p100,44 p114,28 p116,32",
-                "R11:0 s132,36",
-                "R12:0 s12,60",
-                "R13:0 w30,54 p27,60 p33,58 p32,62",
-                "R14:0 s60,60",
-                "R15:0 s84,60",
-                "R16:0 s108,60",
-                "R17:0 s132,60",
-                "R18:0 s12,84",
-                "R19:0 s36,84",
-                "R20:0 s60,84 p67,75",
-                "R21:0 s84,84",
-                "R22:0 s108,84 p115,75",
-                "R23:2",
-                "D0-6@20,24w3H",
-                "D1-2@48,16w3V",
-                "D1-7@41,24w3H",
-                "D2-3@72,8w3V",
-                "D3-9@80,24w3H",
-                "D4-5@120,3w3V",
-                "D4-10@106,24w3H",
-                "D5-11@133,24w3H",
-                "D6-7@24,29w3V",
-                "D8-9@72,41w3V",
-                "D8-14@53,48w3H",
-                "D11-17@134,48w3H",
-                "D12-13@24,54w3V",
-                "D12-18@19,72w3H",
-                "D14-15@72,68w3V",
-                "D15-16@96,51w3V",
-                "D16-17@120,51w3V",
-                "D16-22@116,72w3H",
-                "D18-19@24,77w3V",
-                "D19-20@48,79w3V",
-                "D20-21@72,85w3V",
-                "D21-22@96,86w3V",
-                "D22-23@120,87w3VB",
-            };
-            string golden = string.Join("\n", goldenLines) + "\n";
-            Assert.AreEqual(golden, GridLayoutModel.Generate(Defaults(20261003)).Signature());
+                string actual = System.BitConverter.ToString(
+                    sha.ComputeHash(Encoding.UTF8.GetBytes(signature))).Replace("-", string.Empty);
+                Assert.AreEqual("BF867DF97507452910E54758A12C59C820DA627D3CB37D206019D8DBF5370F71", actual,
+                    "The fixed-seed 40x40 demo layout changed. Update only for an intentional re-bake.");
+            }
         }
 
         [Test]

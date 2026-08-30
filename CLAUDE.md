@@ -4,7 +4,9 @@
 
 Unity 2D dark fantasy hack-and-slash ARPG for Steam Next Fest October 2026.
 
-Project title: **AshenVeil**
+Official English title: **ASHENVEIL**
+
+Official localized titles: Korean **잿빛 장막**, Japanese **灰の帳**, Simplified Chinese **灰烬帷幕**, Traditional Chinese **灰燼帷幕**. Preserve `AshenVeil` as the internal project, namespace, editor-menu, filename, and save-path identifier.
 
 ## Main Stack
 

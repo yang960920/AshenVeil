@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.veilstitched_cloak
   displayNameKey: item.veilstitched_cloak.name
   descriptionKey: item.veilstitched_cloak.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ab009816c9bdcc64682bf886e4ae1876, type: 3}
   rarity: 1
   equipmentSlot: 1
   requiredLevel: 1

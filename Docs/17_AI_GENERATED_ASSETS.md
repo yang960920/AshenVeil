@@ -16,6 +16,153 @@ Risk Notes:
 Approved for Demo: Yes/No
 ```
 
+### Equipment inventory icons - 12-item GPT production set (2026-08-30)
+
+```text
+Asset Name: ASHENVEIL equipment inventory icon set (12 transparent PNGs)
+File Path: Assets/_Project/Art/UI/Icons/Equipment/
+      UI_EquipmentIcon_Weapon_AshPracticeBlade_01.png
+      UI_EquipmentIcon_Armor_CinderhideVest_01.png
+      UI_EquipmentIcon_Boots_WanderersBoots_01.png
+      UI_EquipmentIcon_Weapon_EmberforgedBlade_01.png
+      UI_EquipmentIcon_Armor_VeilstitchedCloak_01.png
+      UI_EquipmentIcon_Boots_GravewalkerBoots_01.png
+      UI_EquipmentIcon_Gloves_AshenKnuckles_01.png
+      UI_EquipmentIcon_Weapon_PyrewardenEdge_01.png
+      UI_EquipmentIcon_Amulet_HollowboneAmulet_01.png
+      UI_EquipmentIcon_Ring_CharredSealRing_01.png
+      UI_EquipmentIcon_Amulet_HeartOfTheVeil_01.png
+      UI_EquipmentIcon_Ring_KingsbaneEmber_01.png
+AI Tool: ChatGPT image generation, produced by the owner from the prompts in
+      Docs/Planning/ASHENVEIL_EQUIPMENT_ICON_GPT_WORK_PROMPTS_KO.md.
+Prompt Summary: Generate exactly one original 64x64 transparent RGBA inventory
+      icon per numbered equipment item, with no text, border, watermark, or
+      alternate version; preserve one locked camera, scale, margin, palette,
+      and lighting system while differentiating each item's silhouette and
+      rarity-specific material/effect treatment.
+Generated Date: 2026-08-30.
+Edited By: Codex copied the owner-delivered PNGs without pixel edits; every
+      source/destination SHA-256 matched. Unity import only: Sprite/Single,
+      Full Rect, PPU 100, RGBA transparency, Bilinear, Clamp, no mipmaps,
+      uncompressed, max size 64.
+Used In: The matching 12 ItemData assets under
+      Assets/_Project/ScriptableObjects/Items/ (icon references use each
+      Sprite sub-asset, fileID 21300000).
+Risk Notes: Player-facing AI-generated art; include it in the Steam AI content
+      disclosure. ChatGPT account/plan and applicable generation terms should
+      remain with the owner's production records. No text, watermark, baked
+      checkerboard, duplicate image, or oversized source was imported.
+Approved for Demo: Technical art review passed for all 12 files: exact 64x64
+      RGBA, real alpha, transparent corners, consistent 52-56px visible bounds,
+      distinct silhouettes, and complete ItemData wiring. Equipment/tooltip/
+      localization EditMode regression suite passed 18/18; final in-scene hover
+      composition visual pass remains owner QA.
+```
+
+### Equipment inventory icons - 12-item expansion set (2026-08-30)
+
+```text
+Asset Name: ASHENVEIL equipment inventory expansion set (12 transparent PNGs)
+File Path: Assets/_Project/Art/UI/Icons/Equipment/
+      UI_EquipmentIcon_Weapon_LastCindersVerdict_01.png
+      UI_EquipmentIcon_Armor_GravetitheBrigandine_01.png
+      UI_EquipmentIcon_Armor_FurnaceSaintsCarapace_01.png
+      UI_EquipmentIcon_Gloves_SootboundHandwraps_01.png
+      UI_EquipmentIcon_Gloves_GallowsmithGauntlets_01.png
+      UI_EquipmentIcon_Gloves_HandsOfTheDyingForge_01.png
+      UI_EquipmentIcon_Boots_HoundstepGreaves_01.png
+      UI_EquipmentIcon_Boots_MarchOfTheUnburied_01.png
+      UI_EquipmentIcon_Amulet_BlackcordTalisman_01.png
+      UI_EquipmentIcon_Amulet_EmberglassPendant_01.png
+      UI_EquipmentIcon_Ring_GravenailBand_01.png
+      UI_EquipmentIcon_Ring_WraithglassLoop_01.png
+SHA-256:
+      LastCindersVerdict 9ddc9c776607433017cabdbb29392488ebb917561812274ff15534cd4f258adc
+      GravetitheBrigandine 380aaab16ad2c4dc3d70e9d97dad707a5f7733ce7fdc3adac96370645b170f2e
+      FurnaceSaintsCarapace 82d8e9b5d266dba3c569de1dd126e23c62aab3c517c218583d15d1e8645b2a5e
+      SootboundHandwraps ae3020eca2fbcc623f3ba0c8cac5ffa83ab0e02c6fad9c52693387d7a861e18d
+      GallowsmithGauntlets d9ee3cbae236f24f5e42501f6d3012c44b6d7a7644422e3fc87ce7267a13fc9e
+      HandsOfTheDyingForge 7b728aa186b45ecf3b1081fb5d00eeba554281fdc7a6b456a8ca0184ef381442
+      HoundstepGreaves 18c4784b24ad457c114a6b3d4543c97af7bc2f820226ce4c31363a2399796148
+      MarchOfTheUnburied 5569f0f7bf48cc7000684f6d8726072280ea08a322cc9e2d5c4233127c64f7df
+      BlackcordTalisman 4817d6a55daa522913a86a9e01206ce5cd7592c09a56a192c0a6795a35d9f039
+      EmberglassPendant 53d66ba83570712b342e9f7c41e1d9cb4b5ac612cf5bab9dab98e8d231271c37
+      GravenailBand 6247c2c8e34a74ca3c22285ce6b2248137cd393e231961339abc28257dcca5a7
+      WraithglassLoop 81dcdd91b17f35289ee92614a9a152df54132bea14f63d867d25c5ee33fd836e
+AI Tool: ChatGPT Work image generation, produced by the owner from
+      Docs/Planning/ASHENVEIL_NEW_EQUIPMENT_12_ICON_GPT_WORK_PROMPTS_KO.md.
+Prompt Summary: Produce one original 64x64 transparent RGBA icon for each of
+      the twelve approved EN-source/KO-localized equipment concepts, with a
+      locked camera, scale, safe margin, HUD palette and rarity treatment;
+      avoid every silhouette already used by the first twelve-item set.
+Generated Date: 2026-08-30.
+Edited By: Codex copied the owner-delivered PNGs without pixel edits and
+      verified source/destination SHA-256. Unity import only: Sprite/Single,
+      PPU 100, alpha transparency, Bilinear, Clamp, no mipmaps, uncompressed,
+      max size 64.
+Used In: Item_LastCindersVerdict through Item_WraithglassLoop under
+      Assets/_Project/ScriptableObjects/Items/. The expanded SaveRegistry
+      contains 24 equipment items and 18 runes.
+Risk Notes: Player-facing AI-generated art; include this set in the Steam AI
+      content disclosure and preserve the owner's ChatGPT generation terms.
+      No text, watermark, baked checkerboard, alternate image, or oversized
+      source was imported.
+Approved for Demo: Technical integration review passed: all 12 are exact
+      64x64 RGBA with real transparency and distinct silhouettes; all icon,
+      ItemData, EN/KO localization, drop-catalog and save references are set.
+      Full EditMode 462/462 and PlayMode 5/5 passed. Final in-inventory visual
+      hover/comparison and the two-hour balance run remain owner QA.
+```
+
+### BurningWarden Walk art - elbow-corrected 8-direction set (2026-08-25)
+
+```text
+Asset Name: BurningWarden 8-direction Walk sprite sheets
+File Path: Assets/_Project/Art/Enemies/BurningWarden/Walk/
+      BurningWarden_Walk8_{SE,S,SW,W,NW,N,NE,E}.png
+      (SHA-256:
+      SE 477e1e1b9de6d747abeb2f411458fe891728f9902ddc52bc25398ebf053bdfbf,
+      S f12ed6dcf5f1d98218d7d2fbb639ce148cecb40f7e0035befe470e017caf0505,
+      SW ad2d63117f30dd71dbb5778878e9065212ec408d2170fea00501b1598d32eeca,
+      W f03be9e0614017d3a91af4723a3b989548c26c3b25e034d4fa045992c14bba34,
+      NW 066de9be15f43ab3b4bfc385d0f3f89c9380c6184e97c449d3f2e5a67e914328,
+      N 50f2702be1828a89230c07d58d4653e5eb3cd09dbce3f804986d5bc25f65566d,
+      NE 9934a1f6ac5bf6c85ce3142526a1e99e7fca6542f07c1c24071651f9bedc4020,
+      E 123ed63aca0d5cc10d05cc415594731ef177d1b642a255fb4c031ed8266975de.)
+AI Tool: Established BurningWarden character chain (GPT source image ->
+      Tripo image-to-model -> Blender rig/retarget/render). Exact Tripo
+      job mapping and license evidence remain Pending/TBD; do not guess.
+      Input motion: `Walking (2).fbx`; its exact marketplace/source,
+      account, plan and license evidence are also Pending/TBD. Source
+      frames 1..43 were used with the duplicate loop closure excluded and
+      evenly sampled to 32 production frames. Forward root travel was
+      removed; authored lateral weight shift and vertical stride motion
+      were preserved.
+Generated Date: 2026-08-25.
+Edited By: Codex inspected the FBX/model deformation in Blender and
+      corrected only `L_Upperarm`, `L_Forearm`, `R_Upperarm`, and
+      `R_Forearm`; all other bone basis transforms and the 969,304-vertex /
+      1,938,671-polygon mesh topology were unchanged. Codex rendered eight
+      transparent fixed-camera directions (orthographic scale
+      1.8891289234), composed 4096x2048 RGBA 8x4 sheets with 32 512x512
+      cells, then sliced them in Unity at PPU 128, Bilinear/Clamp/no
+      mipmaps/alpha transparency, CompressedHQ, shared pivot (0.5, 0.342).
+Used In: `BurningWarden_Idle.controller` (existing asset retained): eight
+      looping `BurningWarden_Walk8_*` clips at 24fps, direct-mapped
+      SimpleDirectional2D Walk state, `LocomotionPlayback` speed scaling,
+      Idle <-> Walk on Speed 0.1, and Walk -> Attack. Existing Idle,
+      Attack, Death, EnemyData stats and timing remain unchanged.
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. Tripo job/license evidence and the source Walk FBX license
+      remain Pending/TBD. The correction is a local retarget edit saved as
+      a separate working result; the owner-provided FBX was not modified.
+Approved for Demo: Owner approved the corrected single-direction preview
+      and requested 8-direction application. Unity builder completed;
+      full EditMode suite passed 331/331 and PlayMode passed 3/3, both
+      with 0 failures. Final in-game visual pass remains a manual owner
+      check.
+```
+
 ## Assets
 
 ### Item_EmberPotion — HUD 포션 아이콘 (2026-06-20)
@@ -1443,4 +1590,78 @@ Approved for Demo: BoneArcher EditMode suite 4/4 (sheet/PPU 213/pivot
       controller regenerates sub-asset local fileIDs per rebuild by
       design (semantics test-guarded). Owner visual Play Mode pass:
       PENDING.
+```
+
+### BoneArcher Walk art - SkeletonArcher 8-direction set (2026-08-14)
+
+```text
+Asset Name: BoneArcher 8-direction Walk sprite sheets (SkeletonArcher render)
+File Path: Assets/_Project/Art/Enemies/BoneArcher/Walk/
+      BoneArcher_Walk8_{SE,S,SW,W,NW,N,NE,E}.png
+      (byte-identical, SHA-256-verified copies of the owner-provided
+      ExportedBuilds/SkeletonArcher/Walk_8Direction_QuiverUVRigid/
+      SpriteSheets_Final/SkeletonArcher_Walk_{dir}.png, renamed to the
+      project convention. OrientationCheck/Frames_Final/GIF/ZIP
+      intermediates were not imported. SHA-256:
+      SE 35e6e4dd51ac33052c979d5c95aba3d472a6f0d3889473514125e564a02dcd80,
+      S 66d7e4ebd32db35f66647ef59990b178941c88b8c9cf56fd0ce1ce1b1b794fe7,
+      SW 9c1aceb5d3d04e1397ca3e03bc906f2b28d5fcda3436a3ceaa0a11beed98aab0,
+      W 28ab5657830f7acdae461a35f9b1f40e0f4d714b7441e6e76d33c94697c4c941,
+      NW 90a4085a7a94b279c1f6f8bfacb7c886286a437d9759a8aabe08cb0b43b8fbf3,
+      N ac42b63d90b0d49520b025a771fd1f36ca6fcc6567aeaf8e0ce7c42f1b0048cb,
+      NE 0f4933507891b09284458e171b0dec63eaa993e79f4c9317568cd3dc4fb4178a,
+      E 17b864385cbfe375b6e1535c1c07e8893fc6b59ed8943fa4e6f3241e0b098d00.)
+AI Tool: The established SkeletonArcher chain (GPT source image -> Tripo
+      image-to-model -> Blender rig retarget/render, QuiverUVRigid fix).
+      Input motion: "Walking (2).fbx" - exact origin/tool, license,
+      download account and plan are NOT confirmed: Pending/TBD (do not
+      guess). Source action frames 1..50 at 30 fps; frame 50 duplicates
+      the loop-start pose, so the 49 unique frames were resampled evenly
+      to 32 production frames (1,3,4,6,7,9,10,12,13,15,16,18,19,21,22,24,
+      26,27,29,30,32,33,35,36,38,39,41,42,44,45,47,48). Forward root
+      travel removed in the render; lateral weight shift and vertical bob
+      preserved (no Unity-side position correction). Same camera as the
+      final AimIdle set (ortho_scale 1.72); density spot-checked against
+      the AimIdle sheets (no systematic scale drift - bounds deltas are
+      pose-driven).
+Generated Date: Pending (delivered 2026-08-14).
+Edited By: Claude Code copied the eight PNGs without pixel edits (all
+      source/destination hashes matched) and sliced them via the new
+      AshenVeil > Sprites > Slice BoneArcher Walk 8-Dir menu reusing
+      CharacterSheetSlicer.SliceGrid: 4096x2048 RGBA, 8x4 row-major grid,
+      32 frames of 512x512 per direction, PPU 213 (the AimIdle camera
+      compensation - never the shared 256), Bilinear/Clamp/no mipmaps/
+      alpha-is-transparency, max size 4096, CompressedHQ. Pivot: the
+      shared fixed Blender world-origin (0.5, 0.275040567) on every frame
+      of every direction - identical to AimIdle, so Idle <-> Walk swaps
+      never hop.
+Used In: BoneArcher_Locomotion.controller (existing GUID
+      e1ba8d0e22a874c4580b169d59104fa6 retained; rebuilt in place): 8 new
+      looping BoneArcher_Walk8_* clips at 19.5918367 fps (49f/30fps ->
+      32f, ~1.633s stride loop, row-major), a Walk state on a
+      SimpleDirectional2D DirX/DirY tree with DIRECT direction mapping
+      (no E/W mirror), Walk.speedParameter = LocomotionPlayback (stride
+      follows EnemyAnimator's move-speed ratio), Idle <-> Walk on the
+      Speed 0.1 threshold (no exit time, fixed duration 0). Still NO
+      Attack trigger or Dead bool - that art does not exist yet
+      (EnemyAnimator skips the swing, EnemyDeathPresentation keeps the
+      fall-over fallback). EnemyData_BoneArcher untouched this slice
+      (controller reference and white tint already wired; stats/ranged/
+      scale 0.95/locomotionPlaybackMultiplier 1/projectileSprite null all
+      guarded by tests).
+Risk Notes: Player-facing AI-generated art -> Steam AI content disclosure
+      applies. GPT/Tripo license evidence remains Pending; the walk
+      motion's origin/license evidence is Pending/TBD (recorded, not
+      guessed). BoneArcher Attack/Death art does not exist yet - do not
+      report their absence as a defect.
+Approved for Demo: BoneArcher EditMode suite 6/6 (Idle+Walk sheet/PPU/
+      pivot contracts, both clip timings in row-major order, Idle/Walk
+      controller contract incl. all-16 direct blend positions, Speed
+      transitions, LocomotionPlayback scaling, pinned controller GUID,
+      EnemyData isolation), full EditMode 267/267 against the converged
+      builder output, console clean. Builder re-run: sheet metas +
+      EnemyData byte-stable; new Walk clips re-serialize once on the
+      first in-place rebuild then converge (run2 == run3, the known
+      CreateAsset -> CopySerialized behavior). Owner visual Play Mode
+      pass: PENDING.
 ```

@@ -155,8 +155,8 @@ namespace AshenVeil.UI
                 return;
             }
 
-            // No comparison section: the hovered item IS the equipped one.
-            ItemTooltipUI.Show(widget.Item, null);
+            // The hovered item is already worn, so label the single card accordingly.
+            ItemTooltipUI.ShowEquipped(widget.Item);
         }
 
         private void HandleHoverExit(ItemSlotUI widget)

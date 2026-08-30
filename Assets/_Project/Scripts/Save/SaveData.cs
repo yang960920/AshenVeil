@@ -75,6 +75,31 @@ namespace AshenVeil.Save
         /// <summary>Potion-flask charges at snapshot time (same persistence rationale as currentHealth).
         /// -1 = unsaved -> restored to full.</summary>
         public int potionCharges = -1;
+
+        /// <summary>
+        /// PassiveNodeData.NodeId of every PURCHASED passive node (free start nodes are never
+        /// stored). Additive 2026-08-30, version stays 1 like the other additive fields: absent
+        /// from older files -> JsonUtility leaves this empty list -> no passives owned, and the
+        /// unspent passive points are safely re-derived as (level - 1) - purchased cost sum
+        /// instead of being trusted from any stored counter.
+        /// </summary>
+        public List<string> purchasedPassiveIds = new List<string>();
+
+        /// <summary>Owned skill runes (hidden drops) as id + copy count. Additive like purchasedPassiveIds.</summary>
+        public List<RuneOwnedEntry> ownedRunes = new List<RuneOwnedEntry>();
+
+        /// <summary>
+        /// Occupied rune loadout slots (Q/E/R rows x Transform/Operation/Amplify families).
+        /// Restore re-runs the full equip rules, so unknown ids, locked slots (level downgrade)
+        /// and mismatches are skipped without exceptions and the rune stays in the inventory.
+        /// </summary>
+        public List<RuneSlotEntry> equippedRunes = new List<RuneSlotEntry>();
+
+        /// <summary>
+        /// Room ids whose one-time first-clear XP bonus has been paid (FirstClearProgress).
+        /// Additive; absent from older files -> empty -> no bonuses paid yet.
+        /// </summary>
+        public List<string> firstClearRoomIds = new List<string>();
     }
 
     /// <summary>One worn item: the EquipmentSlot enum value and the item's stable id.</summary>
@@ -83,5 +108,22 @@ namespace AshenVeil.Save
     {
         public int slot;
         public string itemId = "";
+    }
+
+    /// <summary>One owned rune: SkillRuneData.RuneId plus how many copies are held.</summary>
+    [Serializable]
+    public class RuneOwnedEntry
+    {
+        public string runeId = "";
+        public int count;
+    }
+
+    /// <summary>One occupied rune slot: skill row (0=Q 1=E 2=R), family (0=Transform 1=Operation 2=Amplify), rune id.</summary>
+    [Serializable]
+    public class RuneSlotEntry
+    {
+        public int skillSlot;
+        public int family;
+        public string runeId = "";
     }
 }

@@ -264,6 +264,71 @@ namespace AshenVeil.Tests.EditMode
             Assert.IsFalse(gate.IsOpen);
         }
 
+        // ---- BossClearPortal ----
+
+        private BossClearPortal NewBossPortal(out GameObject visual, out BoxCollider2D trigger,
+            out ScenePortal scenePortal, string targetSceneName = "")
+        {
+            var root = new GameObject("Portal_NextRegion");
+            created.Add(root);
+            trigger = root.AddComponent<BoxCollider2D>();
+            trigger.isTrigger = true;
+            scenePortal = root.AddComponent<ScenePortal>();
+            SetField(scenePortal, "targetSceneName", targetSceneName);
+            BossClearPortal portal = root.AddComponent<BossClearPortal>();
+
+            visual = new GameObject("PortalVisual");
+            visual.transform.SetParent(root.transform, false);
+            SetField(portal, "requiredBossId", "veilwarden");
+            SetField(portal, "portalVisualRoot", visual);
+            SetField(portal, "portalTrigger", trigger);
+            SetField(portal, "scenePortal", scenePortal);
+            return portal;
+        }
+
+        [Test]
+        public void BossClearPortal_HidesBeforeClearAndRevealsAfterClear()
+        {
+            DungeonProgress progress = NewProgress();
+            SetStaticInstance(progress);
+            BossClearPortal portal = NewBossPortal(out GameObject visual,
+                out BoxCollider2D trigger, out ScenePortal scenePortal);
+
+            portal.Refresh();
+            Assert.IsFalse(portal.IsUnlocked);
+            Assert.IsFalse(visual.activeSelf);
+            Assert.IsFalse(trigger.enabled);
+            Assert.IsFalse(scenePortal.enabled);
+
+            progress.MarkBossCleared("veilwarden");
+            portal.Refresh();
+            Assert.IsTrue(portal.IsUnlocked);
+            Assert.IsTrue(visual.activeSelf,
+                "The future-region portal art should be reviewable after the boss clear.");
+            Assert.IsFalse(portal.CanTravel,
+                "A placeholder portal without a destination must never attempt a scene load.");
+            Assert.IsFalse(trigger.enabled);
+            Assert.IsFalse(scenePortal.enabled);
+        }
+
+        [Test]
+        public void BossClearPortal_EnablesTravelOnlyForAnExistingBuildScene()
+        {
+            DungeonProgress progress = NewProgress();
+            SetStaticInstance(progress);
+            progress.MarkBossCleared("veilwarden");
+            BossClearPortal portal = NewBossPortal(out GameObject visual,
+                out BoxCollider2D trigger, out ScenePortal scenePortal, "01_Town");
+
+            portal.Refresh();
+
+            Assert.IsTrue(portal.IsUnlocked);
+            Assert.IsTrue(visual.activeSelf);
+            Assert.IsTrue(portal.CanTravel);
+            Assert.IsTrue(trigger.enabled);
+            Assert.IsTrue(scenePortal.enabled);
+        }
+
         // ---- reflection helpers (serialized fields and the singleton are intentionally private) ----
 
         private static void SetField(object target, string fieldName, object value)

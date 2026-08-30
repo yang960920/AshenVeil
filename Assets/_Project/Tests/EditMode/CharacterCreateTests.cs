@@ -13,7 +13,8 @@ namespace AshenVeil.Tests.EditMode
 {
     /// <summary>
     /// Covers the character creation screen contracts (owner request 2026-07-29, slice 3):
-    /// the class options are exactly the two approved demo classes, the carousel wraps both
+    /// the public catalog exposes only the owner-approved Berserker while legacy Arcanist
+    /// identities remain valid in save-model tests, the carousel wraps both synthetic test
     /// directions, browsing/typing never creates anything, creation happens exactly once (a
     /// double confirm or a failed transition can never mint a duplicate), invalid input and
     /// a full roster are blocked with the roster's own result codes, Back modifies nothing,
@@ -117,14 +118,14 @@ namespace AshenVeil.Tests.EditMode
         // ---- approved class scope ----
 
         [Test]
-        public void CatalogAsset_ContainsExactlyTheTwoApprovedClasses_InOrder()
+        public void CatalogAsset_ExposesOnlyBerserkerForFirstPublicDemo()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<CharacterCreateClassCatalog>(CatalogAssetPath);
             Assert.IsNotNull(catalog,
                 $"CharacterCreateCatalog.asset missing at {CatalogAssetPath}; run AshenVeil > Setup > Build Character Create Scene.");
-            Assert.AreEqual(2, catalog.Entries.Count, "Demo scope is exactly two classes - never add a third without approval.");
+            Assert.AreEqual(1, catalog.Entries.Count,
+                "First public demo must expose Berserker only; keep other class identities out of the selectable catalog.");
             Assert.AreEqual(Berserker, catalog.Entries[0].ClassKey);
-            Assert.AreEqual(Arcanist, catalog.Entries[1].ClassKey);
         }
 
         // ---- carousel ----

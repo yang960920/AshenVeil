@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3812a7cf430104aa26edacfe51ec44, type: 3}
+  m_Name: Item_EmberglassPendant
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Items.ItemData
+  itemId: item.emberglass_pendant
+  displayNameKey: item.emberglass_pendant.name
+  descriptionKey: item.emberglass_pendant.desc
+  icon: {fileID: 21300000, guid: be56f2d764e130242949b8106396b372, type: 3}
+  rarity: 1
+  equipmentSlot: 4
+  requiredLevel: 1
+  sellValue: 5
+  statModifiers:
+  - statType: 0
+    value: 4
+  - statType: 2
+    value: 12
+  - statType: 8
+    value: 2

@@ -33,7 +33,7 @@ namespace AshenVeil.World
         public int seed;
         public int gridWidth = 6;
         public int gridHeight = 4;
-        public int roomInterior = 23;
+        public int roomInterior = 40;
         public int doorWidth = 3;
         public GridCorner entryCorner = GridCorner.SouthWest;
         public GridCorner bossCorner = GridCorner.NorthEast;

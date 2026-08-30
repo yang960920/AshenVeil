@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.hollowbone_amulet
   displayNameKey: item.hollowbone_amulet.name
   descriptionKey: item.hollowbone_amulet.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 422a0f0f8a97c9a4faf6425d27a2fb6e, type: 3}
   rarity: 2
   equipmentSlot: 4
   requiredLevel: 1

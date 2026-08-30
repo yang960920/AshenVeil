@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Skills.SkillData
   skillNameKey: skill.blood_roar.name
   skillDescKey: skill.blood_roar.desc
+  icon: {fileID: 21300000, guid: fdcc4f4491da3bf49986eedba0f0346c, type: 3}
   damage: 0
   cooldown: 12
   range: 1.8
@@ -24,3 +25,6 @@ MonoBehaviour:
   dashDistance: 0
   buffAttackPower: 10
   buffDuration: 6
+  projectileSpeed: 10
+  projectileCount: 1
+  projectileSpread: 0

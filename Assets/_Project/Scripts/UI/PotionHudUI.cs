@@ -6,9 +6,9 @@ using AshenVeil.Player;
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// HUD potion-flask widget: shows the flask icon, the remaining charge count, and a fill bar
-    /// for progress toward the next charge. Polls PotionFlask each frame (matching the other HUD
-    /// widgets); the charge string is only rebuilt when the count actually changes.
+    /// HUD potion-flask widget: supports the legacy count/next-charge bar and the integrated
+    /// full-flask liquid used by the dungeon HUD candidate. Polls PotionFlask each frame (matching
+    /// the other HUD widgets); the charge string is only rebuilt when the count actually changes.
     /// Attach to: the PotionWidget object under the HUD canvas
     /// (created by AshenVeil > Setup > Build Potion HUD).
     /// </summary>
@@ -22,6 +22,17 @@ namespace AshenVeil.UI
 
         [Tooltip("Recharge progress bar (value 0..1 toward the next charge).")]
         [SerializeField] private Slider rechargeSlider;
+
+        [Tooltip("Optional vertical liquid image showing total flask fill across all charges (5/5 = full, each drink removes 1/5).")]
+        [SerializeField] private Image potionLiquid;
+
+        [Tooltip("Fill amount that reaches the first visible liquid pixel when the source PNG has transparent padding below the art.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float potionLiquidEmptyFill;
+
+        [Tooltip("Fill amount that reaches the last visible liquid pixel when the source PNG has transparent padding above the art.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float potionLiquidFullFill = 1f;
 
         private int lastChargesShown = -1;
 
@@ -53,6 +64,13 @@ namespace AshenVeil.UI
             if (rechargeSlider != null)
             {
                 rechargeSlider.value = flask.RechargeProgress;
+            }
+
+            if (potionLiquid != null)
+            {
+                float minimum = Mathf.Clamp01(potionLiquidEmptyFill);
+                float maximum = Mathf.Clamp(potionLiquidFullFill, minimum, 1f);
+                potionLiquid.fillAmount = Mathf.Lerp(minimum, maximum, flask.TotalFillNormalized);
             }
         }
     }

@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Security.Cryptography;
 using UnityEngine;
+using AshenVeil.Capture;
 
 namespace AshenVeil.Save
 {
@@ -77,7 +78,7 @@ namespace AshenVeil.Save
         public static CharacterRoster CreateDefault(SaveRegistry registry)
         {
             return new CharacterRoster(
-                Application.persistentDataPath,
+                AIReferenceCaptureSession.PersistentDataPath,
                 classKey => registry != null && registry.FindClass(classKey) != null);
         }
 

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using AshenVeil.Items;
 using AshenVeil.Player;
+using AshenVeil.Runes;
 
 namespace AshenVeil.Save
 {
@@ -21,6 +22,13 @@ namespace AshenVeil.Save
         [Tooltip("Every item asset that can appear in a save file. Filled by Build Save System; do not edit by hand.")]
         [SerializeField] private List<ItemData> items = new List<ItemData>();
 
+        [Tooltip("Every skill rune asset that can appear in a save file. Filled by Build Save System; do not edit by hand.")]
+        [SerializeField] private List<SkillRuneData> runes = new List<SkillRuneData>();
+
+        /// <summary>Read-only runtime pools used by the tiered drop resolver.</summary>
+        public IReadOnlyList<ItemData> Items => items;
+        public IReadOnlyList<SkillRuneData> Runes => runes;
+
         /// <summary>Resolves a class by its ClassNameKey. Null when unknown.</summary>
         public PlayerClassData FindClass(string classNameKey)
         {
@@ -33,6 +41,23 @@ namespace AshenVeil.Save
                 if (classes[i] != null && classes[i].ClassNameKey == classNameKey)
                 {
                     return classes[i];
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Resolves a rune by its RuneId. Null when unknown (e.g. removed rune) - loaders skip it.</summary>
+        public SkillRuneData FindRune(string runeId)
+        {
+            if (string.IsNullOrEmpty(runeId))
+            {
+                return null;
+            }
+            for (int i = 0; i < runes.Count; i++)
+            {
+                if (runes[i] != null && runes[i].RuneId == runeId)
+                {
+                    return runes[i];
                 }
             }
             return null;

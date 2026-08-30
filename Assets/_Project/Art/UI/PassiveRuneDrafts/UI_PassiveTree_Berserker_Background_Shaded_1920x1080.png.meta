@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: e13d2269c978b2b4fbccf738e064d565
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4937311621670562431
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_0
+  - first:
+      213: 7154807399681190278
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_1
+  - first:
+      213: 2810543519390713244
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_2
+  - first:
+      213: -2308285729032914432
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_3
+  - first:
+      213: -1124033477124931075
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_4
+  - first:
+      213: 8777716913705073953
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_5
+  - first:
+      213: 1985078792133797742
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_6
+  - first:
+      213: -1651473097771783594
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_7
+  - first:
+      213: -1068153015564134645
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_8
+  - first:
+      213: 606232480902233772
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_9
+  - first:
+      213: 7850463543030482288
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_10
+  - first:
+      213: -2445757758104809967
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_11
+  - first:
+      213: 4774639945221030181
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_12
+  - first:
+      213: -71139793179152539
+    second: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1852
+        height: 1080
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1851be43d352b7bb0800000000000000
+      internalID: -4937311621670562431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_1
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 884
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68965561c6bfa4360800000000000000
+      internalID: 7154807399681190278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_2
+      rect:
+        serializedVersion: 2
+        x: 1401
+        y: 753
+        width: 24
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c954f03a07e010720800000000000000
+      internalID: 2810543519390713244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_3
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 732
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ab3e8fb5257ffd0800000000000000
+      internalID: -2308285729032914432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_4
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 397
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df142580281a660f0800000000000000
+      internalID: -1124033477124931075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_5
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 246
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d3454d607b0d970800000000000000
+      internalID: 8777716913705073953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_6
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 194
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67eb40e4aa6c8b10800000000000000
+      internalID: 1985078792133797742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_7
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 169
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ae23ba7f9c419e0800000000000000
+      internalID: -1651473097771783594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_8
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07998ddd782d21f0800000000000000
+      internalID: -1068153015564134645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_9
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 110
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae3b7bba35c96800800000000000000
+      internalID: 606232480902233772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_10
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 64
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0758c74bff272fc60800000000000000
+      internalID: 7850463543030482288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_11
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 36
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ec185f64cee0ed0800000000000000
+      internalID: -2445757758104809967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_12
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 25
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5214a49abbde24240800000000000000
+      internalID: 4774639945221030181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_PassiveTree_Berserker_Background_Shaded_1920x1080_13
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 0
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f692a2cb2430ff0800000000000000
+      internalID: -71139793179152539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_0: -4937311621670562431
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_1: 7154807399681190278
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_10: 7850463543030482288
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_11: -2445757758104809967
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_12: 4774639945221030181
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_13: -71139793179152539
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_2: 2810543519390713244
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_3: -2308285729032914432
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_4: -1124033477124931075
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_5: 8777716913705073953
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_6: 1985078792133797742
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_7: -1651473097771783594
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_8: -1068153015564134645
+      UI_PassiveTree_Berserker_Background_Shaded_1920x1080_9: 606232480902233772
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

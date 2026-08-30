@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using AshenVeil.Combat;
 using AshenVeil.Core;
+using AshenVeil.Enemy;
+using AshenVeil.Runes;
 using AshenVeil.Skills;
 using AshenVeil.UI;
 using AshenVeil.World;
@@ -28,7 +30,7 @@ namespace AshenVeil.Player
     /// </summary>
     public class SkillCaster : MonoBehaviour
     {
-        private const int OverlapBufferSize = 16;
+        private const int OverlapBufferSize = 32;
 
         // Dash stops this far short of the wall it hit, so the body never ends up overlapping it.
         private const float DashSkin = 0.05f;
@@ -67,6 +69,7 @@ namespace AshenVeil.Player
         private PlayerAim aim;
         private PlayerStats stats;
         private PlayerSkillTree skillTree;
+        private PlayerRunes runes;
         private Rigidbody2D body;
         private Collider2D bodyCollider;
 
@@ -74,8 +77,18 @@ namespace AshenVeil.Player
         private readonly RaycastHit2D[] castBuffer = new RaycastHit2D[8];
         private readonly HashSet<Health> hitTargets = new HashSet<Health>();
 
-        // Cooldown end time (Time.time based) per skill asset.
-        private readonly Dictionary<SkillData, float> cooldownUntil = new Dictionary<SkillData, float>();
+        private sealed class ChargeState
+        {
+            public int Available = 1;
+            public int Maximum = 1;
+            public float NextReadyAt;
+            public float RechargeDuration = 0.05f;
+        }
+
+        // A one-charge skill behaves like the old cooldown dictionary. Echoing Ruin raises Q to
+        // two charges; spent charges recover serially using the rune-resolved cooldown.
+        private readonly Dictionary<SkillData, ChargeState> chargeStates =
+            new Dictionary<SkillData, ChargeState>();
 
         // In-flight Q leap: the player is committed for leapDuration; the position interpolates
         // from leapStart to leapDestination and the landing AoE fires at leapHitTime (clip f23).
@@ -84,7 +97,10 @@ namespace AshenVeil.Player
         private bool leapHitPending;
         private Vector2 leapStart;
         private Vector2 leapDestination;
-        private ResolvedSkill pendingLeap;
+        private RuneResolvedSkill pendingLeap;
+        private RuneBehaviorSummary pendingLeapBehavior;
+        private float activeLeapHitTime;
+        private float activeLeapDuration;
 
         /// <summary>Raised when the Q leap starts, with the locked aim direction. PlayerAnimator
         /// listens to fire the QSkill trigger and aim the directional clip.</summary>
@@ -94,12 +110,17 @@ namespace AshenVeil.Player
         /// PlayerAnimator freezes the facing and PlayerAttack refuses new swings for its duration.</summary>
         public bool IsLeaping => leapTimer > 0f;
 
+        /// <summary>Animator speed matching the rune-scaled Q preparation/lock timing.</summary>
+        public float LeapAnimationSpeed => activeLeapDuration > 0f
+            ? leapDuration / activeLeapDuration : 1f;
+
         // In-flight battlecry cast (SelfBuff kind): committed like the leap; the buff itself
         // lands once at buffApplyTime (clip f08) and then runs on PlayerStats' own timer.
         private float buffTimer;
         private float buffElapsed;
         private bool buffApplyPending;
-        private ResolvedSkill pendingBuff;
+        private RuneResolvedSkill pendingBuff;
+        private RuneBehaviorSummary pendingBuffBehavior;
 
         /// <summary>Raised when the battlecry cast starts. PlayerAnimator listens to fire the
         /// BuffSkill trigger; the clip plays toward the last facing (no aim redirect).</summary>
@@ -113,7 +134,10 @@ namespace AshenVeil.Player
         private float radialTimer;
         private float radialElapsed;
         private bool radialHitPending;
-        private ResolvedSkill pendingRadial;
+        private RuneResolvedSkill pendingRadial;
+        private RuneBehaviorSummary pendingRadialBehavior;
+        private float activeRadialHitTime;
+        private float activeRadialDuration;
 
         /// <summary>Raised when Execution Spin starts. PlayerAnimator fires the RSkill trigger
         /// without changing DirX/DirY, so the cast keeps the last facing.</summary>
@@ -121,6 +145,28 @@ namespace AshenVeil.Player
 
         /// <summary>True while the committed radial melee cast is in progress.</summary>
         public bool IsRadialCasting => radialTimer > 0f;
+
+        /// <summary>Animator speed matching the rune-scaled R total duration.</summary>
+        public float RadialAnimationSpeed => activeRadialDuration > 0f
+            ? radialCastDuration / activeRadialDuration : 1f;
+
+        /// <summary>Movement multiplier during a committed skill. Enduring Cycle explicitly
+        /// permits movement at 70%; all other committed skills remain fully locked.</summary>
+        public float CurrentMovementMultiplier
+        {
+            get
+            {
+                if (!IsBusy)
+                {
+                    return 1f;
+                }
+                if (IsRadialCasting && pendingRadialBehavior.AllowsMovementWhileSpinning)
+                {
+                    return pendingRadialBehavior.SpinMovementMultiplier;
+                }
+                return 0f;
+            }
+        }
 
         /// <summary>True while any committed skill action (leap, battlecry or radial melee) is running.
         /// PlayerMovement, PlayerAttack and PlayerAnimator gate on this.</summary>
@@ -132,6 +178,7 @@ namespace AshenVeil.Player
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
             skillTree = GetComponent<PlayerSkillTree>();
+            runes = GetComponent<PlayerRunes>();
             body = GetComponent<Rigidbody2D>();
             if (attack == null)
             {
@@ -165,11 +212,52 @@ namespace AshenVeil.Player
         /// <summary>Seconds of cooldown remaining for the skill (0 when ready).</summary>
         public float GetCooldownRemaining(SkillData skill)
         {
-            if (skill == null || !cooldownUntil.TryGetValue(skill, out float until))
+            if (skill == null)
             {
                 return 0f;
             }
-            return Mathf.Max(0f, until - Time.time);
+
+            if (!chargeStates.TryGetValue(skill, out ChargeState state))
+            {
+                return 0f;
+            }
+            RefreshCharges(state);
+            return state.Available > 0 ? 0f : Mathf.Max(0f, state.NextReadyAt - Time.time);
+        }
+
+        private void OnEnable()
+        {
+            if (runes != null)
+            {
+                runes.OnChanged += RefreshRuneChargeCaps;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (runes != null)
+            {
+                runes.OnChanged -= RefreshRuneChargeCaps;
+            }
+        }
+
+        private void RefreshRuneChargeCaps()
+        {
+            if (skillTree == null)
+            {
+                return;
+            }
+            for (int slot = 1; slot <= 3; slot++)
+            {
+                SkillData skill = GetSkillForSlot(slot);
+                if (skill == null)
+                {
+                    continue;
+                }
+                RuneResolvedSkill resolved = ResolveForSlot(slot, skill);
+                RuneBehaviorSummary behavior = RuneBehaviorResolver.Resolve(resolved.BehavioralEffects);
+                GetChargeState(skill, 1 + behavior.ExtraCharges);
+            }
         }
 
         private void Update()
@@ -205,31 +293,132 @@ namespace AshenVeil.Player
         private void TryCast(int slot)
         {
             SkillData skill = GetSkillForSlot(slot);
-            if (skill == null || !skillTree.IsUnlocked(skill) || GetCooldownRemaining(skill) > 0f)
+            if (skill == null || !skillTree.IsUnlocked(skill))
             {
                 return;
             }
 
-            ResolvedSkill resolved = skillTree.Resolve(skill);
+            RuneResolvedSkill resolved = ResolveForSlot(slot, skill);
+            RuneBehaviorSummary behavior = RuneBehaviorResolver.Resolve(resolved.BehavioralEffects);
+            ChargeState chargeState = GetChargeState(skill, 1 + behavior.ExtraCharges);
+            RefreshCharges(chargeState);
+            if (chargeState.Available <= 0)
+            {
+                return;
+            }
 
             // The leap, battlecry and radial melee are committed actions like the basic swing:
             // no commit can start while another is running. This also blocks self re-entry.
-            bool committedKind = resolved.Kind == SkillKind.Dash
-                || resolved.Kind == SkillKind.SelfBuff
-                || resolved.Kind == SkillKind.RadialMelee;
+            bool committedKind = resolved.Skill.Kind == SkillKind.Dash
+                || resolved.Skill.Kind == SkillKind.SelfBuff
+                || resolved.Skill.Kind == SkillKind.RadialMelee;
             if (committedKind && (IsBusy || (attack != null && attack.IsAttacking)))
             {
                 return;
             }
 
             AudioManager.Play(AudioCue.SkillCast);
-            Execute(resolved);
-            cooldownUntil[skill] = Time.time + resolved.Cooldown;
+            Execute(resolved, behavior);
+            ConsumeCharge(chargeState, ComputeFinalCooldown(resolved, behavior));
         }
 
-        private void Execute(ResolvedSkill resolved)
+        private RuneResolvedSkill ResolveForSlot(int slot, SkillData skill)
         {
+            ResolvedSkill treeResolved = skillTree.Resolve(skill);
+            return runes != null
+                ? runes.ResolveForSlot(slot - 1, treeResolved)
+                : RuneEffectResolver.Resolve(treeResolved, null);
+        }
+
+        private ChargeState GetChargeState(SkillData skill, int requestedMaximum)
+        {
+            requestedMaximum = Mathf.Max(1, requestedMaximum);
+            if (!chargeStates.TryGetValue(skill, out ChargeState state))
+            {
+                state = new ChargeState
+                {
+                    Available = requestedMaximum,
+                    Maximum = requestedMaximum
+                };
+                chargeStates.Add(skill, state);
+                return state;
+            }
+
+            if (requestedMaximum != state.Maximum)
+            {
+                int delta = requestedMaximum - state.Maximum;
+                state.Maximum = requestedMaximum;
+                state.Available = Mathf.Clamp(state.Available + Mathf.Max(0, delta), 0, state.Maximum);
+                if (state.Available >= state.Maximum)
+                {
+                    state.NextReadyAt = 0f;
+                }
+            }
+            return state;
+        }
+
+        private static void ConsumeCharge(ChargeState state, float rechargeDuration)
+        {
+            bool wasFull = state.Available >= state.Maximum;
+            state.Available = Mathf.Max(0, state.Available - 1);
+            state.RechargeDuration = Mathf.Max(0.05f, rechargeDuration);
+            if (wasFull || state.NextReadyAt <= Time.time)
+            {
+                state.NextReadyAt = Time.time + state.RechargeDuration;
+            }
+        }
+
+        private static void RefreshCharges(ChargeState state)
+        {
+            while (state.Available < state.Maximum && Time.time >= state.NextReadyAt)
+            {
+                state.Available++;
+                if (state.Available < state.Maximum)
+                {
+                    state.NextReadyAt += state.RechargeDuration;
+                }
+                else
+                {
+                    state.NextReadyAt = 0f;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Final cooldown after the SkillCooldownReduction stat (percent, clamped 0..70 so
+        /// cooldowns keep meaning). Committed kinds can never cool down faster than their own
+        /// action lock (plan contract: Q/R cooldown >= lock duration), floor 0.05s.
+        /// </summary>
+        private float ComputeFinalCooldown(RuneResolvedSkill runeResolved,
+            RuneBehaviorSummary behavior)
+        {
+            ResolvedSkill resolved = runeResolved.Skill;
+            float reduction = stats != null && stats.EffectiveStats != null
+                ? Mathf.Clamp(stats.EffectiveStats.Get(StatType.SkillCooldownReduction), 0f, 70f)
+                : 0f;
+            float cooldown = resolved.Cooldown * (1f - reduction / 100f);
+
             switch (resolved.Kind)
+            {
+                case SkillKind.Dash:
+                    cooldown = Mathf.Max(cooldown, leapDuration * behavior.CastTimeMultiplier);
+                    break;
+                case SkillKind.RadialMelee:
+                    cooldown = Mathf.Max(cooldown, Mathf.Max(
+                        radialCastDuration * behavior.SpinDurationMultiplier,
+                        radialHitTime * behavior.SpinPeriodMultiplier));
+                    break;
+                case SkillKind.SelfBuff:
+                    cooldown = Mathf.Max(cooldown, buffCastDuration);
+                    break;
+            }
+
+            return Mathf.Max(0.05f, cooldown);
+        }
+
+        private void Execute(RuneResolvedSkill resolved, RuneBehaviorSummary behavior)
+        {
+            switch (resolved.Skill.Kind)
             {
                 case SkillKind.MeleeBox:
                     DamageBox(resolved);
@@ -238,10 +427,10 @@ namespace AshenVeil.Player
                     DamageCircle(transform.position, resolved);
                     break;
                 case SkillKind.Dash:
-                    ExecuteDash(resolved);
+                    ExecuteDash(resolved, behavior);
                     break;
                 case SkillKind.SelfBuff:
-                    ExecuteBuff(resolved);
+                    ExecuteBuff(resolved, behavior);
                     break;
                 case SkillKind.Projectile:
                     ExecuteProjectile(resolved);
@@ -250,21 +439,23 @@ namespace AshenVeil.Player
                     ExecuteAoeAtCursor(resolved);
                     break;
                 case SkillKind.RadialMelee:
-                    ExecuteRadialMelee(resolved);
+                    ExecuteRuneRadialMelee(resolved, behavior);
                     break;
             }
         }
 
-        private void ExecuteProjectile(ResolvedSkill resolved)
+        private void ExecuteProjectile(RuneResolvedSkill runeResolved)
         {
+            ResolvedSkill resolved = runeResolved.Skill;
             Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
             SkillData source = resolved.Source;
             ProjectilePool.SpawnSpread(transform.position, direction, source.ProjectileCount, source.ProjectileSpread,
                 resolved.Damage + attackPower, resolved.DamageMultiplier, source.ProjectileSpeed, resolved.Range, enemyLayers);
         }
 
-        private void ExecuteAoeAtCursor(ResolvedSkill resolved)
+        private void ExecuteAoeAtCursor(RuneResolvedSkill runeResolved)
         {
+            ResolvedSkill resolved = runeResolved.Skill;
             Vector2 origin = transform.position;
             Vector2 point = aim != null ? aim.AimWorldPoint : origin + Vector2.right;
 
@@ -275,11 +466,12 @@ namespace AshenVeil.Player
                 point = origin + offset.normalized * resolved.Range;
             }
 
-            DamageCircle(point, resolved);
+            DamageCircle(point, runeResolved);
         }
 
-        private void ExecuteDash(ResolvedSkill resolved)
+        private void ExecuteDash(RuneResolvedSkill runeResolved, RuneBehaviorSummary behavior)
         {
+            ResolvedSkill resolved = runeResolved.Skill;
             Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
             float distance = resolved.DashDistance;
 
@@ -304,9 +496,12 @@ namespace AshenVeil.Player
             leapStart = body != null ? body.position : (Vector2)transform.position;
             leapDestination = leapStart + direction * distance;
             leapElapsed = 0f;
-            leapTimer = leapDuration;
+            activeLeapHitTime = leapHitTime * behavior.CastTimeMultiplier;
+            activeLeapDuration = leapDuration * behavior.CastTimeMultiplier;
+            leapTimer = activeLeapDuration;
             leapHitPending = true;
-            pendingLeap = resolved;
+            pendingLeap = runeResolved;
+            pendingLeapBehavior = behavior;
             OnLeapStarted?.Invoke(direction);
         }
 
@@ -329,7 +524,7 @@ namespace AshenVeil.Player
                 return;
             }
 
-            if (leapHitPending && leapElapsed >= leapHitTime)
+            if (leapHitPending && leapElapsed >= activeLeapHitTime)
             {
                 leapHitPending = false;
                 if (body != null)
@@ -340,7 +535,7 @@ namespace AshenVeil.Player
                 {
                     transform.position = leapDestination;
                 }
-                DamageCircle(leapDestination, pendingLeap);
+                DamageCircle(leapDestination, pendingLeap, pendingLeapBehavior);
             }
         }
 
@@ -350,13 +545,17 @@ namespace AshenVeil.Player
             // velocity while IsLeaping), reaching the destination exactly at the impact frame.
             if (leapTimer > 0f && leapHitPending && body != null)
             {
-                float progress = Mathf.Clamp01(leapElapsed / Mathf.Max(0.01f, leapHitTime));
+                float progress = Mathf.Clamp01(leapElapsed / Mathf.Max(0.01f, activeLeapHitTime));
                 body.MovePosition(Vector2.Lerp(leapStart, leapDestination, progress));
             }
         }
 
         private void OnDisable()
         {
+            if (runes != null)
+            {
+                runes.OnChanged -= RefreshRuneChargeCaps;
+            }
             // Mirrors PlayerAttack: a disable mid-leap or mid-cast must not leave a stale lock.
             leapTimer = 0f;
             leapHitPending = false;
@@ -366,8 +565,9 @@ namespace AshenVeil.Player
             radialHitPending = false;
         }
 
-        private void ExecuteBuff(ResolvedSkill resolved)
+        private void ExecuteBuff(RuneResolvedSkill runeResolved, RuneBehaviorSummary behavior)
         {
+            ResolvedSkill resolved = runeResolved.Skill;
             if (stats == null || resolved.BuffAttackPower <= 0f || resolved.BuffDuration <= 0f)
             {
                 return;
@@ -376,7 +576,8 @@ namespace AshenVeil.Player
             // Commit the battlecry: the animation is only the cast. The buff itself lands once
             // at buffApplyTime (clip f08) in TickBuffCast, and its duration then runs on the
             // stat system's own timer - independent of the clip length.
-            pendingBuff = resolved;
+            pendingBuff = runeResolved;
+            pendingBuffBehavior = behavior;
             buffElapsed = 0f;
             buffTimer = buffCastDuration;
             buffApplyPending = true;
@@ -416,17 +617,50 @@ namespace AshenVeil.Player
             if (buffApplyPending && buffElapsed >= buffApplyTime)
             {
                 buffApplyPending = false;
-                stats.AddTimedModifier(
-                    new StatModifier(StatType.AttackPower, pendingBuff.BuffAttackPower),
-                    pendingBuff.BuffDuration);
+                // Source-keyed: recasting the same buff skill REFRESHES its remaining time
+                // instead of stacking a second copy (plan contract for Blood Roar).
+                ResolvedSkill resolved = pendingBuff.Skill;
+                string sourceId = "selfbuff:" + (resolved.Source != null ? resolved.Source.name : "unknown");
+                stats.AddTimedBuff(sourceId,
+                    new StatModifier(StatType.AttackPower, resolved.BuffAttackPower),
+                    resolved.BuffDuration);
+
+                if (pendingBuffBehavior.MoveSpeedBuffPercent != 0f)
+                {
+                    stats.AddTimedPercentBuff(sourceId + ":movespeed", StatType.MoveSpeed,
+                        pendingBuffBehavior.MoveSpeedBuffPercent, resolved.BuffDuration);
+                }
+                if (pendingBuffBehavior.AttackSpeedBuffPercent != 0f)
+                {
+                    stats.AddTimedBuff(sourceId + ":attackspeed",
+                        new StatModifier(StatType.AttackSpeed, pendingBuffBehavior.AttackSpeedBuffPercent),
+                        resolved.BuffDuration);
+                }
+                if (pendingBuffBehavior.DefenseBuffFlat != 0f)
+                {
+                    stats.AddTimedBuff(sourceId + ":defense",
+                        new StatModifier(StatType.Defense, pendingBuffBehavior.DefenseBuffFlat),
+                        resolved.BuffDuration);
+                }
             }
         }
 
+        // Kept as the neutral internal entry point used by the established R-skill regression
+        // tests and any legacy reflection harness. Runtime casts use ExecuteRuneRadialMelee.
         private void ExecuteRadialMelee(ResolvedSkill resolved)
         {
+            ExecuteRuneRadialMelee(RuneEffectResolver.Resolve(resolved, null),
+                RuneBehaviorSummary.None);
+        }
+
+        private void ExecuteRuneRadialMelee(RuneResolvedSkill resolved, RuneBehaviorSummary behavior)
+        {
             pendingRadial = resolved;
+            pendingRadialBehavior = behavior;
             radialElapsed = 0f;
-            radialTimer = Mathf.Max(radialCastDuration, radialHitTime);
+            activeRadialHitTime = radialHitTime * behavior.SpinPeriodMultiplier;
+            activeRadialDuration = radialCastDuration * behavior.SpinDurationMultiplier;
+            radialTimer = Mathf.Max(activeRadialDuration, activeRadialHitTime);
             radialHitPending = true;
             OnRadialCastStarted?.Invoke();
         }
@@ -453,15 +687,16 @@ namespace AshenVeil.Player
                 return;
             }
 
-            if (radialHitPending && radialElapsed >= radialHitTime)
+            if (radialHitPending && radialElapsed >= activeRadialHitTime)
             {
                 radialHitPending = false;
-                DamageCircle(transform.position, pendingRadial);
+                DamageCircle(transform.position, pendingRadial, pendingRadialBehavior);
             }
         }
 
-        private void DamageBox(ResolvedSkill resolved)
+        private void DamageBox(RuneResolvedSkill runeResolved)
         {
+            ResolvedSkill resolved = runeResolved.Skill;
             Vector2 direction = aim != null ? aim.AimDirection : Vector2.right;
             Vector2 center = (Vector2)transform.position + direction * (resolved.Range * 0.5f);
             Vector2 size = new Vector2(resolved.Range, resolved.Width);
@@ -470,15 +705,23 @@ namespace AshenVeil.Player
             ContactFilter2D filter = BuildFilter();
             hitTargets.Clear();
             int count = Physics2D.OverlapBox(center, size, angle, filter, overlapBuffer);
-            DamageOverlapped(count, resolved);
+            DamageOverlapped(count, runeResolved, RuneBehaviorResolver.Resolve(runeResolved.BehavioralEffects));
         }
 
-        private void DamageCircle(Vector2 center, ResolvedSkill resolved)
+        private void DamageCircle(Vector2 center, RuneResolvedSkill runeResolved)
         {
+            DamageCircle(center, runeResolved,
+                RuneBehaviorResolver.Resolve(runeResolved.BehavioralEffects));
+        }
+
+        private void DamageCircle(Vector2 center, RuneResolvedSkill runeResolved,
+            RuneBehaviorSummary behavior)
+        {
+            ResolvedSkill resolved = runeResolved.Skill;
             ContactFilter2D filter = BuildFilter();
             hitTargets.Clear();
             int count = Physics2D.OverlapCircle(center, resolved.Radius, filter, overlapBuffer);
-            DamageOverlapped(count, resolved);
+            DamageOverlapped(count, runeResolved, behavior);
         }
 
         private ContactFilter2D BuildFilter()
@@ -489,9 +732,19 @@ namespace AshenVeil.Player
             return filter;
         }
 
-        private void DamageOverlapped(int count, ResolvedSkill resolved)
+        private void DamageOverlapped(int count, RuneResolvedSkill runeResolved,
+            RuneBehaviorSummary behavior)
         {
+            ResolvedSkill resolved = runeResolved.Skill;
             float attackValue = resolved.Damage + attackPower;
+
+            // Critical/lifesteal stats come from the same effective pool the passives feed.
+            CombatStats effective = stats != null ? stats.EffectiveStats : null;
+            float critChance = effective != null ? effective.Get(StatType.CriticalChance) : 0f;
+            float critBonus = effective != null ? effective.Get(StatType.CriticalDamage) : 0f;
+            float lifeSteal = effective != null ? effective.Get(StatType.LifeSteal) : 0f;
+            float totalDealt = 0f;
+
             for (int i = 0; i < count; i++)
             {
                 Collider2D hit = overlapBuffer[i];
@@ -504,9 +757,25 @@ namespace AshenVeil.Player
                 if (target != null && target != ownHealth && hitTargets.Add(target))
                 {
                     float finalDamage = DamageCalculator.Calculate(attackValue, resolved.DamageMultiplier, target.Defense);
+                    finalDamage *= runeResolved.FinalDamageMultiplier;
+                    EnemyController enemy = target.GetComponent<EnemyController>();
+                    if (enemy != null && enemy.IsElite)
+                    {
+                        finalDamage *= behavior.EliteDamageMultiplier;
+                    }
+                    if (DamageCalculator.RollCritical(critChance, Random.value))
+                    {
+                        finalDamage = DamageCalculator.ApplyCritical(finalDamage, critBonus);
+                    }
                     target.TakeDamage(finalDamage);
+                    totalDealt += finalDamage;
                     DamageTextPool.Spawn(target.transform.position, finalDamage);
                 }
+            }
+
+            if (totalDealt > 0f && lifeSteal > 0f && ownHealth != null)
+            {
+                ownHealth.Heal(DamageCalculator.LifeStealHeal(totalDealt, lifeSteal));
             }
         }
     }

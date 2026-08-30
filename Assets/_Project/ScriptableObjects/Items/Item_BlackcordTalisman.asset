@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3812a7cf430104aa26edacfe51ec44, type: 3}
+  m_Name: Item_BlackcordTalisman
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Items.ItemData
+  itemId: item.blackcord_talisman
+  displayNameKey: item.blackcord_talisman.name
+  descriptionKey: item.blackcord_talisman.desc
+  icon: {fileID: 21300000, guid: 330b1714a648583409297251fd5bea6e, type: 3}
+  rarity: 0
+  equipmentSlot: 4
+  requiredLevel: 1
+  sellValue: 1
+  statModifiers:
+  - statType: 2
+    value: 8
+  - statType: 1
+    value: 1

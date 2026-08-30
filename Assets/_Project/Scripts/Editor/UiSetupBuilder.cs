@@ -991,7 +991,9 @@ namespace AshenVeil.EditorTools
             var content = new GameObject("Content", typeof(RectTransform), typeof(Image));
             content.transform.SetParent(root.transform, false);
             var contentRt = (RectTransform)content.transform;
-            PlaceTopLeft(contentRt, 0f, 0f, 280f, 200f);
+            // Runtime ItemTooltipUI can place a cloned card beside this one for comparison.
+            // Keep the authored card at the same dimensions used by that two-card layout.
+            PlaceTopLeft(contentRt, 0f, 0f, 320f, 196f);
             var contentImage = content.GetComponent<Image>();
             contentImage.color = new Color(0.08f, 0.08f, 0.1f, 0.95f);
             // The tooltip must never intercept pointer events, or hovering it would fire the slot's exit.
@@ -999,10 +1001,10 @@ namespace AshenVeil.EditorTools
 
             TextMeshProUGUI nameText = CreateText(content.transform, "NameText", 18f, TextAlignmentOptions.TopLeft);
             nameText.fontStyle = FontStyles.Bold;
-            PlaceTopLeft((RectTransform)nameText.transform, 16f, -12f, 248f, 26f);
+            PlaceTopLeft((RectTransform)nameText.transform, 16f, -12f, 288f, 48f);
 
             TextMeshProUGUI bodyText = CreateText(content.transform, "BodyText", 14f, TextAlignmentOptions.TopLeft);
-            PlaceTopLeft((RectTransform)bodyText.transform, 16f, -44f, 248f, 144f);
+            PlaceTopLeft((RectTransform)bodyText.transform, 16f, -68f, 288f, 112f);
 
             var tooltip = root.AddComponent<ItemTooltipUI>();
             var so = new SerializedObject(tooltip);

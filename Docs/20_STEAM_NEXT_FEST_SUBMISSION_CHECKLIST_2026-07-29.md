@@ -113,7 +113,7 @@ Steam 공식 기준:
 - [ ] `applicationIdentifier`를 기본값 `com.DefaultCompany.2D-URP`에서 확정값으로 변경한다.
 - [ ] 권장 후보 `com.MongMaStudio.AshenVeil`을 오너가 승인한다.
 - [ ] `companyName = MongMaStudio`를 최종 확인한다.
-- [ ] `productName = AshenVeil`을 최종 확인한다.
+- [ ] `productName = ASHENVEIL`을 최종 확인한다.
 - [ ] Demo 버전 규칙을 결정한다. 예: `0.1.0-demo.1`.
 - [ ] Windows Release Build Profile을 만든다.
 - [ ] Standalone 스크립팅 백엔드를 `Mono` 또는 `IL2CPP` 중 하나로 명시 결정한다.
@@ -122,7 +122,7 @@ Steam 공식 기준:
 ### 3.3 SteamPipe 기술 경로
 
 - [ ] Windows 빌드 출력 루트를 확정한다.
-- [ ] Steam Launch Option의 실행 파일을 `AshenVeil.exe`로 지정한다.
+- [ ] Steam Launch Option의 실행 파일을 실제 Release 출력명 `ASHENVEIL.exe`로 지정한다.
 - [ ] Depot ID와 `app_build_*.vdf`, `depot_build_*.vdf` 보관 위치를 정한다.
 - [ ] VDF에 계정 비밀번호나 Steam Guard 코드를 저장하지 않는다.
 - [ ] Depot에서 `*_BurstDebugInformation_DoNotShip/`, `*.log`, 테스트 전용 파일을 제외한다.
@@ -254,7 +254,7 @@ Steam 공식 기준:
 - [x] `AshCaster` 8방향 Walk를 연결한다 — 2026-08-13 오너가 조기 재개를 지시하고 8방향 결과물을 승인(Approved Deferred에서 Walk만 해제, Docs/12). 시트/클립/Walk 상태·전환 구현, EditMode 257/257·PlayMode 3/3 통과, 오너 Play Mode 실측 완료 — 2026-08-13 완료.
 - [ ] `AshCaster` Death/독립 마법 VFX를 제작한다 — **Approved Deferred 유지: 오너 일정상 2026-08-31 이후 제작. 그 전 전수조사에서는 결함·회귀·Steam 등록 차단 사유로 판정하지 않는다. 재개 시점은 오너가 별도 지정한다.**
 - [ ] `BoneArcher` 최종 아트와 Animator를 연결한다.
-- [ ] `BurningWarden` 최종 아트와 Animator를 연결한다.
+- [x] `BurningWarden` 최종 아트와 Animator를 연결한다 — Idle/Walk/Attack/Death 8방향 시트·클립과 Animator 연결 완료. Walk는 오너 승인본의 팔꿈치 보정을 유지한 채 32프레임·24fps로 적용했고, 전체 EditMode 331/331·PlayMode 3/3 통과 — 2026-08-25 완료.
 - [ ] `CursedCaptain` 최종 아트와 Animator를 연결한다.
 - [ ] `EmberCrawler` 최종 아트와 Animator를 연결한다.
 - [ ] `GraveBrute` 최종 아트와 Animator를 연결한다.

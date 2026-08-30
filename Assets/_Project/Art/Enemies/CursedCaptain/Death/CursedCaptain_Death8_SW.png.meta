@@ -1,0 +1,1944 @@
+fileFormatVersion: 2
+guid: c9b62d33349b92248846e73e38c70c76
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6670324706075283647
+    second: CursedCaptain_Death8_SW_0
+  - first:
+      213: 5646873114328872847
+    second: CursedCaptain_Death8_SW_1
+  - first:
+      213: 4856173822479005334
+    second: CursedCaptain_Death8_SW_2
+  - first:
+      213: -8289364551731657182
+    second: CursedCaptain_Death8_SW_3
+  - first:
+      213: -7972010628675682049
+    second: CursedCaptain_Death8_SW_4
+  - first:
+      213: -710560288082826871
+    second: CursedCaptain_Death8_SW_5
+  - first:
+      213: -8965143620059239076
+    second: CursedCaptain_Death8_SW_6
+  - first:
+      213: -7880146631791066361
+    second: CursedCaptain_Death8_SW_7
+  - first:
+      213: -4528469258000214638
+    second: CursedCaptain_Death8_SW_8
+  - first:
+      213: -2992871410389972548
+    second: CursedCaptain_Death8_SW_9
+  - first:
+      213: -1230770232839728215
+    second: CursedCaptain_Death8_SW_10
+  - first:
+      213: -197145390477166546
+    second: CursedCaptain_Death8_SW_11
+  - first:
+      213: 1261895431051347012
+    second: CursedCaptain_Death8_SW_12
+  - first:
+      213: -6093146194203880652
+    second: CursedCaptain_Death8_SW_13
+  - first:
+      213: -165249101518221597
+    second: CursedCaptain_Death8_SW_14
+  - first:
+      213: 376942725705964781
+    second: CursedCaptain_Death8_SW_15
+  - first:
+      213: -5242633749541183278
+    second: CursedCaptain_Death8_SW_16
+  - first:
+      213: -7206508101878720552
+    second: CursedCaptain_Death8_SW_17
+  - first:
+      213: 1778375983859578091
+    second: CursedCaptain_Death8_SW_18
+  - first:
+      213: -9167341647824155187
+    second: CursedCaptain_Death8_SW_19
+  - first:
+      213: 5103124651656354499
+    second: CursedCaptain_Death8_SW_20
+  - first:
+      213: -5840336425080029339
+    second: CursedCaptain_Death8_SW_21
+  - first:
+      213: -8978105809072255656
+    second: CursedCaptain_Death8_SW_22
+  - first:
+      213: -2636988839596085786
+    second: CursedCaptain_Death8_SW_23
+  - first:
+      213: 1963151077812147660
+    second: CursedCaptain_Death8_SW_24
+  - first:
+      213: 7150132416323599697
+    second: CursedCaptain_Death8_SW_25
+  - first:
+      213: 3543179264136615326
+    second: CursedCaptain_Death8_SW_26
+  - first:
+      213: -3960943320250918871
+    second: CursedCaptain_Death8_SW_27
+  - first:
+      213: -360801275930752662
+    second: CursedCaptain_Death8_SW_28
+  - first:
+      213: 6636078532764291733
+    second: CursedCaptain_Death8_SW_29
+  - first:
+      213: 5425639891560563417
+    second: CursedCaptain_Death8_SW_30
+  - first:
+      213: -3732952806579755028
+    second: CursedCaptain_Death8_SW_31
+  - first:
+      213: 6902454189038881303
+    second: CursedCaptain_Death8_SW_32
+  - first:
+      213: 6928370827252524222
+    second: CursedCaptain_Death8_SW_33
+  - first:
+      213: 3121313970118894303
+    second: CursedCaptain_Death8_SW_34
+  - first:
+      213: 1286978476087458498
+    second: CursedCaptain_Death8_SW_35
+  - first:
+      213: -2664263725599733386
+    second: CursedCaptain_Death8_SW_36
+  - first:
+      213: 4596057425336890949
+    second: CursedCaptain_Death8_SW_37
+  - first:
+      213: -6313864963447039763
+    second: CursedCaptain_Death8_SW_38
+  - first:
+      213: -4322044312355652588
+    second: CursedCaptain_Death8_SW_39
+  - first:
+      213: 2069976631768883673
+    second: CursedCaptain_Death8_SW_40
+  - first:
+      213: -5027867804883934916
+    second: CursedCaptain_Death8_SW_41
+  - first:
+      213: -8643169882813347778
+    second: CursedCaptain_Death8_SW_42
+  - first:
+      213: 5724415110837521265
+    second: CursedCaptain_Death8_SW_43
+  - first:
+      213: 3533680379359965726
+    second: CursedCaptain_Death8_SW_44
+  - first:
+      213: -8355819754358484320
+    second: CursedCaptain_Death8_SW_45
+  - first:
+      213: 7674884357001051868
+    second: CursedCaptain_Death8_SW_46
+  - first:
+      213: -892531376151420437
+    second: CursedCaptain_Death8_SW_47
+  - first:
+      213: 2994062456565336695
+    second: CursedCaptain_Death8_SW_48
+  - first:
+      213: 5420840346495143958
+    second: CursedCaptain_Death8_SW_49
+  - first:
+      213: -6394376341732515155
+    second: CursedCaptain_Death8_SW_50
+  - first:
+      213: 8222872997913018089
+    second: CursedCaptain_Death8_SW_51
+  - first:
+      213: -7976106823395522587
+    second: CursedCaptain_Death8_SW_52
+  - first:
+      213: -7266652015311389581
+    second: CursedCaptain_Death8_SW_53
+  - first:
+      213: 7116368403747393476
+    second: CursedCaptain_Death8_SW_54
+  - first:
+      213: -2152843768994008008
+    second: CursedCaptain_Death8_SW_55
+  - first:
+      213: -4754935329643657085
+    second: CursedCaptain_Death8_SW_56
+  - first:
+      213: 4550233381086943891
+    second: CursedCaptain_Death8_SW_57
+  - first:
+      213: -9221528642257707624
+    second: CursedCaptain_Death8_SW_58
+  - first:
+      213: -1353426234699677071
+    second: CursedCaptain_Death8_SW_59
+  - first:
+      213: -1592532497979274214
+    second: CursedCaptain_Death8_SW_60
+  - first:
+      213: -5920848940545843797
+    second: CursedCaptain_Death8_SW_61
+  - first:
+      213: -4249907649802081318
+    second: CursedCaptain_Death8_SW_62
+  - first:
+      213: 7626995727304101741
+    second: CursedCaptain_Death8_SW_63
+  - first:
+      213: 4024001500145588217
+    second: CursedCaptain_Death8_SW_64
+  - first:
+      213: 5693803026366572274
+    second: CursedCaptain_Death8_SW_65
+  - first:
+      213: -6162440154288748514
+    second: CursedCaptain_Death8_SW_66
+  - first:
+      213: -3058817850746473396
+    second: CursedCaptain_Death8_SW_67
+  - first:
+      213: 8109429107869149523
+    second: CursedCaptain_Death8_SW_68
+  - first:
+      213: 2927184553631285037
+    second: CursedCaptain_Death8_SW_69
+  - first:
+      213: 4490160661544563733
+    second: CursedCaptain_Death8_SW_70
+  - first:
+      213: 331728999023656970
+    second: CursedCaptain_Death8_SW_71
+  - first:
+      213: 6512911156514189229
+    second: CursedCaptain_Death8_SW_72
+  - first:
+      213: -4061934215890335359
+    second: CursedCaptain_Death8_SW_73
+  - first:
+      213: -8022394836367010079
+    second: CursedCaptain_Death8_SW_74
+  - first:
+      213: 6707084856203578517
+    second: CursedCaptain_Death8_SW_75
+  - first:
+      213: -353441780826538000
+    second: CursedCaptain_Death8_SW_76
+  - first:
+      213: -8539669672194123053
+    second: CursedCaptain_Death8_SW_77
+  - first:
+      213: -1625509129961167313
+    second: CursedCaptain_Death8_SW_78
+  - first:
+      213: 7388922972211137645
+    second: CursedCaptain_Death8_SW_79
+  - first:
+      213: 1710894465426761465
+    second: CursedCaptain_Death8_SW_80
+  - first:
+      213: 6844585566733193310
+    second: CursedCaptain_Death8_SW_81
+  - first:
+      213: 106987892671720871
+    second: CursedCaptain_Death8_SW_82
+  - first:
+      213: 2913604459828067800
+    second: CursedCaptain_Death8_SW_83
+  - first:
+      213: 3051697239986865752
+    second: CursedCaptain_Death8_SW_84
+  - first:
+      213: 371685349067437403
+    second: CursedCaptain_Death8_SW_85
+  - first:
+      213: -5984258610459823631
+    second: CursedCaptain_Death8_SW_86
+  - first:
+      213: 2288175150169846330
+    second: CursedCaptain_Death8_SW_87
+  - first:
+      213: 8486593956056083637
+    second: CursedCaptain_Death8_SW_88
+  - first:
+      213: 5805673817831519687
+    second: CursedCaptain_Death8_SW_89
+  - first:
+      213: -6896867142598630015
+    second: CursedCaptain_Death8_SW_90
+  - first:
+      213: 6088384219402091932
+    second: CursedCaptain_Death8_SW_91
+  - first:
+      213: 8864959589937467893
+    second: CursedCaptain_Death8_SW_92
+  - first:
+      213: 7435461578909370702
+    second: CursedCaptain_Death8_SW_93
+  - first:
+      213: 2778031468927040319
+    second: CursedCaptain_Death8_SW_94
+  - first:
+      213: 4785654274059862562
+    second: CursedCaptain_Death8_SW_95
+  - first:
+      213: -8907940245722112331
+    second: CursedCaptain_Death8_SW_96
+  - first:
+      213: 249681664468074750
+    second: CursedCaptain_Death8_SW_97
+  - first:
+      213: -3035552682715733180
+    second: CursedCaptain_Death8_SW_98
+  - first:
+      213: 3845236379186397011
+    second: CursedCaptain_Death8_SW_99
+  - first:
+      213: 6284754424656630755
+    second: CursedCaptain_Death8_SW_100
+  - first:
+      213: -6551467273317036893
+    second: CursedCaptain_Death8_SW_101
+  - first:
+      213: 4765639248423008386
+    second: CursedCaptain_Death8_SW_102
+  - first:
+      213: -4990211903979839816
+    second: CursedCaptain_Death8_SW_103
+  - first:
+      213: -3055984639166315504
+    second: CursedCaptain_Death8_SW_104
+  - first:
+      213: 2867186116125558987
+    second: CursedCaptain_Death8_SW_105
+  - first:
+      213: 5864179974148288189
+    second: CursedCaptain_Death8_SW_106
+  - first:
+      213: -3457565171130522675
+    second: CursedCaptain_Death8_SW_107
+  - first:
+      213: -1643294191226174695
+    second: CursedCaptain_Death8_SW_108
+  - first:
+      213: -293221923973056981
+    second: CursedCaptain_Death8_SW_109
+  - first:
+      213: 6196605482294753901
+    second: CursedCaptain_Death8_SW_110
+  - first:
+      213: 2916117449335272938
+    second: CursedCaptain_Death8_SW_111
+  - first:
+      213: -20182845612775067
+    second: CursedCaptain_Death8_SW_112
+  - first:
+      213: 4136426437397084077
+    second: CursedCaptain_Death8_SW_113
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3967f7efc6beee0800000000000000
+      internalID: -1230770232839728215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28b087df49934df0800000000000000
+      internalID: -197145390477166546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_12
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444018f6537238110800000000000000
+      internalID: 1261895431051347012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_13
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43354f9b1dbc07ba0800000000000000
+      internalID: -6093146194203880652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_14
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eecd8451dae4bdf0800000000000000
+      internalID: -165249101518221597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_15
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec1f52796b2b3500800000000000000
+      internalID: 376942725705964781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0af17a16c6e37b0800000000000000
+      internalID: -5242633749541183278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_17
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d75b8420175dfb90800000000000000
+      internalID: -7206508101878720552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_18
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4390bf88f0ea810800000000000000
+      internalID: 1778375983859578091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_19
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd0cca875f07c080800000000000000
+      internalID: -9167341647824155187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_20
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca148a45d0f1d640800000000000000
+      internalID: 5103124651656354499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_21
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f745ef6f4f2fea0800000000000000
+      internalID: -5840336425080029339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_22
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d806ea55c576380800000000000000
+      internalID: -8978105809072255656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_23
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eda43b2f98876bd0800000000000000
+      internalID: -2636988839596085786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc51b6901838e3b10800000000000000
+      internalID: 1963151077812147660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_25
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d39f3bc8f5a3360800000000000000
+      internalID: 7150132416323599697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_26
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e959466a4c6eb2130800000000000000
+      internalID: 3543179264136615326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_27
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 928dcf44907e709c0800000000000000
+      internalID: -3960943320250918871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_28
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a69c3a1b62d2efaf0800000000000000
+      internalID: -360801275930752662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_29
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592d20f1446181c50800000000000000
+      internalID: 6636078532764291733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_30
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d208af2cbebb4b40800000000000000
+      internalID: 5425639891560563417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_31
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce724805333e13cc0800000000000000
+      internalID: -3732952806579755028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ac110a3817acf50800000000000000
+      internalID: 6902454189038881303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4e09e2f84862060800000000000000
+      internalID: 6928370827252524222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_34
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2a665b482215b20800000000000000
+      internalID: 3121313970118894303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_35
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca34c4fa144cd110800000000000000
+      internalID: 1286978476087458498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_36
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6794ba7e142a60bd0800000000000000
+      internalID: -2664263725599733386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_37
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546708c90e978cf30800000000000000
+      internalID: 4596057425336890949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_38
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de854fd9445a068a0800000000000000
+      internalID: -6313864963447039763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_39
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c3b8ad8930504c0800000000000000
+      internalID: -4322044312355652588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1a1f587c80abc10800000000000000
+      internalID: 2069976631768883673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_41
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c312548cedc693ab0800000000000000
+      internalID: -5027867804883934916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_42
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e384e89f8ca4d0880800000000000000
+      internalID: -8643169882813347778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_43
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b495cc635317f40800000000000000
+      internalID: 5724415110837521265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_44
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12b48135972a0130800000000000000
+      internalID: 3533680379359965726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_45
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a25546543a2a0c80800000000000000
+      internalID: -8355819754358484320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_46
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdeff3fc8aaa28a60800000000000000
+      internalID: 7674884357001051868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_47
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1aa9531771d93f0800000000000000
+      internalID: -892531376151420437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a09e6e0fb0d8920800000000000000
+      internalID: 2994062456565336695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_49
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610d2f40391ba3b40800000000000000
+      internalID: 5420840346495143958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_50
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da22fd6989c9247a0800000000000000
+      internalID: -6394376341732515155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_51
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eeb1c9cc638d1270800000000000000
+      internalID: 8222872997913018089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_52
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7c0f47a1d2f4190800000000000000
+      internalID: -7976106823395522587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_53
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cfcf01e7aa72b90800000000000000
+      internalID: -7266652015311389581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_54
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf4d2ceb5b62c260800000000000000
+      internalID: 7116368403747393476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_55
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834f2349fff8f12e0800000000000000
+      internalID: -2152843768994008008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38882aaa283130eb0800000000000000
+      internalID: -4754935329643657085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_57
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39adfc4e62da52f30800000000000000
+      internalID: 4550233381086943891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_58
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d9320ce8c860080800000000000000
+      internalID: -9221528642257707624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_59
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1720803a20aa73de0800000000000000
+      internalID: -1353426234699677071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_60
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c0ea4712036e9e0800000000000000
+      internalID: -1592532497979274214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_61
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad5402324be4dda0800000000000000
+      internalID: -5920848940545843797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_62
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adbe45d628b4505c0800000000000000
+      internalID: -4249907649802081318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_63
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f0265543888d960800000000000000
+      internalID: 7626995727304101741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66e2a74adb93b82468cc23c30b4ee8e0
+      internalID: -1711518835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e77d3a724e58ae245b433b896d3c42d6
+      internalID: 1411082037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0071fb289e4f5e443891a4c19275d51c
+      internalID: -298615817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00be078dd909e6f4ea517b1f1725b9bd
+      internalID: 926676506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_04
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0ebc5c4365c3e48b9317c5766ee1b4
+      internalID: -1264956639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_05
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39e24c6ffb000e746baac1f51859a19c
+      internalID: 341901575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_06
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbea4e9343c15f144a24eb4fa9778121
+      internalID: -1473862295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_07
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff03d8b619ecf574bb37afbd961f1507
+      internalID: 1070466596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42d21c03f12ed1441ace4c359d24b728
+      internalID: 123560015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Death8_SW_09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81a6d372b4b51b24f9e26b9e1a1f5451
+      internalID: -531261559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8096198a1d8afd4b96978728e529490
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CursedCaptain_Death8_SW_00: -1711518835
+      CursedCaptain_Death8_SW_01: 1411082037
+      CursedCaptain_Death8_SW_02: -298615817
+      CursedCaptain_Death8_SW_03: 926676506
+      CursedCaptain_Death8_SW_04: -1264956639
+      CursedCaptain_Death8_SW_05: 341901575
+      CursedCaptain_Death8_SW_06: -1473862295
+      CursedCaptain_Death8_SW_07: 1070466596
+      CursedCaptain_Death8_SW_08: 123560015
+      CursedCaptain_Death8_SW_09: -531261559
+      CursedCaptain_Death8_SW_10: -1230770232839728215
+      CursedCaptain_Death8_SW_11: -197145390477166546
+      CursedCaptain_Death8_SW_12: 1261895431051347012
+      CursedCaptain_Death8_SW_13: -6093146194203880652
+      CursedCaptain_Death8_SW_14: -165249101518221597
+      CursedCaptain_Death8_SW_15: 376942725705964781
+      CursedCaptain_Death8_SW_16: -5242633749541183278
+      CursedCaptain_Death8_SW_17: -7206508101878720552
+      CursedCaptain_Death8_SW_18: 1778375983859578091
+      CursedCaptain_Death8_SW_19: -9167341647824155187
+      CursedCaptain_Death8_SW_20: 5103124651656354499
+      CursedCaptain_Death8_SW_21: -5840336425080029339
+      CursedCaptain_Death8_SW_22: -8978105809072255656
+      CursedCaptain_Death8_SW_23: -2636988839596085786
+      CursedCaptain_Death8_SW_24: 1963151077812147660
+      CursedCaptain_Death8_SW_25: 7150132416323599697
+      CursedCaptain_Death8_SW_26: 3543179264136615326
+      CursedCaptain_Death8_SW_27: -3960943320250918871
+      CursedCaptain_Death8_SW_28: -360801275930752662
+      CursedCaptain_Death8_SW_29: 6636078532764291733
+      CursedCaptain_Death8_SW_30: 5425639891560563417
+      CursedCaptain_Death8_SW_31: -3732952806579755028
+      CursedCaptain_Death8_SW_32: 6902454189038881303
+      CursedCaptain_Death8_SW_33: 6928370827252524222
+      CursedCaptain_Death8_SW_34: 3121313970118894303
+      CursedCaptain_Death8_SW_35: 1286978476087458498
+      CursedCaptain_Death8_SW_36: -2664263725599733386
+      CursedCaptain_Death8_SW_37: 4596057425336890949
+      CursedCaptain_Death8_SW_38: -6313864963447039763
+      CursedCaptain_Death8_SW_39: -4322044312355652588
+      CursedCaptain_Death8_SW_40: 2069976631768883673
+      CursedCaptain_Death8_SW_41: -5027867804883934916
+      CursedCaptain_Death8_SW_42: -8643169882813347778
+      CursedCaptain_Death8_SW_43: 5724415110837521265
+      CursedCaptain_Death8_SW_44: 3533680379359965726
+      CursedCaptain_Death8_SW_45: -8355819754358484320
+      CursedCaptain_Death8_SW_46: 7674884357001051868
+      CursedCaptain_Death8_SW_47: -892531376151420437
+      CursedCaptain_Death8_SW_48: 2994062456565336695
+      CursedCaptain_Death8_SW_49: 5420840346495143958
+      CursedCaptain_Death8_SW_50: -6394376341732515155
+      CursedCaptain_Death8_SW_51: 8222872997913018089
+      CursedCaptain_Death8_SW_52: -7976106823395522587
+      CursedCaptain_Death8_SW_53: -7266652015311389581
+      CursedCaptain_Death8_SW_54: 7116368403747393476
+      CursedCaptain_Death8_SW_55: -2152843768994008008
+      CursedCaptain_Death8_SW_56: -4754935329643657085
+      CursedCaptain_Death8_SW_57: 4550233381086943891
+      CursedCaptain_Death8_SW_58: -9221528642257707624
+      CursedCaptain_Death8_SW_59: -1353426234699677071
+      CursedCaptain_Death8_SW_60: -1592532497979274214
+      CursedCaptain_Death8_SW_61: -5920848940545843797
+      CursedCaptain_Death8_SW_62: -4249907649802081318
+      CursedCaptain_Death8_SW_63: 7626995727304101741
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

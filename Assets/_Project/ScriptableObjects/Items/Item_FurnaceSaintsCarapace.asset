@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce3812a7cf430104aa26edacfe51ec44, type: 3}
+  m_Name: Item_FurnaceSaintsCarapace
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Items.ItemData
+  itemId: item.furnace_saints_carapace
+  displayNameKey: item.furnace_saints_carapace.name
+  descriptionKey: item.furnace_saints_carapace.desc
+  icon: {fileID: 21300000, guid: 2a6b261b36019954894f282a83e58548, type: 3}
+  rarity: 3
+  equipmentSlot: 1
+  requiredLevel: 1
+  sellValue: 40
+  statModifiers:
+  - statType: 1
+    value: 11
+  - statType: 2
+    value: 35
+  - statType: 7
+    value: 1
+  - statType: 8
+    value: 4

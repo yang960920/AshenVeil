@@ -17,6 +17,10 @@ namespace AshenVeil.Skills
         [Tooltip("Localization key for the skill description, e.g. skill.ash_cleave.desc.")]
         [SerializeField] private string skillDescKey;
 
+        [Header("Presentation")]
+        [Tooltip("Borderless transparent skill icon shared by the HUD and skill tree.")]
+        [SerializeField] private Sprite icon;
+
         [Header("Combat Values")]
         [Tooltip("Base damage for one use of this skill, before the class attack power is added.")]
         [SerializeField] private float damage = 10f;
@@ -63,6 +67,9 @@ namespace AshenVeil.Skills
 
         /// <summary>Localization key for the skill description.</summary>
         public string SkillDescKey => skillDescKey;
+
+        /// <summary>Borderless transparent icon used by runtime UI. May be null while art is pending.</summary>
+        public Sprite Icon => icon;
 
         /// <summary>Base damage before class attack power.</summary>
         public float Damage => damage;

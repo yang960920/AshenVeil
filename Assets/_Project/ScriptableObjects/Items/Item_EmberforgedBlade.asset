@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.emberforged_blade
   displayNameKey: item.emberforged_blade.name
   descriptionKey: item.emberforged_blade.desc
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 237437096533cff43af7897fcb86ae6d, type: 3}
   rarity: 1
   equipmentSlot: 0
   requiredLevel: 1

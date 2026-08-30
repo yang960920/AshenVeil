@@ -4,12 +4,17 @@
 
 **English is the source language.** All original UI text, gameplay text, and localization keys are authored in English first. Every other language is translated from the English source, and the English strings remain the canonical reference whenever translations disagree.
 
-The title is English-first, but meaning should survive translation.
+Official localized display names (fixed 2026-08-13):
 
-Title:
+| Locale | Steam language | Official title |
+|---|---|---|
+| English | English | **ASHENVEIL** |
+| 한국어 | Korean | **잿빛 장막** |
+| 日本語 | Japanese | **灰の帳** |
+| 简体中文 | Simplified Chinese | **灰烬帷幕** |
+| 繁體中文 | Traditional Chinese | **灰燼帷幕** |
 
-- English: AshenVeil
-- Korean meaning: 잿빛 장막
+These are proper names, not translation drafts. Preserve the exact capitalization and characters in Steam localized app names, title UI, logo art, trailers, and marketing. `AshenVeil` remains the internal project/code/save identifier and must not be renamed as part of display-title localization.
 
 Good localization traits:
 
@@ -23,7 +28,7 @@ Good localization traits:
 
 ## Localization Policy
 
-This is the authoritative localization policy for AshenVeil.
+This is the authoritative localization policy for ASHENVEIL.
 
 ### Source Language
 
@@ -250,7 +255,7 @@ Short description draft:
 >
 > **An honest demo**
 > The Next Fest demo is a focused 15–25 minute run: learn the fight, clear
-> the dungeon, defeat the Veilwarden. If you enjoy it, wishlist AshenVeil to
+> the dungeon, defeat the Veilwarden. If you enjoy it, wishlist ASHENVEIL to
 > follow the road to launch.
 
 ### Long Description Draft (Korean, AI draft - review with Docs/18 batch)
@@ -277,7 +282,7 @@ Short description draft:
 > **정직한 데모**
 > Next Fest 데모는 15–25분의 집중된 한 판입니다: 전투를 익히고, 던전을
 > 돌파하고, 장막의 파수꾼을 쓰러뜨리세요. 재미있었다면 출시까지의 여정을
-> 함께할 수 있도록 AshenVeil을 찜해 주세요.
+> 함께할 수 있도록 잿빛 장막을 찜해 주세요.
 
 Store copy rules: the long description must only promise what the demo/EA
 roadmap actually contains (no six-class promise for the demo, no multiplayer,

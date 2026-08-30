@@ -1,0 +1,1986 @@
+fileFormatVersion: 2
+guid: 3109cf8d1d75d5b44835cac6c035e036
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1293694008786301316
+    second: CursedCaptain_Idle8_NE_0
+  - first:
+      213: -3446917833090338883
+    second: CursedCaptain_Idle8_NE_1
+  - first:
+      213: -6054691512567759617
+    second: CursedCaptain_Idle8_NE_2
+  - first:
+      213: -7941265437696003120
+    second: CursedCaptain_Idle8_NE_3
+  - first:
+      213: -1284711077389288451
+    second: CursedCaptain_Idle8_NE_4
+  - first:
+      213: -886058119949052237
+    second: CursedCaptain_Idle8_NE_5
+  - first:
+      213: -3053515705725788097
+    second: CursedCaptain_Idle8_NE_6
+  - first:
+      213: 8515280007327201271
+    second: CursedCaptain_Idle8_NE_7
+  - first:
+      213: 4673075433959237692
+    second: CursedCaptain_Idle8_NE_8
+  - first:
+      213: -8755340384025135256
+    second: CursedCaptain_Idle8_NE_9
+  - first:
+      213: 170846124451700937
+    second: CursedCaptain_Idle8_NE_10
+  - first:
+      213: 4424402960173111863
+    second: CursedCaptain_Idle8_NE_11
+  - first:
+      213: 4083989715098438301
+    second: CursedCaptain_Idle8_NE_12
+  - first:
+      213: 3897663078328914668
+    second: CursedCaptain_Idle8_NE_13
+  - first:
+      213: 1185248302574343993
+    second: CursedCaptain_Idle8_NE_14
+  - first:
+      213: -8298463064729778887
+    second: CursedCaptain_Idle8_NE_15
+  - first:
+      213: 8099149786624180623
+    second: CursedCaptain_Idle8_NE_16
+  - first:
+      213: -1064736253659763717
+    second: CursedCaptain_Idle8_NE_17
+  - first:
+      213: 7059032202504055689
+    second: CursedCaptain_Idle8_NE_18
+  - first:
+      213: 2159516769386752049
+    second: CursedCaptain_Idle8_NE_19
+  - first:
+      213: -3638242865771927752
+    second: CursedCaptain_Idle8_NE_20
+  - first:
+      213: 4557297826183760439
+    second: CursedCaptain_Idle8_NE_21
+  - first:
+      213: -4480961025091423578
+    second: CursedCaptain_Idle8_NE_22
+  - first:
+      213: -4318780765065280050
+    second: CursedCaptain_Idle8_NE_23
+  - first:
+      213: -8375298982542876113
+    second: CursedCaptain_Idle8_NE_24
+  - first:
+      213: -4044748342148373704
+    second: CursedCaptain_Idle8_NE_25
+  - first:
+      213: 544144159703533833
+    second: CursedCaptain_Idle8_NE_26
+  - first:
+      213: 1581115590153942054
+    second: CursedCaptain_Idle8_NE_27
+  - first:
+      213: -322302875660934762
+    second: CursedCaptain_Idle8_NE_28
+  - first:
+      213: 3601137004305561359
+    second: CursedCaptain_Idle8_NE_29
+  - first:
+      213: -4029808943953801997
+    second: CursedCaptain_Idle8_NE_30
+  - first:
+      213: 6217421697327373328
+    second: CursedCaptain_Idle8_NE_31
+  - first:
+      213: -1550871017590347594
+    second: CursedCaptain_Idle8_NE_32
+  - first:
+      213: 8740504997857424312
+    second: CursedCaptain_Idle8_NE_33
+  - first:
+      213: 2758236898381478099
+    second: CursedCaptain_Idle8_NE_34
+  - first:
+      213: -6570585037828749235
+    second: CursedCaptain_Idle8_NE_35
+  - first:
+      213: -2498406194847314807
+    second: CursedCaptain_Idle8_NE_36
+  - first:
+      213: 1525735045173140133
+    second: CursedCaptain_Idle8_NE_37
+  - first:
+      213: 8654111862435529462
+    second: CursedCaptain_Idle8_NE_38
+  - first:
+      213: -4899588997806555679
+    second: CursedCaptain_Idle8_NE_39
+  - first:
+      213: 5336581888215072815
+    second: CursedCaptain_Idle8_NE_40
+  - first:
+      213: -2642924574625796696
+    second: CursedCaptain_Idle8_NE_41
+  - first:
+      213: 8764634641170473563
+    second: CursedCaptain_Idle8_NE_42
+  - first:
+      213: 131611474001470572
+    second: CursedCaptain_Idle8_NE_43
+  - first:
+      213: 4918760137544139751
+    second: CursedCaptain_Idle8_NE_44
+  - first:
+      213: 3356592843695535044
+    second: CursedCaptain_Idle8_NE_45
+  - first:
+      213: -1096996573893324393
+    second: CursedCaptain_Idle8_NE_46
+  - first:
+      213: 4173328318717246502
+    second: CursedCaptain_Idle8_NE_47
+  - first:
+      213: -2926271695946834372
+    second: CursedCaptain_Idle8_NE_48
+  - first:
+      213: -52127102275825958
+    second: CursedCaptain_Idle8_NE_49
+  - first:
+      213: -2765450254365544899
+    second: CursedCaptain_Idle8_NE_50
+  - first:
+      213: -4952715503286314240
+    second: CursedCaptain_Idle8_NE_51
+  - first:
+      213: -7606437894951355937
+    second: CursedCaptain_Idle8_NE_52
+  - first:
+      213: -291319952157890945
+    second: CursedCaptain_Idle8_NE_53
+  - first:
+      213: -5160461439412235584
+    second: CursedCaptain_Idle8_NE_54
+  - first:
+      213: -7815930885679890096
+    second: CursedCaptain_Idle8_NE_55
+  - first:
+      213: -6551975022746884847
+    second: CursedCaptain_Idle8_NE_56
+  - first:
+      213: -4231177172004461246
+    second: CursedCaptain_Idle8_NE_57
+  - first:
+      213: 2571059183617934885
+    second: CursedCaptain_Idle8_NE_58
+  - first:
+      213: 6975244826567002759
+    second: CursedCaptain_Idle8_NE_59
+  - first:
+      213: 8220940385524653597
+    second: CursedCaptain_Idle8_NE_60
+  - first:
+      213: -2105746957731062727
+    second: CursedCaptain_Idle8_NE_61
+  - first:
+      213: 2180782183496075123
+    second: CursedCaptain_Idle8_NE_62
+  - first:
+      213: -5709406583196176268
+    second: CursedCaptain_Idle8_NE_63
+  - first:
+      213: -6542119378768523241
+    second: CursedCaptain_Idle8_NE_64
+  - first:
+      213: -5926681404431448244
+    second: CursedCaptain_Idle8_NE_65
+  - first:
+      213: -5918533315001432506
+    second: CursedCaptain_Idle8_NE_66
+  - first:
+      213: -7938035482815174076
+    second: CursedCaptain_Idle8_NE_67
+  - first:
+      213: -3710438767662046187
+    second: CursedCaptain_Idle8_NE_68
+  - first:
+      213: 1855601937933243402
+    second: CursedCaptain_Idle8_NE_69
+  - first:
+      213: 5808133868134789091
+    second: CursedCaptain_Idle8_NE_70
+  - first:
+      213: -2842676439322278365
+    second: CursedCaptain_Idle8_NE_71
+  - first:
+      213: -2590847691813679775
+    second: CursedCaptain_Idle8_NE_72
+  - first:
+      213: -3985881822089536578
+    second: CursedCaptain_Idle8_NE_73
+  - first:
+      213: -4611653914153838071
+    second: CursedCaptain_Idle8_NE_74
+  - first:
+      213: -2435285811002546319
+    second: CursedCaptain_Idle8_NE_75
+  - first:
+      213: -1762369360730150395
+    second: CursedCaptain_Idle8_NE_76
+  - first:
+      213: -6047105668059852908
+    second: CursedCaptain_Idle8_NE_77
+  - first:
+      213: -1929286351532516658
+    second: CursedCaptain_Idle8_NE_78
+  - first:
+      213: -6245612449169824306
+    second: CursedCaptain_Idle8_NE_79
+  - first:
+      213: -1148485078491713437
+    second: CursedCaptain_Idle8_NE_80
+  - first:
+      213: -3555218349776854079
+    second: CursedCaptain_Idle8_NE_81
+  - first:
+      213: -2076254488364648899
+    second: CursedCaptain_Idle8_NE_82
+  - first:
+      213: -7222595033705836930
+    second: CursedCaptain_Idle8_NE_83
+  - first:
+      213: -9093441553077844769
+    second: CursedCaptain_Idle8_NE_84
+  - first:
+      213: -3613236769214228819
+    second: CursedCaptain_Idle8_NE_85
+  - first:
+      213: -5677798946363912811
+    second: CursedCaptain_Idle8_NE_86
+  - first:
+      213: -3958764343625292993
+    second: CursedCaptain_Idle8_NE_87
+  - first:
+      213: -414489626113332074
+    second: CursedCaptain_Idle8_NE_88
+  - first:
+      213: -5541253983491128437
+    second: CursedCaptain_Idle8_NE_89
+  - first:
+      213: 6603402134694483626
+    second: CursedCaptain_Idle8_NE_90
+  - first:
+      213: 8014005827542795591
+    second: CursedCaptain_Idle8_NE_91
+  - first:
+      213: -5410477976535085345
+    second: CursedCaptain_Idle8_NE_92
+  - first:
+      213: 4256331709341299513
+    second: CursedCaptain_Idle8_NE_93
+  - first:
+      213: 5404326269436370802
+    second: CursedCaptain_Idle8_NE_94
+  - first:
+      213: -4896298299197420580
+    second: CursedCaptain_Idle8_NE_95
+  - first:
+      213: 8099313944738933440
+    second: CursedCaptain_Idle8_NE_96
+  - first:
+      213: 5980333967206835093
+    second: CursedCaptain_Idle8_NE_97
+  - first:
+      213: 2047458759234324718
+    second: CursedCaptain_Idle8_NE_98
+  - first:
+      213: -1812437000755651322
+    second: CursedCaptain_Idle8_NE_99
+  - first:
+      213: -4810821224790171462
+    second: CursedCaptain_Idle8_NE_100
+  - first:
+      213: 8584959367251405030
+    second: CursedCaptain_Idle8_NE_101
+  - first:
+      213: -2014209577893756504
+    second: CursedCaptain_Idle8_NE_102
+  - first:
+      213: 2108349462420049411
+    second: CursedCaptain_Idle8_NE_103
+  - first:
+      213: 7607094325109945454
+    second: CursedCaptain_Idle8_NE_104
+  - first:
+      213: 333600396042531916
+    second: CursedCaptain_Idle8_NE_105
+  - first:
+      213: 8861272178177558455
+    second: CursedCaptain_Idle8_NE_106
+  - first:
+      213: -5065810496242511270
+    second: CursedCaptain_Idle8_NE_107
+  - first:
+      213: -3974072158977546146
+    second: CursedCaptain_Idle8_NE_108
+  - first:
+      213: 8852957736917033796
+    second: CursedCaptain_Idle8_NE_109
+  - first:
+      213: 332234244831316567
+    second: CursedCaptain_Idle8_NE_110
+  - first:
+      213: 5138938737954408209
+    second: CursedCaptain_Idle8_NE_111
+  - first:
+      213: -984872718756010610
+    second: CursedCaptain_Idle8_NE_112
+  - first:
+      213: 4941117321755506537
+    second: CursedCaptain_Idle8_NE_113
+  - first:
+      213: 6096967708115488284
+    second: CursedCaptain_Idle8_NE_114
+  - first:
+      213: 3822126877328794229
+    second: CursedCaptain_Idle8_NE_115
+  - first:
+      213: -7801391544635399590
+    second: CursedCaptain_Idle8_NE_116
+  - first:
+      213: 8852061793901419297
+    second: CursedCaptain_Idle8_NE_117
+  - first:
+      213: 727448630471670491
+    second: CursedCaptain_Idle8_NE_118
+  - first:
+      213: 535130119246926158
+    second: CursedCaptain_Idle8_NE_119
+  - first:
+      213: -8390142045407171723
+    second: CursedCaptain_Idle8_NE_120
+  - first:
+      213: 7990040760099395852
+    second: CursedCaptain_Idle8_NE_121
+  - first:
+      213: -453513517820778997
+    second: CursedCaptain_Idle8_NE_122
+  - first:
+      213: 3092156706329710890
+    second: CursedCaptain_Idle8_NE_123
+  - first:
+      213: 7645499721731529745
+    second: CursedCaptain_Idle8_NE_124
+  - first:
+      213: -7118983778809217396
+    second: CursedCaptain_Idle8_NE_125
+  - first:
+      213: 5016461585666125247
+    second: CursedCaptain_Idle8_NE_126
+  - first:
+      213: 3464056741509351196
+    second: CursedCaptain_Idle8_NE_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0223f15a7fe5200800000000000000
+      internalID: 170846124451700937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a1e400d03a66d30800000000000000
+      internalID: 4424402960173111863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_12
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a8aca020f3da830800000000000000
+      internalID: 4083989715098438301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_13
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce253f54be7471630800000000000000
+      internalID: 3897663078328914668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_14
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937149d2d09d27010800000000000000
+      internalID: 1185248302574343993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_15
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935051d4fcfe5dc80800000000000000
+      internalID: -8298463064729778887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f814a6ed1d5f56070800000000000000
+      internalID: 8099149786624180623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_17
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb212db40c4931f0800000000000000
+      internalID: -1064736253659763717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_18
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b2c484368b6f160800000000000000
+      internalID: 7059032202504055689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_19
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138ebc56f0528fd10800000000000000
+      internalID: 2159516769386752049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_20
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837a01bc36d528dc0800000000000000
+      internalID: -3638242865771927752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_21
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ac7513a36ce3f30800000000000000
+      internalID: 4557297826183760439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_22
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a23e0750bd60d1c0800000000000000
+      internalID: -4480961025091423578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_23
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2560
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec58e7ba6cb9014c0800000000000000
+      internalID: -4318780765065280050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2267d913f5f4cb80800000000000000
+      internalID: -8375298982542876113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_25
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 833656410da2ed7c0800000000000000
+      internalID: -4044748342148373704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_26
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9098bb1fa303d8700800000000000000
+      internalID: 544144159703533833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_27
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62435fb804041f510800000000000000
+      internalID: 1581115590153942054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_28
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691a4220e33f68bf0800000000000000
+      internalID: -322302875660934762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_29
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07b529960fc9f130800000000000000
+      internalID: 3601137004305561359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_30
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc01f6cd1e3318c0800000000000000
+      internalID: -4029808943953801997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_31
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2048
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c1108a718b84650800000000000000
+      internalID: 6217421697327373328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b82410c6033a7ae0800000000000000
+      internalID: -1550871017590347594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b371d28cf28c4970800000000000000
+      internalID: 8740504997857424312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_34
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8376668d9374620800000000000000
+      internalID: 2758236898381478099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_35
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4888b578b790d4a0800000000000000
+      internalID: -6570585037828749235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_36
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c8d7b8dc0e35dd0800000000000000
+      internalID: -2498406194847314807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_37
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aad8ec90ff7c2510800000000000000
+      internalID: 1525735045173140133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_38
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2c6fe23e4991870800000000000000
+      internalID: 8654111862435529462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_39
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1536
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1edf35004c9210cb0800000000000000
+      internalID: -4899588997806555679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20c7d1f3f85f0a40800000000000000
+      internalID: 5336581888215072815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_41
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad67492a12725bd0800000000000000
+      internalID: -2642924574625796696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_42
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b52ac05e4cc32a970800000000000000
+      internalID: 8764634641170473563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_43
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64293430f393d100800000000000000
+      internalID: 131611474001470572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_44
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e38badc842f24440800000000000000
+      internalID: 4918760137544139751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_45
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c337184863059e20800000000000000
+      internalID: 3356592843695535044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_46
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791944d9d6fa6c0f0800000000000000
+      internalID: -1096996573893324393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_47
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c3830aef3aae930800000000000000
+      internalID: 4173328318717246502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e1fc6856bc367d0800000000000000
+      internalID: -2926271695946834372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_49
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adecda93daec64ff0800000000000000
+      internalID: -52127102275825958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_50
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e278845a52f99d0800000000000000
+      internalID: -2765450254365544899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_51
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b9c098d7b644bb0800000000000000
+      internalID: -4952715503286314240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_52
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9ba510901807690800000000000000
+      internalID: -7606437894951355937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_53
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7625a70c0605fbf0800000000000000
+      internalID: -291319952157890945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_54
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c29bb289ab5268b0800000000000000
+      internalID: -5160461439412235584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_55
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051cb02254c388390800000000000000
+      internalID: -7815930885679890096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115a0ff3e65b215a0800000000000000
+      internalID: -6551975022746884847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_57
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245aee0a7c6d745c0800000000000000
+      internalID: -4231177172004461246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_58
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5268d0894bc3ea320800000000000000
+      internalID: 2571059183617934885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_59
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a48ec963c0dc060800000000000000
+      internalID: 6975244826567002759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_60
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e1cd669b5a61270800000000000000
+      internalID: 8220940385524653597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_61
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c94957c42e6c2e0800000000000000
+      internalID: -2105746957731062727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_62
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377c8c377d1b34e10800000000000000
+      internalID: 2180782183496075123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_63
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470b05a56fc14c0b0800000000000000
+      internalID: -5709406583196176268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 036e919ea19920b44908ef7b24094eba
+      internalID: -136394180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 740acc6faa0ed774fb40f8504337b99d
+      internalID: -292185106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f964fcca1beb0e4ea34ee17d1400498
+      internalID: 1050805988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_03
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c405aacd0b3cb0429ee65db90d23c21
+      internalID: -409367221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_04
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c295459fe62eb54691da937efeb685f
+      internalID: 309612354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_05
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4553488f5974ec24e986dc55779f12f0
+      internalID: -371101104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_06
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14b6f7a4d7d3b814d9be7ff4361752fd
+      internalID: -430480534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_07
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3584
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69cdcca6603818e40b79d55159dd65cf
+      internalID: 1347273981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 947e2aea28922cc4babce60d5e11998e
+      internalID: 293383685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CursedCaptain_Idle8_NE_09
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 3072
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a74c7da32fe1a49a14b031e1515026
+      internalID: 1556319161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 212e4b6660c83ea44a450ebd3372b845
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CursedCaptain_Idle8_NE_00: -136394180
+      CursedCaptain_Idle8_NE_01: -292185106
+      CursedCaptain_Idle8_NE_02: 1050805988
+      CursedCaptain_Idle8_NE_03: -409367221
+      CursedCaptain_Idle8_NE_04: 309612354
+      CursedCaptain_Idle8_NE_05: -371101104
+      CursedCaptain_Idle8_NE_06: -430480534
+      CursedCaptain_Idle8_NE_07: 1347273981
+      CursedCaptain_Idle8_NE_08: 293383685
+      CursedCaptain_Idle8_NE_09: 1556319161
+      CursedCaptain_Idle8_NE_10: 170846124451700937
+      CursedCaptain_Idle8_NE_11: 4424402960173111863
+      CursedCaptain_Idle8_NE_12: 4083989715098438301
+      CursedCaptain_Idle8_NE_13: 3897663078328914668
+      CursedCaptain_Idle8_NE_14: 1185248302574343993
+      CursedCaptain_Idle8_NE_15: -8298463064729778887
+      CursedCaptain_Idle8_NE_16: 8099149786624180623
+      CursedCaptain_Idle8_NE_17: -1064736253659763717
+      CursedCaptain_Idle8_NE_18: 7059032202504055689
+      CursedCaptain_Idle8_NE_19: 2159516769386752049
+      CursedCaptain_Idle8_NE_20: -3638242865771927752
+      CursedCaptain_Idle8_NE_21: 4557297826183760439
+      CursedCaptain_Idle8_NE_22: -4480961025091423578
+      CursedCaptain_Idle8_NE_23: -4318780765065280050
+      CursedCaptain_Idle8_NE_24: -8375298982542876113
+      CursedCaptain_Idle8_NE_25: -4044748342148373704
+      CursedCaptain_Idle8_NE_26: 544144159703533833
+      CursedCaptain_Idle8_NE_27: 1581115590153942054
+      CursedCaptain_Idle8_NE_28: -322302875660934762
+      CursedCaptain_Idle8_NE_29: 3601137004305561359
+      CursedCaptain_Idle8_NE_30: -4029808943953801997
+      CursedCaptain_Idle8_NE_31: 6217421697327373328
+      CursedCaptain_Idle8_NE_32: -1550871017590347594
+      CursedCaptain_Idle8_NE_33: 8740504997857424312
+      CursedCaptain_Idle8_NE_34: 2758236898381478099
+      CursedCaptain_Idle8_NE_35: -6570585037828749235
+      CursedCaptain_Idle8_NE_36: -2498406194847314807
+      CursedCaptain_Idle8_NE_37: 1525735045173140133
+      CursedCaptain_Idle8_NE_38: 8654111862435529462
+      CursedCaptain_Idle8_NE_39: -4899588997806555679
+      CursedCaptain_Idle8_NE_40: 5336581888215072815
+      CursedCaptain_Idle8_NE_41: -2642924574625796696
+      CursedCaptain_Idle8_NE_42: 8764634641170473563
+      CursedCaptain_Idle8_NE_43: 131611474001470572
+      CursedCaptain_Idle8_NE_44: 4918760137544139751
+      CursedCaptain_Idle8_NE_45: 3356592843695535044
+      CursedCaptain_Idle8_NE_46: -1096996573893324393
+      CursedCaptain_Idle8_NE_47: 4173328318717246502
+      CursedCaptain_Idle8_NE_48: -2926271695946834372
+      CursedCaptain_Idle8_NE_49: -52127102275825958
+      CursedCaptain_Idle8_NE_50: -2765450254365544899
+      CursedCaptain_Idle8_NE_51: -4952715503286314240
+      CursedCaptain_Idle8_NE_52: -7606437894951355937
+      CursedCaptain_Idle8_NE_53: -291319952157890945
+      CursedCaptain_Idle8_NE_54: -5160461439412235584
+      CursedCaptain_Idle8_NE_55: -7815930885679890096
+      CursedCaptain_Idle8_NE_56: -6551975022746884847
+      CursedCaptain_Idle8_NE_57: -4231177172004461246
+      CursedCaptain_Idle8_NE_58: 2571059183617934885
+      CursedCaptain_Idle8_NE_59: 6975244826567002759
+      CursedCaptain_Idle8_NE_60: 8220940385524653597
+      CursedCaptain_Idle8_NE_61: -2105746957731062727
+      CursedCaptain_Idle8_NE_62: 2180782183496075123
+      CursedCaptain_Idle8_NE_63: -5709406583196176268
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

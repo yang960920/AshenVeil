@@ -1,27 +1,41 @@
+using System;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using AshenVeil.Combat;
 using AshenVeil.Items;
 
 namespace AshenVeil.UI
 {
     /// <summary>
-    /// Hover tooltip for items: name (rarity colored), slot name, stat modifiers, and a comparison
-    /// section showing what is currently equipped in the same slot (Docs/07 "Compare equipped item").
-    /// Scene singleton with a static API, matching the DamageTextPool pattern.
-    /// Attach to: the ItemTooltip object under the HUD canvas (created by AshenVeil > Setup > Build Gameplay HUD).
-    /// The component's own GameObject must stay active; only the content child is toggled.
+    /// Cursor-following item tooltip. Bag items are rendered as two independent cards when an
+    /// item is already worn in the same slot: the equipped item on the left and the hovered bag
+    /// item on the right. The second card is cloned once in Awake so hovering never allocates UI.
+    /// The original single-card API remains available for skill-tree hover text.
     /// </summary>
     public class ItemTooltipUI : MonoBehaviour
     {
+        private const float CardWidth = 320f;
+        private const float ItemCardMinimumHeight = 196f;
+        private const float TextCardMinimumHeight = 112f;
+        private const float CardGap = 8f;
+        private const float CardPadding = 16f;
+        private const float ItemBodyTop = 68f;
+        private const float TextBodyTop = 46f;
+        private const float ScreenPadding = 8f;
+
+        private static readonly StatType[] AllStatTypes =
+            (StatType[])Enum.GetValues(typeof(StatType));
+
         [Tooltip("Root of the visible tooltip content. Toggled by Show/Hide while this GameObject stays active.")]
         [SerializeField] private GameObject content;
 
         [Tooltip("Item name text. Colored with the item's rarity color.")]
         [SerializeField] private TMP_Text nameText;
 
-        [Tooltip("Body text: slot name, stat modifiers, and the equipped-item comparison.")]
+        [Tooltip("Body text for item details or generic hover-card content.")]
         [SerializeField] private TMP_Text bodyText;
 
         [Tooltip("Screen-space pixel offset from the mouse cursor.")]
@@ -29,6 +43,14 @@ namespace AshenVeil.UI
 
         private static ItemTooltipUI instance;
         private RectTransform rect;
+
+        // Created from content once at Awake. Keeping this runtime-only avoids adding fragile
+        // serialized references to every gameplay scene that already contains the old tooltip.
+        private GameObject equippedContent;
+        private TMP_Text equippedNameText;
+        private TMP_Text equippedBodyText;
+        private float visibleLayoutWidth = CardWidth;
+        private float visibleLayoutHeight = ItemCardMinimumHeight;
 
         private void Awake()
         {
@@ -45,6 +67,7 @@ namespace AshenVeil.UI
             if (content != null)
             {
                 content.SetActive(false);
+                CreateEquippedCard();
             }
         }
 
@@ -64,32 +87,50 @@ namespace AshenVeil.UI
             }
         }
 
-        /// <summary>Shows the tooltip for an item. Safe to call when no tooltip exists in the scene (does nothing).</summary>
-        /// <param name="item">Hovered item; null hides nothing and shows nothing.</param>
-        /// <param name="equippedInSameSlot">Item currently worn in the same slot, for comparison. May be null.</param>
+        /// <summary>
+        /// Shows a hovered bag item. When another item is equipped in the same slot, the equipped
+        /// item appears in its own left-hand card and the hovered item appears on the right.
+        /// </summary>
         public static void Show(ItemData item, ItemData equippedInSameSlot)
         {
             if (instance == null || item == null)
             {
                 return;
             }
-            instance.Render(item, equippedInSameSlot);
+            instance.RenderBagItem(item, equippedInSameSlot);
         }
 
-        /// <summary>Hides the tooltip. Safe to call when no tooltip exists in the scene.</summary>
-        public static void Hide()
+        /// <summary>Shows one card for an item hovered in the equipped-item panel.</summary>
+        public static void ShowEquipped(ItemData item)
         {
-            if (instance == null || instance.content == null)
+            if (instance == null || item == null)
             {
                 return;
             }
-            instance.content.SetActive(false);
+            instance.RenderEquippedItem(item);
+        }
+
+        /// <summary>Hides every tooltip card. Safe to call when no tooltip exists.</summary>
+        public static void Hide()
+        {
+            if (instance == null)
+            {
+                return;
+            }
+
+            if (instance.content != null)
+            {
+                instance.content.SetActive(false);
+            }
+            if (instance.equippedContent != null)
+            {
+                instance.equippedContent.SetActive(false);
+            }
         }
 
         /// <summary>
-        /// Generic hover card sharing the item tooltip's frame and follow/clamp behavior - used
-        /// by the skill tree node hover (design system 2026-08-08). Both texts must already be
-        /// localized by the caller.
+        /// Generic single hover card sharing the item tooltip's frame and clamp behavior. Used by
+        /// the skill tree; both strings must already be localized by the caller.
         /// </summary>
         public static void ShowText(string title, Color titleColor, string body)
         {
@@ -97,8 +138,11 @@ namespace AshenVeil.UI
             {
                 return;
             }
+
+            instance.SetComparisonCardVisible(false);
             instance.content.SetActive(true);
-            instance.FollowMouse();
+            instance.ConfigureTextCard(instance.content, instance.nameText, instance.bodyText);
+
             if (instance.nameText != null)
             {
                 instance.nameText.text = title;
@@ -108,32 +152,137 @@ namespace AshenVeil.UI
             {
                 instance.bodyText.text = body ?? string.Empty;
             }
+
+            float height = instance.MeasureAndResizeCard(
+                instance.content, instance.bodyText, TextBodyTop, TextCardMinimumHeight);
+            PositionCard(instance.content, 0f, height);
+            instance.visibleLayoutWidth = CardWidth;
+            instance.visibleLayoutHeight = height;
+            instance.FollowMouse();
         }
 
-        private void Render(ItemData item, ItemData equipped)
+        private void CreateEquippedCard()
+        {
+            Transform parent = content.transform.parent;
+            equippedContent = Instantiate(content, parent, false);
+            equippedContent.name = "EquippedContent";
+            equippedNameText = FindClonedText(equippedContent.transform, nameText);
+            equippedBodyText = FindClonedText(equippedContent.transform, bodyText);
+            equippedContent.SetActive(false);
+        }
+
+        private static TMP_Text FindClonedText(Transform clonedRoot, TMP_Text original)
+        {
+            if (clonedRoot == null || original == null)
+            {
+                return null;
+            }
+
+            TMP_Text[] texts = clonedRoot.GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                if (texts[i].name == original.name)
+                {
+                    return texts[i];
+                }
+            }
+            return null;
+        }
+
+        private void RenderBagItem(ItemData hovered, ItemData equipped)
         {
             if (content == null)
             {
                 return;
             }
 
-            content.SetActive(true);
-            FollowMouse();
+            bool showComparison = equipped != null
+                && equipped != hovered
+                && equippedContent != null
+                && equippedNameText != null
+                && equippedBodyText != null;
 
-            if (nameText != null)
+            content.SetActive(true);
+            ConfigureItemCard(content, nameText, bodyText);
+            RenderItemCard(
+                nameText,
+                bodyText,
+                hovered,
+                "ui.tooltip.acquired_heading",
+                showComparison ? equipped : null);
+            float hoveredHeight = MeasureAndResizeCard(
+                content, bodyText, ItemBodyTop, ItemCardMinimumHeight);
+
+            if (!showComparison)
             {
-                // Rarity tag rides the name line (design: name + marker/rarity tag). The marker
-                // glyph keeps rarity readable without color; Common has no marker or tag suffix.
+                SetComparisonCardVisible(false);
+                PositionCard(content, 0f, hoveredHeight);
+                visibleLayoutWidth = CardWidth;
+                visibleLayoutHeight = hoveredHeight;
+                FollowMouse();
+                return;
+            }
+
+            SetComparisonCardVisible(true);
+            ConfigureItemCard(equippedContent, equippedNameText, equippedBodyText);
+            RenderItemCard(
+                equippedNameText,
+                equippedBodyText,
+                equipped,
+                "ui.tooltip.equipped_heading",
+                null);
+            float equippedHeight = MeasureAndResizeCard(
+                equippedContent, equippedBodyText, ItemBodyTop, ItemCardMinimumHeight);
+
+            // Matching heights make the two independent cards read as one comparison unit.
+            float pairedHeight = Mathf.Max(hoveredHeight, equippedHeight);
+            PositionCard(equippedContent, 0f, pairedHeight);
+            PositionCard(content, CardWidth + CardGap, pairedHeight);
+            visibleLayoutWidth = CardWidth * 2f + CardGap;
+            visibleLayoutHeight = pairedHeight;
+            FollowMouse();
+        }
+
+        private void RenderEquippedItem(ItemData item)
+        {
+            if (content == null)
+            {
+                return;
+            }
+
+            SetComparisonCardVisible(false);
+            content.SetActive(true);
+            ConfigureItemCard(content, nameText, bodyText);
+            RenderItemCard(nameText, bodyText, item, "ui.tooltip.equipped_heading", null);
+            float height = MeasureAndResizeCard(content, bodyText, ItemBodyTop, ItemCardMinimumHeight);
+            PositionCard(content, 0f, height);
+            visibleLayoutWidth = CardWidth;
+            visibleLayoutHeight = height;
+            FollowMouse();
+        }
+
+        private static void RenderItemCard(
+            TMP_Text cardNameText,
+            TMP_Text cardBodyText,
+            ItemData item,
+            string headingKey,
+            ItemData comparisonTarget)
+        {
+            if (cardNameText != null)
+            {
                 string marker = RarityColors.GetMarker(item.Rarity);
                 string rarityName = UiTextSource.Get(RarityNameKey(item.Rarity));
                 string tag = string.IsNullOrEmpty(marker) ? rarityName : $"{marker} {rarityName}";
-                nameText.text = $"{UiTextSource.Get(item.DisplayNameKey)}  <size=60%>{tag}</size>";
-                nameText.color = RarityColors.Get(item.Rarity);
+                string heading = UiTextSource.Get(headingKey);
+                cardNameText.text =
+                    $"<size=65%><color=#B99A64>{heading}</color></size>\n"
+                    + $"{UiTextSource.Get(item.DisplayNameKey)}  <size=60%>{tag}</size>";
+                cardNameText.color = RarityColors.Get(item.Rarity);
             }
 
-            if (bodyText != null)
+            if (cardBodyText != null)
             {
-                bodyText.text = BuildBody(item, equipped);
+                cardBodyText.text = BuildItemBody(item, comparisonTarget);
             }
         }
 
@@ -149,8 +298,222 @@ namespace AshenVeil.UI
         }
 
         /// <summary>
-        /// Follows the cursor and flips to the opposite side of it when the content would leave
-        /// the screen (design: tooltip flips at screen edge instead of clipping).
+        /// Builds one card's complete details. For the acquired card, comparisonTarget adds an
+        /// inline delta to every changed stat and explicitly shows stats that would be lost.
+        /// </summary>
+        private static string BuildItemBody(ItemData item, ItemData comparisonTarget)
+        {
+            var sb = new StringBuilder();
+            sb.Append(UiTextSource.GetSlotName(item.EquipmentSlot));
+            sb.Append("  ·  ");
+            sb.Append(UiTextSource.Get("ui.hud.level_prefix"));
+            sb.AppendLine(item.RequiredLevel.ToString());
+
+            string description = UiTextSource.Get(item.DescriptionKey);
+            if (!string.IsNullOrEmpty(description) && description != item.DescriptionKey)
+            {
+                sb.Append("<color=#A9A096><i>");
+                sb.Append(description);
+                sb.AppendLine("</i></color>");
+            }
+
+            sb.AppendLine();
+            AppendModifiers(sb, item, comparisonTarget);
+            return sb.ToString().TrimEnd();
+        }
+
+        private static void AppendModifiers(StringBuilder sb, ItemData item, ItemData comparisonTarget)
+        {
+            Dictionary<StatType, float> itemValues = AggregateModifiers(item);
+            Dictionary<StatType, float> comparisonValues = AggregateModifiers(comparisonTarget);
+
+            for (int i = 0; i < AllStatTypes.Length; i++)
+            {
+                StatType stat = AllStatTypes[i];
+                itemValues.TryGetValue(stat, out float itemValue);
+                comparisonValues.TryGetValue(stat, out float equippedValue);
+
+                bool itemHasStat = !Mathf.Approximately(itemValue, 0f);
+                bool equippedHasStat = !Mathf.Approximately(equippedValue, 0f);
+                if (!itemHasStat && (comparisonTarget == null || !equippedHasStat))
+                {
+                    continue;
+                }
+
+                string sign = itemValue > 0f ? "+" : string.Empty;
+                sb.Append(sign);
+                sb.Append(itemValue.ToString("0.#"));
+                sb.Append(' ');
+                sb.Append(UiTextSource.GetStatName(stat));
+
+                if (comparisonTarget != null)
+                {
+                    AppendInlineDelta(sb, itemValue - equippedValue);
+                }
+                sb.AppendLine();
+            }
+        }
+
+        private static Dictionary<StatType, float> AggregateModifiers(ItemData item)
+        {
+            var values = new Dictionary<StatType, float>();
+            if (item == null)
+            {
+                return values;
+            }
+
+            var modifiers = item.StatModifiers;
+            for (int i = 0; i < modifiers.Count; i++)
+            {
+                values.TryGetValue(modifiers[i].StatType, out float current);
+                values[modifiers[i].StatType] = current + modifiers[i].Value;
+            }
+            return values;
+        }
+
+        private static void AppendInlineDelta(StringBuilder sb, float delta)
+        {
+            if (Mathf.Approximately(delta, 0f))
+            {
+                return;
+            }
+
+            bool gain = delta > 0f;
+            string arrow = gain ? "▲ +" : "▼ -";
+            string hex = gain ? "7FA36B" : "B25E52";
+            sb.Append("  <color=#");
+            sb.Append(hex);
+            sb.Append('>');
+            sb.Append(arrow);
+            sb.Append(Mathf.Abs(delta).ToString("0.#"));
+            sb.Append("</color>");
+        }
+
+        private void ConfigureItemCard(GameObject card, TMP_Text cardNameText, TMP_Text cardBodyText)
+        {
+            ConfigureCardBase(card);
+            ConfigureTextRect(cardNameText, CardPadding, -12f, CardWidth - CardPadding * 2f, 48f, 18f);
+            ConfigureTextRect(
+                cardBodyText,
+                CardPadding,
+                -ItemBodyTop,
+                CardWidth - CardPadding * 2f,
+                ItemCardMinimumHeight - ItemBodyTop - CardPadding,
+                14f);
+        }
+
+        private void ConfigureTextCard(GameObject card, TMP_Text cardNameText, TMP_Text cardBodyText)
+        {
+            ConfigureCardBase(card);
+            ConfigureTextRect(cardNameText, CardPadding, -12f, CardWidth - CardPadding * 2f, 26f, 18f);
+            ConfigureTextRect(
+                cardBodyText,
+                CardPadding,
+                -TextBodyTop,
+                CardWidth - CardPadding * 2f,
+                TextCardMinimumHeight - TextBodyTop - CardPadding,
+                14f);
+        }
+
+        private static void ConfigureCardBase(GameObject card)
+        {
+            var cardRect = card != null ? card.transform as RectTransform : null;
+            if (cardRect == null)
+            {
+                return;
+            }
+
+            cardRect.anchorMin = new Vector2(0f, 1f);
+            cardRect.anchorMax = new Vector2(0f, 1f);
+            cardRect.pivot = new Vector2(0f, 1f);
+            cardRect.localRotation = Quaternion.identity;
+            cardRect.localScale = Vector3.one;
+        }
+
+        private static void ConfigureTextRect(
+            TMP_Text text,
+            float x,
+            float y,
+            float width,
+            float height,
+            float fontSize)
+        {
+            if (text == null)
+            {
+                return;
+            }
+
+            var textRect = text.transform as RectTransform;
+            if (textRect != null)
+            {
+                textRect.anchorMin = new Vector2(0f, 1f);
+                textRect.anchorMax = new Vector2(0f, 1f);
+                textRect.pivot = new Vector2(0f, 1f);
+                textRect.anchoredPosition = new Vector2(x, y);
+                textRect.sizeDelta = new Vector2(width, height);
+            }
+            text.fontSize = fontSize;
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.overflowMode = TextOverflowModes.Overflow;
+            text.raycastTarget = false;
+        }
+
+        private float MeasureAndResizeCard(
+            GameObject card,
+            TMP_Text cardBodyText,
+            float bodyTop,
+            float minimumHeight)
+        {
+            float bodyHeight = 0f;
+            if (cardBodyText != null)
+            {
+                bodyHeight = cardBodyText.GetPreferredValues(
+                    cardBodyText.text,
+                    CardWidth - CardPadding * 2f,
+                    0f).y;
+            }
+
+            float height = Mathf.Max(minimumHeight, bodyTop + bodyHeight + CardPadding);
+            var cardRect = card != null ? card.transform as RectTransform : null;
+            if (cardRect != null)
+            {
+                cardRect.sizeDelta = new Vector2(CardWidth, height);
+            }
+            if (cardBodyText != null)
+            {
+                var bodyRect = cardBodyText.transform as RectTransform;
+                if (bodyRect != null)
+                {
+                    bodyRect.sizeDelta = new Vector2(
+                        CardWidth - CardPadding * 2f,
+                        height - bodyTop - CardPadding);
+                }
+            }
+            return height;
+        }
+
+        private static void PositionCard(GameObject card, float x, float height)
+        {
+            var cardRect = card != null ? card.transform as RectTransform : null;
+            if (cardRect == null)
+            {
+                return;
+            }
+            cardRect.anchoredPosition = new Vector2(x, 0f);
+            cardRect.sizeDelta = new Vector2(CardWidth, height);
+        }
+
+        private void SetComparisonCardVisible(bool visible)
+        {
+            if (equippedContent != null)
+            {
+                equippedContent.SetActive(visible);
+            }
+        }
+
+        /// <summary>
+        /// Follows the cursor, flips the complete one- or two-card group at screen edges, and then
+        /// clamps it inside the display. Both cards therefore stay readable near inventory edges.
         /// </summary>
         private void FollowMouse()
         {
@@ -160,88 +523,27 @@ namespace AshenVeil.UI
                 return;
             }
 
-            Vector2 position = mouse.position.ReadValue() + cursorOffset;
+            Vector2 mousePosition = mouse.position.ReadValue();
+            Vector2 position = mousePosition + cursorOffset;
+            float scaleX = Mathf.Abs(rect.lossyScale.x);
+            float scaleY = Mathf.Abs(rect.lossyScale.y);
+            float width = visibleLayoutWidth * scaleX;
+            float height = visibleLayoutHeight * scaleY;
 
-            var contentRect = content != null ? content.transform as RectTransform : null;
-            if (contentRect != null)
+            if (position.x + width > Screen.width - ScreenPadding)
             {
-                // lossyScale carries the CanvasScaler factor, turning the 280x200 layout box
-                // into actual screen pixels.
-                float width = contentRect.rect.width * contentRect.lossyScale.x;
-                float height = contentRect.rect.height * contentRect.lossyScale.y;
-                if (position.x + width > Screen.width)
-                {
-                    position.x = mouse.position.ReadValue().x - cursorOffset.x - width;
-                }
-                if (position.y - height < 0f)
-                {
-                    position.y = mouse.position.ReadValue().y - cursorOffset.y + height;
-                }
+                position.x = mousePosition.x - cursorOffset.x - width;
+            }
+            if (position.y - height < ScreenPadding)
+            {
+                position.y = mousePosition.y - cursorOffset.y + height;
             }
 
+            float maxX = Mathf.Max(ScreenPadding, Screen.width - width - ScreenPadding);
+            float minY = Mathf.Min(Screen.height - ScreenPadding, height + ScreenPadding);
+            position.x = Mathf.Clamp(position.x, ScreenPadding, maxX);
+            position.y = Mathf.Clamp(position.y, minY, Screen.height - ScreenPadding);
             rect.position = position;
-        }
-
-        private static string BuildBody(ItemData item, ItemData equipped)
-        {
-            var sb = new StringBuilder();
-            sb.AppendLine(UiTextSource.GetSlotName(item.EquipmentSlot));
-            AppendModifiers(sb, item);
-
-            if (equipped != null && equipped != item)
-            {
-                sb.AppendLine();
-                sb.AppendLine(UiTextSource.Get("ui.tooltip.equipped_heading"));
-                sb.AppendLine(UiTextSource.Get(equipped.DisplayNameKey));
-                AppendComparison(sb, item, equipped);
-            }
-
-            return sb.ToString().TrimEnd();
-        }
-
-        /// <summary>
-        /// Stat deltas versus the equipped item (design: ▲/▼ + sign + color, never color alone).
-        /// A stat missing on one side counts as 0 there, so gaining or losing a whole stat still
-        /// produces a row.
-        /// </summary>
-        private static void AppendComparison(StringBuilder sb, ItemData hovered, ItemData equipped)
-        {
-            var deltas = new System.Collections.Generic.Dictionary<Combat.StatType, float>();
-            var hoveredMods = hovered.StatModifiers;
-            for (int i = 0; i < hoveredMods.Count; i++)
-            {
-                deltas.TryGetValue(hoveredMods[i].StatType, out float current);
-                deltas[hoveredMods[i].StatType] = current + hoveredMods[i].Value;
-            }
-            var equippedMods = equipped.StatModifiers;
-            for (int i = 0; i < equippedMods.Count; i++)
-            {
-                deltas.TryGetValue(equippedMods[i].StatType, out float current);
-                deltas[equippedMods[i].StatType] = current - equippedMods[i].Value;
-            }
-
-            foreach (var pair in deltas)
-            {
-                if (Mathf.Approximately(pair.Value, 0f))
-                {
-                    continue;
-                }
-                bool gain = pair.Value > 0f;
-                string arrow = gain ? "▲ +" : "▼ -";
-                string hex = gain ? "7FA36B" : "B25E52";
-                sb.AppendLine($"<color=#{hex}>{arrow}{Mathf.Abs(pair.Value):0.#} {UiTextSource.GetStatName(pair.Key)}</color>");
-            }
-        }
-
-        private static void AppendModifiers(StringBuilder sb, ItemData item)
-        {
-            var modifiers = item.StatModifiers;
-            for (int i = 0; i < modifiers.Count; i++)
-            {
-                float value = modifiers[i].Value;
-                string sign = value >= 0f ? "+" : string.Empty;
-                sb.AppendLine($"{sign}{value:0.#} {UiTextSource.GetStatName(modifiers[i].StatType)}");
-            }
         }
     }
 }

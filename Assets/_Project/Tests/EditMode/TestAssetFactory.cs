@@ -5,6 +5,7 @@ using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Items;
 using AshenVeil.Loot;
+using AshenVeil.Runes;
 using AshenVeil.Skills;
 
 namespace AshenVeil.Tests.EditMode
@@ -71,6 +72,32 @@ namespace AshenVeil.Tests.EditMode
             SetPrivateField(tree, "nodes", new List<SkillTreeData.SkillNode>(nodes));
             created.Add(tree);
             return tree;
+        }
+
+        public static ItemData CreateItemWithRarity(List<UnityEngine.Object> created, EquipmentSlot slot, ItemRarity rarity)
+        {
+            ItemData item = CreateItem(created, slot);
+            SetPrivateField(item, "rarity", rarity);
+            return item;
+        }
+
+        public static SkillRuneData CreateRune(List<UnityEngine.Object> created, string runeId,
+            SkillData compatibleSkill, RuneSlotFamily family, params RuneEffect[] effects)
+        {
+            var rune = ScriptableObject.CreateInstance<SkillRuneData>();
+            rune.Configure(runeId, "rune." + runeId + ".name", "rune." + runeId + ".desc",
+                compatibleSkill, family, ItemRarity.Rare, new List<RuneEffect>(effects));
+            created.Add(rune);
+            return rune;
+        }
+
+        public static DropProfileData CreateDropProfile(List<UnityEngine.Object> created,
+            float equipmentGate, int common, int magic, int rare, int relic, float runeGate)
+        {
+            var profile = ScriptableObject.CreateInstance<DropProfileData>();
+            profile.Configure(equipmentGate, common, magic, rare, relic, runeGate);
+            created.Add(profile);
+            return profile;
         }
 
         public static void DestroyAll(List<UnityEngine.Object> created)

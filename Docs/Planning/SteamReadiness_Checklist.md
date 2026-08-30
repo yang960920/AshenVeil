@@ -68,7 +68,7 @@
 | --- | --- | --- | --- | --- |
 | [ ] | Steamworks 파트너 계정/앱 ID 발급 | 없음(확인된 사실) | 오너 | 수수료/세금 양식 선행 |
 | [ ] | `applicationIdentifier` 설정 | 비어 있음(확인된 사실) | Player Settings | 역도메인 형식(예: `com.MongMaStudio.AshenVeil`) |
-| [ ] | `companyName`/`productName` 최종 확정 | MongMaStudio / AshenVeil(확인된 사실) | Player Settings | 스토어 표기와 일치 |
+| [ ] | `companyName`/`productName` 최종 확정 | MongMaStudio / ASHENVEIL(2026-08-13 확정) | Player Settings | 스토어 표기와 일치 |
 | [ ] | Steamworks SDK 최소 연동(업적 없이 init/overlay만) | 없음(확인된 사실) | 신규 작업 | Next Fest 데모는 init+overlay만으로 충분(가정) |
 | [ ] | 데모 앱 vs 본편 앱 구조 결정 | 미정(확인 필요) | 오너 | Next Fest는 데모 앱 별도 등록 필요(확인 필요) |
 

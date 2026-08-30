@@ -94,6 +94,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -187,7 +188,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7e3f1a9c4b2d6e8f0a1c3d5e7f9b0d2a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.Health
   maxHealth: 40
   defense: 0
@@ -201,12 +202,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e5f7a9c1d3b5e7f9a1c3e5b7d9f1a3c5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyController
   definition: {fileID: 0}
   moveSpeed: 2.5
   contactDamage: 8
   attackCooldown: 1
+  meleeRange: 1.5
+  separationRadius: 0.9
+  separationWeight: 0.7
+  detectionRadius: 0
+  deaggroRadius: 0
+  viewEdgeInset: 0.02
+  viewBottomInset: 0.18
+  firstAttackDelay: 0.35
 --- !u!114 &3000000000000000008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,11 +226,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63fe0b76efd27ec4190587e28f0719de, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Loot.LootDropper
   lootTable: {fileID: 11400000, guid: 3c26bab9451dbb0419b2c6fe0beaf661, type: 2}
   dropPrefab: {fileID: 3017169781720975417, guid: f6033008c107a174e85df91f2eeb7a16, type: 3}
   dropChance: 0.4
+  dropProfile: {fileID: 11400000, guid: 3b3474388c92e424bb3d39259e8b21c3, type: 2}
+  registry: {fileID: 11400000, guid: adb5b4ae78ed07b4ea2d3ed7b568771f, type: 2}
+  runeDropPrefab: {fileID: 2635745861131624828, guid: 2463f8af39521f94b8a00b9d0a3d155f, type: 3}
 --- !u!114 &3000000000000000009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,7 +244,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cae3edb39ad841759e11ccd79c643d58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Progression.XpReward
   xpAmount: 10
 --- !u!114 &3000000000000000010
@@ -245,7 +257,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5099b72e45f8418eac50e29afb54a8da, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyRangedAttack
 --- !u!114 &3000000000000000011
 MonoBehaviour:
@@ -257,7 +269,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3fc527d40c2a4b12b1b10bb7732fd12e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyDeathExplosion
 --- !u!114 &3000000000000000012
 MonoBehaviour:
@@ -269,7 +281,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 534797a6b259493ba2ae7f2fc0455d7f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyAura
 --- !u!114 &3000000000000000013
 MonoBehaviour:
@@ -281,7 +293,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a7c3541015b44668368de287d030a2d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyPulse
 --- !u!114 &3000000000000000014
 MonoBehaviour:
@@ -293,7 +305,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e97c012fbae642859b163d5917dd89fd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Combat.HitFlash
   spriteRenderer: {fileID: 3000000000000000003}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
@@ -315,7 +327,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -330,11 +342,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 92b8de6a009e4a5e854b48c25698e87d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyAnimator
   animator: {fileID: 3000000000000000015}
   body: {fileID: 3000000000000000004}
   controller: {fileID: 3000000000000000007}
+  rangedAttack: {fileID: 0}
   moveThreshold: 0.1
   minLocomotionPlayback: 0.5
   maxLocomotionPlayback: 3
@@ -348,7 +361,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9ee06b4b1ee14f8a92a209b076916b07, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Enemy.EnemyDeathPresentation
   health: {fileID: 3000000000000000006}
   spriteRenderer: {fileID: 3000000000000000003}

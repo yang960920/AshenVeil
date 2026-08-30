@@ -32,6 +32,9 @@ GameObject:
   - component: {fileID: 878033397958400067}
   - component: {fileID: 6757338476651251522}
   - component: {fileID: 7100000001}
+  - component: {fileID: 6588157862029664642}
+  - component: {fileID: 2873865479558613925}
+  - component: {fileID: 5357334853985301929}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -513,7 +516,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b2f11f86e67458c8517f4da76ed0b1b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerFootsteps
   animator: {fileID: 878033397958400067}
   footstepClips:
@@ -541,3 +544,40 @@ MonoBehaviour:
   - 0.55
   volume: 0.4
   pitchJitter: 0.06
+--- !u!114 &6588157862029664642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d3c16bf7a513674d849c014dba95045, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerPassiveTree
+--- !u!114 &2873865479558613925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98d2e75b0a2190449aeac97d370bca82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Player.PlayerRunes
+--- !u!114 &5357334853985301929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8393939188368745264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 680371f1cc61ec84c87678586b59e814, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Progression.RunTelemetryRecorder
+  player: {fileID: 321811806391291883}

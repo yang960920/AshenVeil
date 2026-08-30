@@ -475,6 +475,130 @@ MonoBehaviour:
     m_Key: ui.inventory.hints
     m_Metadata:
       m_Items: []
+  - m_Id: 20707234718560257
+    m_Key: ui.tooltip.acquired_heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742762250240
+    m_Key: ui.passive.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776192
+    m_Key: ui.passive.points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776193
+    m_Key: ui.passive.budget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776194
+    m_Key: ui.passive.hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776195
+    m_Key: ui.passive.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776196
+    m_Key: ui.passive.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776197
+    m_Key: ui.passive.entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776198
+    m_Key: ui.passive.state.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776199
+    m_Key: ui.passive.state.available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776200
+    m_Key: ui.passive.state.insufficient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776201
+    m_Key: ui.passive.state.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776202
+    m_Key: ui.rune.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776203
+    m_Key: ui.rune.inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776204
+    m_Key: ui.rune.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776205
+    m_Key: ui.rune.hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776206
+    m_Key: ui.rune.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776207
+    m_Key: ui.rune.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776208
+    m_Key: ui.rune.family.transform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776209
+    m_Key: ui.rune.family.operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776210
+    m_Key: ui.rune.family.amplify
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776211
+    m_Key: ui.rune.slot.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776212
+    m_Key: ui.rune.slot.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776213
+    m_Key: ui.rune.status.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776214
+    m_Key: ui.rune.status.unequipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776215
+    m_Key: ui.rune.reject.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776216
+    m_Key: ui.rune.reject.family
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776217
+    m_Key: ui.rune.reject.skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776218
+    m_Key: ui.rune.reject.not_owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776219
+    m_Key: ui.rune.reject.duplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28606742816776220
+    m_Key: ui.rune.compare
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

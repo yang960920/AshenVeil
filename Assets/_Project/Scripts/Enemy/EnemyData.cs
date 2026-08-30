@@ -1,4 +1,5 @@
 using UnityEngine;
+using AshenVeil.Loot;
 
 namespace AshenVeil.Enemy
 {
@@ -115,8 +116,11 @@ namespace AshenVeil.Enemy
         [SerializeField] private float pulseInterval = 4f;
 
         [Header("Classification")]
-        [Tooltip("Elite flag (display/balance bookkeeping; no rule reads it yet).")]
+        [Tooltip("Elite flag used by classification and the shared elite aura presentation.")]
         [SerializeField] private bool isElite = false;
+
+        [Tooltip("Stage-4 equipment/rune drop profile. Explicit per enemy tier; injected into LootDropper by EnemyController.")]
+        [SerializeField] private DropProfileData dropProfile;
 
         public string DisplayNameKey => displayNameKey;
         public float MaxHealth => maxHealth;
@@ -150,6 +154,7 @@ namespace AshenVeil.Enemy
         public float PulseRadius => pulseRadius;
         public float PulseInterval => pulseInterval;
         public bool IsElite => isElite;
+        public DropProfileData DropProfile => dropProfile;
 
         // Clamps inspector input so invalid values never reach Play mode.
         private void OnValidate()

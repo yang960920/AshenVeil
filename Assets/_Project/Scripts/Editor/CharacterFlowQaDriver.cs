@@ -271,7 +271,7 @@ namespace AshenVeil.EditorTools
                     }
                     break;
 
-                case 5: // class carousel wrap + select flourish + placeholder
+                case 5: // Berserker-only carousel remains stable + select flourish
                     var create = Object.FindFirstObjectByType<CharacterCreateUI>();
                     if (create == null)
                     {
@@ -281,33 +281,33 @@ namespace AshenVeil.EditorTools
                     }
                     bool ok = create.SelectedIndex == 0;
                     create.CycleClass(+1);
-                    ok &= create.SelectedIndex == 1; // arcanist
+                    ok &= create.SelectedIndex == 0; // one-entry forward wrap
                     var placeholder = GetField<TMP_Text>(create, "previewUnavailableText");
-                    bool placeholderShown = placeholder != null && placeholder.gameObject.activeSelf;
+                    bool placeholderHidden = placeholder == null || !placeholder.gameObject.activeSelf;
                     create.CycleClass(+1);
-                    ok &= create.SelectedIndex == 0; // forward wrap
+                    ok &= create.SelectedIndex == 0;
                     create.CycleClass(-1);
-                    ok &= create.SelectedIndex == 1; // backward wrap
-                    // Rapid presses back to the berserker; the flourish must fire cleanly.
+                    ok &= create.SelectedIndex == 0; // one-entry backward wrap
+                    // Rapid presses stay on the Berserker; the flourish must fire cleanly.
                     create.CycleClass(-1);
                     create.CycleClass(+1);
                     create.CycleClass(-1);
                     ok &= create.SelectedIndex == 0;
                     if (ok)
                     {
-                        Pass("carousel cycles and wraps in both directions (rapid presses included)");
+                        Pass("Berserker-only carousel stays on index 0 in both directions");
                     }
                     else
                     {
                         Fail("carousel index sequence wrong");
                     }
-                    if (placeholderShown)
+                    if (placeholderHidden)
                     {
-                        Pass("Ember Arcanist shows the localized preview-unavailable placeholder");
+                        Pass("Berserker preview is active; no unavailable-class placeholder is exposed");
                     }
                     else
                     {
-                        Fail("preview-unavailable placeholder not shown for Ember Arcanist");
+                        Fail("preview-unavailable placeholder is visible in Berserker-only demo");
                     }
                     sawFlourishState = false;
                     flourishDeadline = now + 5f;

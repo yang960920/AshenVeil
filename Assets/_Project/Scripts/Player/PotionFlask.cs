@@ -46,6 +46,29 @@ namespace AshenVeil.Player
                 ? 1f
                 : Mathf.Clamp01(rechargeTimer / secondsPerCharge);
 
+        /// <summary>
+        /// Total flask fill across every charge, normalized to 0..1 for HUD use.
+        /// Each available charge contributes one MaxCharges-sized step, while the active recharge
+        /// smoothly fills the next step. A disabled recharge never displays a phantom partial charge.
+        /// </summary>
+        public float TotalFillNormalized
+        {
+            get
+            {
+                int maximum = MaxCharges;
+                if (maximum <= 0)
+                {
+                    return 0f;
+                }
+
+                int available = Mathf.Clamp(charges, 0, maximum);
+                float partialCharge = available < maximum && secondsPerCharge > 0f
+                    ? Mathf.Clamp01(rechargeTimer / secondsPerCharge)
+                    : 0f;
+                return Mathf.Clamp01((available + partialCharge) / maximum);
+            }
+        }
+
         private void Awake()
         {
             health = GetComponent<Health>();

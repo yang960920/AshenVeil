@@ -715,7 +715,7 @@ namespace AshenVeil.Tests
             Assert.AreEqual(14f, data.ContactDamage);
             Assert.AreEqual(1.4f, data.AttackCooldown);
             Assert.AreEqual(1.5f, data.MeleeRange);
-            Assert.AreEqual(20, data.XpReward);
+            Assert.AreEqual(14, data.XpReward); // stage-1 prototype XP (plan section 4: 20 -> 14)
             Assert.AreEqual(9f, data.DetectionRadius);
             Assert.AreEqual(12f, data.DeaggroRadius);
             Assert.AreEqual(1.4f, data.Scale);

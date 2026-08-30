@@ -1,30 +1,29 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using AshenVeil.Combat;
 using AshenVeil.Inventory;
+using AshenVeil.Passives;
 
 namespace AshenVeil.Player
 {
     /// <summary>
-    /// Single live source of the player's effective combat stats: base stats injected from
-    /// PlayerClassData (by PlayerController) plus every equipped item's StatModifiers
-    /// (via the Equipment component on the same GameObject) plus any active timed modifiers
-    /// (skill buffs such as Blood Roar).
+    /// Single live source of the player's effective combat stats, rebuilt from scratch in the
+    /// fixed order contract every time anything changes (never incrementally, so no cycle of
+    /// equips/buffs/passive resets can accumulate error):
+    ///   class base + level growth (injected by PlayerController)
+    ///   -> equipment flat modifiers (Equipment component)
+    ///   -> passive flat additions, then passive percent sums (PlayerPassiveTree source)
+    ///   -> source-keyed timed buffs (Blood Roar etc.; same source refreshes, never stacks).
     /// Attach to: Player.prefab (alongside PlayerController and Equipment).
     /// </summary>
     public class PlayerStats : MonoBehaviour
     {
-        private struct TimedModifier
-        {
-            public StatModifier Modifier;
-            public float ExpireAt;
-        }
-
         private CombatStats baseStats;
         private CombatStats effectiveStats;
         private Equipment equipment;
-        private readonly List<TimedModifier> timedModifiers = new List<TimedModifier>();
+        private readonly TimedModifierSet timedBuffs = new TimedModifierSet();
+        private PassiveEffectSet passiveEffects;
+        private PassiveConditionState passiveConditions;
 
         /// <summary>Raised whenever the effective stats are rebuilt (initialization, equip, unequip).</summary>
         public event Action<CombatStats> OnStatsChanged;
@@ -64,31 +63,44 @@ namespace AshenVeil.Player
             Rebuild();
         }
 
-        /// <summary>Adds a temporary modifier (skill buff) that expires after the duration. Non-positive durations are ignored.</summary>
-        public void AddTimedModifier(StatModifier modifier, float duration)
+        /// <summary>
+        /// Adds or REFRESHES the timed buff for the source (same source never stacks - a Blood
+        /// Roar recast extends the buff instead of doubling it). Non-positive durations and
+        /// null/empty sources are ignored.
+        /// </summary>
+        public void AddTimedBuff(string sourceId, StatModifier modifier, float duration)
         {
-            if (duration <= 0f)
-            {
-                return;
-            }
+            timedBuffs.SetBuff(sourceId, modifier, duration, Time.time);
+            Rebuild();
+        }
 
-            timedModifiers.Add(new TimedModifier { Modifier = modifier, ExpireAt = Time.time + duration });
+        /// <summary>Adds or refreshes a source-keyed percentage buff.</summary>
+        public void AddTimedPercentBuff(string sourceId, StatType statType, float percentPoints,
+            float duration)
+        {
+            timedBuffs.SetPercentBuff(sourceId, statType, percentPoints, duration, Time.time);
+            Rebuild();
+        }
+
+        /// <summary>
+        /// Injects the passive effect source (owned node effects + live condition state).
+        /// Called by PlayerPassiveTree whenever ownership changes; pair with RequestRebuild.
+        /// </summary>
+        public void SetPassiveSource(PassiveEffectSet effects, PassiveConditionState conditions)
+        {
+            passiveEffects = effects;
+            passiveConditions = conditions;
+        }
+
+        /// <summary>Recomputes effective stats from scratch (passive purchases, condition flips).</summary>
+        public void RequestRebuild()
+        {
             Rebuild();
         }
 
         private void Update()
         {
-            bool expiredAny = false;
-            for (int i = timedModifiers.Count - 1; i >= 0; i--)
-            {
-                if (Time.time >= timedModifiers[i].ExpireAt)
-                {
-                    timedModifiers.RemoveAt(i);
-                    expiredAny = true;
-                }
-            }
-
-            if (expiredAny)
+            if (timedBuffs.RemoveExpired(Time.time))
             {
                 Rebuild();
             }
@@ -103,15 +115,14 @@ namespace AshenVeil.Player
                 return;
             }
 
+            // Order contract: base + level growth -> equipment flat -> passive flat ->
+            // passive percent sums -> timed buffs. Always from the pristine base.
             effectiveStats = equipment != null
                 ? equipment.BuildEffectiveStats(baseStats)
                 : baseStats.Clone();
 
-            // Timed buffs layer on top of base + equipment.
-            for (int i = 0; i < timedModifiers.Count; i++)
-            {
-                effectiveStats.ApplyModifier(timedModifiers[i].Modifier);
-            }
+            passiveEffects?.ApplyTo(effectiveStats, passiveConditions, Time.time);
+            timedBuffs.ApplyTo(effectiveStats, Time.time);
 
             OnStatsChanged?.Invoke(effectiveStats);
         }

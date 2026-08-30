@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using AshenVeil.Boss;
+using AshenVeil.Capture;
 using AshenVeil.Combat;
 using AshenVeil.Inventory;
 using AshenVeil.Items;
 using AshenVeil.Player;
 using AshenVeil.Progression;
+using AshenVeil.Runes;
 using AshenVeil.World;
 
 namespace AshenVeil.Save
@@ -48,6 +50,8 @@ namespace AshenVeil.Save
         private Inventory.Inventory inventory;
         private Equipment equipment;
         private PlayerSkillTree skillTree;
+        private PlayerPassiveTree passiveTree;
+        private PlayerRunes playerRunes;
         private PlayerProgression progression;
         private Health health;
         private PotionFlask flask;
@@ -92,7 +96,7 @@ namespace AshenVeil.Save
                 }
                 return path;
             }
-            return Path.Combine(Application.persistentDataPath, FileName);
+            return Path.Combine(AIReferenceCaptureSession.PersistentDataPath, FileName);
         }
 
         private void Start()
@@ -132,6 +136,8 @@ namespace AshenVeil.Save
             inventory = player.GetComponent<Inventory.Inventory>();
             equipment = player.GetComponent<Equipment>();
             skillTree = player.GetComponent<PlayerSkillTree>();
+            passiveTree = player.GetComponent<PlayerPassiveTree>();
+            playerRunes = player.GetComponent<PlayerRunes>();
             progression = player.GetComponent<PlayerProgression>();
             health = player.GetComponent<Health>();
             flask = player.GetComponent<PotionFlask>();
@@ -148,10 +154,14 @@ namespace AshenVeil.Save
             if (inventory != null) inventory.OnChanged += MarkDirty;
             if (equipment != null) equipment.OnChanged += MarkDirty;
             if (skillTree != null) skillTree.OnChanged += MarkDirty;
+            if (passiveTree != null) passiveTree.OnChanged += MarkDirty;
+            if (playerRunes != null) playerRunes.OnChanged += MarkDirty;
             if (progression != null) progression.OnChanged += MarkDirty;
             if (health != null) health.OnChanged += MarkDirty;
             if (flask != null) flask.OnChargesChanged += MarkDirty;
             BossController.OnBossDefeated += MarkDirty;
+            // First-clear room bonuses persist exactly like waypoint discoveries.
+            FirstClearProgress.OnChanged += MarkDirty;
             // Also catch progression changes from non-boss-death paths (future debug unlocks, QA
             // tools, NPC/event triggers). MarkDirty still no-ops until a run is active.
             DungeonProgress.OnChanged += MarkDirty;
@@ -166,12 +176,15 @@ namespace AshenVeil.Save
             if (inventory != null) inventory.OnChanged -= MarkDirty;
             if (equipment != null) equipment.OnChanged -= MarkDirty;
             if (skillTree != null) skillTree.OnChanged -= MarkDirty;
+            if (passiveTree != null) passiveTree.OnChanged -= MarkDirty;
+            if (playerRunes != null) playerRunes.OnChanged -= MarkDirty;
             if (progression != null) progression.OnChanged -= MarkDirty;
             if (health != null) health.OnChanged -= MarkDirty;
             if (flask != null) flask.OnChargesChanged -= MarkDirty;
             BossController.OnBossDefeated -= MarkDirty;
             DungeonProgress.OnChanged -= MarkDirty;
             WaypointProgress.OnChanged -= MarkDirty;
+            FirstClearProgress.OnChanged -= MarkDirty;
         }
 
         private void Update()
@@ -218,6 +231,9 @@ namespace AshenVeil.Save
                 dungeonProgress.ResetAll();
             }
             WaypointProgress.ResetAll(); // a fresh run starts with only the default (town) waypoint
+            FirstClearProgress.ResetAll(); // and with no first-clear room bonuses paid
+            passiveTree?.ResetAllPassives(); // free full reset: all derived points return
+            playerRunes?.ClearAll(); // no runes owned or equipped on a fresh run
             SaveNow();
         }
 
@@ -385,6 +401,30 @@ namespace AshenVeil.Save
                 data.purchasedNodes.AddRange(skillTree.PurchasedNodeIds);
             }
 
+            if (passiveTree != null)
+            {
+                data.purchasedPassiveIds.AddRange(passiveTree.PurchasedForSave);
+            }
+
+            if (playerRunes != null)
+            {
+                foreach ((string runeId, int count) in playerRunes.OwnedForSave)
+                {
+                    data.ownedRunes.Add(new RuneOwnedEntry { runeId = runeId, count = count });
+                }
+                foreach (RuneLoadoutModel.SlotAssignment slot in playerRunes.EquippedForSave)
+                {
+                    data.equippedRunes.Add(new RuneSlotEntry
+                    {
+                        skillSlot = slot.SkillIndex,
+                        family = slot.Family,
+                        runeId = slot.RuneId
+                    });
+                }
+            }
+
+            data.firstClearRoomIds.AddRange(FirstClearProgress.ClearedIds);
+
             if (inventory != null)
             {
                 foreach (ItemData item in inventory.Items)
@@ -442,6 +482,49 @@ namespace AshenVeil.Save
             {
                 progression.Model.LoadState(data.level, data.xpIntoLevel, data.skillPoints);
             }
+
+            // Passives and runes restore BEFORE the stat refresh so effective MaxHP (and every
+            // other stat) already includes them when currentHealth is clamped further below -
+            // the contract order: class -> level -> passives/runes -> stats -> ... -> HP.
+            // Unspent passive points are derived as (level - 1) - purchased cost sum, so old
+            // saves (no passive fields) and legacy active-node purchases restore safely.
+            if (passiveTree != null && data.purchasedPassiveIds != null)
+            {
+                int restored = passiveTree.LoadPurchased(data.purchasedPassiveIds);
+                if (restored < data.purchasedPassiveIds.Count)
+                {
+                    Debug.LogWarning(
+                        $"Save file referenced {data.purchasedPassiveIds.Count - restored} unknown/unreachable passive nodes; " +
+                        "they were skipped and their points remain unspent.", this);
+                }
+            }
+
+            if (playerRunes != null)
+            {
+                var ownedRunes = new List<(string runeId, int count)>();
+                if (data.ownedRunes != null)
+                {
+                    foreach (RuneOwnedEntry entry in data.ownedRunes)
+                    {
+                        ownedRunes.Add((entry.runeId, entry.count));
+                    }
+                }
+                var equippedRunes = new List<RuneLoadoutModel.SlotAssignment>();
+                if (data.equippedRunes != null)
+                {
+                    foreach (RuneSlotEntry entry in data.equippedRunes)
+                    {
+                        equippedRunes.Add(new RuneLoadoutModel.SlotAssignment
+                        {
+                            SkillIndex = entry.skillSlot,
+                            Family = entry.family,
+                            RuneId = entry.runeId
+                        });
+                    }
+                }
+                playerRunes.LoadFrom(ownedRunes, equippedRunes, data.level, registry.FindRune);
+            }
+
             player.RefreshBaseStats();
 
             if (skillTree != null && data.purchasedNodes != null)
@@ -489,6 +572,9 @@ namespace AshenVeil.Save
 
             // Null-tolerant: pre-feature saves restore to the defaults-only waypoint state.
             WaypointProgress.LoadDiscovered(data.unlockedWaypointIds);
+
+            // Same tolerance for the first-clear room ledger (absent on old files -> none paid).
+            FirstClearProgress.LoadCleared(data.firstClearRoomIds);
 
             // Restore live HP and potion charges so travelling between scenes preserves them (the town
             // healer is the intended way to recover). Sentinel < 0 means an old/pre-feature save with no

@@ -22,6 +22,8 @@ namespace AshenVeil.Player
         private PlayerStats stats;
         private PlayerProgression progression;
         private PlayerSkillTree skillTree;
+        private PlayerPassiveTree passiveTree;
+        private PlayerRunes runes;
         private SkillCaster caster;
 
         // Base CombatStats derived from PlayerClassData at runtime. PlayerStats layers the equipped
@@ -54,6 +56,8 @@ namespace AshenVeil.Player
             stats = GetComponent<PlayerStats>();
             progression = GetComponent<PlayerProgression>();
             skillTree = GetComponent<PlayerSkillTree>();
+            passiveTree = GetComponent<PlayerPassiveTree>();
+            runes = GetComponent<PlayerRunes>();
             caster = GetComponent<SkillCaster>();
         }
 
@@ -150,6 +154,22 @@ namespace AshenVeil.Player
             if (skillTree != null)
             {
                 skillTree.Initialize(classData.SkillTree, progression);
+            }
+
+            // Passive graph next (its effect source must exist before the stat build), then the
+            // rune loadout bound to the Q/E/R tree slots (indices 1..3; node 0 is the basic attack).
+            if (passiveTree != null)
+            {
+                passiveTree.Initialize(classData.PassiveTree, progression);
+            }
+            if (runes != null && skillTree != null)
+            {
+                runes.Initialize(new[]
+                {
+                    skillTree.GetSkillAt(1),
+                    skillTree.GetSkillAt(2),
+                    skillTree.GetSkillAt(3)
+                });
             }
 
             RebuildBaseStats();
