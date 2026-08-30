@@ -30,13 +30,17 @@ namespace AshenVeil.UI
         [SerializeField] private Button closeButton;
         [SerializeField] private Button resetButton;
         [SerializeField] private Sprite nodeSprite;
+        [Tooltip("Shared passive motifs in this fixed order: ember entry/b0/b1/b2, iron entry/b0/b1/b2, pursuit entry/b0/b1/b2.")]
+        [SerializeField] private Sprite[] nodeIcons;
 
         private sealed class NodeView
         {
             public PassiveNodeData Data;
             public Button Button;
             public Image Fill;
+            public Image Icon;
             public Outline Ring;
+            public bool Hovered;
         }
 
         private sealed class EdgeView
@@ -327,12 +331,53 @@ namespace AshenVeil.UI
                 ? new Vector2(3f, -3f)
                 : new Vector2(2f, -2f);
 
-            var view = new NodeView { Data = node, Button = button, Fill = fill, Ring = ring };
+            GameObject iconGo = new GameObject("Motif", typeof(RectTransform), typeof(Image));
+            iconGo.transform.SetParent(go.transform, false);
+            RectTransform iconRect = (RectTransform)iconGo.transform;
+            iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
+            iconRect.pivot = new Vector2(0.5f, 0.5f);
+            iconRect.anchoredPosition = Vector2.zero;
+            float iconScale = node.Kind == PassiveNodeKind.Keystone ? 0.80f
+                : node.Kind == PassiveNodeKind.Major ? 0.76f : 0.72f;
+            iconRect.sizeDelta = Vector2.one * size * iconScale;
+            Image icon = iconGo.GetComponent<Image>();
+            icon.sprite = ResolveNodeIcon(node);
+            icon.enabled = icon.sprite != null;
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+
+            var view = new NodeView
+            {
+                Data = node,
+                Button = button,
+                Fill = fill,
+                Icon = icon,
+                Ring = ring
+            };
             button.onClick.AddListener(() => Purchase(view));
             EventTrigger trigger = go.GetComponent<EventTrigger>();
-            AddTrigger(trigger, EventTriggerType.PointerEnter, _ => ShowTooltip(view));
-            AddTrigger(trigger, EventTriggerType.PointerExit, _ => ItemTooltipUI.Hide());
+            AddTrigger(trigger, EventTriggerType.PointerEnter, _ => SetNodeHover(view, true));
+            AddTrigger(trigger, EventTriggerType.PointerExit, _ => SetNodeHover(view, false));
             return view;
+        }
+
+        private void SetNodeHover(NodeView view, bool hovered)
+        {
+            if (view == null)
+            {
+                return;
+            }
+
+            view.Hovered = hovered;
+            RefreshNodeVisual(view);
+            if (hovered)
+            {
+                ShowTooltip(view);
+            }
+            else
+            {
+                ItemTooltipUI.Hide();
+            }
         }
 
         private void Purchase(NodeView view)
@@ -377,14 +422,7 @@ namespace AshenVeil.UI
 
             foreach (NodeView view in nodeViews.Values)
             {
-                Color fill = GetStateColor(view.Data);
-                bool owned = playerPassiveTree.Model.IsOwned(view.Data.NodeId);
-                view.Fill.color = fill;
-                view.Ring.effectColor = owned
-                    ? new Color32(0xFF, 0xCE, 0x8F, 0xFF)
-                    : new Color(fill.r, fill.g, fill.b, 0.9f);
-                view.Button.interactable = playerPassiveTree.Model.CanPurchase(
-                    view.Data.NodeId, progression != null ? progression.Level : 1);
+                RefreshNodeVisual(view);
             }
 
             foreach (EdgeView edge in edgeViews)
@@ -401,6 +439,100 @@ namespace AshenVeil.UI
                     if (segment != null) segment.color = color;
                 }
             }
+        }
+
+        private void RefreshNodeVisual(NodeView view)
+        {
+            if (view == null || view.Data == null || playerPassiveTree == null
+                || playerPassiveTree.Model == null)
+            {
+                return;
+            }
+
+            int level = progression != null ? progression.Level : 1;
+            bool owned = playerPassiveTree.Model.IsOwned(view.Data.NodeId);
+            bool available = playerPassiveTree.Model.CanPurchase(view.Data.NodeId, level);
+            bool insufficient = !available
+                && playerPassiveTree.Model.CanPurchase(view.Data.NodeId, int.MaxValue);
+
+            view.Fill.color = owned
+                ? new Color32(0x3A, 0x24, 0x19, 0xFF)
+                : available
+                    ? new Color32(0x25, 0x21, 0x19, 0xF4)
+                    : insufficient
+                        ? new Color32(0x20, 0x16, 0x15, 0xF0)
+                        : new Color32(0x12, 0x14, 0x17, 0xE8);
+
+            view.Ring.effectColor = view.Hovered
+                ? new Color32(0xE6, 0xD5, 0xB1, 0xFF)
+                : owned
+                    ? new Color32(0xFF, 0xCE, 0x8F, 0xFF)
+                    : available
+                        ? new Color32(0xB8, 0x8A, 0x48, 0xEE)
+                        : insufficient
+                            ? new Color32(0x68, 0x37, 0x2F, 0xE0)
+                            : new Color32(0x3C, 0x40, 0x44, 0xC8);
+
+            if (view.Icon != null)
+            {
+                if (view.Icon.sprite == null)
+                {
+                    view.Icon.sprite = ResolveNodeIcon(view.Data);
+                }
+                view.Icon.enabled = view.Icon.sprite != null;
+                view.Icon.color = owned
+                    ? Color.white
+                    : view.Hovered && available
+                        ? new Color32(0xC8, 0xC0, 0xB3, 0xFF)
+                        : available
+                            ? new Color32(0x78, 0x74, 0x6C, 0xE8)
+                            : insufficient
+                                ? new Color32(0x58, 0x42, 0x3E, 0xC8)
+                                : new Color32(0x45, 0x48, 0x4C, 0xB8);
+            }
+
+            view.Button.interactable = available;
+        }
+
+        private Sprite ResolveNodeIcon(PassiveNodeData node)
+        {
+            int index = GetNodeIconIndex(node);
+            return index >= 0 && nodeIcons != null && index < nodeIcons.Length
+                ? nodeIcons[index]
+                : null;
+        }
+
+        /// <summary>
+        /// Maps all 120 nodes onto twelve reusable effect motifs without storing art references
+        /// in save-identity data. Region entries use their own icon; each branch shares one icon
+        /// across its small, major, and keystone nodes.
+        /// </summary>
+        private static int GetNodeIconIndex(PassiveNodeData node)
+        {
+            if (node == null || string.IsNullOrEmpty(node.RegionKey))
+            {
+                return -1;
+            }
+
+            int regionOffset;
+            switch (node.RegionKey)
+            {
+                case "ember": regionOffset = 0; break;
+                case "iron": regionOffset = 4; break;
+                case "pursuit": regionOffset = 8; break;
+                default: return -1;
+            }
+
+            if (node.Cost == 0)
+            {
+                return regionOffset;
+            }
+
+            string id = node.NodeId ?? string.Empty;
+            if (id.Contains(".b0.")) return regionOffset + 1;
+            if (id.Contains(".b1.")) return regionOffset + 2;
+            if (id.Contains(".b2.")) return regionOffset + 3;
+            return -1;
         }
 
         private string GetStateKey(PassiveNodeData node)

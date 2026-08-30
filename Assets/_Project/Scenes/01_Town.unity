@@ -22381,6 +22381,19 @@ MonoBehaviour:
   closeButton: {fileID: 255971128}
   resetButton: {fileID: 191078003}
   nodeSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  nodeIcons:
+  - {fileID: 21300000, guid: d2573dcaf05b90a44b4e409b2bca87b5, type: 3}
+  - {fileID: 21300000, guid: 5f78cf524f84352428a9bc333764b44b, type: 3}
+  - {fileID: 21300000, guid: 0c09ed4e7bba58449a034c41f0451adf, type: 3}
+  - {fileID: 21300000, guid: 282f05019508b83459ef4ad08ac0980a, type: 3}
+  - {fileID: 21300000, guid: edacc5e0defa8a04ab123cc0be6262a4, type: 3}
+  - {fileID: 21300000, guid: d0e170ce98029184581a3f0fc223ffae, type: 3}
+  - {fileID: 21300000, guid: 9b81e64429333224399d0b26d539e3a8, type: 3}
+  - {fileID: 21300000, guid: 627e6fbf075db1e4e9f2246d18c5f304, type: 3}
+  - {fileID: 21300000, guid: 6b55fe63fbd189f4594fe3888d7c7881, type: 3}
+  - {fileID: 21300000, guid: ff0cf1c0d21ff694dbfaa31fe5bf63d8, type: 3}
+  - {fileID: 21300000, guid: 5cfeb1a90b1a8024d9756e654696bd46, type: 3}
+  - {fileID: 21300000, guid: 8df20eac7397c8d45b9a490814c65d57, type: 3}
 --- !u!114 &1133304717
 MonoBehaviour:
   m_ObjectHideFlags: 0

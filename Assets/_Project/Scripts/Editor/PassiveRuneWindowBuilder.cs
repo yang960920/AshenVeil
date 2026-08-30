@@ -22,6 +22,7 @@ namespace AshenVeil.EditorTools
         private const string TownScene = "Assets/_Project/Scenes/01_Town.unity";
         private const string DungeonScene = "Assets/_Project/Scenes/02_Dungeon01_RuinedOutskirts.unity";
         private const string ArtFolder = "Assets/_Project/Art/UI/PassiveRuneDrafts/";
+        private const string PassiveIconFolder = "Assets/_Project/Art/UI/PassiveNodeIcons/";
         private const string RuneFolder = "Assets/_Project/ScriptableObjects/Runes";
         private const string PassiveCanvasName = "PassiveTree_Canvas";
         private const string RuneCanvasName = "Rune_Canvas";
@@ -48,6 +49,22 @@ namespace AshenVeil.EditorTools
             { "Rune_ExecutionSpin_EliteHunter", "UI_Rune_Berserker_ExecutionSpin_EliteHunter_64.png" },
         };
 
+        private static readonly string[] PassiveIconFiles =
+        {
+            "UI_Passive_Berserker_Ember_Entry.png",
+            "UI_Passive_Berserker_Ember_Power.png",
+            "UI_Passive_Berserker_Ember_Speed.png",
+            "UI_Passive_Berserker_Ember_Critical.png",
+            "UI_Passive_Berserker_Iron_Entry.png",
+            "UI_Passive_Berserker_Iron_Life.png",
+            "UI_Passive_Berserker_Iron_Barrier.png",
+            "UI_Passive_Berserker_Iron_Absorb.png",
+            "UI_Passive_Berserker_Pursuit_Entry.png",
+            "UI_Passive_Berserker_Pursuit_Mobility.png",
+            "UI_Passive_Berserker_Pursuit_Cooldown.png",
+            "UI_Passive_Berserker_Pursuit_Hunt.png",
+        };
+
         [MenuItem("AshenVeil/Setup/Build Passive Tree And Rune Windows")]
         public static void BuildAll()
         {
@@ -58,15 +75,60 @@ namespace AshenVeil.EditorTools
             }
 
             SkillRuneData[] runes = ImportAndAssignRuneIcons();
+            Sprite[] passiveIcons = ImportPassiveNodeIcons();
             Sprite background = ImportSprite(
                 ArtFolder + "UI_PassiveTree_Berserker_Background_Shaded_1920x1080.png", 2048);
             Sprite nodeSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
 
-            BuildScene(TownScene, runes, background, nodeSprite);
-            BuildScene(DungeonScene, runes, background, nodeSprite);
+            BuildScene(TownScene, runes, background, nodeSprite, passiveIcons);
+            BuildScene(DungeonScene, runes, background, nodeSprite, passiveIcons);
             LocalizationSetupBuilder.BuildLocalizationTables();
             AssetDatabase.SaveAssets();
             Debug.Log("Passive tree + rune windows applied to Town and Dungeon. K = passives, U = runes.");
+        }
+
+        [MenuItem("AshenVeil/Setup/Apply Passive Node Icons")]
+        public static void ApplyPassiveNodeIconsOnly()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("Apply Passive Node Icons must run in Edit Mode.");
+                return;
+            }
+
+            Sprite[] passiveIcons = ImportPassiveNodeIcons();
+            ApplyPassiveNodeIconsToScene(TownScene, passiveIcons);
+            ApplyPassiveNodeIconsToScene(DungeonScene, passiveIcons);
+            AssetDatabase.SaveAssets();
+            Debug.Log("Passive node icons applied to Town and Dungeon.");
+        }
+
+        private static Sprite[] ImportPassiveNodeIcons()
+        {
+            var icons = new Sprite[PassiveIconFiles.Length];
+            for (int i = 0; i < PassiveIconFiles.Length; i++)
+            {
+                icons[i] = ImportSprite(PassiveIconFolder + PassiveIconFiles[i], 128);
+            }
+            return icons;
+        }
+
+        private static void ApplyPassiveNodeIconsToScene(string scenePath, Sprite[] passiveIcons)
+        {
+            Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            PassiveTreeUI ui = Object.FindFirstObjectByType<PassiveTreeUI>(FindObjectsInactive.Include);
+            if (ui == null)
+            {
+                Debug.LogError($"PassiveTreeUI missing in {scenePath}; scene was not changed.");
+                return;
+            }
+
+            var serialized = new SerializedObject(ui);
+            SetReferenceArray(serialized, "nodeIcons", passiveIcons);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(ui);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
         }
 
         private static SkillRuneData[] ImportAndAssignRuneIcons()
@@ -117,7 +179,7 @@ namespace AshenVeil.EditorTools
         }
 
         private static void BuildScene(string scenePath, SkillRuneData[] runes, Sprite background,
-            Sprite nodeSprite)
+            Sprite nodeSprite, Sprite[] passiveIcons)
         {
             Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -130,7 +192,7 @@ namespace AshenVeil.EditorTools
             RemoveGeneratedRoot(PassiveCanvasName);
             RemoveGeneratedRoot(RuneCanvasName);
             DisableLegacyActiveSkillTree();
-            CreatePassiveCanvas(player, background, nodeSprite);
+            CreatePassiveCanvas(player, background, nodeSprite, passiveIcons);
             CreateRuneCanvas(player, runes);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -162,7 +224,8 @@ namespace AshenVeil.EditorTools
             EditorUtility.SetDirty(legacy);
         }
 
-        private static void CreatePassiveCanvas(GameObject player, Sprite background, Sprite nodeSprite)
+        private static void CreatePassiveCanvas(GameObject player, Sprite background, Sprite nodeSprite,
+            Sprite[] passiveIcons)
         {
             Canvas canvas = CreateCanvas(PassiveCanvasName, 210);
             GameObject window = CreatePanel(canvas.transform, "WindowRoot",
@@ -225,6 +288,7 @@ namespace AshenVeil.EditorTools
             SetReference(so, "closeButton", close);
             SetReference(so, "resetButton", reset);
             SetReference(so, "nodeSprite", nodeSprite);
+            SetReferenceArray(so, "nodeIcons", passiveIcons);
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -367,6 +431,22 @@ namespace AshenVeil.EditorTools
                 return;
             }
             property.objectReferenceValue = value;
+        }
+
+        private static void SetReferenceArray(SerializedObject so, string field, Object[] values)
+        {
+            SerializedProperty property = so.FindProperty(field);
+            if (property == null || !property.isArray)
+            {
+                Debug.LogError($"Missing serialized array {field} on {so.targetObject.GetType().Name}.");
+                return;
+            }
+
+            property.arraySize = values != null ? values.Length : 0;
+            for (int i = 0; values != null && i < values.Length; i++)
+            {
+                property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            }
         }
 
         private static void Stretch(RectTransform rt)

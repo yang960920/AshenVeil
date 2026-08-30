@@ -1,0 +1,390 @@
+fileFormatVersion: 2
+guid: 5cfeb1a90b1a8024d9756e654696bd46
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4780129119332414277
+    second: UI_Passive_Berserker_Pursuit_Cooldown_0
+  - first:
+      213: 1783278504122737005
+    second: UI_Passive_Berserker_Pursuit_Cooldown_1
+  - first:
+      213: 7371688045289239264
+    second: UI_Passive_Berserker_Pursuit_Cooldown_2
+  - first:
+      213: -5181919677499077663
+    second: UI_Passive_Berserker_Pursuit_Cooldown_3
+  - first:
+      213: 458842504017136989
+    second: UI_Passive_Berserker_Pursuit_Cooldown_4
+  - first:
+      213: -1294319772189132414
+    second: UI_Passive_Berserker_Pursuit_Cooldown_5
+  - first:
+      213: 1069322211863470428
+    second: UI_Passive_Berserker_Pursuit_Cooldown_6
+  - first:
+      213: 8299030252714137634
+    second: UI_Passive_Berserker_Pursuit_Cooldown_7
+  - first:
+      213: 2084708015577105486
+    second: UI_Passive_Berserker_Pursuit_Cooldown_8
+  - first:
+      213: -599564397511633567
+    second: UI_Passive_Berserker_Pursuit_Cooldown_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1235
+        height: 1236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5433f4a9b1e665240800000000000000
+      internalID: 4780129119332414277
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_1
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1235
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6163dde95a7fb810800000000000000
+      internalID: 1783278504122737005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_2
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1206
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e27576683f7d4660800000000000000
+      internalID: 7371688045289239264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_3
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1211
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb8f00228f1618b0800000000000000
+      internalID: -5181919677499077663
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_4
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 885
+        width: 70
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5dcacb83d22e5600800000000000000
+      internalID: 458842504017136989
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_5
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 112
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289f6e85607a90ee0800000000000000
+      internalID: -1294319772189132414
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_6
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51ae8cd2eef6de00800000000000000
+      internalID: 1069322211863470428
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_7
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 87
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2281f317b041c2370800000000000000
+      internalID: 8299030252714137634
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_8
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 73
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4402e815ee5eec10800000000000000
+      internalID: 2084708015577105486
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Passive_Berserker_Pursuit_Cooldown_9
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 39
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165195a6b5beda7f0800000000000000
+      internalID: -599564397511633567
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      UI_Passive_Berserker_Pursuit_Cooldown_0: 4780129119332414277
+      UI_Passive_Berserker_Pursuit_Cooldown_1: 1783278504122737005
+      UI_Passive_Berserker_Pursuit_Cooldown_2: 7371688045289239264
+      UI_Passive_Berserker_Pursuit_Cooldown_3: -5181919677499077663
+      UI_Passive_Berserker_Pursuit_Cooldown_4: 458842504017136989
+      UI_Passive_Berserker_Pursuit_Cooldown_5: -1294319772189132414
+      UI_Passive_Berserker_Pursuit_Cooldown_6: 1069322211863470428
+      UI_Passive_Berserker_Pursuit_Cooldown_7: 8299030252714137634
+      UI_Passive_Berserker_Pursuit_Cooldown_8: 2084708015577105486
+      UI_Passive_Berserker_Pursuit_Cooldown_9: -599564397511633567
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
