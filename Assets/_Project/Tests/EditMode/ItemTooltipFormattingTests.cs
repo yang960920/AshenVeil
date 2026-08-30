@@ -56,6 +56,27 @@ namespace AshenVeil.Tests.EditMode
             StringAssert.DoesNotContain("▼", body);
         }
 
+        [Test]
+        public void TooltipCanvas_RendersAbovePassiveAndRuneWindows()
+        {
+            var parent = new GameObject("HudCanvasTest", typeof(RectTransform), typeof(Canvas));
+            created.Add(parent);
+            var root = new GameObject("ItemTooltipTest", typeof(RectTransform));
+            root.transform.SetParent(parent.transform, false);
+            ItemTooltipUI tooltip = root.AddComponent<ItemTooltipUI>();
+
+            MethodInfo method = typeof(ItemTooltipUI).GetMethod(
+                "EnsureTopmostCanvas",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.NotNull(method, "ItemTooltipUI.EnsureTopmostCanvas was renamed or removed.");
+            method.Invoke(tooltip, null);
+
+            Canvas canvas = root.GetComponent<Canvas>();
+            Assert.NotNull(canvas, "The tooltip needs its own nested Canvas.");
+            Assert.IsTrue(canvas.overrideSorting, "The tooltip Canvas must override parent sorting.");
+            Assert.Greater(canvas.sortingOrder, 220, "The tooltip must render above modal UI canvases.");
+        }
+
         private static string InvokeBodyBuilder(ItemData item, ItemData comparisonTarget)
         {
             MethodInfo method = typeof(ItemTooltipUI).GetMethod(

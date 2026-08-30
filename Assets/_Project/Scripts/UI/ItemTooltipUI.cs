@@ -25,6 +25,7 @@ namespace AshenVeil.UI
         private const float ItemBodyTop = 68f;
         private const float TextBodyTop = 46f;
         private const float ScreenPadding = 8f;
+        private const int TooltipSortingOrder = 1000;
 
         private static readonly StatType[] AllStatTypes =
             (StatType[])Enum.GetValues(typeof(StatType));
@@ -63,12 +64,30 @@ namespace AshenVeil.UI
 
             instance = this;
             rect = GetComponent<RectTransform>();
+            EnsureTopmostCanvas();
 
             if (content != null)
             {
                 content.SetActive(false);
                 CreateEquippedCard();
             }
+        }
+
+        /// <summary>
+        /// Passive and rune windows use their own high-order overlay canvases. Keep the shared
+        /// tooltip on a nested override canvas so its text is never dimmed behind those windows.
+        /// Existing scenes are upgraded at runtime and newly built scenes need no extra wiring.
+        /// </summary>
+        private void EnsureTopmostCanvas()
+        {
+            Canvas tooltipCanvas = GetComponent<Canvas>();
+            if (tooltipCanvas == null)
+            {
+                tooltipCanvas = gameObject.AddComponent<Canvas>();
+            }
+
+            tooltipCanvas.overrideSorting = true;
+            tooltipCanvas.sortingOrder = Mathf.Max(tooltipCanvas.sortingOrder, TooltipSortingOrder);
         }
 
         private void OnDestroy()
