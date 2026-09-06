@@ -54,6 +54,7 @@ namespace AshenVeil.Player
             runes = GetComponent<PlayerRunes>(); stats = GetComponent<PlayerStats>();
             progression = GetComponent<PlayerProgression>();
             if (GetComponent<RoarHeirVfx>() == null) gameObject.AddComponent<RoarHeirVfx>();
+            if (GetComponent<AshenRoarHaloVfx>() == null) gameObject.AddComponent<AshenRoarHaloVfx>();
         }
         private void OnEnable()
         {

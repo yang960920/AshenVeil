@@ -16,6 +16,29 @@ Risk Notes:
 Approved for Demo: Yes/No
 ```
 
+### 잿빛 포효 6부위 착용 후광 (수령·적용 2026-09-06)
+
+```text
+Asset Name: Ashen Roar Full-Set Halo
+File Path: Assets/_Project/Art/VFX/AshenRoar/VFX_AshenRoar_Halo_Loop32_8x4_256.png
+AI Tool: 소유자가 ChatGPT Image 이름의 완성 PNG를 제공함. 실제 생성 모델·설정은 미제공.
+Prompt Summary: Docs/Planning/ASHENVEIL_ASHEN_ROAR_HALO_SPRITESHEET_GPT_PROMPT_KO.md.
+      에메랄드·금빛의 몸 뒤 후광, 열린 중앙, 8열 4행 32프레임.
+Generated Date: 미제공. 수령·적용 승인일 2026-09-06.
+Source SHA-256: b5c7626e3771493d4ad23bbe93b6e300dfe2892910f55346975e406873a287c1
+Edited By: Codex / AshenRoarHaloBuilder. 실제 1774x887 원본의 경계를 반올림하여
+      221/222px 셀을 분리하고 256px 셀의 공통 (17,17)에 배치. 개별 프레임 확대·
+      재중앙정렬 없이 2048x1024로 패딩. alpha <= 8/255 잔여 픽셀만 제거.
+      원본은 보존. 실제 디테일 해상도를 늘린 것으로 간주하지 않음.
+Used In: Set_AshenRoar.fullSetHaloFrames, AshenRoarHaloVfx. 16fps / 2초 반복,
+      PPU 128, Pivot (0.5,0.1875), Full Rect, Bilinear, Clamp, mipmaps/read-write off,
+      uncompressed. 6부위 실제 착용 시 표시하며 업적 수령 조건과 독립.
+      캐릭터 뒤에서 alpha 0.8로 표시, 기존 금빛 업적 장식과 함께 사용 가능.
+Risk Notes: 기존 Steam AI 아트 고지 대상에 포함. 최종 던전 시야·루프 인상은
+      실제 전투 검수 대상. 셀을 패딩한 것으로 생성 원본의 동작을 새로 그리지 않음.
+Approved for Demo: 소유자 검토 후 적용 승인. 기술 검증 결과는 대화에 보고.
+```
+
 ### 잿빛 포효 세트 장비 아이콘 6종 (수령·적용 2026-09-06)
 
 ```text

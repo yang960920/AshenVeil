@@ -316,6 +316,89 @@ namespace AshenVeil.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator FullSetHalo_RequiresSixWorn_NotCollectionOrClaim_AndReusesRenderer()
+        {
+            var set = Resources.Load<ItemSetData>("Set_AshenRoar");
+            var actor = playerObject.AddComponent<SpriteRenderer>();
+            actor.sprite = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Art/Characters/Idle8/Berserker_Idle8_SE.png").OfType<Sprite>().First();
+            actor.sortingOrder = 11;
+            var halo = playerObject.GetComponent<AshenRoarHaloVfx>();
+            var gold = playerObject.GetComponent<RoarHeirVfx>();
+            foreach (var item in set.Members) Assert.That(bag.TryAdd(item), Is.True);
+            Assert.That(imprints.Model.CanClaimImprint(AshenImprintCatalog.RoarHeirId), Is.True);
+            Assert.That(halo.IsVisible, Is.False, "Owning all pieces alone must not display the halo.");
+            foreach (var item in set.Members.Take(5)) equipment.Equip(item);
+            Assert.That(halo.IsVisible, Is.False);
+            health.SetCurrentHealth(37);
+            equipment.Equip(set.Members[5]);
+            Assert.That(halo.IsVisible, Is.True);
+            Assert.That(gold.IsVisible, Is.False, "Unclaimed reward must not display its gold accent.");
+            var visual = playerObject.transform.Find("AshenRoarFullSetHalo");
+            var renderer = visual.GetComponent<SpriteRenderer>();
+            Assert.That(renderer.sprite, Is.SameAs(set.FullSetHaloFrames[0]));
+            Assert.That(renderer.sortingOrder, Is.EqualTo(9));
+            Assert.That(renderer.sortingLayerID, Is.EqualTo(actor.sortingLayerID));
+            for (int i = 0; i < 32; i++)
+            {
+                Set(halo, "elapsed", i / 16f);
+                Call(halo, "ApplyFrame");
+                Assert.That(renderer.sprite, Is.SameAs(set.FullSetHaloFrames[i]));
+                Assert.That(visual.localPosition, Is.EqualTo(Vector3.zero));
+            }
+            Time.timeScale = 0;
+            yield return null;
+            Set(halo, "elapsed", 2f);
+            Call(halo, "LateUpdate");
+            Assert.That(renderer.sprite, Is.SameAs(set.FullSetHaloFrames[0]), "Last frame wraps to the first.");
+            Set(halo, "elapsed", 1f); Call(halo, "ApplyFrame");
+            yield return null;
+            Assert.That(renderer.sprite, Is.SameAs(set.FullSetHaloFrames[16]), "Pause freezes playback.");
+            Time.timeScale = 1;
+            actor.enabled = false;
+            yield return null;
+            Assert.That(renderer.enabled, Is.False);
+            actor.enabled = true;
+            equipment.Unequip(EquipmentSlot.Ring);
+            Assert.That(halo.IsVisible, Is.False);
+            equipment.Equip(set.Members[5]);
+            Assert.That(halo.IsVisible, Is.True);
+            Assert.That(playerObject.transform.Find("AshenRoarFullSetHalo"), Is.SameAs(visual));
+            Assert.That(health.CurrentHealth, Is.EqualTo(37));
+            health.TakeDamage(health.MaxHealth);
+            Assert.That(halo.IsVisible, Is.False);
+            health.Revive();
+            Assert.That(halo.IsVisible, Is.True);
+            imprints.enabled = false;
+            Assert.That(halo.IsVisible, Is.False);
+            imprints.enabled = true;
+            Assert.That(halo.IsVisible, Is.True);
+            halo.enabled = false;
+            Assert.That(halo.IsVisible, Is.False);
+            halo.enabled = true;
+            Assert.That(halo.IsVisible, Is.True);
+            Assert.That(imprints.Model.IsRewardClaimed(AshenImprintCatalog.RoarHeirId), Is.False);
+            Assert.That(save.TrySaveNow(), Is.True);
+            transferScene = SceneManager.CreateScene("UnclaimedHaloTransfer");
+            var actorSprite = actor.sprite;
+            SceneManager.SetActiveScene(transferScene);
+            Object.Destroy(saveObject); Object.Destroy(playerObject);
+            yield return null;
+            CreatePlayerAndSave();
+            playerObject.AddComponent<SpriteRenderer>().sprite = actorSprite;
+            yield return null;
+            Assert.That(save.ContinueRun(), Is.True);
+            imprints = playerObject.GetComponent<PlayerAshenImprints>();
+            halo = playerObject.GetComponent<AshenRoarHaloVfx>();
+            Assert.That(halo.IsVisible, Is.True, "Unclaimed halo survives character reload and scene replacement.");
+            worldObject.AddComponent<MapResetService>().RegenerateField();
+            Assert.That(halo.IsVisible, Is.True);
+            ActiveCharacter.Activate(characterB, roster);
+            Assert.That(halo.IsVisible, Is.False, "Old equipment must not leak during character switch.");
+            Assert.That(save.ContinueRun(), Is.True);
+            Assert.That(halo.IsVisible, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator RoarHeir_ClaimAndGoldenAccent_RestoreAcrossScenes_ResetAndCharacterSwitch()
         {
             const string id = AshenImprintCatalog.RoarHeirId;
