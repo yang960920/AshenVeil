@@ -14,6 +14,14 @@ namespace AshenVeil.Progression
         [SerializeField] private ProgressionData progressionData;
 
         private ProgressionModel model;
+        private AshenVeil.Inventory.Equipment equipment;
+        private double experienceBonusRemainder;
+        public double ExperienceBonusRemainder => experienceBonusRemainder;
+        private void Awake() { equipment = GetComponent<AshenVeil.Inventory.Equipment>(); }
+        public void RestoreExperienceRemainder(double value)
+        {
+            experienceBonusRemainder = !double.IsNaN(value) && value >= 0d && value < 1d ? value : 0d;
+        }
 
         /// <summary>Underlying model. Created lazily; falls back to default tuning when no data is assigned.</summary>
         public ProgressionModel Model
@@ -62,7 +70,9 @@ namespace AshenVeil.Progression
         /// <summary>Adds XP (e.g. from XpReward on enemy death).</summary>
         public void AddXp(int amount)
         {
-            Model.AddXp(amount);
+            if (amount <= 0 || Model.IsMaxLevel) return;
+            Model.AddXp(ExperienceBonus.Apply(amount, equipment != null ? equipment.Set.ExperienceBonusPercent : 0f,
+                ref experienceBonusRemainder));
         }
     }
 }

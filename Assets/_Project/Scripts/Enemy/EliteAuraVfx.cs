@@ -424,7 +424,17 @@ namespace AshenVeil.Enemy
             softAuraSprite = CreateProceduralSprite("EliteAura_Soft", 128, SoftAuraAlpha);
             sigilSprite = CreateProceduralSprite("EliteAura_Sigil", 128, SigilAlpha);
             pulseSprite = CreateProceduralSprite("EliteAura_Pulse", 128, PulseAlpha);
-            moteSprite = CreateProceduralSprite("EliteAura_Mote", 32, MoteAlpha);
+            if (moteSprite == null) moteSprite = CreateProceduralSprite("EliteAura_Mote", 32, MoteAlpha);
+        }
+
+        // Presentation-only sprite shared with the player's earned golden ash accent.
+        internal static Sprite SharedMoteSprite
+        {
+            get
+            {
+                if (moteSprite == null) moteSprite = CreateProceduralSprite("EliteAura_Mote", 32, MoteAlpha);
+                return moteSprite;
+            }
         }
 
         private static Sprite CreateProceduralSprite(string name, int size,

@@ -37,6 +37,8 @@ namespace AshenVeil.Items
 
         [Tooltip("Equipment slot occupied when this item is equipped.")]
         [SerializeField] private EquipmentSlot equipmentSlot = EquipmentSlot.Weapon;
+        [SerializeField] private ItemSetData itemSet;
+        public ItemSetData ItemSet => itemSet;
 
         [Header("Requirements")]
         [Tooltip("Minimum player level required to equip. Clamped to 0 by OnValidate.")]

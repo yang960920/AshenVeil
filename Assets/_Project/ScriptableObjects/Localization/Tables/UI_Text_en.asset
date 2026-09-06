@@ -618,6 +618,164 @@ MonoBehaviour:
     m_Localized: "Current \u2192 Preview"
     m_Metadata:
       m_Items: []
+  - m_Id: 31049380048297984
+    m_Localized: Ashen Imprints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823936
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823937
+    m_Localized: First Ash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823938
+    m_Localized: Defeat normal enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823939
+    m_Localized: Splintered Bone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823940
+    m_Localized: Defeat Bone Archers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823941
+    m_Localized: Tempered Resolve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823942
+    m_Localized: Defeat elite enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823943
+    m_Localized: Ashen Collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823944
+    m_Localized: Acquire different equipment types
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823945
+    m_Localized: Rune Traces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823946
+    m_Localized: Acquire different rune types
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823947
+    m_Localized: Beyond the Veil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823948
+    m_Localized: Defeat the final boss for the first time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823949
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823950
+    m_Localized: '{0} +{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823951
+    m_Localized: Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823952
+    m_Localized: Incomplete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823953
+    m_Localized: Complete 3 imprints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823954
+    m_Localized: 1 random legendary equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823955
+    m_Localized: Claim reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823956
+    m_Localized: Claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823957
+    m_Localized: Your bag is full. Free a slot and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823958
+    m_Localized: The reward is unavailable. Your claim has been preserved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823959
+    m_Localized: Could not save. Your reward is preserved; please try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31049380102823960
+    m_Localized: 'Received: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661787635712
+    m_Localized: '{0} +{1}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773056
+    m_Localized: Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773057
+    m_Localized: Ashen Roar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773058
+    m_Localized: '{0} ({1}/{2})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773059
+    m_Localized: ({0}) {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773060
+    m_Localized: Experience gained +{0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773061
+    m_Localized: Blood Roar buff strength +{1}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063661833773062
+    m_Localized: Blood Roar buff duration +{2}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31084300749660160
+    m_Localized: Heir to the Ashen Roar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31084300791603200
+    m_Localized: Acquire all 6 different Ashen Roar pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31084300791603201
+    m_Localized: "Vital Roar \xB7 Heir's Halo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31084300791603202
+    m_Localized: 'With all 6 pieces equipped: Blood Roar restores {0}% max health
+      on application. Golden halo accent active.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31084300791603203
+    m_Localized: Vital Roar and the Heir's Halo unlocked. Equip all 6 pieces to activate
+      them.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -15,6 +15,42 @@ namespace AshenVeil.Inventory
     public class EquipmentSet
     {
         private readonly Dictionary<EquipmentSlot, ItemData> equipped = new Dictionary<EquipmentSlot, ItemData>();
+        private readonly Dictionary<AshenVeil.Skills.SkillData, ShoutSetBonus> shoutBonuses = new Dictionary<AshenVeil.Skills.SkillData, ShoutSetBonus>();
+        public float ExperienceBonusPercent { get; private set; }
+        public ShoutSetBonus GetShoutBonus(AshenVeil.Skills.SkillData skill) => skill != null
+            && shoutBonuses.TryGetValue(skill, out var bonus) ? bonus : default;
+
+        public int CountSetPieces(ItemSetData data)
+        {
+            if (data == null) return 0;
+            var ids = new HashSet<string>(System.StringComparer.Ordinal);
+            foreach (var item in equipped.Values)
+                if (item != null && item.ItemSet == data && !string.IsNullOrWhiteSpace(item.ItemId)) ids.Add(item.ItemId);
+            return ids.Count;
+        }
+
+        private void RebuildSetBonuses()
+        {
+            ExperienceBonusPercent = 0;
+            shoutBonuses.Clear();
+            var sets = new HashSet<ItemSetData>();
+            foreach (var item in equipped.Values)
+                if (item != null && item.ItemSet != null) sets.Add(item.ItemSet);
+            foreach (var data in sets)
+            {
+                int count = CountSetPieces(data);
+                var shout = data.ShoutSkill;
+                ShoutSetBonus bonus = GetShoutBonus(shout);
+                foreach (var threshold in data.Thresholds)
+                {
+                    if (threshold.pieces <= 0 || count < threshold.pieces) continue;
+                    ExperienceBonusPercent += threshold.experiencePercent;
+                    bonus.PowerPercent += threshold.shoutPowerPercent;
+                    bonus.DurationPercent += threshold.shoutDurationPercent;
+                }
+                if (shout != null) shoutBonuses[shout] = bonus;
+            }
+        }
 
         /// <summary>Returns the item currently in the slot, or null when empty.</summary>
         public ItemData Get(EquipmentSlot slot)
@@ -37,6 +73,7 @@ namespace AshenVeil.Inventory
             var slot = item.EquipmentSlot;
             ItemData previous = Get(slot);
             equipped[slot] = item;
+            RebuildSetBonuses();
             return previous;
         }
 
@@ -46,6 +83,7 @@ namespace AshenVeil.Inventory
             if (equipped.TryGetValue(slot, out var item))
             {
                 equipped.Remove(slot);
+                RebuildSetBonuses();
                 return item;
             }
             return null;

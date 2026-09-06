@@ -23,6 +23,7 @@ namespace AshenVeil.Player
 
         /// <summary>Raised after any ownership or loadout change. SaveSystem autosaves off this.</summary>
         public event Action OnChanged;
+        public event Action<SkillRuneData> OnRuneAcquired;
 
         public RuneInventoryModel Inventory => inventory;
         public RuneLoadoutModel Loadout => loadout;
@@ -59,9 +60,10 @@ namespace AshenVeil.Player
         /// <summary>Adds owned copies of a rune (drop pickup path, stage 4).</summary>
         public void AddRune(SkillRuneData rune, int count = 1)
         {
-            if (rune != null)
+            if (rune != null && !string.IsNullOrWhiteSpace(rune.RuneId) && count > 0)
             {
                 inventory.Add(rune.RuneId, count);
+                OnRuneAcquired?.Invoke(rune);
             }
         }
 

@@ -52,6 +52,7 @@ namespace AshenVeil.UI
 
         private readonly List<ItemSlotUI> slots = new List<ItemSlotUI>();
         private Loot.PlayerItemDropper itemDropper;
+        private AshenImprintPanelUI imprints;
 
         private void Start()
         {
@@ -76,6 +77,8 @@ namespace AshenVeil.UI
                 inventory.OnChanged += Refresh;
             }
             Refresh();
+
+            imprints = AshenImprintPanelUI.Install(this, inventory, panelRoot, titleText != null ? titleText.font : null, slotPrefab);
 
             // The window starts closed; the I key opens it.
             if (panelRoot != null)
@@ -137,6 +140,7 @@ namespace AshenVeil.UI
                 }
                 else
                 {
+                    imprints?.Close();
                     panelRoot.SetActive(true);
                 }
             }

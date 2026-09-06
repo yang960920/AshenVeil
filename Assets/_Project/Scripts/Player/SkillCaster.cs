@@ -174,6 +174,7 @@ namespace AshenVeil.Player
 
         private void Awake()
         {
+            equipment = GetComponent<AshenVeil.Inventory.Equipment>();
             ownHealth = GetComponent<Health>();
             aim = GetComponent<PlayerAim>();
             stats = GetComponent<PlayerStats>();
@@ -227,6 +228,8 @@ namespace AshenVeil.Player
 
         private void OnEnable()
         {
+            if (equipment != null) equipment.OnChanged += RefreshActiveShout;
+            AshenVeil.Save.ActiveCharacter.OnChanged += ResetCharacterShout;
             if (runes != null)
             {
                 runes.OnChanged += RefreshRuneChargeCaps;
@@ -235,10 +238,51 @@ namespace AshenVeil.Player
 
         private void OnDestroy()
         {
+            AshenVeil.Save.ActiveCharacter.OnChanged -= ResetCharacterShout;
             if (runes != null)
             {
                 runes.OnChanged -= RefreshRuneChargeCaps;
             }
+        }
+
+        private AshenVeil.Inventory.Equipment equipment;
+        private ResolvedSkill activeShout;
+        private RuneBehaviorSummary activeShoutBehavior;
+        private float shoutStartedAt, shoutExpiresAt;
+        private string activeShoutSource;
+
+        private void ResetCharacterShout()
+        {
+            buffTimer = 0;
+            buffApplyPending = false;
+            ClearActiveShout();
+        }
+
+        private void ClearActiveShout()
+        {
+            if (!string.IsNullOrEmpty(activeShoutSource))
+                stats?.ReplaceShoutBuff(activeShoutSource, 0, 0, 0, 0, 0);
+            activeShoutSource = null;
+        }
+
+        private void RefreshActiveShout()
+        {
+            if (string.IsNullOrEmpty(activeShoutSource) || stats == null) return;
+            if (Time.time >= shoutExpiresAt) { ClearActiveShout(); return; }
+            ApplyActiveShout();
+        }
+
+        private void ApplyActiveShout()
+        {
+            var bonus = equipment != null ? equipment.Set.GetShoutBonus(activeShout.Source) : default;
+            float power = bonus.PowerMultiplier;
+            shoutExpiresAt = shoutStartedAt + activeShout.BuffDuration * bonus.DurationMultiplier;
+            float remaining = Mathf.Max(0f, shoutExpiresAt - Time.time);
+            stats.ReplaceShoutBuff(activeShoutSource, activeShout.BuffAttackPower * power,
+                activeShoutBehavior.MoveSpeedBuffPercent * power,
+                activeShoutBehavior.AttackSpeedBuffPercent * power,
+                activeShoutBehavior.DefenseBuffFlat * power, remaining);
+            if (remaining <= 0f) activeShoutSource = null;
         }
 
         private void RefreshRuneChargeCaps()
@@ -552,6 +596,9 @@ namespace AshenVeil.Player
 
         private void OnDisable()
         {
+            if (equipment != null) equipment.OnChanged -= RefreshActiveShout;
+            AshenVeil.Save.ActiveCharacter.OnChanged -= ResetCharacterShout;
+            ClearActiveShout();
             if (runes != null)
             {
                 runes.OnChanged -= RefreshRuneChargeCaps;
@@ -619,29 +666,17 @@ namespace AshenVeil.Player
                 buffApplyPending = false;
                 // Source-keyed: recasting the same buff skill REFRESHES its remaining time
                 // instead of stacking a second copy (plan contract for Blood Roar).
-                ResolvedSkill resolved = pendingBuff.Skill;
-                string sourceId = "selfbuff:" + (resolved.Source != null ? resolved.Source.name : "unknown");
-                stats.AddTimedBuff(sourceId,
-                    new StatModifier(StatType.AttackPower, resolved.BuffAttackPower),
-                    resolved.BuffDuration);
-
-                if (pendingBuffBehavior.MoveSpeedBuffPercent != 0f)
-                {
-                    stats.AddTimedPercentBuff(sourceId + ":movespeed", StatType.MoveSpeed,
-                        pendingBuffBehavior.MoveSpeedBuffPercent, resolved.BuffDuration);
-                }
-                if (pendingBuffBehavior.AttackSpeedBuffPercent != 0f)
-                {
-                    stats.AddTimedBuff(sourceId + ":attackspeed",
-                        new StatModifier(StatType.AttackSpeed, pendingBuffBehavior.AttackSpeedBuffPercent),
-                        resolved.BuffDuration);
-                }
-                if (pendingBuffBehavior.DefenseBuffFlat != 0f)
-                {
-                    stats.AddTimedBuff(sourceId + ":defense",
-                        new StatModifier(StatType.Defense, pendingBuffBehavior.DefenseBuffFlat),
-                        resolved.BuffDuration);
-                }
+                activeShout = pendingBuff.Skill;
+                activeShoutBehavior = pendingBuffBehavior;
+                activeShoutSource = "selfbuff:" + (activeShout.Source != null ? activeShout.Source.name : "unknown");
+                shoutStartedAt = Time.time;
+                ApplyActiveShout();
+                // This branch consumes buffApplyPending BEFORE stats/health events run.
+                // Equipment refreshes and timed-buff rebuilds never enter this heal path.
+                var imprints = GetComponent<PlayerAshenImprints>();
+                float healPercent = imprints != null ? imprints.GetShoutHealPercent(activeShout.Source) : 0;
+                if (healPercent > 0 && ownHealth != null)
+                    ownHealth.Heal(ownHealth.MaxHealth * healPercent / 100f);
             }
         }
 

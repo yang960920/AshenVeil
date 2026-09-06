@@ -126,6 +126,7 @@ namespace AshenVeil.UI
 
         public void Open()
         {
+            FindFirstObjectByType<AshenImprintPanelUI>(FindObjectsInactive.Include)?.Close();
             if (windowRoot == null)
             {
                 return;

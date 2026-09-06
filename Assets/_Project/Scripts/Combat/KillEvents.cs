@@ -7,7 +7,7 @@ namespace AshenVeil.Combat
     /// each enemy death it rewards (so bosses and spawner enemies are all covered by the same
     /// path that already grants XP). Plain static state like WaypointProgress - listeners are
     /// player-side components (PlayerPassiveTree conditional hooks, RunTelemetryRecorder).
-    /// Pure C# (no UnityEngine types in the API) so EditMode tests cover it directly.
+    /// Typed definition/receiver signals also drive the character's permanent imprint ledger.
     /// </summary>
     public static class KillEvents
     {
@@ -16,6 +16,15 @@ namespace AshenVeil.Combat
 
         /// <summary>Development telemetry signal: enemy object name plus rewarded XP.</summary>
         public static event Action<string, int> OnEnemyKilledDetailed;
+        public static event Action<AshenVeil.Enemy.EnemyData, AshenVeil.Progression.PlayerProgression, ulong> OnClassifiedEnemyKilled;
+        private static ulong killSequence;
+
+        public static void ReportClassifiedKill(AshenVeil.Enemy.EnemyData definition,
+            AshenVeil.Progression.PlayerProgression receiver)
+        {
+            if (definition != null && receiver != null)
+                OnClassifiedEnemyKilled?.Invoke(definition, receiver, ++killSequence);
+        }
 
         /// <summary>Reports one enemy kill. Called by XpReward.HandleDeath.</summary>
         public static void ReportEnemyKilled(int xpAmount, string enemyId = "")
@@ -31,6 +40,8 @@ namespace AshenVeil.Combat
         {
             OnEnemyKilled = null;
             OnEnemyKilledDetailed = null;
+            OnClassifiedEnemyKilled = null;
+            killSequence = 0;
         }
     }
 }

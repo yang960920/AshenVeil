@@ -36,6 +36,7 @@ namespace AshenVeil.Save
 
         public int level = 1;
         public int xpIntoLevel;
+        public double experienceBonusRemainder;
         public int skillPoints;
 
         /// <summary>Purchased skill tree node ids (includes default-unlocked nodes; harmless on restore).</summary>
@@ -100,6 +101,7 @@ namespace AshenVeil.Save
         /// Additive; absent from older files -> empty -> no bonuses paid yet.
         /// </summary>
         public List<string> firstClearRoomIds = new List<string>();
+        public AshenVeil.Progression.AshenImprintState ashenImprints;
     }
 
     /// <summary>One worn item: the EquipmentSlot enum value and the item's stable id.</summary>

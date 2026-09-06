@@ -79,6 +79,7 @@ namespace AshenVeil.UI
         private SkillTreeUI skillTree;
         private PassiveTreeUI passiveTree;
         private RunePanelUI runePanel;
+        private AshenImprintPanelUI imprintPanel;
 
         private void Start()
         {
@@ -171,6 +172,12 @@ namespace AshenVeil.UI
         private bool CloseOpenWindows()
         {
             bool closed = false;
+            if (imprintPanel == null) imprintPanel = FindFirstObjectByType<AshenImprintPanelUI>(FindObjectsInactive.Include);
+            if (imprintPanel != null && imprintPanel.IsOpen)
+            {
+                imprintPanel.Close();
+                closed = true;
+            }
             if (healerDialogue != null && healerDialogue.IsOpen)
             {
                 healerDialogue.Close();

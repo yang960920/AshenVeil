@@ -76,12 +76,12 @@ namespace AshenVeil.Loot
             {
                 // Unified-art mode: the pouch keeps its natural color, the glow carries the
                 // rarity read (owner decision 2026-08-10, option B).
-                rarityGlow.color = RarityColors.Get(item.Rarity);
+                rarityGlow.color = RarityColors.Get(item);
             }
             else if (spriteRenderer != null)
             {
                 // Legacy fallback: tint the art directly (pre-unified prefabs, test scenes).
-                spriteRenderer.color = RarityColors.Get(item.Rarity);
+                spriteRenderer.color = RarityColors.Get(item);
             }
         }
     }

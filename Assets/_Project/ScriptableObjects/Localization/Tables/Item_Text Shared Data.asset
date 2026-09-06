@@ -207,6 +207,54 @@ MonoBehaviour:
     m_Key: item.wraithglass_loop.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 31063659455602688
+    m_Key: item.ashen_roar_blade.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768512
+    m_Key: item.ashen_roar_armor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768513
+    m_Key: item.ashen_roar_gauntlets.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768514
+    m_Key: item.ashen_roar_boots.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768515
+    m_Key: item.ashen_roar_amulet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768516
+    m_Key: item.ashen_roar_ring.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768517
+    m_Key: item.ashen_roar_blade.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768518
+    m_Key: item.ashen_roar_armor.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768519
+    m_Key: item.ashen_roar_gauntlets.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768520
+    m_Key: item.ashen_roar_boots.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768521
+    m_Key: item.ashen_roar_amulet.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31063659480768522
+    m_Key: item.ashen_roar_ring.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

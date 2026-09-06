@@ -79,7 +79,7 @@ namespace AshenVeil.UI
                 rarityMarker.enabled = marked;
                 if (marked)
                 {
-                    rarityMarker.color = RarityColors.Get(item.Rarity);
+                    rarityMarker.color = RarityColors.Get(item);
                 }
             }
 
@@ -103,7 +103,7 @@ namespace AshenVeil.UI
 
             if (item != null)
             {
-                rarityOutline.effectColor = hovered ? RarityColors.Get(item.Rarity) : RarityColors.GetBorder(item.Rarity);
+                rarityOutline.effectColor = hovered ? RarityColors.Get(item) : RarityColors.GetBorder(item);
             }
             else
             {

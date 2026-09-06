@@ -55,6 +55,11 @@ namespace AshenVeil.Save
         private PlayerProgression progression;
         private Health health;
         private PotionFlask flask;
+        private PlayerAshenImprints imprints;
+        private string sessionCharacterId;
+        public bool CanSaveCurrentSession => sessionActive
+            && (sessionCharacterId ?? "") == (ActiveCharacter.CurrentId ?? "")
+            && (imprints == null || imprints.Ready);
 
         // Autosaving stays off until a run starts, so sitting on the class select screen
         // (or the restore process itself) can never write or clobber a save file.
@@ -141,6 +146,8 @@ namespace AshenVeil.Save
             progression = player.GetComponent<PlayerProgression>();
             health = player.GetComponent<Health>();
             flask = player.GetComponent<PotionFlask>();
+            imprints = player.GetComponent<PlayerAshenImprints>();
+            if (imprints == null) imprints = player.gameObject.AddComponent<PlayerAshenImprints>();
 
             if (dungeonProgress == null)
             {
@@ -159,6 +166,7 @@ namespace AshenVeil.Save
             if (progression != null) progression.OnChanged += MarkDirty;
             if (health != null) health.OnChanged += MarkDirty;
             if (flask != null) flask.OnChargesChanged += MarkDirty;
+            imprints.OnChanged += MarkDirty;
             BossController.OnBossDefeated += MarkDirty;
             // First-clear room bonuses persist exactly like waypoint discoveries.
             FirstClearProgress.OnChanged += MarkDirty;
@@ -181,6 +189,7 @@ namespace AshenVeil.Save
             if (progression != null) progression.OnChanged -= MarkDirty;
             if (health != null) health.OnChanged -= MarkDirty;
             if (flask != null) flask.OnChargesChanged -= MarkDirty;
+            if (imprints != null) imprints.OnChanged -= MarkDirty;
             BossController.OnBossDefeated -= MarkDirty;
             DungeonProgress.OnChanged -= MarkDirty;
             WaypointProgress.OnChanged -= MarkDirty;
@@ -225,6 +234,7 @@ namespace AshenVeil.Save
         public void BeginNewRun()
         {
             EnsureInitialized();
+            sessionCharacterId = ActiveCharacter.CurrentId ?? "";
             sessionActive = true;
             if (dungeonProgress != null)
             {
@@ -234,6 +244,8 @@ namespace AshenVeil.Save
             FirstClearProgress.ResetAll(); // and with no first-clear room bonuses paid
             passiveTree?.ResetAllPassives(); // free full reset: all derived points return
             playerRunes?.ClearAll(); // no runes owned or equipped on a fresh run
+            progression?.RestoreExperienceRemainder(0d);
+            imprints?.Restore(null, Array.Empty<string>(), registry, this);
             SaveNow();
         }
 
@@ -260,9 +272,11 @@ namespace AshenVeil.Save
                 return false;
             }
 
+            sessionActive = false;
+            sessionCharacterId = ActiveCharacter.CurrentId ?? "";
             Apply(data, classData);
             sessionActive = true;
-            dirty = false;
+            dirty = data.ashenImprints == null || data.ashenImprints.migrationVersion < 1;
             return true;
         }
 
@@ -287,16 +301,21 @@ namespace AshenVeil.Save
         /// <summary>Captures and writes the current state immediately (respects nothing but sessionActive).</summary>
         public void SaveNow()
         {
+            TrySaveNow();
+        }
+
+        public bool TrySaveNow()
+        {
             EnsureInitialized();
-            if (!sessionActive || player == null)
+            if (!CanSaveCurrentSession || player == null)
             {
-                return;
+                return false;
             }
 
             string path = ResolveSaveFilePath();
             if (path == null)
             {
-                return; // unresolved active character: fail safe, never touch another file
+                return false; // unresolved active character: fail safe, never touch another file
             }
 
             SaveData data = Capture();
@@ -333,12 +352,14 @@ namespace AshenVeil.Save
                 }
                 dirty = false;
                 lastWriteTime = Time.unscaledTime;
+                return true;
             }
             else
             {
                 // A failed write must never break gameplay (and the atomic path guarantees the
                 // previous good file survives it); report and retry on the next change.
                 Debug.LogError($"SaveSystem failed to write {path}.", this);
+                return false;
             }
         }
 
@@ -388,6 +409,8 @@ namespace AshenVeil.Save
             {
                 classKey = player.CurrentClass != null ? player.CurrentClass.ClassNameKey : "",
             };
+            data.ashenImprints = imprints != null && imprints.Ready ? imprints.Model.Snapshot() : null;
+            data.experienceBonusRemainder = progression != null ? progression.ExperienceBonusRemainder : 0d;
 
             if (progression != null)
             {
@@ -476,10 +499,12 @@ namespace AshenVeil.Save
         // and equipment last so its modifiers stack onto the refreshed base stats.
         private void Apply(SaveData data, PlayerClassData classData)
         {
+            imprints?.Suspend();
             player.SetClass(classData);
 
             if (progression != null)
             {
+                progression.RestoreExperienceRemainder(data.experienceBonusRemainder);
                 progression.Model.LoadState(data.level, data.xpIntoLevel, data.skillPoints);
             }
 
@@ -532,9 +557,13 @@ namespace AshenVeil.Save
                 skillTree.LoadPurchased(data.purchasedNodes);
             }
 
+            // Clear the previous session before migration reads owned/worn items. Missing
+            // optional fields in another character's old save must never inherit this gear.
+            inventory?.Model.Clear();
+            if (equipment != null)
+                foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot))) equipment.Unequip(slot);
             if (inventory != null && data.bagItemIds != null)
             {
-                inventory.Model.Clear();
                 foreach (string itemId in data.bagItemIds)
                 {
                     ItemData item = registry.FindItem(itemId);
@@ -575,6 +604,7 @@ namespace AshenVeil.Save
 
             // Same tolerance for the first-clear room ledger (absent on old files -> none paid).
             FirstClearProgress.LoadCleared(data.firstClearRoomIds);
+            imprints?.Restore(data.ashenImprints, data.clearedBossIds, registry, this);
 
             // Restore live HP and potion charges so travelling between scenes preserves them (the town
             // healer is the intended way to recover). Sentinel < 0 means an old/pre-feature save with no

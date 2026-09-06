@@ -12,7 +12,7 @@ namespace AshenVeil.Player
     /// equips/buffs/passive resets can accumulate error):
     ///   class base + level growth (injected by PlayerController)
     ///   -> equipment flat modifiers (Equipment component)
-    ///   -> passive flat additions, then passive percent sums (PlayerPassiveTree source)
+    ///   -> imprint/passive flat additions, then their combined percent sums
     ///   -> source-keyed timed buffs (Blood Roar etc.; same source refreshes, never stacks).
     /// Attach to: Player.prefab (alongside PlayerController and Equipment).
     /// </summary>
@@ -24,6 +24,13 @@ namespace AshenVeil.Player
         private readonly TimedModifierSet timedBuffs = new TimedModifierSet();
         private PassiveEffectSet passiveEffects;
         private PassiveConditionState passiveConditions;
+        private System.Collections.Generic.IReadOnlyList<PassiveStatModifier> imprintModifiers;
+
+        public void SetImprintSource(System.Collections.Generic.IReadOnlyList<PassiveStatModifier> modifiers)
+        {
+            imprintModifiers = modifiers;
+            Rebuild();
+        }
 
         /// <summary>Raised whenever the effective stats are rebuilt (initialization, equip, unequip).</summary>
         public event Action<CombatStats> OnStatsChanged;
@@ -74,6 +81,23 @@ namespace AshenVeil.Player
             Rebuild();
         }
 
+        public void ReplaceShoutBuff(string source, float power, float moveSpeedPercent,
+            float attackSpeed, float defense, float remaining)
+        {
+            timedBuffs.Remove(source);
+            timedBuffs.Remove(source + ":movespeed");
+            timedBuffs.Remove(source + ":attackspeed");
+            timedBuffs.Remove(source + ":defense");
+            if (remaining > 0f)
+            {
+                timedBuffs.SetBuff(source, new StatModifier(StatType.AttackPower, power), remaining, Time.time);
+                if (moveSpeedPercent != 0f) timedBuffs.SetPercentBuff(source + ":movespeed", StatType.MoveSpeed, moveSpeedPercent, remaining, Time.time);
+                if (attackSpeed != 0f) timedBuffs.SetBuff(source + ":attackspeed", new StatModifier(StatType.AttackSpeed, attackSpeed), remaining, Time.time);
+                if (defense != 0f) timedBuffs.SetBuff(source + ":defense", new StatModifier(StatType.Defense, defense), remaining, Time.time);
+            }
+            Rebuild();
+        }
+
         /// <summary>Adds or refreshes a source-keyed percentage buff.</summary>
         public void AddTimedPercentBuff(string sourceId, StatType statType, float percentPoints,
             float duration)
@@ -121,7 +145,9 @@ namespace AshenVeil.Player
                 ? equipment.BuildEffectiveStats(baseStats)
                 : baseStats.Clone();
 
-            passiveEffects?.ApplyTo(effectiveStats, passiveConditions, Time.time);
+            // Imprints share the existing flat/percent stages. Percent bonuses sum rather
+            // than multiply, and never depend on a previous rebuild's effective values.
+            (passiveEffects ?? PassiveEffectSet.Empty).ApplyTo(effectiveStats, passiveConditions, Time.time, imprintModifiers);
             timedBuffs.ApplyTo(effectiveStats, Time.time);
 
             OnStatsChanged?.Invoke(effectiveStats);

@@ -51,17 +51,20 @@ namespace AshenVeil.Passives
         /// Applies the set to already-built (base + level + equipment flat) stats:
         /// active flat effects first, then the per-stat percent sums.
         /// </summary>
-        public void ApplyTo(CombatStats stats, PassiveConditionState state, double now)
+        public void ApplyTo(CombatStats stats, PassiveConditionState state, double now,
+            IReadOnlyList<PassiveStatModifier> additional = null)
         {
-            if (stats == null || effects.Count == 0)
+            int count = effects.Count + (additional?.Count ?? 0);
+            if (stats == null || count == 0)
             {
                 return;
             }
             state ??= InactiveConditionsFallback;
 
             Dictionary<StatType, float> percentTotals = null;
-            foreach (PassiveStatModifier effect in effects)
+            for (int i = 0; i < count; i++)
             {
+                PassiveStatModifier effect = i < effects.Count ? effects[i] : additional[i - effects.Count];
                 if (!state.IsActive(effect, now))
                 {
                     continue;

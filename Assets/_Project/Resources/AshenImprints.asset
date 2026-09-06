@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5280cb29cf2b594478dd416ae0574fea, type: 3}
+  m_Name: AshenImprints
+  m_EditorClassIdentifier: AshenVeil.Runtime::AshenVeil.Progression.AshenImprintCatalog
+  definitions:
+  - id: imprint.normal
+    nameKey: ui.imprint.normal.name
+    conditionKey: ui.imprint.normal.condition
+    condition: 0
+    target: 100
+    enemy: {fileID: 0}
+    bossId: 
+    bonus:
+      statType: 0
+      value: 3
+    bonusOperation: 1
+    equipmentSet: {fileID: 0}
+    rewardKind: 0
+    shoutHealPercent: 0
+  - id: imprint.skeleton
+    nameKey: ui.imprint.skeleton.name
+    conditionKey: ui.imprint.skeleton.condition
+    condition: 1
+    target: 30
+    enemy: {fileID: 11400000, guid: 3eb3bc5a8b624db6a78119d4e62baa2e, type: 2}
+    bossId: 
+    bonus:
+      statType: 2
+      value: 5
+    bonusOperation: 0
+    equipmentSet: {fileID: 0}
+    rewardKind: 0
+    shoutHealPercent: 0
+  - id: imprint.elite
+    nameKey: ui.imprint.elite.name
+    conditionKey: ui.imprint.elite.condition
+    condition: 2
+    target: 20
+    enemy: {fileID: 0}
+    bossId: 
+    bonus:
+      statType: 1
+      value: 1
+    bonusOperation: 0
+    equipmentSet: {fileID: 0}
+    rewardKind: 0
+    shoutHealPercent: 0
+  - id: imprint.equipment
+    nameKey: ui.imprint.equipment.name
+    conditionKey: ui.imprint.equipment.condition
+    condition: 3
+    target: 8
+    enemy: {fileID: 0}
+    bossId: 
+    bonus:
+      statType: 2
+      value: 5
+    bonusOperation: 0
+    equipmentSet: {fileID: 0}
+    rewardKind: 0
+    shoutHealPercent: 0
+  - id: imprint.runes
+    nameKey: ui.imprint.runes.name
+    conditionKey: ui.imprint.runes.condition
+    condition: 4
+    target: 3
+    enemy: {fileID: 0}
+    bossId: 
+    bonus:
+      statType: 0
+      value: 3
+    bonusOperation: 1
+    equipmentSet: {fileID: 0}
+    rewardKind: 0
+    shoutHealPercent: 0
+  - id: imprint.boss
+    nameKey: ui.imprint.boss.name
+    conditionKey: ui.imprint.boss.condition
+    condition: 5
+    target: 1
+    enemy: {fileID: 0}
+    bossId: veilwarden
+    bonus:
+      statType: 1
+      value: 1
+    bonusOperation: 0
+    equipmentSet: {fileID: 0}
+    rewardKind: 0
+    shoutHealPercent: 0
+  - id: imprint.roar_heir
+    nameKey: ui.imprint.heir.name
+    conditionKey: ui.imprint.heir.condition
+    condition: 6
+    target: 6
+    enemy: {fileID: 0}
+    bossId: 
+    bonus:
+      statType: 1
+      value: 0
+    bonusOperation: 0
+    equipmentSet: {fileID: 11400000, guid: f58c1c03eedeb7a46b6a0a357f8bf1ce, type: 2}
+    rewardKind: 1
+    shoutHealPercent: 3

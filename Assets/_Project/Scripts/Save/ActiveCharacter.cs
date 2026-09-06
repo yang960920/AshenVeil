@@ -14,6 +14,7 @@ namespace AshenVeil.Save
     /// </summary>
     public static class ActiveCharacter
     {
+        public static event System.Action OnChanged;
         /// <summary>Active character id, or null when the session runs on the legacy single save.</summary>
         public static string CurrentId { get; private set; }
 
@@ -35,14 +36,18 @@ namespace AshenVeil.Save
             {
                 return false;
             }
+            bool changed = CurrentId != characterId;
             CurrentId = characterId;
+            if (changed) OnChanged?.Invoke();
             return true;
         }
 
         /// <summary>Back to the legacy-save session (no character active).</summary>
         public static void Deactivate()
         {
+            bool changed = CurrentId != null;
             CurrentId = null;
+            if (changed) OnChanged?.Invoke();
         }
 
         /// <summary>Roster callback: a deleted character must never stay active.</summary>
@@ -50,7 +55,7 @@ namespace AshenVeil.Save
         {
             if (CurrentId == characterId)
             {
-                CurrentId = null;
+                Deactivate();
             }
         }
 
@@ -60,6 +65,7 @@ namespace AshenVeil.Save
         private static void ResetStatics()
         {
             CurrentId = null;
+            OnChanged = null;
         }
     }
 }

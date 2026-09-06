@@ -33,7 +33,7 @@ namespace AshenVeil.Tests.EditMode
         [Test]
         public void Catalog_HasTwentyFourUniqueCompleteItems()
         {
-            ItemData[] items = LoadAllItems();
+            ItemData[] items = LoadAllItems().Where(item => item.ItemSet == null).ToArray();
             Assert.AreEqual(24, items.Length);
             Assert.AreEqual(24, items.Select(item => item.ItemId).Distinct().Count());
             Assert.AreEqual(24, items.Select(item => item.DisplayNameKey).Distinct().Count());

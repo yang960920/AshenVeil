@@ -44,6 +44,11 @@ namespace AshenVeil.Inventory
         }
 
         public bool TryAdd(ItemData item) => Model.TryAdd(item);
+        public event Action<ItemData> OnItemAdded
+        {
+            add { Model.OnItemAdded += value; }
+            remove { Model.OnItemAdded -= value; }
+        }
         public bool Remove(ItemData item) => Model.Remove(item);
         public bool Contains(ItemData item) => Model.Contains(item);
 

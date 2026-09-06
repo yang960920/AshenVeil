@@ -52,6 +52,24 @@ namespace AshenVeil.UI
         private TMP_Text equippedBodyText;
         private float visibleLayoutWidth = CardWidth;
         private float visibleLayoutHeight = ItemCardMinimumHeight;
+        private AshenVeil.Inventory.Equipment playerEquipment;
+        private ItemData visibleItem;
+        private bool visibleEquipped;
+
+        private void BindEquipment()
+        {
+            if (playerEquipment != null) return;
+            var player = GameObject.FindGameObjectWithTag("Player");
+            playerEquipment = player != null ? player.GetComponent<AshenVeil.Inventory.Equipment>() : null;
+            if (playerEquipment != null) playerEquipment.OnChanged += RefreshVisibleItem;
+        }
+
+        private void RefreshVisibleItem()
+        {
+            if (visibleItem == null || content == null || !content.activeSelf) return;
+            if (visibleEquipped) RenderEquippedItem(visibleItem);
+            else RenderBagItem(visibleItem, playerEquipment != null ? playerEquipment.Get(visibleItem.EquipmentSlot) : null);
+        }
 
         private void Awake()
         {
@@ -63,6 +81,7 @@ namespace AshenVeil.UI
             }
 
             instance = this;
+            UiTextSource.LocaleTextsChanged += RefreshVisibleItem;
             rect = GetComponent<RectTransform>();
             EnsureTopmostCanvas();
 
@@ -92,6 +111,8 @@ namespace AshenVeil.UI
 
         private void OnDestroy()
         {
+            UiTextSource.LocaleTextsChanged -= RefreshVisibleItem;
+            if (playerEquipment != null) playerEquipment.OnChanged -= RefreshVisibleItem;
             if (instance == this)
             {
                 instance = null;
@@ -116,6 +137,9 @@ namespace AshenVeil.UI
             {
                 return;
             }
+            instance.BindEquipment();
+            instance.visibleItem = item;
+            instance.visibleEquipped = false;
             instance.RenderBagItem(item, equippedInSameSlot);
         }
 
@@ -126,6 +150,9 @@ namespace AshenVeil.UI
             {
                 return;
             }
+            instance.BindEquipment();
+            instance.visibleItem = item;
+            instance.visibleEquipped = true;
             instance.RenderEquippedItem(item);
         }
 
@@ -139,6 +166,7 @@ namespace AshenVeil.UI
 
             if (instance.content != null)
             {
+                instance.visibleItem = null;
                 instance.content.SetActive(false);
             }
             if (instance.equippedContent != null)
@@ -158,6 +186,7 @@ namespace AshenVeil.UI
                 return;
             }
 
+            instance.visibleItem = null;
             instance.SetComparisonCardVisible(false);
             instance.content.SetActive(true);
             instance.ConfigureTextCard(instance.content, instance.nameText, instance.bodyText);
@@ -290,13 +319,13 @@ namespace AshenVeil.UI
             if (cardNameText != null)
             {
                 string marker = RarityColors.GetMarker(item.Rarity);
-                string rarityName = UiTextSource.Get(RarityNameKey(item.Rarity));
+                string rarityName = UiTextSource.Get(item.ItemSet != null ? "ui.rarity.set" : RarityNameKey(item.Rarity));
                 string tag = string.IsNullOrEmpty(marker) ? rarityName : $"{marker} {rarityName}";
                 string heading = UiTextSource.Get(headingKey);
                 cardNameText.text =
                     $"<size=65%><color=#B99A64>{heading}</color></size>\n"
                     + $"{UiTextSource.Get(item.DisplayNameKey)}  <size=60%>{tag}</size>";
-                cardNameText.color = RarityColors.Get(item.Rarity);
+                cardNameText.color = RarityColors.Get(item);
             }
 
             if (cardBodyText != null)
@@ -338,6 +367,7 @@ namespace AshenVeil.UI
 
             sb.AppendLine();
             AppendModifiers(sb, item, comparisonTarget);
+            sb.Append(ItemSetTooltip.Build(item.ItemSet, instance != null ? instance.playerEquipment?.Set : null));
             return sb.ToString().TrimEnd();
         }
 

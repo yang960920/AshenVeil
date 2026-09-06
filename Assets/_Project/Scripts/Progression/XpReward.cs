@@ -17,20 +17,26 @@ namespace AshenVeil.Progression
 
         private Health health;
         private PlayerProgression target;
+        private AshenVeil.Enemy.EnemyController enemy;
+        private bool reported;
 
         private void Awake()
         {
             health = GetComponent<Health>();
+            enemy = GetComponent<AshenVeil.Enemy.EnemyController>();
         }
 
         private void OnEnable()
         {
+            if (!health.IsDead) reported = false;
             health.OnDied += HandleDeath;
+            health.OnRevived += ResetReceipt;
         }
 
         private void OnDisable()
         {
             health.OnDied -= HandleDeath;
+            health.OnRevived -= ResetReceipt;
         }
 
         private void Start()
@@ -67,15 +73,20 @@ namespace AshenVeil.Progression
 
         private void HandleDeath()
         {
+            if (reported) return;
+            reported = true;
             // Report the kill before the XP lands so on-kill passives see the trigger even at
             // the exact moment a level-up rebuilds stats.
             KillEvents.ReportEnemyKilled(xpAmount, gameObject.name);
+            KillEvents.ReportClassifiedKill(enemy != null ? enemy.Definition : null, target);
 
             if (target != null)
             {
                 target.AddXp(xpAmount);
             }
         }
+
+        private void ResetReceipt() { reported = false; }
 
         private void OnValidate()
         {

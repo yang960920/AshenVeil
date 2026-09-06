@@ -12,6 +12,10 @@ namespace AshenVeil.Items
     /// </summary>
     public static class RarityColors
     {
+        public static readonly Color SetColor = new Color32(103, 209, 126, 255);
+        public static Color Get(ItemData item) => item != null && item.ItemSet != null ? SetColor : Get(item != null ? item.Rarity : ItemRarity.Common);
+        public static Color GetBorder(ItemData item) => item != null && item.ItemSet != null
+            ? new Color32(66, 141, 79, 255) : GetBorder(item != null ? item.Rarity : ItemRarity.Common);
         // Text / icon colors.
         private static readonly Color Common = new Color32(0x9A, 0x94, 0x8C, 0xFF);
         private static readonly Color Magic = new Color32(0x7C, 0x90, 0xBE, 0xFF);

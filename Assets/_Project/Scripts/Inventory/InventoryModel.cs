@@ -18,6 +18,7 @@ namespace AshenVeil.Inventory
 
         private readonly List<ItemData> items;
         private readonly int capacity;
+        private bool committing;
 
         public InventoryModel(int capacity = DefaultCapacity)
         {
@@ -32,16 +33,18 @@ namespace AshenVeil.Inventory
 
         /// <summary>Raised after the item list actually changes (successful TryAdd, Remove, or non-empty Clear).</summary>
         public event Action OnChanged;
+        public event Action<ItemData> OnItemAdded;
 
         /// <summary>Adds the item if there is room. Returns false on null input or when full.</summary>
         public bool TryAdd(ItemData item)
         {
-            if (item == null || IsFull)
+            if (committing || item == null || IsFull)
             {
                 return false;
             }
 
             items.Add(item);
+            OnItemAdded?.Invoke(item);
             OnChanged?.Invoke();
             return true;
         }
@@ -49,7 +52,7 @@ namespace AshenVeil.Inventory
         /// <summary>Removes the first occurrence of the item. Returns false when the item is not present.</summary>
         public bool Remove(ItemData item)
         {
-            if (item == null)
+            if (committing || item == null)
             {
                 return false;
             }
@@ -69,13 +72,35 @@ namespace AshenVeil.Inventory
 
         public void Clear()
         {
-            if (items.Count == 0)
+            if (committing || items.Count == 0)
             {
                 return;
             }
 
             items.Clear();
             OnChanged?.Invoke();
+        }
+
+        /// <summary>Reserve one slot without publishing events, persist its complete snapshot,
+        /// then notify acquisition. Failure restores the bag exactly, including duplicate items.</summary>
+        public bool TryAddTransactional(ItemData item, Func<bool> persist)
+        {
+            if (committing || item == null || IsFull || persist == null) return false;
+            int index = items.Count;
+            bool committed = false;
+            committing = true;
+            items.Add(item);
+            try { committed = persist(); }
+            catch (Exception) { committed = false; }
+            finally
+            {
+                if (!committed) items.RemoveAt(index);
+                committing = false;
+            }
+            if (!committed) return false;
+            OnItemAdded?.Invoke(item);
+            OnChanged?.Invoke();
+            return true;
         }
     }
 }
