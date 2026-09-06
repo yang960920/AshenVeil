@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.ashen_roar_gauntlets
   displayNameKey: item.ashen_roar_gauntlets.name
   descriptionKey: item.ashen_roar_gauntlets.desc
-  icon: {fileID: 21300000, guid: c478c3b5190985247b1758cc35f9a2fe, type: 3}
+  icon: {fileID: 21300000, guid: 2b3934cd8095a4244a418550aec3ea72, type: 3}
   rarity: 2
   equipmentSlot: 2
   itemSet: {fileID: 11400000, guid: f58c1c03eedeb7a46b6a0a357f8bf1ce, type: 2}

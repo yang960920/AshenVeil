@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: item.ashen_roar_armor
   displayNameKey: item.ashen_roar_armor.name
   descriptionKey: item.ashen_roar_armor.desc
-  icon: {fileID: 21300000, guid: 7f394e3ddb4793d4fbc6738227c2b33b, type: 3}
+  icon: {fileID: 21300000, guid: 4515ec83db625ea4abc652966b9eabbc, type: 3}
   rarity: 2
   equipmentSlot: 1
   itemSet: {fileID: 11400000, guid: f58c1c03eedeb7a46b6a0a357f8bf1ce, type: 2}

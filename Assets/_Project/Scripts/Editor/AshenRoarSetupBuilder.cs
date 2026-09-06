@@ -15,6 +15,70 @@ namespace AshenVeil.Editor
 {
     public static class AshenRoarSetupBuilder
     {
+        private static readonly string[] ArtSlugs = { "blade", "armor", "gauntlets", "boots", "amulet", "ring" };
+        private static readonly string[] ArtNames = {
+            "Weapon_AshenRoarBlade", "Armor_AshenRoarArmor", "Gloves_AshenRoarGauntlets",
+            "Boots_AshenRoarBoots", "Amulet_AshenRoarAmulet", "Ring_AshenRoarRing"
+        };
+
+        [MenuItem("AshenVeil/Setup/Apply Ashen Roar Icons")]
+        public static void ApplyApprovedIcons()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            const string iconRoot = "Assets/_Project/Art/UI/Icons/Equipment/";
+            const string itemRoot = "Assets/_Project/ScriptableObjects/Items/Item_AshenRoar_";
+            // Validate the entire delivery before changing any existing item reference.
+            for (int i = 0; i < ArtSlugs.Length; i++)
+            {
+                string path = iconRoot + "UI_EquipmentIcon_" + ArtNames[i] + "_01.png";
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null || AssetDatabase.LoadAssetAtPath<ItemData>(itemRoot + ArtSlugs[i] + ".asset") == null)
+                    throw new InvalidOperationException("Missing Ashen Roar icon or item: " + path);
+                importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+                if (width != 64 || height != 64)
+                    throw new InvalidOperationException("Ashen Roar icons must be actual 64x64 files: " + path);
+            }
+            for (int i = 0; i < ArtSlugs.Length; i++)
+            {
+                string path = iconRoot + "UI_EquipmentIcon_" + ArtNames[i] + "_01.png";
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 100;
+                importer.mipmapEnabled = false;
+                importer.isReadable = false;
+                importer.alphaIsTransparency = true;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.maxTextureSize = 64;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.spriteGenerateFallbackPhysicsShape = false;
+                importer.SetTextureSettings(settings);
+                importer.SaveAndReimport();
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (sprite == null) throw new InvalidOperationException("Sprite import failed: " + path);
+                var item = AssetDatabase.LoadAssetAtPath<ItemData>(itemRoot + ArtSlugs[i] + ".asset");
+                var so = new SerializedObject(item);
+                so.FindProperty("icon").objectReferenceValue = sprite;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssetIfDirty(item);
+            }
+            var collection = LocalizationEditorSettings.GetStringTableCollection("Item_Text");
+            var korean = collection?.GetTable(new LocaleIdentifier("ko")) as StringTable;
+            var name = korean?.GetEntry("item.ashen_roar_amulet.name");
+            if (name != null && name.Value == "잿빛 포효의 목걸이")
+            {
+                name.Value = "잿빛 포효의 부적";
+                EditorUtility.SetDirty(korean);
+                AssetDatabase.SaveAssetIfDirty(korean);
+            }
+            Debug.Log("Ashen Roar: six owner-approved icons applied; Korean amulet name aligned with the talisman art.");
+        }
+
         [MenuItem("AshenVeil/Setup/Build Ashen Roar Set")]
         public static void Build()
         {

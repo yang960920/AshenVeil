@@ -16,6 +16,44 @@ Risk Notes:
 Approved for Demo: Yes/No
 ```
 
+### 잿빛 포효 세트 장비 아이콘 6종 (수령·적용 2026-09-06)
+
+```text
+Asset Name: Ashen Roar 세트 전용 장비 아이콘 6종
+File Path: Assets/_Project/Art/UI/Icons/Equipment/
+      UI_EquipmentIcon_Weapon_AshenRoarBlade_01.png
+      UI_EquipmentIcon_Armor_AshenRoarArmor_01.png
+      UI_EquipmentIcon_Gloves_AshenRoarGauntlets_01.png
+      UI_EquipmentIcon_Boots_AshenRoarBoots_01.png
+      UI_EquipmentIcon_Amulet_AshenRoarAmulet_01.png
+      UI_EquipmentIcon_Ring_AshenRoarRing_01.png
+SHA-256:
+      Blade bf1637eba69517d639c17331b23c74d1699d62cda62e976163de80830bd6e746
+      Armor 65fc9502b2e8b1697c7a2065bacbb45dbea177a6e477cb370ba8a95be049a0e2
+      Gauntlets c237cfc28c25240483251f9cb0dd6216bb8d5cbd6e405d3fd289d661405f9593
+      Boots 27a44906af361d9ffee347976722f2254173f2d5652217045b47dcb9bea9cf58
+      Amulet 90655a16cdba3f90816f08f3f2eca6ce56a2338f21e3a1dd85e89a409bfc08ef
+      Ring 03277f6cbb1362798a952a80a62fd71a63aeeccde6673fe7e2cf8c6cb1b74176
+AI Tool: GPT 전달용 프롬프트에 이어 소유자가 완성 이미지를 제공함.
+      실제 사용 모델·생성 설정·정확한 생성 시각은 별도 제공되지 않음.
+Prompt Summary: Docs/Planning/ASHENVEIL_ASHEN_ROAR_SET_6_ICON_GPT_PROMPTS_KO.md.
+      64x64 RGBA, 검은 금속·금빛 장식·에메랄드 발광의 종결급 세트 콘셉트.
+      Amulet은 소유자가 목걸이 대신 세로로 긴 부적 형태로 다시 제작하여
+      해당 파일을 적용하도록 명시함. 부적 재제작의 정확한 추가 프롬프트는 미제공.
+Generated Date: 미제공. 수령·검수·Unity 적용일은 2026-09-06.
+Edited By: Codex는 픽셀 편집 없이 복사. 원본/적용본 6개 SHA-256 모두 일치.
+      Unity import: Sprite/Single, Full Rect, PPU 100, Bilinear, Clamp,
+      alpha transparency, no mipmaps, Read/Write Off, uncompressed, max size 64.
+Used In: Item_AshenRoar_{blade,armor,gauntlets,boots,amulet,ring}.asset의 icon.
+      기존 ItemId와 GUID, 세트 효과와 저장 구조 유지. 한국어 Amulet 이름은
+      기존 현지화 키 item.ashen_roar_amulet.name에서 '잿빛 포효의 부적'으로 수정.
+Risk Notes: 새 AI 생성 플레이어 노출 아트 6종을 기존 Steam AI 고지 범위에 포함.
+      6개 모두 실제 64x64 RGBA, 완전 투명 가장자리, 주요 경계 56px 높이 확인.
+      몸 주변 후광은 이 아이콘에 합성되지 않았으며 별도 제작 프롬프트만 제공함.
+Approved for Demo: 소유자가 검수 후 적용을 요청함. 원본 시각 검수와 기술 연결 완료.
+      실제 던전의 전체 인벤토리 배치·바닥 드롭 확대 가독성은 최종 Play Mode 검수 대상.
+```
+
 ### Equipment inventory icons - 12-item GPT production set (2026-08-30)
 
 ```text
