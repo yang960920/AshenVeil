@@ -69,7 +69,7 @@ namespace AshenVeil.Tests.EditMode
                 "The old grid bake must not return after approved-candidate promotion.");
 
             EnemySpawner[] spawners = GetComponents<EnemySpawner>();
-            Assert.That(spawners, Has.Length.EqualTo(14));
+            Assert.That(spawners, Has.Length.EqualTo(56));
             int totalPopulation = 0;
             foreach (EnemySpawner spawner in spawners)
             {

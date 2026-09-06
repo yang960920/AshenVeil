@@ -667,27 +667,80 @@ namespace AshenVeil.Tests.EditMode
         {
             var guardedWaypoints = new[]
             {
-                (Id: "dungeon01_depths", ExpectedPosition: new Vector2(115.5f, 27.5f)),
-                (Id: "dungeon01_far_depths", ExpectedPosition: new Vector2(160f, 59f)),
+                "dungeon01_depths",
+                "dungeon01_far_depths",
             };
             WaypointInteractable[] waypoints = GetCandidateComponents<WaypointInteractable>();
             Collider2D[] spawnAreas = GetAuthoredSpawnAreas();
             Assert.That(spawnAreas.Length, Is.GreaterThanOrEqualTo(MinimumEncounterZoneCount));
             Physics2D.SyncTransforms();
 
-            foreach ((string waypointId, Vector2 expectedPosition) in guardedWaypoints)
+            foreach (string waypointId in guardedWaypoints)
             {
                 WaypointInteractable waypoint = waypoints.SingleOrDefault(item =>
                     item.Waypoint != null && item.Waypoint.WaypointId == waypointId);
                 Assert.That(waypoint, Is.Not.Null, $"Waypoint '{waypointId}' is missing.");
-                Assert.That(Vector2.Distance(waypoint.transform.position, expectedPosition),
-                    Is.LessThanOrEqualTo(0.05f),
-                    $"Waypoint '{waypointId}' moved away from its approved safe pocket.");
-
                 AssertSpawnAreaSeparation(waypointId, "node", waypoint.transform.position,
                     spawnAreas);
                 AssertSpawnAreaSeparation(waypointId, "ArrivalPoint", waypoint.ArrivalPosition,
                     spawnAreas);
+            }
+        }
+
+        [Test]
+        public void CandidateScene_FourfoldRoomsPreserveScaleAndGatewaysDivideTraversableBossRoute()
+        {
+            Transform expansion = FindSingleCandidateTransform("Expansion_Fourfold_24Rooms");
+            Assert.That(expansion.Cast<Transform>().Count(t => t.name.StartsWith("Section_")), Is.EqualTo(24));
+            Assert.That(expansion.lossyScale, Is.EqualTo(Vector3.one));
+            Assert.That(GetCandidateComponents<EnemySpawner>(), Has.Length.EqualTo(56));
+            Transform route = FindSingleCandidateTransform("Progression_MeasuredRoute");
+            Vector2[] points = route.Cast<Transform>().Select(t => (Vector2)t.position).ToArray();
+            Assert.That(points.Length, Is.GreaterThan(10));
+            float length = 0f;
+            SpriteRenderer[] floors = GetWalkableFloorUnderlays();
+            int mask = LayerMask.GetMask("Obstacle");
+            Physics2D.SyncTransforms();
+            foreach (Transform room in expansion.Cast<Transform>().Where(t => t.name.StartsWith("Section_")))
+                Assert.That(room.lossyScale, Is.EqualTo(Vector3.one), room.name);
+            for (int i = 1; i < points.Length; i++)
+            {
+                float segment = Vector2.Distance(points[i - 1], points[i]);
+                length += segment;
+                int samples = Mathf.CeilToInt(segment / 0.2f);
+                for (int sample = 0; sample <= samples; sample++)
+                {
+                    Vector2 point = Vector2.Lerp(points[i - 1], points[i], (float)sample / samples);
+                    Assert.That(IsInsideAnyWalkableFloor(point, 0.15f, floors), Is.True, $"Route floor at {point}");
+                    Assert.That(FindCandidateFootprintBlocker(point, PlayerTraversalFootprint, mask), Is.Null,
+                        $"Route collision at {point}");
+                }
+            }
+            Assert.That(length, Is.InRange(800f, 1050f), "The previous dungeon route measured 219.53u.");
+            BossController boss = GetCandidateComponents<BossController>().Single();
+            Assert.That(Vector2.Distance(points[points.Length - 1], boss.transform.position), Is.LessThan(0.01f));
+            Assert.That(boss.transform.lossyScale, Is.EqualTo(new Vector3(2.2f, 2.2f, 1f)));
+            var bossSettings = new SerializedObject(boss);
+            Assert.That(bossSettings.FindProperty("restrictToArena").boolValue, Is.True);
+            Rect arena = bossSettings.FindProperty("arenaBounds").rectValue;
+            Assert.That(arena.Contains(boss.transform.position), Is.True);
+            Assert.That(boss.transform.position.x, Is.GreaterThan(arena.xMax - 0.6f));
+            WaypointInteractable[] nodes = GetCandidateComponents<WaypointInteractable>()
+                .OrderBy(n => n.Waypoint.SortOrder).ToArray();
+            for (int n = 1; n <= 2; n++)
+            {
+                float travelled = 0f, closest = float.PositiveInfinity, at = 0f;
+                Vector2 node = nodes[n].transform.position;
+                for (int i = 1; i < points.Length; i++)
+                {
+                    Vector2 delta = points[i] - points[i - 1];
+                    float t = Mathf.Clamp01(Vector2.Dot(node - points[i - 1], delta) / delta.sqrMagnitude);
+                    float error = Vector2.Distance(node, points[i - 1] + delta * t);
+                    if (error < closest) { closest = error; at = travelled + delta.magnitude * t; }
+                    travelled += delta.magnitude;
+                }
+                Assert.That(closest, Is.LessThan(0.05f));
+                Assert.That(Mathf.Abs(at - length * n / 3f), Is.LessThanOrEqualTo(3.1f));
             }
         }
 
@@ -774,7 +827,7 @@ namespace AshenVeil.Tests.EditMode
         }
 
         [Test]
-        public void CandidateScene_AllEightSectionsUseApprovedOpaqueCliffBackings()
+        public void CandidateScene_AllThirtyTwoSectionsUseApprovedOpaqueCliffBackings()
         {
             Sprite approvedFace = AssetDatabase.LoadAssetAtPath<Sprite>(CliffFaceFillAsset);
             Sprite approvedSide = AssetDatabase.LoadAssetAtPath<Sprite>(CliffLipTransitionAsset);
@@ -784,8 +837,8 @@ namespace AshenVeil.Tests.EditMode
             Transform[] allBackings = GetCandidateTransforms()
                 .Where(item => item.name.StartsWith("OpaqueCliffBacking_"))
                 .ToArray();
-            Assert.That(allBackings, Has.Length.EqualTo(ExpectedCliffBackingSections.Length),
-                "The entrance plus seven expanded sections each need one opaque cliff backing.");
+            Assert.That(allBackings, Has.Length.EqualTo(32),
+                "All original and copied rooms need an opaque cliff backing.");
 
             foreach (string sectionName in ExpectedCliffBackingSections)
             {

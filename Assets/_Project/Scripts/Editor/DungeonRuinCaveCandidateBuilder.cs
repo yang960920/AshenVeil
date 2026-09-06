@@ -20,7 +20,7 @@ namespace AshenVeil.EditorTools
     /// Room01 Base remains a layout reference only and is never rendered in the scene.
     /// The production dungeon and Build Settings are never touched. Re-running is idempotent.
     /// </summary>
-    public static class DungeonRuinCaveCandidateBuilder
+    public static partial class DungeonRuinCaveCandidateBuilder
     {
         private const string CandidateScenePath =
             "Assets/_Project/Scenes/02_Dungeon01_RuinedOutskirts_HUDCandidate.unity";
@@ -77,7 +77,7 @@ namespace AshenVeil.EditorTools
         private static readonly Vector2 PlayerStartPixel = new Vector2(280f, 690f);
         private static readonly Vector2 EncounterCenterPixel = new Vector2(1160f, 580f);
 
-        private static readonly Rect DungeonBounds = new Rect(17f, -10f, 215f, 86f);
+        private static Rect DungeonBounds = new Rect(17f, -10f, 215f, 86f);
         private static readonly Vector2 ExpandedPlayerStart = new Vector2(28.9f, -4.4f);
         private static readonly Vector2 StairACenter = new Vector2(51.05f, -0.42f);
         private static readonly Vector2 StairBCenter = new Vector2(74.87f, 10.59f);
@@ -473,12 +473,15 @@ namespace AshenVeil.EditorTools
             DestroyIfPresent(scene, OldGridName);
 
             GameObject root = new GameObject(ArtRootName);
+            PrepareFourfoldLayout();
             BuildExpandedDungeon(root.transform, art, roomMaterial, floorMaterials,
                 stairFloorMaterials);
             BuildExpandedBoundary(root.transform);
+            BuildFourfoldRooms(root.transform, art, roomMaterial);
             BuildExpandedEncounters(root.transform, retainedSpawner, player.transform);
             BuildProgressionWaypoints(root.transform, scene);
             BuildFinalGameplay(root.transform, scene, player);
+            CompleteFourfoldProgression(root.transform, scene, player);
 
             ConfigurePlayerAndCamera(player, camera);
             ConfigureHudCanvas(scene);
@@ -497,8 +500,8 @@ namespace AshenVeil.EditorTools
             AssetDatabase.SaveAssets();
 
             Selection.activeGameObject = root;
-            Debug.Log("Expanded ruin-cave candidate rebuilt as eight connected authored zones with "
-                + "three walkable stairs, fourteen proximity-activated encounter areas, three progression "
+            Debug.Log("Fourfold ruin-cave candidate rebuilt as 32 original-size rooms with "
+                + "three walkable stairs, 56 proximity-activated encounter areas, three progression "
                 + "waypoints, the Veilwarden encounter and a boss-clear next-region portal placeholder. "
                 + "Base/Master plates remain references only. Production dungeon remains untouched.");
         }

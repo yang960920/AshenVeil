@@ -48,6 +48,11 @@ namespace AshenVeil.Boss
         [Tooltip("Chase speed between patterns, in world units per second.")]
         [SerializeField] private float moveSpeed = 1.6f;
 
+        [Header("Encounter Boundary")]
+        [SerializeField] private bool restrictToArena;
+        [SerializeField] private Rect arenaBounds;
+        private Vector2 encounterOrigin;
+
         [Header("Pattern Timing")]
         [Tooltip("Seconds between pattern casts (phase 1).")]
         [SerializeField] private float patternInterval = 3.5f;
@@ -130,6 +135,7 @@ namespace AshenVeil.Boss
         {
             ownHealth = GetComponent<Health>();
             body = GetComponent<Rigidbody2D>();
+            encounterOrigin = body.position;
             spriteRenderer = GetComponent<SpriteRenderer>();
             if (spriteRenderer != null)
             {
@@ -183,10 +189,18 @@ namespace AshenVeil.Boss
 
             if (!fighting)
             {
-                if (Vector2.Distance(target.position, transform.position) <= aggroRange)
+                if (targetHealth.IsDead) return;
+                if ((!restrictToArena || arenaBounds.Contains(target.position))
+                    && Vector2.Distance(target.position, transform.position) <= aggroRange)
                 {
                     StartFight();
                 }
+                return;
+            }
+
+            if (restrictToArena && (targetHealth.IsDead || !arenaBounds.Contains(target.position)))
+            {
+                ResetEncounter();
                 return;
             }
 
@@ -220,7 +234,15 @@ namespace AshenVeil.Boss
 
             float speed = phase2 ? moveSpeed * phase2SpeedMultiplier : moveSpeed;
             Vector2 direction = ((Vector2)target.position - (Vector2)transform.position).normalized;
-            body.linearVelocity = direction * speed;
+            Vector2 velocity = direction * speed;
+            if (restrictToArena)
+            {
+                Vector2 next = body.position + velocity * Time.fixedDeltaTime;
+                next.x = Mathf.Clamp(next.x, arenaBounds.xMin, arenaBounds.xMax);
+                next.y = Mathf.Clamp(next.y, arenaBounds.yMin, arenaBounds.yMax);
+                velocity = (next - body.position) / Time.fixedDeltaTime;
+            }
+            body.linearVelocity = velocity;
         }
 
         private void StartFight()
@@ -393,6 +415,8 @@ namespace AshenVeil.Boss
         /// </summary>
         public void ResetEncounter()
         {
+            StopAllCoroutines();
+            if (fighting) BossHealthBarUI.HideBar();
             if (!gameObject.activeSelf)
             {
                 gameObject.SetActive(true);
@@ -404,6 +428,7 @@ namespace AshenVeil.Boss
             DestroySummonedAdds();
 
             ownHealth.Revive();
+            ownHealth.Heal(ownHealth.MaxHealth);
             fighting = false;
             phase2 = false;
             casting = false;
@@ -412,6 +437,8 @@ namespace AshenVeil.Boss
             if (body != null)
             {
                 body.linearVelocity = Vector2.zero;
+                body.position = encounterOrigin;
+                transform.position = new Vector3(encounterOrigin.x, encounterOrigin.y, transform.position.z);
             }
             if (spriteRenderer != null)
             {
