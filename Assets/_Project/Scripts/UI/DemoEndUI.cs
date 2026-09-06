@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -49,6 +50,7 @@ namespace AshenVeil.UI
 
         [Tooltip("Steam store page URL opened by the wishlist button. Leave empty until the store page exists; the button hides itself.")]
         [SerializeField] private string wishlistUrl = "";
+        private Coroutine pendingDeathPresentation;
 
         private void OnEnable()
         {
@@ -60,6 +62,8 @@ namespace AshenVeil.UI
         {
             DungeonProgress.OnBossFirstCleared -= HandleBossDefeated;
             BossController.OnBossDefeatedId -= HandleBossDefeatedEveryKill;
+            if (pendingDeathPresentation != null) StopCoroutine(pendingDeathPresentation);
+            pendingDeathPresentation = null;
         }
 
         private void Start()
@@ -133,6 +137,28 @@ namespace AshenVeil.UI
                 return;
             }
 
+            if (pendingDeathPresentation != null) return;
+            foreach (BossController boss in FindObjectsByType<BossController>(FindObjectsSortMode.None))
+            {
+                if (boss.BossId == bossId && boss.IsDeathPresentationPlaying)
+                {
+                    pendingDeathPresentation = StartCoroutine(ShowAfterDeathPresentation(boss));
+                    return;
+                }
+            }
+            ShowEnding();
+        }
+
+        private IEnumerator ShowAfterDeathPresentation(BossController boss)
+        {
+            while (boss != null && boss.IsDeathPresentationPlaying) yield return null;
+            pendingDeathPresentation = null;
+            // ResetEncounter cancels the old visual sequence rather than pausing a new fight.
+            if (boss == null || boss.IsDefeated) ShowEnding();
+        }
+
+        private void ShowEnding()
+        {
             if (panelRoot != null)
             {
                 panelRoot.SetActive(true);

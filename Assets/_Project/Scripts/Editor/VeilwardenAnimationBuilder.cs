@@ -75,6 +75,13 @@ namespace AshenVeil.EditorTools
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             SliceIdle8();
             BuildAnimatorAssets();
+            // Re-running the Idle builder must not discard an installed Attack set.
+            if (VeilwardenAttackAnimationBuilder.SheetsExist)
+                VeilwardenAttackAnimationBuilder.BuildAttack8();
+            if (VeilwardenWalkAnimationBuilder.SheetsExist)
+                VeilwardenWalkAnimationBuilder.BuildWalk8();
+            if (VeilwardenDeathAnimationBuilder.AssetsExist)
+                VeilwardenDeathAnimationBuilder.BuildDeath8();
         }
 
         private static void BuildAnimatorAssets()

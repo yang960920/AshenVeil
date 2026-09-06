@@ -3,7 +3,11 @@
     "rootNamespace": "AshenVeil.Tests",
     "references": [
         "UnityEngine.TestRunner",
-        "AshenVeil.Runtime"
+        "AshenVeil.Runtime",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.Localization",
+        "Unity.ResourceManager"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

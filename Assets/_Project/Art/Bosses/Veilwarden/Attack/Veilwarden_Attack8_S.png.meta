@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: c16bace2f43c59446bd62dbf3da8b068
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6273631792946070922
+    second: Veilwarden_Attack8_S_0
+  - first:
+      213: 4155612796731598346
+    second: Veilwarden_Attack8_S_1
+  - first:
+      213: -4138865509980116566
+    second: Veilwarden_Attack8_S_2
+  - first:
+      213: -2552145695201444140
+    second: Veilwarden_Attack8_S_3
+  - first:
+      213: -8867658290706836647
+    second: Veilwarden_Attack8_S_4
+  - first:
+      213: -2942898968122496707
+    second: Veilwarden_Attack8_S_5
+  - first:
+      213: 6703497182450641822
+    second: Veilwarden_Attack8_S_6
+  - first:
+      213: 5345010793418477143
+    second: Veilwarden_Attack8_S_7
+  - first:
+      213: 7421151029537490398
+    second: Veilwarden_Attack8_S_8
+  - first:
+      213: 4790466540290623699
+    second: Veilwarden_Attack8_S_9
+  - first:
+      213: -5512198815288251305
+    second: Veilwarden_Attack8_S_10
+  - first:
+      213: -6639274107395355863
+    second: Veilwarden_Attack8_S_11
+  - first:
+      213: -4164322771076272594
+    second: Veilwarden_Attack8_S_12
+  - first:
+      213: 2365138575183125647
+    second: Veilwarden_Attack8_S_13
+  - first:
+      213: 16758366941703302
+    second: Veilwarden_Attack8_S_14
+  - first:
+      213: -5046900319634349199
+    second: Veilwarden_Attack8_S_15
+  - first:
+      213: -2224994624084066163
+    second: Veilwarden_Attack8_S_16
+  - first:
+      213: -3680042054516603850
+    second: Veilwarden_Attack8_S_17
+  - first:
+      213: 5474080433152462093
+    second: Veilwarden_Attack8_S_18
+  - first:
+      213: 676982602909041167
+    second: Veilwarden_Attack8_S_19
+  - first:
+      213: -1216829139022654889
+    second: Veilwarden_Attack8_S_20
+  - first:
+      213: 2510277887150898583
+    second: Veilwarden_Attack8_S_21
+  - first:
+      213: -6883519519650100987
+    second: Veilwarden_Attack8_S_22
+  - first:
+      213: 1240914799652211500
+    second: Veilwarden_Attack8_S_23
+  - first:
+      213: 8263865480902936485
+    second: Veilwarden_Attack8_S_24
+  - first:
+      213: 7745146009087057512
+    second: Veilwarden_Attack8_S_25
+  - first:
+      213: -6074623127401612393
+    second: Veilwarden_Attack8_S_26
+  - first:
+      213: 6281869068561756185
+    second: Veilwarden_Attack8_S_27
+  - first:
+      213: 8392872091155293307
+    second: Veilwarden_Attack8_S_28
+  - first:
+      213: -6146944064403300843
+    second: Veilwarden_Attack8_S_29
+  - first:
+      213: 686699119669807648
+    second: Veilwarden_Attack8_S_30
+  - first:
+      213: 8259996242516639932
+    second: Veilwarden_Attack8_S_31
+  - first:
+      213: 4221764147633636656
+    second: Veilwarden_Attack8_S_32
+  - first:
+      213: -7282913018376443826
+    second: Veilwarden_Attack8_S_33
+  - first:
+      213: 3408694190178482331
+    second: Veilwarden_Attack8_S_34
+  - first:
+      213: 3330394483523197039
+    second: Veilwarden_Attack8_S_35
+  - first:
+      213: -8314573315907582876
+    second: Veilwarden_Attack8_S_36
+  - first:
+      213: -3025316230205588865
+    second: Veilwarden_Attack8_S_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_10
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c2a63e16cb083b0800000000000000
+      internalID: -5512198815288251305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_11
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b404e206f8cd3a0800000000000000
+      internalID: -6639274107395355863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_12
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2eade3d08a5536c0800000000000000
+      internalID: -4164322771076272594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_13
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c1d5ac009a2d020800000000000000
+      internalID: 2365138575183125647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_14
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c639c55a98b3000800000000000000
+      internalID: 16758366941703302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_15
+      rect:
+        serializedVersion: 2
+        x: 6272
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 173a36f16eec5f9b0800000000000000
+      internalID: -5046900319634349199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80c05c8d2b3f11e0800000000000000
+      internalID: -2224994624084066163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_17
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6340a06cf3dddecc0800000000000000
+      internalID: -3680042054516603850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_18
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d08f9a627d7fb40800000000000000
+      internalID: 5474080433152462093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_19
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02438d2710256900800000000000000
+      internalID: 676982602909041167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_20
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752d5385854fc1fe0800000000000000
+      internalID: -1216829139022654889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_21
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79db527307c46d220800000000000000
+      internalID: 2510277887150898583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_22
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509c9c2a773d870a0800000000000000
+      internalID: -6883519519650100987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_23
+      rect:
+        serializedVersion: 2
+        x: 6272
+        y: 1792
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b8bc58f6d983110800000000000000
+      internalID: 1240914799652211500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a705dcfed52fa270800000000000000
+      internalID: 8263865480902936485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_25
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e1b2d72494c7b60800000000000000
+      internalID: 7745146009087057512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_26
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bbada437a92bba0800000000000000
+      internalID: -6074623127401612393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_27
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910332592aead2750800000000000000
+      internalID: 6281869068561756185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_28
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74e99613b8797470800000000000000
+      internalID: 8392872091155293307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_29
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e9b0bf0faa1baa0800000000000000
+      internalID: -6146944064403300843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_30
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a0e770635a78900800000000000000
+      internalID: 686699119669807648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_31
+      rect:
+        serializedVersion: 2
+        x: 6272
+        y: 896
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb00449b1d661a270800000000000000
+      internalID: 8259996242516639932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035ce29df18b69a30800000000000000
+      internalID: 4221764147633636656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_33
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48aa914235edea90800000000000000
+      internalID: -7282913018376443826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_34
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98b6815e4d1e4f20800000000000000
+      internalID: 3408694190178482331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_35
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 0
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6812583320f73e20800000000000000
+      internalID: 3330394483523197039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_36
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 0
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46403662f93bc9c80800000000000000
+      internalID: -8314573315907582876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_37
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 0
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a3f5ddaeae306d0800000000000000
+      internalID: -3025316230205588865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca6bf755c2173d04a80ff693586afea1
+      internalID: 455004311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_01
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08d309a42ced07b4b85f6de69096fb62
+      internalID: -2071626988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_02
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e492cffde2f0304484e966a55586e82
+      internalID: -701102111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_03
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e8be647c4e244f49a8a7dfb94c4b71f
+      internalID: -910507651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_04
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2978828f9bc036642a36b85dad790e65
+      internalID: -943524405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_05
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2e96dcb2ca1c844d841d54f79287934
+      internalID: 779085091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_06
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed9a2b071a1aba64f8830ac03e07d00e
+      internalID: 1825225159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_07
+      rect:
+        serializedVersion: 2
+        x: 6272
+        y: 3584
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4d19a0212b4f0b4ab33d3eb779ab78b
+      internalID: -1874638486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9340ba78b5d2fc44b31c6d1493dd45e
+      internalID: -38478517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Veilwarden_Attack8_S_09
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 2688
+        width: 896
+        height: 896
+      alignment: 9
+      pivot: {x: 0.5, y: 0.292251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 660d443276d2cf44791cafe2f38737a5
+      internalID: 72677381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c692f633cdfc6004fadb260746640007
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Veilwarden_Attack8_S_00: 455004311
+      Veilwarden_Attack8_S_01: -2071626988
+      Veilwarden_Attack8_S_02: -701102111
+      Veilwarden_Attack8_S_03: -910507651
+      Veilwarden_Attack8_S_04: -943524405
+      Veilwarden_Attack8_S_05: 779085091
+      Veilwarden_Attack8_S_06: 1825225159
+      Veilwarden_Attack8_S_07: -1874638486
+      Veilwarden_Attack8_S_08: -38478517
+      Veilwarden_Attack8_S_09: 72677381
+      Veilwarden_Attack8_S_10: -5512198815288251305
+      Veilwarden_Attack8_S_11: -6639274107395355863
+      Veilwarden_Attack8_S_12: -4164322771076272594
+      Veilwarden_Attack8_S_13: 2365138575183125647
+      Veilwarden_Attack8_S_14: 16758366941703302
+      Veilwarden_Attack8_S_15: -5046900319634349199
+      Veilwarden_Attack8_S_16: -2224994624084066163
+      Veilwarden_Attack8_S_17: -3680042054516603850
+      Veilwarden_Attack8_S_18: 5474080433152462093
+      Veilwarden_Attack8_S_19: 676982602909041167
+      Veilwarden_Attack8_S_20: -1216829139022654889
+      Veilwarden_Attack8_S_21: 2510277887150898583
+      Veilwarden_Attack8_S_22: -6883519519650100987
+      Veilwarden_Attack8_S_23: 1240914799652211500
+      Veilwarden_Attack8_S_24: 8263865480902936485
+      Veilwarden_Attack8_S_25: 7745146009087057512
+      Veilwarden_Attack8_S_26: -6074623127401612393
+      Veilwarden_Attack8_S_27: 6281869068561756185
+      Veilwarden_Attack8_S_28: 8392872091155293307
+      Veilwarden_Attack8_S_29: -6146944064403300843
+      Veilwarden_Attack8_S_30: 686699119669807648
+      Veilwarden_Attack8_S_31: 8259996242516639932
+      Veilwarden_Attack8_S_32: 4221764147633636656
+      Veilwarden_Attack8_S_33: -7282913018376443826
+      Veilwarden_Attack8_S_34: 3408694190178482331
+      Veilwarden_Attack8_S_35: 3330394483523197039
+      Veilwarden_Attack8_S_36: -8314573315907582876
+      Veilwarden_Attack8_S_37: -3025316230205588865
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -115,6 +115,7 @@ namespace AshenVeil.Boss
         private Health ownHealth;
         private Rigidbody2D body;
         private SpriteRenderer spriteRenderer;
+        private BossAnimator bossAnimator;
         private Color originalColor = Color.white;
         private Transform target;
         private Health targetHealth;
@@ -123,6 +124,13 @@ namespace AshenVeil.Boss
         private bool casting;
         private float patternTimer;
         private int patternIndex;
+        private bool deathPhysicsSuspended;
+        private bool bodyWasSimulated;
+        private Collider2D[] deathColliders;
+        private bool[] deathColliderEnabled;
+
+        public bool IsDeathPresentationPlaying { get; private set; }
+        public bool IsDefeated => ownHealth != null && ownHealth.IsDead;
 
         // Live Call the Hollow adds. They are ForceCombat/leash-exempt, so without explicit
         // cleanup they would chase the player forever after the boss is dead (BUG-008).
@@ -137,6 +145,7 @@ namespace AshenVeil.Boss
             body = GetComponent<Rigidbody2D>();
             encounterOrigin = body.position;
             spriteRenderer = GetComponent<SpriteRenderer>();
+            bossAnimator = GetComponent<BossAnimator>();
             if (spriteRenderer != null)
             {
                 originalColor = spriteRenderer.color;
@@ -162,6 +171,7 @@ namespace AshenVeil.Boss
         private void OnDisable()
         {
             ownHealth.OnDied -= HandleDeath;
+            IsDeathPresentationPlaying = false;
         }
 
         private void Start()
@@ -291,6 +301,8 @@ namespace AshenVeil.Boss
             Vector2 center = (Vector2)transform.position + direction * (cleaveLength * 0.5f + 1f);
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
+            // Sprite presentation only: keep the existing telegraph and damage schedule.
+            if (bossAnimator != null) bossAnimator.PlayCleave(direction, cleaveTelegraph);
             SpawnTelegraph(center, new Vector2(cleaveLength, cleaveWidth), angle, cleaveTelegraph);
             yield return new WaitForSeconds(cleaveTelegraph);
 
@@ -396,6 +408,13 @@ namespace AshenVeil.Boss
             DestroySummonedAdds();
 
             BossHealthBarUI.HideBar();
+            IsDeathPresentationPlaying = bossAnimator != null && bossAnimator.TryPlayDeath();
+            if (IsDeathPresentationPlaying)
+            {
+                SuspendDeathPhysics();
+                StartCoroutine(FinishDeathPresentation());
+            }
+            // Progression, saves, XP and loot are not delayed by the visual death sequence.
             OnBossDefeated?.Invoke();
             OnBossDefeatedId?.Invoke(bossId);
 
@@ -403,7 +422,42 @@ namespace AshenVeil.Boss
             // ResetEncounter for the town-NPC field-regenerate loop (Docs/12 2026-06-20). The other
             // Health.OnDied handlers on this prefab (XpReward, LootDropper) run in this same event
             // invocation and act on the player / spawn standalone objects, so deactivating here is safe.
-            gameObject.SetActive(false);
+            if (!IsDeathPresentationPlaying && ownHealth.IsDead) gameObject.SetActive(false);
+        }
+
+        private IEnumerator FinishDeathPresentation()
+        {
+            yield return new WaitForSeconds(BossAnimator.DeathDurationSeconds);
+            // Give the terminal pose a short on-screen hold before hiding the reusable boss.
+            yield return new WaitForSeconds(0.25f);
+            IsDeathPresentationPlaying = false;
+            if (ownHealth.IsDead) gameObject.SetActive(false);
+        }
+
+        private void SuspendDeathPhysics()
+        {
+            if (deathPhysicsSuspended) return;
+            bodyWasSimulated = body.simulated;
+            deathColliders = GetComponentsInChildren<Collider2D>(true);
+            deathColliderEnabled = new bool[deathColliders.Length];
+            for (int i = 0; i < deathColliders.Length; i++)
+            {
+                deathColliderEnabled[i] = deathColliders[i].enabled;
+                deathColliders[i].enabled = false;
+            }
+            body.simulated = false;
+            deathPhysicsSuspended = true;
+        }
+
+        private void RestoreDeathPhysics()
+        {
+            if (!deathPhysicsSuspended) return;
+            body.simulated = bodyWasSimulated;
+            for (int i = 0; i < deathColliders.Length; i++)
+                if (deathColliders[i] != null) deathColliders[i].enabled = deathColliderEnabled[i];
+            deathColliders = null;
+            deathColliderEnabled = null;
+            deathPhysicsSuspended = false;
         }
 
         /// <summary>
@@ -416,11 +470,14 @@ namespace AshenVeil.Boss
         public void ResetEncounter()
         {
             StopAllCoroutines();
+            IsDeathPresentationPlaying = false;
+            RestoreDeathPhysics();
             if (fighting) BossHealthBarUI.HideBar();
             if (!gameObject.activeSelf)
             {
                 gameObject.SetActive(true);
             }
+            if (bossAnimator != null) bossAnimator.ResetPresentation();
 
             // MapResetService.RegenerateField already destroys every live enemy scene-wide, but
             // ResetEncounter must also stand alone: stragglers from the last fight are cleaned up

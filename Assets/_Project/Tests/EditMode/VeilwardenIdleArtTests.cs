@@ -66,10 +66,14 @@ namespace AshenVeil.Tests
             AnimatorController controller =
                 AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             Assert.IsNotNull(controller);
-            CollectionAssert.AreEquivalent(new[] { "DirX", "DirY" },
+            CollectionAssert.AreEquivalent(new[] { "DirX", "DirY", "Attack", "IsMoving", "Dead" },
                 controller.parameters.Select(parameter => parameter.name));
-            Assert.That(controller.parameters.All(parameter =>
+            Assert.That(controller.parameters.Where(parameter => parameter.name == "DirX" || parameter.name == "DirY").All(parameter =>
                 parameter.type == AnimatorControllerParameterType.Float));
+            Assert.AreEqual(AnimatorControllerParameterType.Trigger,
+                controller.parameters.Single(parameter => parameter.name == "Attack").type);
+            Assert.AreEqual(AnimatorControllerParameterType.Bool,
+                controller.parameters.Single(parameter => parameter.name == "IsMoving").type);
 
             AnimatorState state = controller.layers[0].stateMachine.defaultState;
             Assert.AreEqual("Idle", state.name);
