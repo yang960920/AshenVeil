@@ -86,6 +86,28 @@ namespace AshenVeil.Tests
         }
 
         [Test]
+        public void ActiveIdle_UsesApprovedGreatswordGuardInEveryDirection()
+        {
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+            var tree = (BlendTree)controller.layers[0].stateMachine.defaultState.motion;
+            var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
+            for (int i = 0; i < Directions.Length; i++)
+            {
+                var guard = tree.children[i].motion as AnimationClip;
+                Assert.IsNotNull(guard);
+                Assert.AreEqual($"Veilwarden_Guard8_{Directions[i]}", guard.name);
+                Assert.IsTrue(AnimationUtility.GetAnimationClipSettings(guard).loopTime);
+                var keys = AnimationUtility.GetObjectReferenceCurve(guard, binding);
+                Assert.IsNotEmpty(keys);
+                Assert.That(keys.All(k => k.value != null && k.value.name == $"Veilwarden_Attack8_{Directions[i]}_00"));
+            }
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.AreEqual("Veilwarden_Attack8_S_00", prefab.GetComponent<SpriteRenderer>().sprite.name);
+            Assert.That(controller.animationClips.All(c => !c.name.StartsWith("Veilwarden_Idle8_")),
+                "The old shield appearance must not be reachable from the active controller.");
+        }
+
+        [Test]
         public void ExistingPrefab_IsAnimatedWithoutChangingGameplayValues()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);

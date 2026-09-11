@@ -72,10 +72,10 @@ namespace AshenVeil.Tests.PlayMode
             yield return new WaitForSeconds(.08f);
             Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
             Assert.IsFalse(animator.GetBool("IsMoving"));
-            StringAssert.StartsWith("Veilwarden_Idle8_W_", spriteRenderer.sprite.name);
+            StringAssert.StartsWith("Veilwarden_Attack8_W_", spriteRenderer.sprite.name);
             body.linearVelocity = Vector2.zero;
             yield return new WaitForSeconds(.08f);
-            StringAssert.StartsWith("Veilwarden_Idle8_W_", spriteRenderer.sprite.name);
+            StringAssert.StartsWith("Veilwarden_Attack8_W_", spriteRenderer.sprite.name);
         }
 
         [UnityTest]

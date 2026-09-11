@@ -183,12 +183,14 @@ namespace AshenVeil.EditorTools
         {
             Physics2D.SyncTransforms();
             SectionSpec final = extensionRooms[extensionRooms.Count - 1];
-            // A conservative combat rectangle inside the final, original-size trapezoid.
-            Rect arena = Rect.MinMaxRect(Mathf.Max(final.TopLeft, final.BottomLeft) + 3f,
+            // The leash must enclose every walkable edge of the final chamber. An inset
+            // rectangle is only suitable for selecting a safe spawn, not for resetting combat.
+            Rect arena = final.Bounds;
+            Rect spawnArea = Rect.MinMaxRect(Mathf.Max(final.TopLeft, final.BottomLeft) + 3f,
                 final.Bottom + 3f, Mathf.Min(final.TopRight, final.BottomRight) - 3f, final.Top - 3f);
             var traversal = new DungeonTraversalBake(scene, root);
             traversal.Explore(ExpandedPlayerStart);
-            Vector2 deepest = traversal.Farthest(p => arena.Contains(p) && traversal.IsClear(p, 3f));
+            Vector2 deepest = traversal.Farthest(p => spawnArea.Contains(p) && traversal.IsClear(p, 3f));
             Transform bossAnchor = root.GetComponentsInChildren<Transform>(true).Single(t => t.name == "BossSpawnAnchor");
             bossAnchor.position = deepest;
             BossController boss = bossAnchor.GetComponentInChildren<BossController>();

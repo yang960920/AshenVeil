@@ -423394,11 +423394,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000007, guid: b3d493c7da37402296c63fe145d72376, type: 3}
       propertyPath: arenaBounds.x
-      value: 404.95
+      value: 397.95
       objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000007, guid: b3d493c7da37402296c63fe145d72376, type: 3}
       propertyPath: arenaBounds.y
-      value: 281.25
+      value: 278.25
       objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000007, guid: b3d493c7da37402296c63fe145d72376, type: 3}
       propertyPath: restrictToArena
@@ -423406,11 +423406,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000007, guid: b3d493c7da37402296c63fe145d72376, type: 3}
       propertyPath: arenaBounds.width
-      value: 31
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 4000000000000000007, guid: b3d493c7da37402296c63fe145d72376, type: 3}
       propertyPath: arenaBounds.height
-      value: 9
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

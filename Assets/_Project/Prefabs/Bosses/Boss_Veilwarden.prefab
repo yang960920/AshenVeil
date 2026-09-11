@@ -90,7 +90,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 14039413, guid: ccfc6fe7e8d14594889490f1242e4cfa, type: 3}
+  m_Sprite: {fileID: 455004311, guid: c16bace2f43c59446bd62dbf3da8b068, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -164,8 +164,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.13643923}
-    oldSize: {x: 1.28, y: 1.28}
+    pivot: {x: 0.5, y: 0.292251}
+    oldSize: {x: 2.24, y: 2.24}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -203,6 +203,13 @@ MonoBehaviour:
   bossId: veilwarden
   aggroRange: 8
   moveSpeed: 1.6
+  restrictToArena: 0
+  arenaBounds:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
   patternInterval: 3.5
   telegraphPrefab: {fileID: 5000000000000000004, guid: 62224d86734b4d30b7932e4a899de569, type: 3}
   cleaveDamage: 20

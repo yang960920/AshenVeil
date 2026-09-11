@@ -99,6 +99,34 @@ namespace AshenVeil.Tests.EditMode
         }
 
         [Test]
+        public void BossEncounterBoundary_EnclosesFinalRoomFloorAndKeepsDeepSpawn()
+        {
+            BossController boss = GetComponents<BossController>().Single();
+            var serialized = new SerializedObject(boss);
+            Assert.IsTrue(serialized.FindProperty("restrictToArena").boolValue);
+            Rect arena = serialized.FindProperty("arenaBounds").rectValue;
+            Material floor = FindTransform("Floor_DepthWing3_Room08_Underlay")
+                .GetComponent<SpriteRenderer>().sharedMaterial;
+            Vector4 top = floor.GetVector("_RoomXTop"), bottom = floor.GetVector("_RoomXBottom");
+            Vector4 y = floor.GetVector("_RoomYLimits");
+            // Sample both sloped sides and all interior points, including the old reset strips.
+            for (int row = 1; row < 30; row++)
+            {
+                float t = row / 30f;
+                for (int column = 1; column < 90; column++)
+                {
+                    Vector2 point = new Vector2(Mathf.Lerp(Mathf.Lerp(bottom.x, top.x, t),
+                        Mathf.Lerp(bottom.y, top.y, t), column / 90f), Mathf.Lerp(y.y, y.x, t));
+                    Assert.IsTrue(arena.Contains(point), $"Walkable final-room floor must not reset combat: {point}");
+                }
+            }
+            Assert.IsTrue(arena.Contains(new Vector2(428.34f, 290.60f)), "Reported in-room reset regression.");
+            Assert.That(Vector2.Distance(boss.transform.position, new Vector2(435.6f, 289.8f)), Is.LessThan(.01f));
+            Assert.That(arena.xMax - boss.transform.position.x, Is.GreaterThan(3f));
+            Assert.That(arena.yMax - boss.transform.position.y, Is.GreaterThan(3f));
+        }
+
+        [Test]
         public void ProductionScene_HasIntegratedHudInventoryPassiveAndRuneWindows()
         {
             foreach (string requiredRoot in new[]

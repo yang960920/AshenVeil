@@ -107,6 +107,7 @@ namespace AshenVeil.EditorTools
             }
             AddTransition(idle, walk, "IsMoving", AnimatorConditionMode.If);
             AddTransition(walk, idle, "IsMoving", AnimatorConditionMode.IfNot);
+            VeilwardenAttackAnimationBuilder.ConfigureAttackExits(controller);
             EditorUtility.SetDirty(tree);
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssetIfDirty(controller);

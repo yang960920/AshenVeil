@@ -40,6 +40,11 @@ namespace AshenVeil.Boss
         private bool supportsDeath;
         private bool deathLocked;
 
+        // Includes the wind-up and recovery; the controller still owns damage timing.
+        public bool IsAttackPresentationPlaying => isActiveAndEnabled && (attackRoutine != null
+            || (animator != null && animator.isActiveAndEnabled
+                && animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Attack")));
+
         private const int DirectionCount = 8;
         private const float SectorDegrees = 360f / DirectionCount;
         private const float HalfSectorDegrees = SectorDegrees * 0.5f;
@@ -101,7 +106,7 @@ namespace AshenVeil.Boss
         public void PlayCleave(Vector2 direction, float impactDelay)
         {
             if (!isActiveAndEnabled || !supportsAttack || animator == null || deathLocked) return;
-            CancelAttack();
+            CancelAttack(false);
             if (direction.sqrMagnitude < 0.0001f) direction = Vector2.right;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             facingSector = (Mathf.RoundToInt(angle / SectorDegrees) + DirectionCount) % DirectionCount;
@@ -122,7 +127,9 @@ namespace AshenVeil.Boss
             attackRoutine = null;
         }
 
-        public void CancelAttack()
+        public void CancelAttack() => CancelAttack(true);
+
+        private void CancelAttack(bool returnToIdle)
         {
             if (attackRoutine != null) StopCoroutine(attackRoutine);
             attackRoutine = null;
@@ -132,7 +139,8 @@ namespace AshenVeil.Boss
             if (supportsAttack && animator != null && animator.isActiveAndEnabled)
             {
                 animator.ResetTrigger(AttackHash);
-                if (!deathLocked && animator.HasState(0, IdleStateHash)) animator.Play(IdleStateHash, 0, 0f);
+                if (returnToIdle && !deathLocked && animator.HasState(0, IdleStateHash))
+                    animator.Play(IdleStateHash, 0, 0f);
             }
         }
 

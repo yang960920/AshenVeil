@@ -113,7 +113,100 @@ namespace AshenVeil.EditorTools
             EditorUtility.SetDirty(tree);
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssetIfDirty(controller);
-            Debug.Log("Veilwarden Attack8 ready: 8 directions, 38 frames, 30 fps, PPU 400; Idle and combat values preserved.");
+            BuildGuardIdle8();
+            Debug.Log("Veilwarden Attack8 ready: 8 directions, 38 frames, 30 fps, PPU 400; greatsword guard Idle installed.");
+        }
+
+        [MenuItem("AshenVeil/Sprites/Use Veilwarden Greatsword Guard Idle")]
+        public static void BuildGuardIdle8()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Build Veilwarden Guard in Edit Mode.");
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(VeilwardenAnimationBuilder.ControllerPath);
+            if (controller == null) throw new InvalidOperationException("Existing Veilwarden controller is required.");
+            var idle = controller.layers[0].stateMachine.states.Single(s => s.state.name == "Idle").state;
+            var tree = idle.motion as BlendTree;
+            if (tree == null) throw new InvalidOperationException("Directional Idle tree is required.");
+            var binding = EditorCurveBinding.PPtrCurve(string.Empty, typeof(SpriteRenderer), "m_Sprite");
+            var guards = new AnimationClip[8];
+            var sprites = new Sprite[8];
+            // Reuse the approved grounded opening pose. No new textures, reslicing or
+            // invented breathing motion; the original shield Idle assets remain available.
+            for (int i = 0; i < guards.Length; i++)
+            {
+                string suffix = CharacterSheetSlicer.Walk8Suffixes[i];
+                var attack = AssetDatabase.LoadAssetAtPath<AnimationClip>(
+                    $"{VeilwardenAnimationBuilder.AnimationFolder}/Veilwarden_Attack8_{suffix}.anim");
+                if (attack == null) throw new InvalidOperationException($"Missing approved Attack clip: {suffix}");
+                sprites[i] = AnimationUtility.GetObjectReferenceCurve(attack, binding).First().value as Sprite;
+                if (sprites[i] == null) throw new InvalidOperationException($"Missing guard sprite: {suffix}");
+            }
+            for (int i = 0; i < guards.Length; i++)
+            {
+                string name = $"Veilwarden_Guard8_{CharacterSheetSlicer.Walk8Suffixes[i]}";
+                var candidate = new AnimationClip { name = name, frameRate = 30f };
+                AnimationUtility.SetObjectReferenceCurve(candidate, binding, new[]
+                {
+                    new ObjectReferenceKeyframe { time = 0f, value = sprites[i] },
+                    new ObjectReferenceKeyframe { time = 1f, value = sprites[i] },
+                });
+                var settings = AnimationUtility.GetAnimationClipSettings(candidate);
+                settings.loopTime = true;
+                settings.stopTime = 1f;
+                AnimationUtility.SetAnimationClipSettings(candidate, settings);
+                string path = $"{VeilwardenAnimationBuilder.AnimationFolder}/{name}.anim";
+                guards[i] = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+                if (guards[i] == null)
+                {
+                    AssetDatabase.CreateAsset(candidate, path);
+                    guards[i] = candidate;
+                }
+                else
+                {
+                    EditorUtility.CopySerialized(candidate, guards[i]);
+                    UnityEngine.Object.DestroyImmediate(candidate);
+                }
+                AssetDatabase.SaveAssetIfDirty(guards[i]);
+            }
+            tree.children = guards.Select((clip, i) => new ChildMotion
+                { motion = clip, position = Positions[i], timeScale = 1f }).ToArray();
+            ConfigureAttackExits(controller);
+            EditorUtility.SetDirty(tree);
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssetIfDirty(controller);
+
+            var prefab = PrefabUtility.LoadPrefabContents(VeilwardenAnimationBuilder.PrefabPath);
+            try
+            {
+                prefab.GetComponent<SpriteRenderer>().sprite = sprites[1]; // S before the first Animator tick.
+                PrefabUtility.SaveAsPrefabAsset(prefab, VeilwardenAnimationBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(prefab); }
+            Debug.Log("Veilwarden Idle now uses the eight approved greatsword guard poses.");
+        }
+
+        public static void ConfigureAttackExits(AnimatorController controller)
+        {
+            var states = controller.layers[0].stateMachine.states.Select(s => s.state).ToArray();
+            var attack = states.SingleOrDefault(s => s.name == "Attack");
+            var idle = states.Single(s => s.name == "Idle");
+            var walk = states.SingleOrDefault(s => s.name == "Walk");
+            if (attack == null) return;
+            foreach (var transition in attack.transitions.Where(t => t.destinationState == idle
+                || (walk != null && t.destinationState == walk)).ToArray()) attack.RemoveTransition(transition);
+            if (walk != null)
+            {
+                var moving = attack.AddTransition(walk);
+                moving.hasExitTime = true;
+                moving.exitTime = 1f;
+                moving.duration = 0f;
+                moving.AddCondition(AnimatorConditionMode.If, 0f, "IsMoving");
+            }
+            var stopped = attack.AddTransition(idle);
+            stopped.hasExitTime = true;
+            stopped.exitTime = 1f;
+            stopped.duration = 0f;
+            if (walk != null) stopped.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsMoving");
         }
     }
 }

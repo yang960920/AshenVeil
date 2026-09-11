@@ -42,6 +42,15 @@ namespace AshenVeil.Combat
         private void OnDisable()
         {
             health.OnDamaged -= HandleDamaged;
+            if (flashing) SetBaseColor(originalColor, cancelFlash: true);
+        }
+
+        /// <summary>Changes the persistent tint without letting an in-flight flash restore a stale color.</summary>
+        public void SetBaseColor(Color color, bool cancelFlash = false)
+        {
+            originalColor = color;
+            if (cancelFlash) flashing = false;
+            if (!flashing && spriteRenderer != null) spriteRenderer.color = color;
         }
 
         private void HandleDamaged(float damage, float remaining)

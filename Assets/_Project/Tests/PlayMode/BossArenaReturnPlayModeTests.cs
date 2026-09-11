@@ -63,6 +63,27 @@ namespace AshenVeil.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator FullRoomBoundary_PreservesDamageAtTheReportedFloorPosition()
+        {
+            Set("arenaBounds", new Rect(397.95f, 278.25f, 45f, 15f));
+            Set("encounterOrigin", new Vector2(435.6f, 289.8f));
+            body.position = new Vector2(432.4f, 289.76f);
+            player.transform.position = new Vector2(428.34f, 290.60f);
+            health.TakeDamage(40f);
+            Set("fighting", true);
+            Set("casting", true);
+            yield return null;
+            yield return new WaitForSeconds(.08f);
+            Assert.That(health.CurrentHealth, Is.EqualTo(health.MaxHealth - 40f));
+            Assert.That(Get<bool>("fighting"), Is.True);
+            Assert.That(Vector2.Distance(body.position, new Vector2(432.4f, 289.76f)), Is.LessThan(.01f));
+            player.transform.position = new Vector2(395f, 285.75f);
+            yield return null;
+            Assert.That(Get<bool>("fighting"), Is.False, "Leaving the final room must still reset combat.");
+            Assert.That(health.CurrentHealth, Is.EqualTo(health.MaxHealth));
+        }
+
+        [UnityTest]
         public IEnumerator ResetAfterDefeat_ReactivatesAtOriginalPosition()
         {
             body.position = new Vector2(15f, 9f);

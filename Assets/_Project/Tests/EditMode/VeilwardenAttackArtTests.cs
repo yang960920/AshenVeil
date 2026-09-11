@@ -78,6 +78,14 @@ namespace AshenVeil.Tests
             Assert.IsTrue(leave.hasExitTime);
             Assert.AreEqual(1f, leave.exitTime);
             Assert.AreEqual(0f, leave.duration);
+            Assert.AreEqual(AnimatorConditionMode.IfNot, leave.conditions.Single().mode);
+            Assert.AreEqual("IsMoving", leave.conditions.Single().parameter);
+            var walk = machine.states.Single(s => s.state.name == "Walk").state;
+            var moving = attack.transitions.Single(t => t.destinationState == walk);
+            Assert.IsTrue(moving.hasExitTime);
+            Assert.AreEqual(1f, moving.exitTime);
+            Assert.AreEqual(AnimatorConditionMode.If, moving.conditions.Single().mode);
+            Assert.AreEqual("IsMoving", moving.conditions.Single().parameter);
         }
     }
 }

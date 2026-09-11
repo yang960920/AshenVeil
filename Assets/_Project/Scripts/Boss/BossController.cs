@@ -116,6 +116,7 @@ namespace AshenVeil.Boss
         private Rigidbody2D body;
         private SpriteRenderer spriteRenderer;
         private BossAnimator bossAnimator;
+        private HitFlash hitFlash;
         private Color originalColor = Color.white;
         private Transform target;
         private Health targetHealth;
@@ -146,6 +147,7 @@ namespace AshenVeil.Boss
             encounterOrigin = body.position;
             spriteRenderer = GetComponent<SpriteRenderer>();
             bossAnimator = GetComponent<BossAnimator>();
+            hitFlash = GetComponent<HitFlash>();
             if (spriteRenderer != null)
             {
                 originalColor = spriteRenderer.color;
@@ -236,6 +238,7 @@ namespace AshenVeil.Boss
         private void FixedUpdate()
         {
             if (!fighting || ownHealth.IsDead || casting || target == null
+                || (bossAnimator != null && bossAnimator.IsAttackPresentationPlaying)
                 || (targetHealth != null && targetHealth.IsDead))
             {
                 body.linearVelocity = Vector2.zero;
@@ -265,11 +268,13 @@ namespace AshenVeil.Boss
         {
             phase2 = true;
 
-            // Visual cue: shift the placeholder sprite toward red.
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = new Color(0.85f, 0.15f, 0.3f, 1f);
-            }
+            SetEncounterColor(new Color(0.85f, 0.15f, 0.3f, 1f));
+        }
+
+        private void SetEncounterColor(Color color, bool cancelFlash = false)
+        {
+            if (hitFlash != null) hitFlash.SetBaseColor(color, cancelFlash);
+            else if (spriteRenderer != null) spriteRenderer.color = color;
         }
 
         private IEnumerator RunPattern(int index)
@@ -497,10 +502,7 @@ namespace AshenVeil.Boss
                 body.position = encounterOrigin;
                 transform.position = new Vector3(encounterOrigin.x, encounterOrigin.y, transform.position.z);
             }
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = originalColor;
-            }
+            SetEncounterColor(originalColor, cancelFlash: true);
         }
 
         private void DestroySummonedAdds()

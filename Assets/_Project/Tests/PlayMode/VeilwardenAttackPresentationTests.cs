@@ -73,7 +73,7 @@ namespace AshenVeil.Tests.PlayMode
             presentation.PlayCleave(Vector2.down, BossAnimator.AttackImpactSeconds);
             yield return new WaitForSeconds(BossAnimator.AttackDurationSeconds + .15f);
             Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
-            StringAssert.StartsWith("Veilwarden_Idle8_S_", renderer.sprite.name);
+            StringAssert.StartsWith("Veilwarden_Attack8_S_", renderer.sprite.name);
         }
 
         [UnityTest]
@@ -83,7 +83,7 @@ namespace AshenVeil.Tests.PlayMode
             presentation.CancelAttack();
             yield return new WaitForSeconds(.45f);
             Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
-            StringAssert.StartsWith("Veilwarden_Idle8_", renderer.sprite.name);
+            StringAssert.StartsWith("Veilwarden_Attack8_", renderer.sprite.name);
         }
     }
 }
